@@ -23,6 +23,7 @@ const _ = grpc.SupportPackageIsVersion7
 const (
 	Message_GenerateMessageID_FullMethodName = "/whatsapp.Message/GenerateMessageID"
 	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
+	Message_SendInteractive_FullMethodName   = "/whatsapp.Message/SendInteractive"
 	Message_CDNLink_FullMethodName           = "/whatsapp.Message/CDNLink"
 	Message_DownloadMedia_FullMethodName     = "/whatsapp.Message/DownloadMedia"
 	Message_SendImage_FullMethodName         = "/whatsapp.Message/SendImage"
@@ -43,6 +44,9 @@ type MessageClient interface {
 	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
 	// @x-platforms ["web","ios","android"]
 	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
+	// @x-platforms ["web","ios","android"]
+	SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error)
@@ -89,6 +93,15 @@ func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest
 func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
 	out := new(SendMessageResponse)
 	err := c.cc.Invoke(ctx, Message_SendText_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendInteractive_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -177,6 +190,9 @@ type MessageServer interface {
 	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
 	// @x-platforms ["web","ios","android"]
 	SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error)
+	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
+	// @x-platforms ["web","ios","android"]
+	SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error)
@@ -213,6 +229,9 @@ func (UnimplementedMessageServer) GenerateMessageID(context.Context, *DeviceRequ
 }
 func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendText not implemented")
+}
+func (UnimplementedMessageServer) SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendInteractive not implemented")
 }
 func (UnimplementedMessageServer) CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CDNLink not implemented")
@@ -283,6 +302,24 @@ func _Message_SendText_Handler(srv interface{}, ctx context.Context, dec func(in
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MessageServer).SendText(ctx, req.(*SendTextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendInteractive_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendInteractiveRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendInteractive(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendInteractive_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendInteractive(ctx, req.(*SendInteractiveRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -445,6 +482,10 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendText",
 			Handler:    _Message_SendText_Handler,
+		},
+		{
+			MethodName: "SendInteractive",
+			Handler:    _Message_SendInteractive_Handler,
 		},
 		{
 			MethodName: "CDNLink",

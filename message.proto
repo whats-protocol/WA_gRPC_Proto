@@ -15,6 +15,9 @@ service Message {
   // 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
   // @x-platforms ["web","ios","android"]
   rpc SendText(SendTextRequest) returns (SendMessageResponse);
+  // 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
+  // @x-platforms ["web","ios","android"]
+  rpc SendInteractive(SendInteractiveRequest) returns (SendMessageResponse);
   // 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
   // @x-platforms ["web","ios","android"]
   rpc CDNLink(CDNLinkRequest) returns (CDNLinkResponse);
@@ -75,6 +78,54 @@ message SendTextRequest {
   optional bool is_forwarded = 7;
   // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
   optional uint32 duration = 8;
+}
+
+// 向单聊或群聊发送一条交互消息。
+message SendInteractiveRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // 至少一张卡片，多张按传入顺序组成轮播。
+  repeated InteractiveCard cards = 3;
+  // 可选，留空按设备平台生成。
+  string message_id = 4;
+  // 提及手机号、号码 JID 或 LID JID；@all 表示所有人。
+  repeated string mentions = 5;
+  // 可选，引用当前会话中的原消息。
+  TextReply reply = 6;
+  // true 标记为转发，false 或留空不标记。
+  optional bool is_forwarded = 7;
+  // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+  optional uint32 duration = 8;
+}
+
+// 每张卡片独立指定图片、正文、页脚和按钮。
+message InteractiveCard {
+  // 必填，卡片正文。
+  string body = 1;
+  // 可选，卡片页脚。
+  string footer = 2;
+  // 可选，头图只接受 image 类型的 cdn_link。
+  string cdn_link = 3;
+  // 可选，四种按钮可混用；无按钮时省略或传空数组。
+  repeated InteractiveButton buttons = 4;
+}
+
+// 按类型填写对应的动作参数。
+message InteractiveButton {
+  // 必填，cta_url 打开链接、cta_call 拨号、cta_copy 复制、quick_reply 快捷回复。
+  string type = 1;
+  // 必填，按钮显示文字。
+  string display_text = 2;
+  // cta_url 必填，跳转地址。
+  string url = 3;
+  // cta_call 必填，拨打的电话号码。
+  string phone_number = 4;
+  // cta_copy 必填，复制的内容。
+  string copy_code = 5;
+  // quick_reply 的回复标识，可留空。
+  string id = 6;
 }
 
 // 上传本地二进制或远程文件。
