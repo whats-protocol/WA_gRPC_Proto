@@ -60,6 +60,30 @@ service Message {
   // 向指定会话发送开始或停止输入提示，不生成消息 ID。
   // @x-platforms ["web","ios","android"]
   rpc SendChatPresence(SendChatPresenceRequest) returns (Empty);
+  // 默认从本账号删除并同步关联设备，选择对所有人删除时发送撤回请求。
+  // @x-platforms ["web","ios","android"]
+  rpc DeleteMessage(DeleteMessageRequest) returns (Empty);
+  // 发送表情回应，空表情取消回应，返回本次回应的发送结果。
+  // @x-platforms ["web","ios","android"]
+  rpc ReactMessage(ReactMessageRequest) returns (SendMessageResponse);
+  // 在发送后 15 分钟内编辑本账号的文本消息，返回本次编辑的发送结果。
+  // @x-platforms ["web","ios","android"]
+  rpc EditMessage(EditMessageRequest) returns (SendMessageResponse);
+  // 向同一会话的同一发送人确认一条或多条消息已读。
+  // @x-platforms ["web","ios","android"]
+  rpc MarkAsRead(MarkAsReadRequest) returns (Empty);
+  // 为原消息添加星标并同步本账号关联设备。
+  // @x-platforms ["web","ios","android"]
+  rpc StarMessage(MessageReference) returns (Empty);
+  // 取消原消息的星标并同步本账号关联设备。
+  // @x-platforms ["web","ios","android"]
+  rpc UnstarMessage(MessageReference) returns (Empty);
+  // 使用原文或已有媒体凭据转发到目标会话，不读取聊天历史。
+  // @x-platforms ["web","ios","android"]
+  rpc ForwardMessage(ForwardMessageRequest) returns (SendMessageResponse);
+  // 查询本设备收到的单聊或群聊送达、已读和播放回执，重启或删除设备后清空。
+  // @x-platforms ["web","ios","android"]
+  rpc MessageInfo(MessageInfoRequest) returns (MessageInfoResponse);
 }
 
 // 供业务端在发送前关联回执。
@@ -394,4 +418,130 @@ message SendChatPresenceRequest {
   string chat_id = 2;
   // start 开始输入，stop 停止输入。
   string action = 3;
+}
+
+// 删除一条消息。
+message DeleteMessageRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 2;
+  // 原消息 ID。
+  string message_id = 3;
+  // 必填，true 本账号发送，false 他人发送。
+  optional bool from_me = 4;
+  // 群聊中他人发送的消息必填，使用原消息的 sender。
+  string sender = 5;
+  // 本账号删除必填，原消息发送时间，Unix 秒。
+  int64 timestamp = 6;
+  // true 对所有人删除，false 或留空仅本账号删除。
+  optional bool delete_for_everyone = 7;
+}
+
+// 回应或取消回应。
+message ReactMessageRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 2;
+  // 原消息 ID。
+  string message_id = 3;
+  // 必填，true 本账号发送，false 他人发送。
+  optional bool from_me = 4;
+  // 群聊中他人发送的消息必填，使用原消息的 sender。
+  string sender = 5;
+  // 回应表情，空字符串取消回应。
+  string reaction = 6;
+}
+
+// 编辑本账号发送的文本消息。
+message EditMessageRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 2;
+  // 原消息 ID。
+  string message_id = 3;
+  // 原消息发送时间，Unix 秒。
+  int64 timestamp = 4;
+  // 编辑后的文本，保留空格和换行。
+  string text = 5;
+}
+
+// 向原发送人确认已读。
+message MarkAsReadRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 2;
+  // 非空的原消息 ID 列表，单条也传数组。
+  repeated string message_ids = 3;
+  // 群聊必填，按原消息发送人分批调用；单聊不传。
+  string sender = 4;
+}
+
+// 收藏和取消收藏共用的原消息信息。
+message MessageReference {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 2;
+  // 原消息 ID。
+  string message_id = 3;
+  // 必填，true 本账号发送，false 他人发送。
+  optional bool from_me = 4;
+  // 群聊中他人发送的消息必填，使用原消息的 sender。
+  string sender = 5;
+}
+
+// 使用业务端保留的原文或媒体凭据转发。
+message ForwardMessageRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 目标会话，含国家码手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // 可选，新消息 ID，留空自动生成，不是源消息 ID。
+  string message_id = 3;
+  // 原消息类型：text 文本、image 图片、video 视频、audio 音频、document 文件、sticker 贴纸。
+  string message_type = 4;
+  // 文本正文，转发文本时必填。
+  string text = 5;
+  // 媒体凭据，转发媒体时必填。
+  string cdn_link = 6;
+  // 可选，图片、视频或文件说明。
+  string caption = 7;
+  // true 以语音发送，false 或留空为普通音频。
+  optional bool ptt = 8;
+  // 消失时间（秒），留空继承目标会话，0 仅本条不过期，正数仅覆盖本条。
+  optional uint32 duration = 9;
+}
+
+// 按会话和原消息 ID 查询本设备的回执。
+message MessageInfoRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 2;
+  // 原消息 ID。
+  string message_id = 3;
+}
+
+// 本设备实际收到的消息回执。
+message MessageInfoResponse {
+  // 原消息所在会话，使用发送结果或消息事件的 chat_id。
+  string chat_id = 1;
+  // 原消息 ID。
+  string message_id = 2;
+  // 按时间升序，未收到或已淘汰时为空。
+  repeated MessageReceipt receipts = 3;
+}
+
+// 同一收件人的各状态分别记录首次时间。
+message MessageReceipt {
+  // 收件人 JID，群聊中是具体成员。
+  string sender = 1;
+  // delivery 已送达，read 已读，played 已播放。
+  string status = 2;
+  // 该状态首次发生的时间，Unix 秒。
+  int64 timestamp = 3;
 }

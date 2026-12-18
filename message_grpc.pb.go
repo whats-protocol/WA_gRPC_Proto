@@ -38,6 +38,14 @@ const (
 	Message_SendPoll_FullMethodName          = "/whatsapp.Message/SendPoll"
 	Message_SendPresence_FullMethodName      = "/whatsapp.Message/SendPresence"
 	Message_SendChatPresence_FullMethodName  = "/whatsapp.Message/SendChatPresence"
+	Message_DeleteMessage_FullMethodName     = "/whatsapp.Message/DeleteMessage"
+	Message_ReactMessage_FullMethodName      = "/whatsapp.Message/ReactMessage"
+	Message_EditMessage_FullMethodName       = "/whatsapp.Message/EditMessage"
+	Message_MarkAsRead_FullMethodName        = "/whatsapp.Message/MarkAsRead"
+	Message_StarMessage_FullMethodName       = "/whatsapp.Message/StarMessage"
+	Message_UnstarMessage_FullMethodName     = "/whatsapp.Message/UnstarMessage"
+	Message_ForwardMessage_FullMethodName    = "/whatsapp.Message/ForwardMessage"
+	Message_MessageInfo_FullMethodName       = "/whatsapp.Message/MessageInfo"
 )
 
 // MessageClient is the client API for Message service.
@@ -95,6 +103,30 @@ type MessageClient interface {
 	// 向指定会话发送开始或停止输入提示，不生成消息 ID。
 	// @x-platforms ["web","ios","android"]
 	SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 默认从本账号删除并同步关联设备，选择对所有人删除时发送撤回请求。
+	// @x-platforms ["web","ios","android"]
+	DeleteMessage(ctx context.Context, in *DeleteMessageRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 发送表情回应，空表情取消回应，返回本次回应的发送结果。
+	// @x-platforms ["web","ios","android"]
+	ReactMessage(ctx context.Context, in *ReactMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 在发送后 15 分钟内编辑本账号的文本消息，返回本次编辑的发送结果。
+	// @x-platforms ["web","ios","android"]
+	EditMessage(ctx context.Context, in *EditMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 向同一会话的同一发送人确认一条或多条消息已读。
+	// @x-platforms ["web","ios","android"]
+	MarkAsRead(ctx context.Context, in *MarkAsReadRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 为原消息添加星标并同步本账号关联设备。
+	// @x-platforms ["web","ios","android"]
+	StarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error)
+	// 取消原消息的星标并同步本账号关联设备。
+	// @x-platforms ["web","ios","android"]
+	UnstarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error)
+	// 使用原文或已有媒体凭据转发到目标会话，不读取聊天历史。
+	// @x-platforms ["web","ios","android"]
+	ForwardMessage(ctx context.Context, in *ForwardMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 查询本设备收到的单聊或群聊送达、已读和播放回执，重启或删除设备后清空。
+	// @x-platforms ["web","ios","android"]
+	MessageInfo(ctx context.Context, in *MessageInfoRequest, opts ...grpc.CallOption) (*MessageInfoResponse, error)
 }
 
 type messageClient struct {
@@ -258,6 +290,78 @@ func (c *messageClient) SendChatPresence(ctx context.Context, in *SendChatPresen
 	return out, nil
 }
 
+func (c *messageClient) DeleteMessage(ctx context.Context, in *DeleteMessageRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Message_DeleteMessage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) ReactMessage(ctx context.Context, in *ReactMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_ReactMessage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) EditMessage(ctx context.Context, in *EditMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_EditMessage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) MarkAsRead(ctx context.Context, in *MarkAsReadRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Message_MarkAsRead_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) StarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Message_StarMessage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) UnstarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Message_UnstarMessage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) ForwardMessage(ctx context.Context, in *ForwardMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_ForwardMessage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) MessageInfo(ctx context.Context, in *MessageInfoRequest, opts ...grpc.CallOption) (*MessageInfoResponse, error) {
+	out := new(MessageInfoResponse)
+	err := c.cc.Invoke(ctx, Message_MessageInfo_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MessageServer is the server API for Message service.
 // All implementations must embed UnimplementedMessageServer
 // for forward compatibility
@@ -313,6 +417,30 @@ type MessageServer interface {
 	// 向指定会话发送开始或停止输入提示，不生成消息 ID。
 	// @x-platforms ["web","ios","android"]
 	SendChatPresence(context.Context, *SendChatPresenceRequest) (*Empty, error)
+	// 默认从本账号删除并同步关联设备，选择对所有人删除时发送撤回请求。
+	// @x-platforms ["web","ios","android"]
+	DeleteMessage(context.Context, *DeleteMessageRequest) (*Empty, error)
+	// 发送表情回应，空表情取消回应，返回本次回应的发送结果。
+	// @x-platforms ["web","ios","android"]
+	ReactMessage(context.Context, *ReactMessageRequest) (*SendMessageResponse, error)
+	// 在发送后 15 分钟内编辑本账号的文本消息，返回本次编辑的发送结果。
+	// @x-platforms ["web","ios","android"]
+	EditMessage(context.Context, *EditMessageRequest) (*SendMessageResponse, error)
+	// 向同一会话的同一发送人确认一条或多条消息已读。
+	// @x-platforms ["web","ios","android"]
+	MarkAsRead(context.Context, *MarkAsReadRequest) (*Empty, error)
+	// 为原消息添加星标并同步本账号关联设备。
+	// @x-platforms ["web","ios","android"]
+	StarMessage(context.Context, *MessageReference) (*Empty, error)
+	// 取消原消息的星标并同步本账号关联设备。
+	// @x-platforms ["web","ios","android"]
+	UnstarMessage(context.Context, *MessageReference) (*Empty, error)
+	// 使用原文或已有媒体凭据转发到目标会话，不读取聊天历史。
+	// @x-platforms ["web","ios","android"]
+	ForwardMessage(context.Context, *ForwardMessageRequest) (*SendMessageResponse, error)
+	// 查询本设备收到的单聊或群聊送达、已读和播放回执，重启或删除设备后清空。
+	// @x-platforms ["web","ios","android"]
+	MessageInfo(context.Context, *MessageInfoRequest) (*MessageInfoResponse, error)
 	mustEmbedUnimplementedMessageServer()
 }
 
@@ -370,6 +498,30 @@ func (UnimplementedMessageServer) SendPresence(context.Context, *SendPresenceReq
 }
 func (UnimplementedMessageServer) SendChatPresence(context.Context, *SendChatPresenceRequest) (*Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendChatPresence not implemented")
+}
+func (UnimplementedMessageServer) DeleteMessage(context.Context, *DeleteMessageRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteMessage not implemented")
+}
+func (UnimplementedMessageServer) ReactMessage(context.Context, *ReactMessageRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ReactMessage not implemented")
+}
+func (UnimplementedMessageServer) EditMessage(context.Context, *EditMessageRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method EditMessage not implemented")
+}
+func (UnimplementedMessageServer) MarkAsRead(context.Context, *MarkAsReadRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MarkAsRead not implemented")
+}
+func (UnimplementedMessageServer) StarMessage(context.Context, *MessageReference) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StarMessage not implemented")
+}
+func (UnimplementedMessageServer) UnstarMessage(context.Context, *MessageReference) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UnstarMessage not implemented")
+}
+func (UnimplementedMessageServer) ForwardMessage(context.Context, *ForwardMessageRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ForwardMessage not implemented")
+}
+func (UnimplementedMessageServer) MessageInfo(context.Context, *MessageInfoRequest) (*MessageInfoResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MessageInfo not implemented")
 }
 func (UnimplementedMessageServer) mustEmbedUnimplementedMessageServer() {}
 
@@ -690,6 +842,150 @@ func _Message_SendChatPresence_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Message_DeleteMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).DeleteMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_DeleteMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).DeleteMessage(ctx, req.(*DeleteMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_ReactMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ReactMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).ReactMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_ReactMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).ReactMessage(ctx, req.(*ReactMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_EditMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(EditMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).EditMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_EditMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).EditMessage(ctx, req.(*EditMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_MarkAsRead_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MarkAsReadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).MarkAsRead(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_MarkAsRead_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).MarkAsRead(ctx, req.(*MarkAsReadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_StarMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MessageReference)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).StarMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_StarMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).StarMessage(ctx, req.(*MessageReference))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_UnstarMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MessageReference)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).UnstarMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_UnstarMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).UnstarMessage(ctx, req.(*MessageReference))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_ForwardMessage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ForwardMessageRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).ForwardMessage(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_ForwardMessage_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).ForwardMessage(ctx, req.(*ForwardMessageRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_MessageInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MessageInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).MessageInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_MessageInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).MessageInfo(ctx, req.(*MessageInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Message_ServiceDesc is the grpc.ServiceDesc for Message service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -764,6 +1060,38 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendChatPresence",
 			Handler:    _Message_SendChatPresence_Handler,
+		},
+		{
+			MethodName: "DeleteMessage",
+			Handler:    _Message_DeleteMessage_Handler,
+		},
+		{
+			MethodName: "ReactMessage",
+			Handler:    _Message_ReactMessage_Handler,
+		},
+		{
+			MethodName: "EditMessage",
+			Handler:    _Message_EditMessage_Handler,
+		},
+		{
+			MethodName: "MarkAsRead",
+			Handler:    _Message_MarkAsRead_Handler,
+		},
+		{
+			MethodName: "StarMessage",
+			Handler:    _Message_StarMessage_Handler,
+		},
+		{
+			MethodName: "UnstarMessage",
+			Handler:    _Message_UnstarMessage_Handler,
+		},
+		{
+			MethodName: "ForwardMessage",
+			Handler:    _Message_ForwardMessage_Handler,
+		},
+		{
+			MethodName: "MessageInfo",
+			Handler:    _Message_MessageInfo_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
