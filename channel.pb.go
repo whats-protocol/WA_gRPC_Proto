@@ -4,7 +4,7 @@
 // versions:
 // 	protoc-gen-go v1.36.12
 // 	protoc        v7.35.1
-// source: newsletter.proto
+// source: channel.proto
 
 package pb
 
@@ -24,7 +24,7 @@ const (
 )
 
 // 退出频道的参数。
-type NewsletterRequest struct {
+type ChannelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
@@ -36,21 +36,21 @@ type NewsletterRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterRequest) Reset() {
-	*x = NewsletterRequest{}
-	mi := &file_newsletter_proto_msgTypes[0]
+func (x *ChannelRequest) Reset() {
+	*x = ChannelRequest{}
+	mi := &file_channel_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterRequest) String() string {
+func (x *ChannelRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterRequest) ProtoMessage() {}
+func (*ChannelRequest) ProtoMessage() {}
 
-func (x *NewsletterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[0]
+func (x *ChannelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,34 +61,34 @@ func (x *NewsletterRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterRequest.ProtoReflect.Descriptor instead.
-func (*NewsletterRequest) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{0}
+// Deprecated: Use ChannelRequest.ProtoReflect.Descriptor instead.
+func (*ChannelRequest) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *NewsletterRequest) GetDeviceId() string {
+func (x *ChannelRequest) GetDeviceId() string {
 	if x != nil {
 		return x.DeviceId
 	}
 	return ""
 }
 
-func (x *NewsletterRequest) GetJid() string {
+func (x *ChannelRequest) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
 	return ""
 }
 
-func (x *NewsletterRequest) GetLink() string {
+func (x *ChannelRequest) GetLink() string {
 	if x != nil {
 		return x.Link
 	}
 	return ""
 }
 
-// 加入频道，原有设备和频道地址沿用原字段编号。
-type JoinNewsletterRequest struct {
+// 加入频道的参数。
+type JoinChannelRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
@@ -100,21 +100,21 @@ type JoinNewsletterRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *JoinNewsletterRequest) Reset() {
-	*x = JoinNewsletterRequest{}
-	mi := &file_newsletter_proto_msgTypes[1]
+func (x *JoinChannelRequest) Reset() {
+	*x = JoinChannelRequest{}
+	mi := &file_channel_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *JoinNewsletterRequest) String() string {
+func (x *JoinChannelRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*JoinNewsletterRequest) ProtoMessage() {}
+func (*JoinChannelRequest) ProtoMessage() {}
 
-func (x *JoinNewsletterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[1]
+func (x *JoinChannelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -125,26 +125,26 @@ func (x *JoinNewsletterRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use JoinNewsletterRequest.ProtoReflect.Descriptor instead.
-func (*JoinNewsletterRequest) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{1}
+// Deprecated: Use JoinChannelRequest.ProtoReflect.Descriptor instead.
+func (*JoinChannelRequest) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *JoinNewsletterRequest) GetDeviceId() string {
+func (x *JoinChannelRequest) GetDeviceId() string {
 	if x != nil {
 		return x.DeviceId
 	}
 	return ""
 }
 
-func (x *JoinNewsletterRequest) GetJid() string {
+func (x *JoinChannelRequest) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
 	return ""
 }
 
-func (x *JoinNewsletterRequest) GetLink() string {
+func (x *JoinChannelRequest) GetLink() string {
 	if x != nil {
 		return x.Link
 	}
@@ -152,7 +152,7 @@ func (x *JoinNewsletterRequest) GetLink() string {
 }
 
 // 查询频道资料。
-type NewsletterLinkRequest struct {
+type ChannelLinkRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
@@ -164,21 +164,21 @@ type NewsletterLinkRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterLinkRequest) Reset() {
-	*x = NewsletterLinkRequest{}
-	mi := &file_newsletter_proto_msgTypes[2]
+func (x *ChannelLinkRequest) Reset() {
+	*x = ChannelLinkRequest{}
+	mi := &file_channel_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterLinkRequest) String() string {
+func (x *ChannelLinkRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterLinkRequest) ProtoMessage() {}
+func (*ChannelLinkRequest) ProtoMessage() {}
 
-func (x *NewsletterLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[2]
+func (x *ChannelLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -189,26 +189,26 @@ func (x *NewsletterLinkRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterLinkRequest.ProtoReflect.Descriptor instead.
-func (*NewsletterLinkRequest) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{2}
+// Deprecated: Use ChannelLinkRequest.ProtoReflect.Descriptor instead.
+func (*ChannelLinkRequest) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{2}
 }
 
-func (x *NewsletterLinkRequest) GetDeviceId() string {
+func (x *ChannelLinkRequest) GetDeviceId() string {
 	if x != nil {
 		return x.DeviceId
 	}
 	return ""
 }
 
-func (x *NewsletterLinkRequest) GetLink() string {
+func (x *ChannelLinkRequest) GetLink() string {
 	if x != nil {
 		return x.Link
 	}
 	return ""
 }
 
-func (x *NewsletterLinkRequest) GetJid() string {
+func (x *ChannelLinkRequest) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
@@ -216,7 +216,7 @@ func (x *NewsletterLinkRequest) GetJid() string {
 }
 
 // 频道公开资料和当前账号的关注状态。
-type NewsletterDetails struct {
+type ChannelDetails struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 频道 JID。
 	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
@@ -242,21 +242,21 @@ type NewsletterDetails struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterDetails) Reset() {
-	*x = NewsletterDetails{}
-	mi := &file_newsletter_proto_msgTypes[3]
+func (x *ChannelDetails) Reset() {
+	*x = ChannelDetails{}
+	mi := &file_channel_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterDetails) String() string {
+func (x *ChannelDetails) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterDetails) ProtoMessage() {}
+func (*ChannelDetails) ProtoMessage() {}
 
-func (x *NewsletterDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[3]
+func (x *ChannelDetails) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -267,75 +267,75 @@ func (x *NewsletterDetails) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterDetails.ProtoReflect.Descriptor instead.
-func (*NewsletterDetails) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{3}
+// Deprecated: Use ChannelDetails.ProtoReflect.Descriptor instead.
+func (*ChannelDetails) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *NewsletterDetails) GetJid() string {
+func (x *ChannelDetails) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetName() string {
+func (x *ChannelDetails) GetName() string {
 	if x != nil {
 		return x.Name
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetSubscriberCount() int64 {
+func (x *ChannelDetails) GetSubscriberCount() int64 {
 	if x != nil && x.SubscriberCount != nil {
 		return *x.SubscriberCount
 	}
 	return 0
 }
 
-func (x *NewsletterDetails) GetDescription() string {
+func (x *ChannelDetails) GetDescription() string {
 	if x != nil {
 		return x.Description
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetState() string {
+func (x *ChannelDetails) GetState() string {
 	if x != nil {
 		return x.State
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetVerification() string {
+func (x *ChannelDetails) GetVerification() string {
 	if x != nil {
 		return x.Verification
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetCreationTime() string {
+func (x *ChannelDetails) GetCreationTime() string {
 	if x != nil {
 		return x.CreationTime
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetAvatar() string {
+func (x *ChannelDetails) GetAvatar() string {
 	if x != nil {
 		return x.Avatar
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetLink() string {
+func (x *ChannelDetails) GetLink() string {
 	if x != nil {
 		return x.Link
 	}
 	return ""
 }
 
-func (x *NewsletterDetails) GetIsFollowing() bool {
+func (x *ChannelDetails) GetIsFollowing() bool {
 	if x != nil {
 		return x.IsFollowing
 	}
@@ -343,7 +343,7 @@ func (x *NewsletterDetails) GetIsFollowing() bool {
 }
 
 // 查询频道消息。
-type NewsletterMessagesRequest struct {
+type ChannelMessagesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
@@ -359,21 +359,21 @@ type NewsletterMessagesRequest struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterMessagesRequest) Reset() {
-	*x = NewsletterMessagesRequest{}
-	mi := &file_newsletter_proto_msgTypes[4]
+func (x *ChannelMessagesRequest) Reset() {
+	*x = ChannelMessagesRequest{}
+	mi := &file_channel_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterMessagesRequest) String() string {
+func (x *ChannelMessagesRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterMessagesRequest) ProtoMessage() {}
+func (*ChannelMessagesRequest) ProtoMessage() {}
 
-func (x *NewsletterMessagesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[4]
+func (x *ChannelMessagesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -384,40 +384,40 @@ func (x *NewsletterMessagesRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterMessagesRequest.ProtoReflect.Descriptor instead.
-func (*NewsletterMessagesRequest) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{4}
+// Deprecated: Use ChannelMessagesRequest.ProtoReflect.Descriptor instead.
+func (*ChannelMessagesRequest) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{4}
 }
 
-func (x *NewsletterMessagesRequest) GetDeviceId() string {
+func (x *ChannelMessagesRequest) GetDeviceId() string {
 	if x != nil {
 		return x.DeviceId
 	}
 	return ""
 }
 
-func (x *NewsletterMessagesRequest) GetJid() string {
+func (x *ChannelMessagesRequest) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
 	return ""
 }
 
-func (x *NewsletterMessagesRequest) GetCount() int32 {
+func (x *ChannelMessagesRequest) GetCount() int32 {
 	if x != nil {
 		return x.Count
 	}
 	return 0
 }
 
-func (x *NewsletterMessagesRequest) GetBefore() int64 {
+func (x *ChannelMessagesRequest) GetBefore() int64 {
 	if x != nil {
 		return x.Before
 	}
 	return 0
 }
 
-func (x *NewsletterMessagesRequest) GetLink() string {
+func (x *ChannelMessagesRequest) GetLink() string {
 	if x != nil {
 		return x.Link
 	}
@@ -425,29 +425,29 @@ func (x *NewsletterMessagesRequest) GetLink() string {
 }
 
 // 频道消息列表。
-type NewsletterMessages struct {
+type ChannelMessages struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 按 WA 返回的顺序排列。
-	Messages      []*NewsletterMessage `protobuf:"bytes,1,rep,name=messages,proto3" json:"messages,omitempty"`
+	Messages      []*ChannelMessage `protobuf:"bytes,1,rep,name=messages,proto3" json:"messages,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterMessages) Reset() {
-	*x = NewsletterMessages{}
-	mi := &file_newsletter_proto_msgTypes[5]
+func (x *ChannelMessages) Reset() {
+	*x = ChannelMessages{}
+	mi := &file_channel_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterMessages) String() string {
+func (x *ChannelMessages) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterMessages) ProtoMessage() {}
+func (*ChannelMessages) ProtoMessage() {}
 
-func (x *NewsletterMessages) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[5]
+func (x *ChannelMessages) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -458,12 +458,12 @@ func (x *NewsletterMessages) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterMessages.ProtoReflect.Descriptor instead.
-func (*NewsletterMessages) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{5}
+// Deprecated: Use ChannelMessages.ProtoReflect.Descriptor instead.
+func (*ChannelMessages) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{5}
 }
 
-func (x *NewsletterMessages) GetMessages() []*NewsletterMessage {
+func (x *ChannelMessages) GetMessages() []*ChannelMessage {
 	if x != nil {
 		return x.Messages
 	}
@@ -471,7 +471,7 @@ func (x *NewsletterMessages) GetMessages() []*NewsletterMessage {
 }
 
 // 频道消息及其互动计数。
-type NewsletterMessage struct {
+type ChannelMessage struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 频道内的服务端编号，用作 before。
 	ServerId int64 `protobuf:"varint,1,opt,name=server_id,json=serverId,proto3" json:"server_id,omitempty"`
@@ -495,21 +495,21 @@ type NewsletterMessage struct {
 	sizeCache      protoimpl.SizeCache
 }
 
-func (x *NewsletterMessage) Reset() {
-	*x = NewsletterMessage{}
-	mi := &file_newsletter_proto_msgTypes[6]
+func (x *ChannelMessage) Reset() {
+	*x = ChannelMessage{}
+	mi := &file_channel_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterMessage) String() string {
+func (x *ChannelMessage) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterMessage) ProtoMessage() {}
+func (*ChannelMessage) ProtoMessage() {}
 
-func (x *NewsletterMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[6]
+func (x *ChannelMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -520,68 +520,68 @@ func (x *NewsletterMessage) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterMessage.ProtoReflect.Descriptor instead.
-func (*NewsletterMessage) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{6}
+// Deprecated: Use ChannelMessage.ProtoReflect.Descriptor instead.
+func (*ChannelMessage) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{6}
 }
 
-func (x *NewsletterMessage) GetServerId() int64 {
+func (x *ChannelMessage) GetServerId() int64 {
 	if x != nil {
 		return x.ServerId
 	}
 	return 0
 }
 
-func (x *NewsletterMessage) GetMessageId() string {
+func (x *ChannelMessage) GetMessageId() string {
 	if x != nil {
 		return x.MessageId
 	}
 	return ""
 }
 
-func (x *NewsletterMessage) GetTimestamp() int64 {
+func (x *ChannelMessage) GetTimestamp() int64 {
 	if x != nil {
 		return x.Timestamp
 	}
 	return 0
 }
 
-func (x *NewsletterMessage) GetType() string {
+func (x *ChannelMessage) GetType() string {
 	if x != nil {
 		return x.Type
 	}
 	return ""
 }
 
-func (x *NewsletterMessage) GetText() string {
+func (x *ChannelMessage) GetText() string {
 	if x != nil {
 		return x.Text
 	}
 	return ""
 }
 
-func (x *NewsletterMessage) GetCdnLink() string {
+func (x *ChannelMessage) GetCdnLink() string {
 	if x != nil {
 		return x.CdnLink
 	}
 	return ""
 }
 
-func (x *NewsletterMessage) GetViewsCount() int64 {
+func (x *ChannelMessage) GetViewsCount() int64 {
 	if x != nil && x.ViewsCount != nil {
 		return *x.ViewsCount
 	}
 	return 0
 }
 
-func (x *NewsletterMessage) GetForwardsCount() int64 {
+func (x *ChannelMessage) GetForwardsCount() int64 {
 	if x != nil && x.ForwardsCount != nil {
 		return *x.ForwardsCount
 	}
 	return 0
 }
 
-func (x *NewsletterMessage) GetReactionCounts() map[string]int64 {
+func (x *ChannelMessage) GetReactionCounts() map[string]int64 {
 	if x != nil {
 		return x.ReactionCounts
 	}
@@ -589,29 +589,29 @@ func (x *NewsletterMessage) GetReactionCounts() map[string]int64 {
 }
 
 // 本账号已关注的频道。
-type NewsletterList struct {
+type ChannelList struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 按 WA 返回的顺序排列。
-	Newsletters   []*NewsletterInfo `protobuf:"bytes,1,rep,name=newsletters,proto3" json:"newsletters,omitempty"`
+	Channels      []*ChannelInfo `protobuf:"bytes,1,rep,name=channels,proto3" json:"channels,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterList) Reset() {
-	*x = NewsletterList{}
-	mi := &file_newsletter_proto_msgTypes[7]
+func (x *ChannelList) Reset() {
+	*x = ChannelList{}
+	mi := &file_channel_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterList) String() string {
+func (x *ChannelList) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterList) ProtoMessage() {}
+func (*ChannelList) ProtoMessage() {}
 
-func (x *NewsletterList) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[7]
+func (x *ChannelList) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -622,20 +622,20 @@ func (x *NewsletterList) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterList.ProtoReflect.Descriptor instead.
-func (*NewsletterList) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{7}
+// Deprecated: Use ChannelList.ProtoReflect.Descriptor instead.
+func (*ChannelList) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *NewsletterList) GetNewsletters() []*NewsletterInfo {
+func (x *ChannelList) GetChannels() []*ChannelInfo {
 	if x != nil {
-		return x.Newsletters
+		return x.Channels
 	}
 	return nil
 }
 
 // 频道摘要。
-type NewsletterInfo struct {
+type ChannelInfo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 频道地址。
 	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
@@ -651,21 +651,21 @@ type NewsletterInfo struct {
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *NewsletterInfo) Reset() {
-	*x = NewsletterInfo{}
-	mi := &file_newsletter_proto_msgTypes[8]
+func (x *ChannelInfo) Reset() {
+	*x = ChannelInfo{}
+	mi := &file_channel_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *NewsletterInfo) String() string {
+func (x *ChannelInfo) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*NewsletterInfo) ProtoMessage() {}
+func (*ChannelInfo) ProtoMessage() {}
 
-func (x *NewsletterInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[8]
+func (x *ChannelInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -676,64 +676,64 @@ func (x *NewsletterInfo) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use NewsletterInfo.ProtoReflect.Descriptor instead.
-func (*NewsletterInfo) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{8}
+// Deprecated: Use ChannelInfo.ProtoReflect.Descriptor instead.
+func (*ChannelInfo) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *NewsletterInfo) GetJid() string {
+func (x *ChannelInfo) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
 	return ""
 }
 
-func (x *NewsletterInfo) GetName() string {
+func (x *ChannelInfo) GetName() string {
 	if x != nil {
 		return x.Name
 	}
 	return ""
 }
 
-func (x *NewsletterInfo) GetSubscriberCount() int64 {
+func (x *ChannelInfo) GetSubscriberCount() int64 {
 	if x != nil && x.SubscriberCount != nil {
 		return *x.SubscriberCount
 	}
 	return 0
 }
 
-func (x *NewsletterInfo) GetAvatar() string {
+func (x *ChannelInfo) GetAvatar() string {
 	if x != nil {
 		return x.Avatar
 	}
 	return ""
 }
 
-func (x *NewsletterInfo) GetLink() string {
+func (x *ChannelInfo) GetLink() string {
 	if x != nil {
 		return x.Link
 	}
 	return ""
 }
 
-var File_newsletter_proto protoreflect.FileDescriptor
+var File_channel_proto protoreflect.FileDescriptor
 
-const file_newsletter_proto_rawDesc = "" +
+const file_channel_proto_rawDesc = "" +
 	"\n" +
-	"\x10newsletter.proto\x12\bwhatsapp\x1a\fcommon.proto\"V\n" +
-	"\x11NewsletterRequest\x12\x1b\n" +
+	"\rchannel.proto\x12\bwhatsapp\x1a\fcommon.proto\"S\n" +
+	"\x0eChannelRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
-	"\x04link\x18\x03 \x01(\tR\x04link\"Z\n" +
-	"\x15JoinNewsletterRequest\x12\x1b\n" +
+	"\x04link\x18\x03 \x01(\tR\x04link\"W\n" +
+	"\x12JoinChannelRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
-	"\x04link\x18\x03 \x01(\tR\x04link\"Z\n" +
-	"\x15NewsletterLinkRequest\x12\x1b\n" +
+	"\x04link\x18\x03 \x01(\tR\x04link\"W\n" +
+	"\x12ChannelLinkRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04link\x18\x02 \x01(\tR\x04link\x12\x10\n" +
-	"\x03jid\x18\x03 \x01(\tR\x03jid\"\xce\x02\n" +
-	"\x11NewsletterDetails\x12\x10\n" +
+	"\x03jid\x18\x03 \x01(\tR\x03jid\"\xcb\x02\n" +
+	"\x0eChannelDetails\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
 	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01\x12 \n" +
@@ -745,16 +745,16 @@ const file_newsletter_proto_rawDesc = "" +
 	"\x04link\x18\t \x01(\tR\x04link\x12!\n" +
 	"\fis_following\x18\n" +
 	" \x01(\bR\visFollowingB\x13\n" +
-	"\x11_subscriber_count\"\x8c\x01\n" +
-	"\x19NewsletterMessagesRequest\x12\x1b\n" +
+	"\x11_subscriber_count\"\x89\x01\n" +
+	"\x16ChannelMessagesRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05count\x18\x03 \x01(\x05R\x05count\x12\x16\n" +
 	"\x06before\x18\x04 \x01(\x03R\x06before\x12\x12\n" +
-	"\x04link\x18\x05 \x01(\tR\x04link\"M\n" +
-	"\x12NewsletterMessages\x127\n" +
-	"\bmessages\x18\x01 \x03(\v2\x1b.whatsapp.NewsletterMessageR\bmessages\"\xc2\x03\n" +
-	"\x11NewsletterMessage\x12\x1b\n" +
+	"\x04link\x18\x05 \x01(\tR\x04link\"G\n" +
+	"\x0fChannelMessages\x124\n" +
+	"\bmessages\x18\x01 \x03(\v2\x18.whatsapp.ChannelMessageR\bmessages\"\xbc\x03\n" +
+	"\x0eChannelMessage\x12\x1b\n" +
 	"\tserver_id\x18\x01 \x01(\x03R\bserverId\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x02 \x01(\tR\tmessageId\x12\x1c\n" +
@@ -764,71 +764,70 @@ const file_newsletter_proto_rawDesc = "" +
 	"\bcdn_link\x18\x06 \x01(\tR\acdnLink\x12$\n" +
 	"\vviews_count\x18\a \x01(\x03H\x00R\n" +
 	"viewsCount\x88\x01\x01\x12*\n" +
-	"\x0eforwards_count\x18\b \x01(\x03H\x01R\rforwardsCount\x88\x01\x01\x12X\n" +
-	"\x0freaction_counts\x18\t \x03(\v2/.whatsapp.NewsletterMessage.ReactionCountsEntryR\x0ereactionCounts\x1aA\n" +
+	"\x0eforwards_count\x18\b \x01(\x03H\x01R\rforwardsCount\x88\x01\x01\x12U\n" +
+	"\x0freaction_counts\x18\t \x03(\v2,.whatsapp.ChannelMessage.ReactionCountsEntryR\x0ereactionCounts\x1aA\n" +
 	"\x13ReactionCountsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\x0e\n" +
 	"\f_views_countB\x11\n" +
-	"\x0f_forwards_count\"L\n" +
-	"\x0eNewsletterList\x12:\n" +
-	"\vnewsletters\x18\x01 \x03(\v2\x18.whatsapp.NewsletterInfoR\vnewsletters\"\xa7\x01\n" +
-	"\x0eNewsletterInfo\x12\x10\n" +
+	"\x0f_forwards_count\"@\n" +
+	"\vChannelList\x121\n" +
+	"\bchannels\x18\x01 \x03(\v2\x15.whatsapp.ChannelInfoR\bchannels\"\xa4\x01\n" +
+	"\vChannelInfo\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
 	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01\x12\x16\n" +
 	"\x06avatar\x18\x04 \x01(\tR\x06avatar\x12\x12\n" +
 	"\x04link\x18\x05 \x01(\tR\x04linkB\x13\n" +
-	"\x11_subscriber_count2\x86\x03\n" +
-	"\n" +
-	"Newsletter\x12D\n" +
-	"\x0fListNewsletters\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.NewsletterList\x12B\n" +
-	"\x0eJoinNewsletter\x12\x1f.whatsapp.JoinNewsletterRequest\x1a\x0f.whatsapp.Empty\x12?\n" +
-	"\x0fLeaveNewsletter\x12\x1b.whatsapp.NewsletterRequest\x1a\x0f.whatsapp.Empty\x12Q\n" +
-	"\x11GetNewsletterInfo\x12\x1f.whatsapp.NewsletterLinkRequest\x1a\x1b.whatsapp.NewsletterDetails\x12Z\n" +
-	"\x15GetNewsletterMessages\x12#.whatsapp.NewsletterMessagesRequest\x1a\x1c.whatsapp.NewsletterMessagesB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x11_subscriber_count2\xdf\x02\n" +
+	"\aChannel\x12>\n" +
+	"\fListChannels\x12\x17.whatsapp.DeviceRequest\x1a\x15.whatsapp.ChannelList\x12<\n" +
+	"\vJoinChannel\x12\x1c.whatsapp.JoinChannelRequest\x1a\x0f.whatsapp.Empty\x129\n" +
+	"\fLeaveChannel\x12\x18.whatsapp.ChannelRequest\x1a\x0f.whatsapp.Empty\x12H\n" +
+	"\x0eGetChannelInfo\x12\x1c.whatsapp.ChannelLinkRequest\x1a\x18.whatsapp.ChannelDetails\x12Q\n" +
+	"\x12GetChannelMessages\x12 .whatsapp.ChannelMessagesRequest\x1a\x19.whatsapp.ChannelMessagesB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
-	file_newsletter_proto_rawDescOnce sync.Once
-	file_newsletter_proto_rawDescData []byte
+	file_channel_proto_rawDescOnce sync.Once
+	file_channel_proto_rawDescData []byte
 )
 
-func file_newsletter_proto_rawDescGZIP() []byte {
-	file_newsletter_proto_rawDescOnce.Do(func() {
-		file_newsletter_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_newsletter_proto_rawDesc), len(file_newsletter_proto_rawDesc)))
+func file_channel_proto_rawDescGZIP() []byte {
+	file_channel_proto_rawDescOnce.Do(func() {
+		file_channel_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_channel_proto_rawDesc), len(file_channel_proto_rawDesc)))
 	})
-	return file_newsletter_proto_rawDescData
+	return file_channel_proto_rawDescData
 }
 
-var file_newsletter_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_newsletter_proto_goTypes = []any{
-	(*NewsletterRequest)(nil),         // 0: whatsapp.NewsletterRequest
-	(*JoinNewsletterRequest)(nil),     // 1: whatsapp.JoinNewsletterRequest
-	(*NewsletterLinkRequest)(nil),     // 2: whatsapp.NewsletterLinkRequest
-	(*NewsletterDetails)(nil),         // 3: whatsapp.NewsletterDetails
-	(*NewsletterMessagesRequest)(nil), // 4: whatsapp.NewsletterMessagesRequest
-	(*NewsletterMessages)(nil),        // 5: whatsapp.NewsletterMessages
-	(*NewsletterMessage)(nil),         // 6: whatsapp.NewsletterMessage
-	(*NewsletterList)(nil),            // 7: whatsapp.NewsletterList
-	(*NewsletterInfo)(nil),            // 8: whatsapp.NewsletterInfo
-	nil,                               // 9: whatsapp.NewsletterMessage.ReactionCountsEntry
-	(*DeviceRequest)(nil),             // 10: whatsapp.DeviceRequest
-	(*Empty)(nil),                     // 11: whatsapp.Empty
+var file_channel_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_channel_proto_goTypes = []any{
+	(*ChannelRequest)(nil),         // 0: whatsapp.ChannelRequest
+	(*JoinChannelRequest)(nil),     // 1: whatsapp.JoinChannelRequest
+	(*ChannelLinkRequest)(nil),     // 2: whatsapp.ChannelLinkRequest
+	(*ChannelDetails)(nil),         // 3: whatsapp.ChannelDetails
+	(*ChannelMessagesRequest)(nil), // 4: whatsapp.ChannelMessagesRequest
+	(*ChannelMessages)(nil),        // 5: whatsapp.ChannelMessages
+	(*ChannelMessage)(nil),         // 6: whatsapp.ChannelMessage
+	(*ChannelList)(nil),            // 7: whatsapp.ChannelList
+	(*ChannelInfo)(nil),            // 8: whatsapp.ChannelInfo
+	nil,                            // 9: whatsapp.ChannelMessage.ReactionCountsEntry
+	(*DeviceRequest)(nil),          // 10: whatsapp.DeviceRequest
+	(*Empty)(nil),                  // 11: whatsapp.Empty
 }
-var file_newsletter_proto_depIdxs = []int32{
-	6,  // 0: whatsapp.NewsletterMessages.messages:type_name -> whatsapp.NewsletterMessage
-	9,  // 1: whatsapp.NewsletterMessage.reaction_counts:type_name -> whatsapp.NewsletterMessage.ReactionCountsEntry
-	8,  // 2: whatsapp.NewsletterList.newsletters:type_name -> whatsapp.NewsletterInfo
-	10, // 3: whatsapp.Newsletter.ListNewsletters:input_type -> whatsapp.DeviceRequest
-	1,  // 4: whatsapp.Newsletter.JoinNewsletter:input_type -> whatsapp.JoinNewsletterRequest
-	0,  // 5: whatsapp.Newsletter.LeaveNewsletter:input_type -> whatsapp.NewsletterRequest
-	2,  // 6: whatsapp.Newsletter.GetNewsletterInfo:input_type -> whatsapp.NewsletterLinkRequest
-	4,  // 7: whatsapp.Newsletter.GetNewsletterMessages:input_type -> whatsapp.NewsletterMessagesRequest
-	7,  // 8: whatsapp.Newsletter.ListNewsletters:output_type -> whatsapp.NewsletterList
-	11, // 9: whatsapp.Newsletter.JoinNewsletter:output_type -> whatsapp.Empty
-	11, // 10: whatsapp.Newsletter.LeaveNewsletter:output_type -> whatsapp.Empty
-	3,  // 11: whatsapp.Newsletter.GetNewsletterInfo:output_type -> whatsapp.NewsletterDetails
-	5,  // 12: whatsapp.Newsletter.GetNewsletterMessages:output_type -> whatsapp.NewsletterMessages
+var file_channel_proto_depIdxs = []int32{
+	6,  // 0: whatsapp.ChannelMessages.messages:type_name -> whatsapp.ChannelMessage
+	9,  // 1: whatsapp.ChannelMessage.reaction_counts:type_name -> whatsapp.ChannelMessage.ReactionCountsEntry
+	8,  // 2: whatsapp.ChannelList.channels:type_name -> whatsapp.ChannelInfo
+	10, // 3: whatsapp.Channel.ListChannels:input_type -> whatsapp.DeviceRequest
+	1,  // 4: whatsapp.Channel.JoinChannel:input_type -> whatsapp.JoinChannelRequest
+	0,  // 5: whatsapp.Channel.LeaveChannel:input_type -> whatsapp.ChannelRequest
+	2,  // 6: whatsapp.Channel.GetChannelInfo:input_type -> whatsapp.ChannelLinkRequest
+	4,  // 7: whatsapp.Channel.GetChannelMessages:input_type -> whatsapp.ChannelMessagesRequest
+	7,  // 8: whatsapp.Channel.ListChannels:output_type -> whatsapp.ChannelList
+	11, // 9: whatsapp.Channel.JoinChannel:output_type -> whatsapp.Empty
+	11, // 10: whatsapp.Channel.LeaveChannel:output_type -> whatsapp.Empty
+	3,  // 11: whatsapp.Channel.GetChannelInfo:output_type -> whatsapp.ChannelDetails
+	5,  // 12: whatsapp.Channel.GetChannelMessages:output_type -> whatsapp.ChannelMessages
 	8,  // [8:13] is the sub-list for method output_type
 	3,  // [3:8] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
@@ -836,30 +835,30 @@ var file_newsletter_proto_depIdxs = []int32{
 	0,  // [0:3] is the sub-list for field type_name
 }
 
-func init() { file_newsletter_proto_init() }
-func file_newsletter_proto_init() {
-	if File_newsletter_proto != nil {
+func init() { file_channel_proto_init() }
+func file_channel_proto_init() {
+	if File_channel_proto != nil {
 		return
 	}
 	file_common_proto_init()
-	file_newsletter_proto_msgTypes[3].OneofWrappers = []any{}
-	file_newsletter_proto_msgTypes[6].OneofWrappers = []any{}
-	file_newsletter_proto_msgTypes[8].OneofWrappers = []any{}
+	file_channel_proto_msgTypes[3].OneofWrappers = []any{}
+	file_channel_proto_msgTypes[6].OneofWrappers = []any{}
+	file_channel_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_newsletter_proto_rawDesc), len(file_newsletter_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_channel_proto_rawDesc), len(file_channel_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_newsletter_proto_goTypes,
-		DependencyIndexes: file_newsletter_proto_depIdxs,
-		MessageInfos:      file_newsletter_proto_msgTypes,
+		GoTypes:           file_channel_proto_goTypes,
+		DependencyIndexes: file_channel_proto_depIdxs,
+		MessageInfos:      file_channel_proto_msgTypes,
 	}.Build()
-	File_newsletter_proto = out.File
-	file_newsletter_proto_goTypes = nil
-	file_newsletter_proto_depIdxs = nil
+	File_channel_proto = out.File
+	file_channel_proto_goTypes = nil
+	file_channel_proto_depIdxs = nil
 }

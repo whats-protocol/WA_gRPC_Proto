@@ -8,30 +8,30 @@ import "common.proto";
 option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 频道管理
-service Newsletter {
+service Channel {
   // 查询本账号已关注的频道。
   // @x-platforms ["web","ios","android"]
-  rpc ListNewsletters(DeviceRequest) returns (NewsletterList);
+  rpc ListChannels(DeviceRequest) returns (ChannelList);
 
   // 通过频道 JID 或分享链接加入频道。
   // @x-platforms ["web","ios","android"]
-  rpc JoinNewsletter(JoinNewsletterRequest) returns (Empty);
+  rpc JoinChannel(JoinChannelRequest) returns (Empty);
 
   // 通过频道 JID 或分享链接退出频道。
   // @x-platforms ["web","ios","android"]
-  rpc LeaveNewsletter(NewsletterRequest) returns (Empty);
+  rpc LeaveChannel(ChannelRequest) returns (Empty);
 
   // 通过频道 JID 或分享链接查询频道资料和当前账号的关注状态。
   // @x-platforms ["web","ios","android"]
-  rpc GetNewsletterInfo(NewsletterLinkRequest) returns (NewsletterDetails);
+  rpc GetChannelInfo(ChannelLinkRequest) returns (ChannelDetails);
 
   // 获取频道最新消息或指定编号之前的消息。
   // @x-platforms ["web","ios","android"]
-  rpc GetNewsletterMessages(NewsletterMessagesRequest) returns (NewsletterMessages);
+  rpc GetChannelMessages(ChannelMessagesRequest) returns (ChannelMessages);
 }
 
 // 退出频道的参数。
-message NewsletterRequest {
+message ChannelRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // 频道 JID，和 link 二选一。
@@ -40,8 +40,8 @@ message NewsletterRequest {
   string link = 3;
 }
 
-// 加入频道，原有设备和频道地址沿用原字段编号。
-message JoinNewsletterRequest {
+// 加入频道的参数。
+message JoinChannelRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // 频道 JID，和 link 二选一。
@@ -51,7 +51,7 @@ message JoinNewsletterRequest {
 }
 
 // 查询频道资料。
-message NewsletterLinkRequest {
+message ChannelLinkRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // WhatsApp 频道分享链接，和 jid 二选一。
@@ -61,7 +61,7 @@ message NewsletterLinkRequest {
 }
 
 // 频道公开资料和当前账号的关注状态。
-message NewsletterDetails {
+message ChannelDetails {
   // 频道 JID。
   string jid = 1;
   // 频道名称。
@@ -85,7 +85,7 @@ message NewsletterDetails {
 }
 
 // 查询频道消息。
-message NewsletterMessagesRequest {
+message ChannelMessagesRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // 频道 JID，和 link 二选一。
@@ -99,13 +99,13 @@ message NewsletterMessagesRequest {
 }
 
 // 频道消息列表。
-message NewsletterMessages {
+message ChannelMessages {
   // 按 WA 返回的顺序排列。
-  repeated NewsletterMessage messages = 1;
+  repeated ChannelMessage messages = 1;
 }
 
 // 频道消息及其互动计数。
-message NewsletterMessage {
+message ChannelMessage {
   // 频道内的服务端编号，用作 before。
   int64 server_id = 1;
   // 消息 ID。
@@ -127,13 +127,13 @@ message NewsletterMessage {
 }
 
 // 本账号已关注的频道。
-message NewsletterList {
+message ChannelList {
   // 按 WA 返回的顺序排列。
-  repeated NewsletterInfo newsletters = 1;
+  repeated ChannelInfo channels = 1;
 }
 
 // 频道摘要。
-message NewsletterInfo {
+message ChannelInfo {
   // 频道地址。
   string jid = 1;
   // 频道名称。
