@@ -1,9 +1,101 @@
-// 会话信息与会话操作。
+// 聊天列表与会话操作。
 syntax = "proto3";
 
 package whatsapp;
 
+import "common.proto";
+
 option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 会话管理
-service Chat {}
+service Chat {
+  // 默认读取本机已同步的聊天，协作设备可请求主设备补齐。
+  // @x-platforms ["web","ios","android"]
+  rpc ListChats(ListChatsRequest) returns (ChatList);
+  // 同步本账号的聊天置顶状态。
+  // @x-platforms ["web","ios","android"]
+  rpc PinChat(PinChatRequest) returns (Empty);
+  // 设置或关闭单聊、群聊的默认消息消失时间。
+  // @x-platforms ["web","ios","android"]
+  rpc SetDisappearingTimer(DisappearingTimerRequest) returns (Empty);
+  // 同步本账号的归档状态，归档时同时取消置顶。
+  // @x-platforms ["web","ios","android"]
+  rpc ArchiveChat(ArchiveChatRequest) returns (Empty);
+  // 清空本账号各设备截至最新已同步消息的聊天记录，保留会话，不撤回对方消息。
+  // @x-platforms ["web","ios","android"]
+  rpc ClearChat(ClearChatRequest) returns (Empty);
+}
+
+// 查询本设备聊天列表。
+message ListChatsRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // true 协作设备向主设备补齐，false 或留空只读本地。
+  optional bool refresh = 2;
+}
+
+// 本设备已同步的聊天列表。
+message ChatList {
+  // 按最后消息时间倒序。
+  repeated ChatInfo chats = 1;
+}
+
+// 单聊或群聊的会话摘要。
+message ChatInfo {
+  // 单聊或群聊 JID。
+  string chat_id = 1;
+  // 会话名称。
+  string name = 2;
+  // 单聊号码地址，未知时为空。
+  string pn_jid = 3;
+  // 单聊 LID 地址，未知时为空。
+  string lid = 4;
+  // 最后消息时间，Unix 秒，0 表示未知。
+  int64 last_message_time = 5;
+  // true 已置顶，false 未置顶。
+  bool pinned = 6;
+  // true 已归档，false 未归档。
+  bool archived = 7;
+  // 静音截止时间，Unix 秒，0 未静音，-1 永久静音。
+  int64 muted_until = 8;
+  // 限时时长，秒，未提供表示未知，0 已关闭。
+  optional uint32 duration = 9;
+}
+
+// 置顶或取消置顶聊天。
+message PinChatRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 单聊或群聊地址。
+  string chat_id = 2;
+  // 必填，true 置顶，false 取消置顶。
+  optional bool pinned = 3;
+}
+
+// 设置聊天计时器。
+message DisappearingTimerRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 单聊或群聊地址。
+  string chat_id = 2;
+  // 必填，秒，0 关闭，86400 一天，604800 七天，7776000 九十天。
+  optional uint32 duration = 3;
+}
+
+// 归档或取消归档聊天。
+message ArchiveChatRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 单聊或群聊地址。
+  string chat_id = 2;
+  // 必填，true 归档并取消置顶，false 取消归档。
+  optional bool archived = 3;
+}
+
+// 清空聊天记录。
+message ClearChatRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 单聊或群聊地址。
+  string chat_id = 2;
+}
