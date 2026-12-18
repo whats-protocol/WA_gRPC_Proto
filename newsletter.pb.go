@@ -23,7 +23,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 加入和退出频道共用的参数。
+// 退出频道的参数。
 type NewsletterRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
@@ -78,6 +78,462 @@ func (x *NewsletterRequest) GetJid() string {
 	return ""
 }
 
+// 加入频道，原有设备和频道地址沿用原字段编号。
+type JoinNewsletterRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 频道 JID，和 link 二选一。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// WhatsApp 频道分享链接，和 jid 二选一。
+	Link          string `protobuf:"bytes,3,opt,name=link,proto3" json:"link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JoinNewsletterRequest) Reset() {
+	*x = JoinNewsletterRequest{}
+	mi := &file_newsletter_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JoinNewsletterRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JoinNewsletterRequest) ProtoMessage() {}
+
+func (x *JoinNewsletterRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_newsletter_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JoinNewsletterRequest.ProtoReflect.Descriptor instead.
+func (*JoinNewsletterRequest) Descriptor() ([]byte, []int) {
+	return file_newsletter_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *JoinNewsletterRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *JoinNewsletterRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *JoinNewsletterRequest) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
+}
+
+// 通过频道链接查询资料。
+type NewsletterLinkRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// WhatsApp 频道分享链接。
+	Link          string `protobuf:"bytes,2,opt,name=link,proto3" json:"link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewsletterLinkRequest) Reset() {
+	*x = NewsletterLinkRequest{}
+	mi := &file_newsletter_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewsletterLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewsletterLinkRequest) ProtoMessage() {}
+
+func (x *NewsletterLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_newsletter_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewsletterLinkRequest.ProtoReflect.Descriptor instead.
+func (*NewsletterLinkRequest) Descriptor() ([]byte, []int) {
+	return file_newsletter_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *NewsletterLinkRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *NewsletterLinkRequest) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
+}
+
+// 频道公开资料。
+type NewsletterDetails struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 频道 JID。
+	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 频道名称。
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 关注人数，WA 未提供时省略。
+	SubscriberCount *int64 `protobuf:"varint,3,opt,name=subscriber_count,json=subscriberCount,proto3,oneof" json:"subscriber_count,omitempty"`
+	// 频道简介。
+	Description string `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	// WA 返回的频道状态，如 ACTIVE 表示正常。
+	State string `protobuf:"bytes,5,opt,name=state,proto3" json:"state,omitempty"`
+	// WA 返回的认证状态，如 VERIFIED 表示已认证。
+	Verification string `protobuf:"bytes,6,opt,name=verification,proto3" json:"verification,omitempty"`
+	// WA 返回的创建时间，Unix 秒字符串。
+	CreationTime  string `protobuf:"bytes,7,opt,name=creation_time,json=creationTime,proto3" json:"creation_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewsletterDetails) Reset() {
+	*x = NewsletterDetails{}
+	mi := &file_newsletter_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewsletterDetails) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewsletterDetails) ProtoMessage() {}
+
+func (x *NewsletterDetails) ProtoReflect() protoreflect.Message {
+	mi := &file_newsletter_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewsletterDetails.ProtoReflect.Descriptor instead.
+func (*NewsletterDetails) Descriptor() ([]byte, []int) {
+	return file_newsletter_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *NewsletterDetails) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetSubscriberCount() int64 {
+	if x != nil && x.SubscriberCount != nil {
+		return *x.SubscriberCount
+	}
+	return 0
+}
+
+func (x *NewsletterDetails) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetState() string {
+	if x != nil {
+		return x.State
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetVerification() string {
+	if x != nil {
+		return x.Verification
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetCreationTime() string {
+	if x != nil {
+		return x.CreationTime
+	}
+	return ""
+}
+
+// 查询频道消息。
+type NewsletterMessagesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 频道 JID，格式为数字@newsletter。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 条数，1 到 100，0 或未传取 50。
+	Count int32 `protobuf:"varint,3,opt,name=count,proto3" json:"count,omitempty"`
+	// 取此 server_id 之前的消息，0 或未传取最新消息。
+	Before        int64 `protobuf:"varint,4,opt,name=before,proto3" json:"before,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewsletterMessagesRequest) Reset() {
+	*x = NewsletterMessagesRequest{}
+	mi := &file_newsletter_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewsletterMessagesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewsletterMessagesRequest) ProtoMessage() {}
+
+func (x *NewsletterMessagesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_newsletter_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewsletterMessagesRequest.ProtoReflect.Descriptor instead.
+func (*NewsletterMessagesRequest) Descriptor() ([]byte, []int) {
+	return file_newsletter_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *NewsletterMessagesRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *NewsletterMessagesRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *NewsletterMessagesRequest) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+func (x *NewsletterMessagesRequest) GetBefore() int64 {
+	if x != nil {
+		return x.Before
+	}
+	return 0
+}
+
+// 频道消息列表。
+type NewsletterMessages struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 按 WA 返回的顺序排列。
+	Messages      []*NewsletterMessage `protobuf:"bytes,1,rep,name=messages,proto3" json:"messages,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NewsletterMessages) Reset() {
+	*x = NewsletterMessages{}
+	mi := &file_newsletter_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewsletterMessages) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewsletterMessages) ProtoMessage() {}
+
+func (x *NewsletterMessages) ProtoReflect() protoreflect.Message {
+	mi := &file_newsletter_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewsletterMessages.ProtoReflect.Descriptor instead.
+func (*NewsletterMessages) Descriptor() ([]byte, []int) {
+	return file_newsletter_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *NewsletterMessages) GetMessages() []*NewsletterMessage {
+	if x != nil {
+		return x.Messages
+	}
+	return nil
+}
+
+// 频道消息及其互动计数。
+type NewsletterMessage struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 频道内的服务端编号，用作 before。
+	ServerId int64 `protobuf:"varint,1,opt,name=server_id,json=serverId,proto3" json:"server_id,omitempty"`
+	// 消息 ID。
+	MessageId string `protobuf:"bytes,2,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 发送时间，Unix 秒。
+	Timestamp int64 `protobuf:"varint,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	// 消息类型，沿用收信分类，如 text、image、video。
+	Type string `protobuf:"bytes,4,opt,name=type,proto3" json:"type,omitempty"`
+	// 正文或媒体说明。
+	Text string `protobuf:"bytes,5,opt,name=text,proto3" json:"text,omitempty"`
+	// 媒体下载凭据，无可下载媒体时为空。
+	CdnLink string `protobuf:"bytes,6,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	// 浏览次数，未提供时省略。
+	ViewsCount *int64 `protobuf:"varint,7,opt,name=views_count,json=viewsCount,proto3,oneof" json:"views_count,omitempty"`
+	// 转发次数，未提供时省略。
+	ForwardsCount *int64 `protobuf:"varint,8,opt,name=forwards_count,json=forwardsCount,proto3,oneof" json:"forwards_count,omitempty"`
+	// 各表情对应的反应次数。
+	ReactionCounts map[string]int64 `protobuf:"bytes,9,rep,name=reaction_counts,json=reactionCounts,proto3" json:"reaction_counts,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *NewsletterMessage) Reset() {
+	*x = NewsletterMessage{}
+	mi := &file_newsletter_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NewsletterMessage) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NewsletterMessage) ProtoMessage() {}
+
+func (x *NewsletterMessage) ProtoReflect() protoreflect.Message {
+	mi := &file_newsletter_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NewsletterMessage.ProtoReflect.Descriptor instead.
+func (*NewsletterMessage) Descriptor() ([]byte, []int) {
+	return file_newsletter_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *NewsletterMessage) GetServerId() int64 {
+	if x != nil {
+		return x.ServerId
+	}
+	return 0
+}
+
+func (x *NewsletterMessage) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *NewsletterMessage) GetTimestamp() int64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
+func (x *NewsletterMessage) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+func (x *NewsletterMessage) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *NewsletterMessage) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+func (x *NewsletterMessage) GetViewsCount() int64 {
+	if x != nil && x.ViewsCount != nil {
+		return *x.ViewsCount
+	}
+	return 0
+}
+
+func (x *NewsletterMessage) GetForwardsCount() int64 {
+	if x != nil && x.ForwardsCount != nil {
+		return *x.ForwardsCount
+	}
+	return 0
+}
+
+func (x *NewsletterMessage) GetReactionCounts() map[string]int64 {
+	if x != nil {
+		return x.ReactionCounts
+	}
+	return nil
+}
+
 // 本账号已关注的频道。
 type NewsletterList struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -89,7 +545,7 @@ type NewsletterList struct {
 
 func (x *NewsletterList) Reset() {
 	*x = NewsletterList{}
-	mi := &file_newsletter_proto_msgTypes[1]
+	mi := &file_newsletter_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -101,7 +557,7 @@ func (x *NewsletterList) String() string {
 func (*NewsletterList) ProtoMessage() {}
 
 func (x *NewsletterList) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[1]
+	mi := &file_newsletter_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -114,7 +570,7 @@ func (x *NewsletterList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewsletterList.ProtoReflect.Descriptor instead.
 func (*NewsletterList) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{1}
+	return file_newsletter_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *NewsletterList) GetNewsletters() []*NewsletterInfo {
@@ -139,7 +595,7 @@ type NewsletterInfo struct {
 
 func (x *NewsletterInfo) Reset() {
 	*x = NewsletterInfo{}
-	mi := &file_newsletter_proto_msgTypes[2]
+	mi := &file_newsletter_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -151,7 +607,7 @@ func (x *NewsletterInfo) String() string {
 func (*NewsletterInfo) ProtoMessage() {}
 
 func (x *NewsletterInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_newsletter_proto_msgTypes[2]
+	mi := &file_newsletter_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -164,7 +620,7 @@ func (x *NewsletterInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NewsletterInfo.ProtoReflect.Descriptor instead.
 func (*NewsletterInfo) Descriptor() ([]byte, []int) {
-	return file_newsletter_proto_rawDescGZIP(), []int{2}
+	return file_newsletter_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *NewsletterInfo) GetJid() string {
@@ -195,19 +651,61 @@ const file_newsletter_proto_rawDesc = "" +
 	"\x10newsletter.proto\x12\bwhatsapp\x1a\fcommon.proto\"B\n" +
 	"\x11NewsletterRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
-	"\x03jid\x18\x02 \x01(\tR\x03jid\"L\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\"Z\n" +
+	"\x15JoinNewsletterRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
+	"\x04link\x18\x03 \x01(\tR\x04link\"H\n" +
+	"\x15NewsletterLinkRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
+	"\x04link\x18\x02 \x01(\tR\x04link\"\xff\x01\n" +
+	"\x11NewsletterDetails\x12\x10\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
+	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x14\n" +
+	"\x05state\x18\x05 \x01(\tR\x05state\x12\"\n" +
+	"\fverification\x18\x06 \x01(\tR\fverification\x12#\n" +
+	"\rcreation_time\x18\a \x01(\tR\fcreationTimeB\x13\n" +
+	"\x11_subscriber_count\"x\n" +
+	"\x19NewsletterMessagesRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x14\n" +
+	"\x05count\x18\x03 \x01(\x05R\x05count\x12\x16\n" +
+	"\x06before\x18\x04 \x01(\x03R\x06before\"M\n" +
+	"\x12NewsletterMessages\x127\n" +
+	"\bmessages\x18\x01 \x03(\v2\x1b.whatsapp.NewsletterMessageR\bmessages\"\xc2\x03\n" +
+	"\x11NewsletterMessage\x12\x1b\n" +
+	"\tserver_id\x18\x01 \x01(\x03R\bserverId\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x02 \x01(\tR\tmessageId\x12\x1c\n" +
+	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\x12\x12\n" +
+	"\x04type\x18\x04 \x01(\tR\x04type\x12\x12\n" +
+	"\x04text\x18\x05 \x01(\tR\x04text\x12\x19\n" +
+	"\bcdn_link\x18\x06 \x01(\tR\acdnLink\x12$\n" +
+	"\vviews_count\x18\a \x01(\x03H\x00R\n" +
+	"viewsCount\x88\x01\x01\x12*\n" +
+	"\x0eforwards_count\x18\b \x01(\x03H\x01R\rforwardsCount\x88\x01\x01\x12X\n" +
+	"\x0freaction_counts\x18\t \x03(\v2/.whatsapp.NewsletterMessage.ReactionCountsEntryR\x0ereactionCounts\x1aA\n" +
+	"\x13ReactionCountsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\x0e\n" +
+	"\f_views_countB\x11\n" +
+	"\x0f_forwards_count\"L\n" +
 	"\x0eNewsletterList\x12:\n" +
 	"\vnewsletters\x18\x01 \x03(\v2\x18.whatsapp.NewsletterInfoR\vnewsletters\"{\n" +
 	"\x0eNewsletterInfo\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
 	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01B\x13\n" +
-	"\x11_subscriber_count2\xd3\x01\n" +
+	"\x11_subscriber_count2\x86\x03\n" +
 	"\n" +
 	"Newsletter\x12D\n" +
-	"\x0fListNewsletters\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.NewsletterList\x12>\n" +
-	"\x0eJoinNewsletter\x12\x1b.whatsapp.NewsletterRequest\x1a\x0f.whatsapp.Empty\x12?\n" +
-	"\x0fLeaveNewsletter\x12\x1b.whatsapp.NewsletterRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x0fListNewsletters\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.NewsletterList\x12B\n" +
+	"\x0eJoinNewsletter\x12\x1f.whatsapp.JoinNewsletterRequest\x1a\x0f.whatsapp.Empty\x12?\n" +
+	"\x0fLeaveNewsletter\x12\x1b.whatsapp.NewsletterRequest\x1a\x0f.whatsapp.Empty\x12Q\n" +
+	"\x11GetNewsletterInfo\x12\x1f.whatsapp.NewsletterLinkRequest\x1a\x1b.whatsapp.NewsletterDetails\x12Z\n" +
+	"\x15GetNewsletterMessages\x12#.whatsapp.NewsletterMessagesRequest\x1a\x1c.whatsapp.NewsletterMessagesB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_newsletter_proto_rawDescOnce sync.Once
@@ -221,27 +719,40 @@ func file_newsletter_proto_rawDescGZIP() []byte {
 	return file_newsletter_proto_rawDescData
 }
 
-var file_newsletter_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_newsletter_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_newsletter_proto_goTypes = []any{
-	(*NewsletterRequest)(nil), // 0: whatsapp.NewsletterRequest
-	(*NewsletterList)(nil),    // 1: whatsapp.NewsletterList
-	(*NewsletterInfo)(nil),    // 2: whatsapp.NewsletterInfo
-	(*DeviceRequest)(nil),     // 3: whatsapp.DeviceRequest
-	(*Empty)(nil),             // 4: whatsapp.Empty
+	(*NewsletterRequest)(nil),         // 0: whatsapp.NewsletterRequest
+	(*JoinNewsletterRequest)(nil),     // 1: whatsapp.JoinNewsletterRequest
+	(*NewsletterLinkRequest)(nil),     // 2: whatsapp.NewsletterLinkRequest
+	(*NewsletterDetails)(nil),         // 3: whatsapp.NewsletterDetails
+	(*NewsletterMessagesRequest)(nil), // 4: whatsapp.NewsletterMessagesRequest
+	(*NewsletterMessages)(nil),        // 5: whatsapp.NewsletterMessages
+	(*NewsletterMessage)(nil),         // 6: whatsapp.NewsletterMessage
+	(*NewsletterList)(nil),            // 7: whatsapp.NewsletterList
+	(*NewsletterInfo)(nil),            // 8: whatsapp.NewsletterInfo
+	nil,                               // 9: whatsapp.NewsletterMessage.ReactionCountsEntry
+	(*DeviceRequest)(nil),             // 10: whatsapp.DeviceRequest
+	(*Empty)(nil),                     // 11: whatsapp.Empty
 }
 var file_newsletter_proto_depIdxs = []int32{
-	2, // 0: whatsapp.NewsletterList.newsletters:type_name -> whatsapp.NewsletterInfo
-	3, // 1: whatsapp.Newsletter.ListNewsletters:input_type -> whatsapp.DeviceRequest
-	0, // 2: whatsapp.Newsletter.JoinNewsletter:input_type -> whatsapp.NewsletterRequest
-	0, // 3: whatsapp.Newsletter.LeaveNewsletter:input_type -> whatsapp.NewsletterRequest
-	1, // 4: whatsapp.Newsletter.ListNewsletters:output_type -> whatsapp.NewsletterList
-	4, // 5: whatsapp.Newsletter.JoinNewsletter:output_type -> whatsapp.Empty
-	4, // 6: whatsapp.Newsletter.LeaveNewsletter:output_type -> whatsapp.Empty
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	6,  // 0: whatsapp.NewsletterMessages.messages:type_name -> whatsapp.NewsletterMessage
+	9,  // 1: whatsapp.NewsletterMessage.reaction_counts:type_name -> whatsapp.NewsletterMessage.ReactionCountsEntry
+	8,  // 2: whatsapp.NewsletterList.newsletters:type_name -> whatsapp.NewsletterInfo
+	10, // 3: whatsapp.Newsletter.ListNewsletters:input_type -> whatsapp.DeviceRequest
+	1,  // 4: whatsapp.Newsletter.JoinNewsletter:input_type -> whatsapp.JoinNewsletterRequest
+	0,  // 5: whatsapp.Newsletter.LeaveNewsletter:input_type -> whatsapp.NewsletterRequest
+	2,  // 6: whatsapp.Newsletter.GetNewsletterInfo:input_type -> whatsapp.NewsletterLinkRequest
+	4,  // 7: whatsapp.Newsletter.GetNewsletterMessages:input_type -> whatsapp.NewsletterMessagesRequest
+	7,  // 8: whatsapp.Newsletter.ListNewsletters:output_type -> whatsapp.NewsletterList
+	11, // 9: whatsapp.Newsletter.JoinNewsletter:output_type -> whatsapp.Empty
+	11, // 10: whatsapp.Newsletter.LeaveNewsletter:output_type -> whatsapp.Empty
+	3,  // 11: whatsapp.Newsletter.GetNewsletterInfo:output_type -> whatsapp.NewsletterDetails
+	5,  // 12: whatsapp.Newsletter.GetNewsletterMessages:output_type -> whatsapp.NewsletterMessages
+	8,  // [8:13] is the sub-list for method output_type
+	3,  // [3:8] is the sub-list for method input_type
+	3,  // [3:3] is the sub-list for extension type_name
+	3,  // [3:3] is the sub-list for extension extendee
+	0,  // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_newsletter_proto_init() }
@@ -250,14 +761,16 @@ func file_newsletter_proto_init() {
 		return
 	}
 	file_common_proto_init()
-	file_newsletter_proto_msgTypes[2].OneofWrappers = []any{}
+	file_newsletter_proto_msgTypes[3].OneofWrappers = []any{}
+	file_newsletter_proto_msgTypes[6].OneofWrappers = []any{}
+	file_newsletter_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_newsletter_proto_rawDesc), len(file_newsletter_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

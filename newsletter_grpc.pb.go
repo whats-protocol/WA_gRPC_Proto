@@ -21,9 +21,11 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Newsletter_ListNewsletters_FullMethodName = "/whatsapp.Newsletter/ListNewsletters"
-	Newsletter_JoinNewsletter_FullMethodName  = "/whatsapp.Newsletter/JoinNewsletter"
-	Newsletter_LeaveNewsletter_FullMethodName = "/whatsapp.Newsletter/LeaveNewsletter"
+	Newsletter_ListNewsletters_FullMethodName       = "/whatsapp.Newsletter/ListNewsletters"
+	Newsletter_JoinNewsletter_FullMethodName        = "/whatsapp.Newsletter/JoinNewsletter"
+	Newsletter_LeaveNewsletter_FullMethodName       = "/whatsapp.Newsletter/LeaveNewsletter"
+	Newsletter_GetNewsletterInfo_FullMethodName     = "/whatsapp.Newsletter/GetNewsletterInfo"
+	Newsletter_GetNewsletterMessages_FullMethodName = "/whatsapp.Newsletter/GetNewsletterMessages"
 )
 
 // NewsletterClient is the client API for Newsletter service.
@@ -33,12 +35,18 @@ type NewsletterClient interface {
 	// 查询本账号已关注的频道。
 	// @x-platforms ["web","ios","android"]
 	ListNewsletters(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*NewsletterList, error)
-	// 加入指定频道。
+	// 通过频道 JID 或分享链接加入频道。
 	// @x-platforms ["web","ios","android"]
-	JoinNewsletter(ctx context.Context, in *NewsletterRequest, opts ...grpc.CallOption) (*Empty, error)
+	JoinNewsletter(ctx context.Context, in *JoinNewsletterRequest, opts ...grpc.CallOption) (*Empty, error)
 	// 退出指定频道。
 	// @x-platforms ["web","ios","android"]
 	LeaveNewsletter(ctx context.Context, in *NewsletterRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 通过分享链接查询频道公开资料，不改变关注状态。
+	// @x-platforms ["web","ios","android"]
+	GetNewsletterInfo(ctx context.Context, in *NewsletterLinkRequest, opts ...grpc.CallOption) (*NewsletterDetails, error)
+	// 获取频道最新消息或指定编号之前的消息。
+	// @x-platforms ["web","ios","android"]
+	GetNewsletterMessages(ctx context.Context, in *NewsletterMessagesRequest, opts ...grpc.CallOption) (*NewsletterMessages, error)
 }
 
 type newsletterClient struct {
@@ -58,7 +66,7 @@ func (c *newsletterClient) ListNewsletters(ctx context.Context, in *DeviceReques
 	return out, nil
 }
 
-func (c *newsletterClient) JoinNewsletter(ctx context.Context, in *NewsletterRequest, opts ...grpc.CallOption) (*Empty, error) {
+func (c *newsletterClient) JoinNewsletter(ctx context.Context, in *JoinNewsletterRequest, opts ...grpc.CallOption) (*Empty, error) {
 	out := new(Empty)
 	err := c.cc.Invoke(ctx, Newsletter_JoinNewsletter_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -76,6 +84,24 @@ func (c *newsletterClient) LeaveNewsletter(ctx context.Context, in *NewsletterRe
 	return out, nil
 }
 
+func (c *newsletterClient) GetNewsletterInfo(ctx context.Context, in *NewsletterLinkRequest, opts ...grpc.CallOption) (*NewsletterDetails, error) {
+	out := new(NewsletterDetails)
+	err := c.cc.Invoke(ctx, Newsletter_GetNewsletterInfo_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *newsletterClient) GetNewsletterMessages(ctx context.Context, in *NewsletterMessagesRequest, opts ...grpc.CallOption) (*NewsletterMessages, error) {
+	out := new(NewsletterMessages)
+	err := c.cc.Invoke(ctx, Newsletter_GetNewsletterMessages_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // NewsletterServer is the server API for Newsletter service.
 // All implementations must embed UnimplementedNewsletterServer
 // for forward compatibility
@@ -83,12 +109,18 @@ type NewsletterServer interface {
 	// 查询本账号已关注的频道。
 	// @x-platforms ["web","ios","android"]
 	ListNewsletters(context.Context, *DeviceRequest) (*NewsletterList, error)
-	// 加入指定频道。
+	// 通过频道 JID 或分享链接加入频道。
 	// @x-platforms ["web","ios","android"]
-	JoinNewsletter(context.Context, *NewsletterRequest) (*Empty, error)
+	JoinNewsletter(context.Context, *JoinNewsletterRequest) (*Empty, error)
 	// 退出指定频道。
 	// @x-platforms ["web","ios","android"]
 	LeaveNewsletter(context.Context, *NewsletterRequest) (*Empty, error)
+	// 通过分享链接查询频道公开资料，不改变关注状态。
+	// @x-platforms ["web","ios","android"]
+	GetNewsletterInfo(context.Context, *NewsletterLinkRequest) (*NewsletterDetails, error)
+	// 获取频道最新消息或指定编号之前的消息。
+	// @x-platforms ["web","ios","android"]
+	GetNewsletterMessages(context.Context, *NewsletterMessagesRequest) (*NewsletterMessages, error)
 	mustEmbedUnimplementedNewsletterServer()
 }
 
@@ -99,11 +131,17 @@ type UnimplementedNewsletterServer struct {
 func (UnimplementedNewsletterServer) ListNewsletters(context.Context, *DeviceRequest) (*NewsletterList, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListNewsletters not implemented")
 }
-func (UnimplementedNewsletterServer) JoinNewsletter(context.Context, *NewsletterRequest) (*Empty, error) {
+func (UnimplementedNewsletterServer) JoinNewsletter(context.Context, *JoinNewsletterRequest) (*Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method JoinNewsletter not implemented")
 }
 func (UnimplementedNewsletterServer) LeaveNewsletter(context.Context, *NewsletterRequest) (*Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LeaveNewsletter not implemented")
+}
+func (UnimplementedNewsletterServer) GetNewsletterInfo(context.Context, *NewsletterLinkRequest) (*NewsletterDetails, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNewsletterInfo not implemented")
+}
+func (UnimplementedNewsletterServer) GetNewsletterMessages(context.Context, *NewsletterMessagesRequest) (*NewsletterMessages, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetNewsletterMessages not implemented")
 }
 func (UnimplementedNewsletterServer) mustEmbedUnimplementedNewsletterServer() {}
 
@@ -137,7 +175,7 @@ func _Newsletter_ListNewsletters_Handler(srv interface{}, ctx context.Context, d
 }
 
 func _Newsletter_JoinNewsletter_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(NewsletterRequest)
+	in := new(JoinNewsletterRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -149,7 +187,7 @@ func _Newsletter_JoinNewsletter_Handler(srv interface{}, ctx context.Context, de
 		FullMethod: Newsletter_JoinNewsletter_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(NewsletterServer).JoinNewsletter(ctx, req.(*NewsletterRequest))
+		return srv.(NewsletterServer).JoinNewsletter(ctx, req.(*JoinNewsletterRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -172,6 +210,42 @@ func _Newsletter_LeaveNewsletter_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Newsletter_GetNewsletterInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NewsletterLinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NewsletterServer).GetNewsletterInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Newsletter_GetNewsletterInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NewsletterServer).GetNewsletterInfo(ctx, req.(*NewsletterLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Newsletter_GetNewsletterMessages_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NewsletterMessagesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(NewsletterServer).GetNewsletterMessages(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Newsletter_GetNewsletterMessages_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(NewsletterServer).GetNewsletterMessages(ctx, req.(*NewsletterMessagesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Newsletter_ServiceDesc is the grpc.ServiceDesc for Newsletter service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +264,14 @@ var Newsletter_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LeaveNewsletter",
 			Handler:    _Newsletter_LeaveNewsletter_Handler,
+		},
+		{
+			MethodName: "GetNewsletterInfo",
+			Handler:    _Newsletter_GetNewsletterInfo_Handler,
+		},
+		{
+			MethodName: "GetNewsletterMessages",
+			Handler:    _Newsletter_GetNewsletterMessages_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -13,21 +13,105 @@ service Newsletter {
   // @x-platforms ["web","ios","android"]
   rpc ListNewsletters(DeviceRequest) returns (NewsletterList);
 
-  // 加入指定频道。
+  // 通过频道 JID 或分享链接加入频道。
   // @x-platforms ["web","ios","android"]
-  rpc JoinNewsletter(NewsletterRequest) returns (Empty);
+  rpc JoinNewsletter(JoinNewsletterRequest) returns (Empty);
 
   // 退出指定频道。
   // @x-platforms ["web","ios","android"]
   rpc LeaveNewsletter(NewsletterRequest) returns (Empty);
+
+  // 通过分享链接查询频道公开资料，不改变关注状态。
+  // @x-platforms ["web","ios","android"]
+  rpc GetNewsletterInfo(NewsletterLinkRequest) returns (NewsletterDetails);
+
+  // 获取频道最新消息或指定编号之前的消息。
+  // @x-platforms ["web","ios","android"]
+  rpc GetNewsletterMessages(NewsletterMessagesRequest) returns (NewsletterMessages);
 }
 
-// 加入和退出频道共用的参数。
+// 退出频道的参数。
 message NewsletterRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // 频道 JID，格式为数字@newsletter。
   string jid = 2;
+}
+
+// 加入频道，原有设备和频道地址沿用原字段编号。
+message JoinNewsletterRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 频道 JID，和 link 二选一。
+  string jid = 2;
+  // WhatsApp 频道分享链接，和 jid 二选一。
+  string link = 3;
+}
+
+// 通过频道链接查询资料。
+message NewsletterLinkRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // WhatsApp 频道分享链接。
+  string link = 2;
+}
+
+// 频道公开资料。
+message NewsletterDetails {
+  // 频道 JID。
+  string jid = 1;
+  // 频道名称。
+  string name = 2;
+  // 关注人数，WA 未提供时省略。
+  optional int64 subscriber_count = 3;
+  // 频道简介。
+  string description = 4;
+  // WA 返回的频道状态，如 ACTIVE 表示正常。
+  string state = 5;
+  // WA 返回的认证状态，如 VERIFIED 表示已认证。
+  string verification = 6;
+  // WA 返回的创建时间，Unix 秒字符串。
+  string creation_time = 7;
+}
+
+// 查询频道消息。
+message NewsletterMessagesRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 频道 JID，格式为数字@newsletter。
+  string jid = 2;
+  // 条数，1 到 100，0 或未传取 50。
+  int32 count = 3;
+  // 取此 server_id 之前的消息，0 或未传取最新消息。
+  int64 before = 4;
+}
+
+// 频道消息列表。
+message NewsletterMessages {
+  // 按 WA 返回的顺序排列。
+  repeated NewsletterMessage messages = 1;
+}
+
+// 频道消息及其互动计数。
+message NewsletterMessage {
+  // 频道内的服务端编号，用作 before。
+  int64 server_id = 1;
+  // 消息 ID。
+  string message_id = 2;
+  // 发送时间，Unix 秒。
+  int64 timestamp = 3;
+  // 消息类型，沿用收信分类，如 text、image、video。
+  string type = 4;
+  // 正文或媒体说明。
+  string text = 5;
+  // 媒体下载凭据，无可下载媒体时为空。
+  string cdn_link = 6;
+  // 浏览次数，未提供时省略。
+  optional int64 views_count = 7;
+  // 转发次数，未提供时省略。
+  optional int64 forwards_count = 8;
+  // 各表情对应的反应次数。
+  map<string, int64> reaction_counts = 9;
 }
 
 // 本账号已关注的频道。
