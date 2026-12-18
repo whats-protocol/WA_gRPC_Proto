@@ -22,16 +22,22 @@ const _ = grpc.SupportPackageIsVersion7
 
 const (
 	Message_GenerateMessageID_FullMethodName = "/whatsapp.Message/GenerateMessageID"
-	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
-	Message_SendInteractive_FullMethodName   = "/whatsapp.Message/SendInteractive"
 	Message_CDNLink_FullMethodName           = "/whatsapp.Message/CDNLink"
 	Message_DownloadMedia_FullMethodName     = "/whatsapp.Message/DownloadMedia"
+	Message_RequestHistory_FullMethodName    = "/whatsapp.Message/RequestHistory"
+	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
+	Message_SendLink_FullMethodName          = "/whatsapp.Message/SendLink"
+	Message_SendContact_FullMethodName       = "/whatsapp.Message/SendContact"
+	Message_SendLocation_FullMethodName      = "/whatsapp.Message/SendLocation"
 	Message_SendImage_FullMethodName         = "/whatsapp.Message/SendImage"
+	Message_SendVideo_FullMethodName         = "/whatsapp.Message/SendVideo"
 	Message_SendAudio_FullMethodName         = "/whatsapp.Message/SendAudio"
 	Message_SendFile_FullMethodName          = "/whatsapp.Message/SendFile"
 	Message_SendSticker_FullMethodName       = "/whatsapp.Message/SendSticker"
-	Message_SendVideo_FullMethodName         = "/whatsapp.Message/SendVideo"
-	Message_RequestHistory_FullMethodName    = "/whatsapp.Message/RequestHistory"
+	Message_SendInteractive_FullMethodName   = "/whatsapp.Message/SendInteractive"
+	Message_SendPoll_FullMethodName          = "/whatsapp.Message/SendPoll"
+	Message_SendPresence_FullMethodName      = "/whatsapp.Message/SendPresence"
+	Message_SendChatPresence_FullMethodName  = "/whatsapp.Message/SendChatPresence"
 )
 
 // MessageClient is the client API for Message service.
@@ -41,21 +47,33 @@ type MessageClient interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error)
-	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
-	// @x-platforms ["web","ios","android"]
-	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
-	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
-	// @x-platforms ["web","ios","android"]
-	SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error)
 	// 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
 	// @x-platforms ["web","ios","android"]
 	DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponse, error)
+	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+	// @x-platforms ["web","ios","android"]
+	RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
+	// @x-platforms ["web","ios","android"]
+	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 发送带网页标题、描述和预览图的链接，支持说明和提及。
+	// @x-platforms ["web","ios","android"]
+	SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 发送由联系人名称和手机号生成的名片，不修改通讯录。
+	// @x-platforms ["web","ios","android"]
+	SendContact(ctx context.Context, in *SendContactRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 按经纬度发送静态位置，零度是有效坐标。
+	// @x-platforms ["web","ios","android"]
+	SendLocation(ctx context.Context, in *SendLocationRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
 	SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
+	// @x-platforms ["web","ios","android"]
+	SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 使用 cdn_link 发送普通音频或 Ogg Opus 语音。
 	// @x-platforms ["web","ios","android"]
 	SendAudio(ctx context.Context, in *SendAudioRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
@@ -65,12 +83,18 @@ type MessageClient interface {
 	// 使用 cdn_link 发送静态或动态 WebP 贴纸。
 	// @x-platforms ["web","ios","android"]
 	SendSticker(ctx context.Context, in *SendMediaRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
-	// 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
+	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
 	// @x-platforms ["web","ios","android"]
-	SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
-	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+	SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 按选项顺序创建单选或多选投票。
 	// @x-platforms ["web","ios","android"]
-	RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error)
+	SendPoll(ctx context.Context, in *SendPollRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 更新账号在线状态，不断开连接，不生成消息 ID。
+	// @x-platforms ["web","ios","android"]
+	SendPresence(ctx context.Context, in *SendPresenceRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 向指定会话发送开始或停止输入提示，不生成消息 ID。
+	// @x-platforms ["web","ios","android"]
+	SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*Empty, error)
 }
 
 type messageClient struct {
@@ -84,24 +108,6 @@ func NewMessageClient(cc grpc.ClientConnInterface) MessageClient {
 func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error) {
 	out := new(MessageIDResponse)
 	err := c.cc.Invoke(ctx, Message_GenerateMessageID_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
-	err := c.cc.Invoke(ctx, Message_SendText_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *messageClient) SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
-	err := c.cc.Invoke(ctx, Message_SendInteractive_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -126,9 +132,63 @@ func (c *messageClient) DownloadMedia(ctx context.Context, in *DownloadMediaRequ
 	return out, nil
 }
 
+func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Message_RequestHistory_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendText_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendLink_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendContact(ctx context.Context, in *SendContactRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendContact_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendLocation(ctx context.Context, in *SendLocationRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendLocation_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *messageClient) SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
 	out := new(SendMessageResponse)
 	err := c.cc.Invoke(ctx, Message_SendImage_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendVideo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -162,18 +222,36 @@ func (c *messageClient) SendSticker(ctx context.Context, in *SendMediaRequest, o
 	return out, nil
 }
 
-func (c *messageClient) SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+func (c *messageClient) SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
 	out := new(SendMessageResponse)
-	err := c.cc.Invoke(ctx, Message_SendVideo_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, Message_SendInteractive_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error) {
+func (c *messageClient) SendPoll(ctx context.Context, in *SendPollRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendPoll_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendPresence(ctx context.Context, in *SendPresenceRequest, opts ...grpc.CallOption) (*Empty, error) {
 	out := new(Empty)
-	err := c.cc.Invoke(ctx, Message_RequestHistory_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, Message_SendPresence_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Message_SendChatPresence_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -187,21 +265,33 @@ type MessageServer interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error)
-	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
-	// @x-platforms ["web","ios","android"]
-	SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error)
-	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
-	// @x-platforms ["web","ios","android"]
-	SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error)
 	// 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
 	// @x-platforms ["web","ios","android"]
 	DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponse, error)
+	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+	// @x-platforms ["web","ios","android"]
+	RequestHistory(context.Context, *HistoryRequest) (*Empty, error)
+	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
+	// @x-platforms ["web","ios","android"]
+	SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error)
+	// 发送带网页标题、描述和预览图的链接，支持说明和提及。
+	// @x-platforms ["web","ios","android"]
+	SendLink(context.Context, *SendLinkRequest) (*SendMessageResponse, error)
+	// 发送由联系人名称和手机号生成的名片，不修改通讯录。
+	// @x-platforms ["web","ios","android"]
+	SendContact(context.Context, *SendContactRequest) (*SendMessageResponse, error)
+	// 按经纬度发送静态位置，零度是有效坐标。
+	// @x-platforms ["web","ios","android"]
+	SendLocation(context.Context, *SendLocationRequest) (*SendMessageResponse, error)
 	// 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
 	SendImage(context.Context, *SendVisualRequest) (*SendMessageResponse, error)
+	// 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
+	// @x-platforms ["web","ios","android"]
+	SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponse, error)
 	// 使用 cdn_link 发送普通音频或 Ogg Opus 语音。
 	// @x-platforms ["web","ios","android"]
 	SendAudio(context.Context, *SendAudioRequest) (*SendMessageResponse, error)
@@ -211,12 +301,18 @@ type MessageServer interface {
 	// 使用 cdn_link 发送静态或动态 WebP 贴纸。
 	// @x-platforms ["web","ios","android"]
 	SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponse, error)
-	// 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
+	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
 	// @x-platforms ["web","ios","android"]
-	SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponse, error)
-	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+	SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error)
+	// 按选项顺序创建单选或多选投票。
 	// @x-platforms ["web","ios","android"]
-	RequestHistory(context.Context, *HistoryRequest) (*Empty, error)
+	SendPoll(context.Context, *SendPollRequest) (*SendMessageResponse, error)
+	// 更新账号在线状态，不断开连接，不生成消息 ID。
+	// @x-platforms ["web","ios","android"]
+	SendPresence(context.Context, *SendPresenceRequest) (*Empty, error)
+	// 向指定会话发送开始或停止输入提示，不生成消息 ID。
+	// @x-platforms ["web","ios","android"]
+	SendChatPresence(context.Context, *SendChatPresenceRequest) (*Empty, error)
 	mustEmbedUnimplementedMessageServer()
 }
 
@@ -227,20 +323,32 @@ type UnimplementedMessageServer struct {
 func (UnimplementedMessageServer) GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GenerateMessageID not implemented")
 }
-func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SendText not implemented")
-}
-func (UnimplementedMessageServer) SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SendInteractive not implemented")
-}
 func (UnimplementedMessageServer) CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CDNLink not implemented")
 }
 func (UnimplementedMessageServer) DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DownloadMedia not implemented")
 }
+func (UnimplementedMessageServer) RequestHistory(context.Context, *HistoryRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RequestHistory not implemented")
+}
+func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendText not implemented")
+}
+func (UnimplementedMessageServer) SendLink(context.Context, *SendLinkRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendLink not implemented")
+}
+func (UnimplementedMessageServer) SendContact(context.Context, *SendContactRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendContact not implemented")
+}
+func (UnimplementedMessageServer) SendLocation(context.Context, *SendLocationRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendLocation not implemented")
+}
 func (UnimplementedMessageServer) SendImage(context.Context, *SendVisualRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendImage not implemented")
+}
+func (UnimplementedMessageServer) SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendVideo not implemented")
 }
 func (UnimplementedMessageServer) SendAudio(context.Context, *SendAudioRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendAudio not implemented")
@@ -251,11 +359,17 @@ func (UnimplementedMessageServer) SendFile(context.Context, *SendFileRequest) (*
 func (UnimplementedMessageServer) SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendSticker not implemented")
 }
-func (UnimplementedMessageServer) SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SendVideo not implemented")
+func (UnimplementedMessageServer) SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendInteractive not implemented")
 }
-func (UnimplementedMessageServer) RequestHistory(context.Context, *HistoryRequest) (*Empty, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method RequestHistory not implemented")
+func (UnimplementedMessageServer) SendPoll(context.Context, *SendPollRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendPoll not implemented")
+}
+func (UnimplementedMessageServer) SendPresence(context.Context, *SendPresenceRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendPresence not implemented")
+}
+func (UnimplementedMessageServer) SendChatPresence(context.Context, *SendChatPresenceRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendChatPresence not implemented")
 }
 func (UnimplementedMessageServer) mustEmbedUnimplementedMessageServer() {}
 
@@ -284,42 +398,6 @@ func _Message_GenerateMessageID_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MessageServer).GenerateMessageID(ctx, req.(*DeviceRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Message_SendText_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SendTextRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MessageServer).SendText(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Message_SendText_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MessageServer).SendText(ctx, req.(*SendTextRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _Message_SendInteractive_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SendInteractiveRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(MessageServer).SendInteractive(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: Message_SendInteractive_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MessageServer).SendInteractive(ctx, req.(*SendInteractiveRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -360,6 +438,96 @@ func _Message_DownloadMedia_Handler(srv interface{}, ctx context.Context, dec fu
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Message_RequestHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(HistoryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).RequestHistory(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_RequestHistory_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).RequestHistory(ctx, req.(*HistoryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendText_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendTextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendText(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendText_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendText(ctx, req.(*SendTextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendLinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendLink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendLink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendLink(ctx, req.(*SendLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendContact(ctx, req.(*SendContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendLocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendLocationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendLocation(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendLocation_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendLocation(ctx, req.(*SendLocationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Message_SendImage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SendVisualRequest)
 	if err := dec(in); err != nil {
@@ -374,6 +542,24 @@ func _Message_SendImage_Handler(srv interface{}, ctx context.Context, dec func(i
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MessageServer).SendImage(ctx, req.(*SendVisualRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendVideo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendVisualRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendVideo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendVideo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendVideo(ctx, req.(*SendVisualRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -432,38 +618,74 @@ func _Message_SendSticker_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Message_SendVideo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SendVisualRequest)
+func _Message_SendInteractive_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendInteractiveRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(MessageServer).SendVideo(ctx, in)
+		return srv.(MessageServer).SendInteractive(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Message_SendVideo_FullMethodName,
+		FullMethod: Message_SendInteractive_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MessageServer).SendVideo(ctx, req.(*SendVisualRequest))
+		return srv.(MessageServer).SendInteractive(ctx, req.(*SendInteractiveRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Message_RequestHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(HistoryRequest)
+func _Message_SendPoll_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendPollRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(MessageServer).RequestHistory(ctx, in)
+		return srv.(MessageServer).SendPoll(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: Message_RequestHistory_FullMethodName,
+		FullMethod: Message_SendPoll_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(MessageServer).RequestHistory(ctx, req.(*HistoryRequest))
+		return srv.(MessageServer).SendPoll(ctx, req.(*SendPollRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendPresence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendPresenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendPresence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendPresence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendPresence(ctx, req.(*SendPresenceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendChatPresence_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendChatPresenceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendChatPresence(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendChatPresence_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendChatPresence(ctx, req.(*SendChatPresenceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -480,14 +702,6 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Message_GenerateMessageID_Handler,
 		},
 		{
-			MethodName: "SendText",
-			Handler:    _Message_SendText_Handler,
-		},
-		{
-			MethodName: "SendInteractive",
-			Handler:    _Message_SendInteractive_Handler,
-		},
-		{
 			MethodName: "CDNLink",
 			Handler:    _Message_CDNLink_Handler,
 		},
@@ -496,8 +710,32 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Message_DownloadMedia_Handler,
 		},
 		{
+			MethodName: "RequestHistory",
+			Handler:    _Message_RequestHistory_Handler,
+		},
+		{
+			MethodName: "SendText",
+			Handler:    _Message_SendText_Handler,
+		},
+		{
+			MethodName: "SendLink",
+			Handler:    _Message_SendLink_Handler,
+		},
+		{
+			MethodName: "SendContact",
+			Handler:    _Message_SendContact_Handler,
+		},
+		{
+			MethodName: "SendLocation",
+			Handler:    _Message_SendLocation_Handler,
+		},
+		{
 			MethodName: "SendImage",
 			Handler:    _Message_SendImage_Handler,
+		},
+		{
+			MethodName: "SendVideo",
+			Handler:    _Message_SendVideo_Handler,
 		},
 		{
 			MethodName: "SendAudio",
@@ -512,12 +750,20 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _Message_SendSticker_Handler,
 		},
 		{
-			MethodName: "SendVideo",
-			Handler:    _Message_SendVideo_Handler,
+			MethodName: "SendInteractive",
+			Handler:    _Message_SendInteractive_Handler,
 		},
 		{
-			MethodName: "RequestHistory",
-			Handler:    _Message_RequestHistory_Handler,
+			MethodName: "SendPoll",
+			Handler:    _Message_SendPoll_Handler,
+		},
+		{
+			MethodName: "SendPresence",
+			Handler:    _Message_SendPresence_Handler,
+		},
+		{
+			MethodName: "SendChatPresence",
+			Handler:    _Message_SendChatPresence_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -12,21 +12,33 @@ service Message {
   // 按设备平台生成一个消息 ID，无需在线，不会发送消息。
   // @x-platforms ["web","ios","android"]
   rpc GenerateMessageID(DeviceRequest) returns (MessageIDResponse);
-  // 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
-  // @x-platforms ["web","ios","android"]
-  rpc SendText(SendTextRequest) returns (SendMessageResponse);
-  // 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
-  // @x-platforms ["web","ios","android"]
-  rpc SendInteractive(SendInteractiveRequest) returns (SendMessageResponse);
   // 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
   // @x-platforms ["web","ios","android"]
   rpc CDNLink(CDNLinkRequest) returns (CDNLinkResponse);
   // 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
   // @x-platforms ["web","ios","android"]
   rpc DownloadMedia(DownloadMediaRequest) returns (DownloadMediaResponse);
+  // 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+  // @x-platforms ["web","ios","android"]
+  rpc RequestHistory(HistoryRequest) returns (Empty);
+  // 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
+  // @x-platforms ["web","ios","android"]
+  rpc SendText(SendTextRequest) returns (SendMessageResponse);
+  // 发送带网页标题、描述和预览图的链接，支持说明和提及。
+  // @x-platforms ["web","ios","android"]
+  rpc SendLink(SendLinkRequest) returns (SendMessageResponse);
+  // 发送由联系人名称和手机号生成的名片，不修改通讯录。
+  // @x-platforms ["web","ios","android"]
+  rpc SendContact(SendContactRequest) returns (SendMessageResponse);
+  // 按经纬度发送静态位置，零度是有效坐标。
+  // @x-platforms ["web","ios","android"]
+  rpc SendLocation(SendLocationRequest) returns (SendMessageResponse);
   // 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
   // @x-platforms ["web","ios","android"]
   rpc SendImage(SendVisualRequest) returns (SendMessageResponse);
+  // 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
+  // @x-platforms ["web","ios","android"]
+  rpc SendVideo(SendVisualRequest) returns (SendMessageResponse);
   // 使用 cdn_link 发送普通音频或 Ogg Opus 语音。
   // @x-platforms ["web","ios","android"]
   rpc SendAudio(SendAudioRequest) returns (SendMessageResponse);
@@ -36,12 +48,18 @@ service Message {
   // 使用 cdn_link 发送静态或动态 WebP 贴纸。
   // @x-platforms ["web","ios","android"]
   rpc SendSticker(SendMediaRequest) returns (SendMessageResponse);
-  // 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
+  // 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
   // @x-platforms ["web","ios","android"]
-  rpc SendVideo(SendVisualRequest) returns (SendMessageResponse);
-  // 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+  rpc SendInteractive(SendInteractiveRequest) returns (SendMessageResponse);
+  // 按选项顺序创建单选或多选投票。
   // @x-platforms ["web","ios","android"]
-  rpc RequestHistory(HistoryRequest) returns (Empty);
+  rpc SendPoll(SendPollRequest) returns (SendMessageResponse);
+  // 更新账号在线状态，不断开连接，不生成消息 ID。
+  // @x-platforms ["web","ios","android"]
+  rpc SendPresence(SendPresenceRequest) returns (Empty);
+  // 向指定会话发送开始或停止输入提示，不生成消息 ID。
+  // @x-platforms ["web","ios","android"]
+  rpc SendChatPresence(SendChatPresenceRequest) returns (Empty);
 }
 
 // 供业务端在发送前关联回执。
@@ -274,4 +292,106 @@ message HistoryRequest {
   int64 timestamp = 5;
   // 向前请求的消息条数。
   int32 count = 6;
+}
+
+// 发送链接消息。
+message SendLinkRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // 必填，HTTP 或 HTTPS 网页地址。
+  string link = 3;
+  // 可选，显示在链接上一行的文本。
+  string caption = 4;
+  // 提及手机号、号码 JID 或 LID JID；@all 表示所有人。
+  repeated string mentions = 5;
+  // 可选，留空按设备平台生成。
+  string message_id = 6;
+  // 可选，引用当前会话中的原消息。
+  TextReply reply = 7;
+  // true 标记为转发，false 或留空不标记。
+  optional bool is_forwarded = 8;
+  // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+  optional uint32 duration = 9;
+}
+
+// 发送联系人消息。
+message SendContactRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // 必填，名片显示名称。
+  string contact_name = 3;
+  // 必填，名片上的国际手机号，包含国家码。
+  string contact_phone = 4;
+  // 可选，留空按设备平台生成。
+  string message_id = 5;
+  // 可选，引用当前会话中的原消息。
+  TextReply reply = 6;
+  // true 标记为转发，false 或留空不标记。
+  optional bool is_forwarded = 7;
+  // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+  optional uint32 duration = 8;
+}
+
+// 发送位置消息。
+message SendLocationRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // 必填，纬度（度），-90 到 90。
+  optional double latitude = 3;
+  // 必填，经度（度），-180 到 180。
+  optional double longitude = 4;
+  // 可选，留空按设备平台生成。
+  string message_id = 5;
+  // 可选，引用当前会话中的原消息。
+  TextReply reply = 6;
+  // true 标记为转发，false 或留空不标记。
+  optional bool is_forwarded = 7;
+  // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+  optional uint32 duration = 8;
+}
+
+// 发送投票消息。
+message SendPollRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // 必填，投票问题。
+  string question = 3;
+  // 必填，按展示顺序传入，选项不得为空或重复。
+  repeated string options = 4;
+  // 必填，最多可选数量，1 表示单选，不能超过选项数量。
+  uint32 max_answer = 5;
+  // 可选，留空按设备平台生成。
+  string message_id = 6;
+  // 可选，引用当前会话中的原消息。
+  TextReply reply = 7;
+  // true 标记为转发，false 或留空不标记。
+  optional bool is_forwarded = 8;
+  // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+  optional uint32 duration = 9;
+}
+
+// 发送在线状态。
+message SendPresenceRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // available 上线，unavailable 离线，不断开连接。
+  string type = 2;
+}
+
+// 发送聊天状态（输入提示）。
+message SendChatPresenceRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID、LID JID 或群 JID。
+  string chat_id = 2;
+  // start 开始输入，stop 停止输入。
+  string action = 3;
 }

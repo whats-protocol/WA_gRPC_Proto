@@ -1371,6 +1371,579 @@ func (x *HistoryRequest) GetCount() int32 {
 	return 0
 }
 
+// 发送链接消息。
+type SendLinkRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 必填，HTTP 或 HTTPS 网页地址。
+	Link string `protobuf:"bytes,3,opt,name=link,proto3" json:"link,omitempty"`
+	// 可选，显示在链接上一行的文本。
+	Caption string `protobuf:"bytes,4,opt,name=caption,proto3" json:"caption,omitempty"`
+	// 提及手机号、号码 JID 或 LID JID；@all 表示所有人。
+	Mentions []string `protobuf:"bytes,5,rep,name=mentions,proto3" json:"mentions,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,6,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,7,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,8,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration      *uint32 `protobuf:"varint,9,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendLinkRequest) Reset() {
+	*x = SendLinkRequest{}
+	mi := &file_message_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendLinkRequest) ProtoMessage() {}
+
+func (x *SendLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendLinkRequest.ProtoReflect.Descriptor instead.
+func (*SendLinkRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SendLinkRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendLinkRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendLinkRequest) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
+}
+
+func (x *SendLinkRequest) GetCaption() string {
+	if x != nil {
+		return x.Caption
+	}
+	return ""
+}
+
+func (x *SendLinkRequest) GetMentions() []string {
+	if x != nil {
+		return x.Mentions
+	}
+	return nil
+}
+
+func (x *SendLinkRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendLinkRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendLinkRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendLinkRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+// 发送联系人消息。
+type SendContactRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 必填，名片显示名称。
+	ContactName string `protobuf:"bytes,3,opt,name=contact_name,json=contactName,proto3" json:"contact_name,omitempty"`
+	// 必填，名片上的国际手机号，包含国家码。
+	ContactPhone string `protobuf:"bytes,4,opt,name=contact_phone,json=contactPhone,proto3" json:"contact_phone,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,5,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,6,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,7,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration      *uint32 `protobuf:"varint,8,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendContactRequest) Reset() {
+	*x = SendContactRequest{}
+	mi := &file_message_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendContactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendContactRequest) ProtoMessage() {}
+
+func (x *SendContactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendContactRequest.ProtoReflect.Descriptor instead.
+func (*SendContactRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *SendContactRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendContactRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendContactRequest) GetContactName() string {
+	if x != nil {
+		return x.ContactName
+	}
+	return ""
+}
+
+func (x *SendContactRequest) GetContactPhone() string {
+	if x != nil {
+		return x.ContactPhone
+	}
+	return ""
+}
+
+func (x *SendContactRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendContactRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendContactRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendContactRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+// 发送位置消息。
+type SendLocationRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 必填，纬度（度），-90 到 90。
+	Latitude *float64 `protobuf:"fixed64,3,opt,name=latitude,proto3,oneof" json:"latitude,omitempty"`
+	// 必填，经度（度），-180 到 180。
+	Longitude *float64 `protobuf:"fixed64,4,opt,name=longitude,proto3,oneof" json:"longitude,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,5,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,6,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,7,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration      *uint32 `protobuf:"varint,8,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendLocationRequest) Reset() {
+	*x = SendLocationRequest{}
+	mi := &file_message_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendLocationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendLocationRequest) ProtoMessage() {}
+
+func (x *SendLocationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendLocationRequest.ProtoReflect.Descriptor instead.
+func (*SendLocationRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *SendLocationRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendLocationRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendLocationRequest) GetLatitude() float64 {
+	if x != nil && x.Latitude != nil {
+		return *x.Latitude
+	}
+	return 0
+}
+
+func (x *SendLocationRequest) GetLongitude() float64 {
+	if x != nil && x.Longitude != nil {
+		return *x.Longitude
+	}
+	return 0
+}
+
+func (x *SendLocationRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendLocationRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendLocationRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendLocationRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+// 发送投票消息。
+type SendPollRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 必填，投票问题。
+	Question string `protobuf:"bytes,3,opt,name=question,proto3" json:"question,omitempty"`
+	// 必填，按展示顺序传入，选项不得为空或重复。
+	Options []string `protobuf:"bytes,4,rep,name=options,proto3" json:"options,omitempty"`
+	// 必填，最多可选数量，1 表示单选，不能超过选项数量。
+	MaxAnswer uint32 `protobuf:"varint,5,opt,name=max_answer,json=maxAnswer,proto3" json:"max_answer,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,6,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,7,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,8,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration      *uint32 `protobuf:"varint,9,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendPollRequest) Reset() {
+	*x = SendPollRequest{}
+	mi := &file_message_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendPollRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendPollRequest) ProtoMessage() {}
+
+func (x *SendPollRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendPollRequest.ProtoReflect.Descriptor instead.
+func (*SendPollRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SendPollRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendPollRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendPollRequest) GetQuestion() string {
+	if x != nil {
+		return x.Question
+	}
+	return ""
+}
+
+func (x *SendPollRequest) GetOptions() []string {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+func (x *SendPollRequest) GetMaxAnswer() uint32 {
+	if x != nil {
+		return x.MaxAnswer
+	}
+	return 0
+}
+
+func (x *SendPollRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendPollRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendPollRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendPollRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+// 发送在线状态。
+type SendPresenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// available 上线，unavailable 离线，不断开连接。
+	Type          string `protobuf:"bytes,2,opt,name=type,proto3" json:"type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendPresenceRequest) Reset() {
+	*x = SendPresenceRequest{}
+	mi := &file_message_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendPresenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendPresenceRequest) ProtoMessage() {}
+
+func (x *SendPresenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendPresenceRequest.ProtoReflect.Descriptor instead.
+func (*SendPresenceRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *SendPresenceRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendPresenceRequest) GetType() string {
+	if x != nil {
+		return x.Type
+	}
+	return ""
+}
+
+// 发送聊天状态（输入提示）。
+type SendChatPresenceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// start 开始输入，stop 停止输入。
+	Action        string `protobuf:"bytes,3,opt,name=action,proto3" json:"action,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendChatPresenceRequest) Reset() {
+	*x = SendChatPresenceRequest{}
+	mi := &file_message_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendChatPresenceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendChatPresenceRequest) ProtoMessage() {}
+
+func (x *SendChatPresenceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendChatPresenceRequest.ProtoReflect.Descriptor instead.
+func (*SendChatPresenceRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *SendChatPresenceRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendChatPresenceRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendChatPresenceRequest) GetAction() string {
+	if x != nil {
+		return x.Action
+	}
+	return ""
+}
+
 var File_message_proto protoreflect.FileDescriptor
 
 const file_message_proto_rawDesc = "" +
@@ -1504,19 +2077,86 @@ const file_message_proto_rawDesc = "" +
 	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\x12\x14\n" +
 	"\x05count\x18\x06 \x01(\x05R\x05countB\n" +
 	"\n" +
-	"\b_from_me2\xa7\x06\n" +
+	"\b_from_me\"\xc2\x02\n" +
+	"\x0fSendLinkRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x12\n" +
+	"\x04link\x18\x03 \x01(\tR\x04link\x12\x18\n" +
+	"\acaption\x18\x04 \x01(\tR\acaption\x12\x1a\n" +
+	"\bmentions\x18\x05 \x03(\tR\bmentions\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x06 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\a \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\b \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\t \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_duration\"\xc3\x02\n" +
+	"\x12SendContactRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12!\n" +
+	"\fcontact_name\x18\x03 \x01(\tR\vcontactName\x12#\n" +
+	"\rcontact_phone\x18\x04 \x01(\tR\fcontactPhone\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x05 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\a \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\b \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_duration\"\xdb\x02\n" +
+	"\x13SendLocationRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1f\n" +
+	"\blatitude\x18\x03 \x01(\x01H\x00R\blatitude\x88\x01\x01\x12!\n" +
+	"\tlongitude\x18\x04 \x01(\x01H\x01R\tlongitude\x88\x01\x01\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x05 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\a \x01(\bH\x02R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\b \x01(\rH\x03R\bduration\x88\x01\x01B\v\n" +
+	"\t_latitudeB\f\n" +
+	"\n" +
+	"_longitudeB\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_duration\"\xcd\x02\n" +
+	"\x0fSendPollRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1a\n" +
+	"\bquestion\x18\x03 \x01(\tR\bquestion\x12\x18\n" +
+	"\aoptions\x18\x04 \x03(\tR\aoptions\x12\x1d\n" +
+	"\n" +
+	"max_answer\x18\x05 \x01(\rR\tmaxAnswer\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x06 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\a \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\b \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\t \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_duration\"F\n" +
+	"\x13SendPresenceRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
+	"\x04type\x18\x02 \x01(\tR\x04type\"g\n" +
+	"\x17SendChatPresenceRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x16\n" +
+	"\x06action\x18\x03 \x01(\tR\x06action2\xd5\t\n" +
 	"\aMessage\x12I\n" +
-	"\x11GenerateMessageID\x12\x17.whatsapp.DeviceRequest\x1a\x1b.whatsapp.MessageIDResponse\x12D\n" +
-	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12R\n" +
-	"\x0fSendInteractive\x12 .whatsapp.SendInteractiveRequest\x1a\x1d.whatsapp.SendMessageResponse\x12>\n" +
+	"\x11GenerateMessageID\x12\x17.whatsapp.DeviceRequest\x1a\x1b.whatsapp.MessageIDResponse\x12>\n" +
 	"\aCDNLink\x12\x18.whatsapp.CDNLinkRequest\x1a\x19.whatsapp.CDNLinkResponse\x12P\n" +
-	"\rDownloadMedia\x12\x1e.whatsapp.DownloadMediaRequest\x1a\x1f.whatsapp.DownloadMediaResponse\x12G\n" +
-	"\tSendImage\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12F\n" +
+	"\rDownloadMedia\x12\x1e.whatsapp.DownloadMediaRequest\x1a\x1f.whatsapp.DownloadMediaResponse\x12;\n" +
+	"\x0eRequestHistory\x12\x18.whatsapp.HistoryRequest\x1a\x0f.whatsapp.Empty\x12D\n" +
+	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
+	"\bSendLink\x12\x19.whatsapp.SendLinkRequest\x1a\x1d.whatsapp.SendMessageResponse\x12J\n" +
+	"\vSendContact\x12\x1c.whatsapp.SendContactRequest\x1a\x1d.whatsapp.SendMessageResponse\x12L\n" +
+	"\fSendLocation\x12\x1d.whatsapp.SendLocationRequest\x1a\x1d.whatsapp.SendMessageResponse\x12G\n" +
+	"\tSendImage\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12G\n" +
+	"\tSendVideo\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12F\n" +
 	"\tSendAudio\x12\x1a.whatsapp.SendAudioRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
 	"\bSendFile\x12\x19.whatsapp.SendFileRequest\x1a\x1d.whatsapp.SendMessageResponse\x12H\n" +
-	"\vSendSticker\x12\x1a.whatsapp.SendMediaRequest\x1a\x1d.whatsapp.SendMessageResponse\x12G\n" +
-	"\tSendVideo\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12;\n" +
-	"\x0eRequestHistory\x12\x18.whatsapp.HistoryRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\vSendSticker\x12\x1a.whatsapp.SendMediaRequest\x1a\x1d.whatsapp.SendMessageResponse\x12R\n" +
+	"\x0fSendInteractive\x12 .whatsapp.SendInteractiveRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
+	"\bSendPoll\x12\x19.whatsapp.SendPollRequest\x1a\x1d.whatsapp.SendMessageResponse\x12>\n" +
+	"\fSendPresence\x12\x1d.whatsapp.SendPresenceRequest\x1a\x0f.whatsapp.Empty\x12F\n" +
+	"\x10SendChatPresence\x12!.whatsapp.SendChatPresenceRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_message_proto_rawDescOnce sync.Once
@@ -1530,26 +2170,32 @@ func file_message_proto_rawDescGZIP() []byte {
 	return file_message_proto_rawDescData
 }
 
-var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_message_proto_goTypes = []any{
-	(*MessageIDResponse)(nil),      // 0: whatsapp.MessageIDResponse
-	(*TextReply)(nil),              // 1: whatsapp.TextReply
-	(*SendTextRequest)(nil),        // 2: whatsapp.SendTextRequest
-	(*SendInteractiveRequest)(nil), // 3: whatsapp.SendInteractiveRequest
-	(*InteractiveCard)(nil),        // 4: whatsapp.InteractiveCard
-	(*InteractiveButton)(nil),      // 5: whatsapp.InteractiveButton
-	(*CDNLinkRequest)(nil),         // 6: whatsapp.CDNLinkRequest
-	(*CDNLinkResponse)(nil),        // 7: whatsapp.CDNLinkResponse
-	(*DownloadMediaRequest)(nil),   // 8: whatsapp.DownloadMediaRequest
-	(*DownloadMediaResponse)(nil),  // 9: whatsapp.DownloadMediaResponse
-	(*SendVisualRequest)(nil),      // 10: whatsapp.SendVisualRequest
-	(*SendAudioRequest)(nil),       // 11: whatsapp.SendAudioRequest
-	(*SendFileRequest)(nil),        // 12: whatsapp.SendFileRequest
-	(*SendMediaRequest)(nil),       // 13: whatsapp.SendMediaRequest
-	(*SendMessageResponse)(nil),    // 14: whatsapp.SendMessageResponse
-	(*HistoryRequest)(nil),         // 15: whatsapp.HistoryRequest
-	(*DeviceRequest)(nil),          // 16: whatsapp.DeviceRequest
-	(*Empty)(nil),                  // 17: whatsapp.Empty
+	(*MessageIDResponse)(nil),       // 0: whatsapp.MessageIDResponse
+	(*TextReply)(nil),               // 1: whatsapp.TextReply
+	(*SendTextRequest)(nil),         // 2: whatsapp.SendTextRequest
+	(*SendInteractiveRequest)(nil),  // 3: whatsapp.SendInteractiveRequest
+	(*InteractiveCard)(nil),         // 4: whatsapp.InteractiveCard
+	(*InteractiveButton)(nil),       // 5: whatsapp.InteractiveButton
+	(*CDNLinkRequest)(nil),          // 6: whatsapp.CDNLinkRequest
+	(*CDNLinkResponse)(nil),         // 7: whatsapp.CDNLinkResponse
+	(*DownloadMediaRequest)(nil),    // 8: whatsapp.DownloadMediaRequest
+	(*DownloadMediaResponse)(nil),   // 9: whatsapp.DownloadMediaResponse
+	(*SendVisualRequest)(nil),       // 10: whatsapp.SendVisualRequest
+	(*SendAudioRequest)(nil),        // 11: whatsapp.SendAudioRequest
+	(*SendFileRequest)(nil),         // 12: whatsapp.SendFileRequest
+	(*SendMediaRequest)(nil),        // 13: whatsapp.SendMediaRequest
+	(*SendMessageResponse)(nil),     // 14: whatsapp.SendMessageResponse
+	(*HistoryRequest)(nil),          // 15: whatsapp.HistoryRequest
+	(*SendLinkRequest)(nil),         // 16: whatsapp.SendLinkRequest
+	(*SendContactRequest)(nil),      // 17: whatsapp.SendContactRequest
+	(*SendLocationRequest)(nil),     // 18: whatsapp.SendLocationRequest
+	(*SendPollRequest)(nil),         // 19: whatsapp.SendPollRequest
+	(*SendPresenceRequest)(nil),     // 20: whatsapp.SendPresenceRequest
+	(*SendChatPresenceRequest)(nil), // 21: whatsapp.SendChatPresenceRequest
+	(*DeviceRequest)(nil),           // 22: whatsapp.DeviceRequest
+	(*Empty)(nil),                   // 23: whatsapp.Empty
 }
 var file_message_proto_depIdxs = []int32{
 	1,  // 0: whatsapp.SendTextRequest.reply:type_name -> whatsapp.TextReply
@@ -1560,33 +2206,49 @@ var file_message_proto_depIdxs = []int32{
 	1,  // 5: whatsapp.SendAudioRequest.reply:type_name -> whatsapp.TextReply
 	1,  // 6: whatsapp.SendFileRequest.reply:type_name -> whatsapp.TextReply
 	1,  // 7: whatsapp.SendMediaRequest.reply:type_name -> whatsapp.TextReply
-	16, // 8: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
-	2,  // 9: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
-	3,  // 10: whatsapp.Message.SendInteractive:input_type -> whatsapp.SendInteractiveRequest
-	6,  // 11: whatsapp.Message.CDNLink:input_type -> whatsapp.CDNLinkRequest
-	8,  // 12: whatsapp.Message.DownloadMedia:input_type -> whatsapp.DownloadMediaRequest
-	10, // 13: whatsapp.Message.SendImage:input_type -> whatsapp.SendVisualRequest
-	11, // 14: whatsapp.Message.SendAudio:input_type -> whatsapp.SendAudioRequest
-	12, // 15: whatsapp.Message.SendFile:input_type -> whatsapp.SendFileRequest
-	13, // 16: whatsapp.Message.SendSticker:input_type -> whatsapp.SendMediaRequest
-	10, // 17: whatsapp.Message.SendVideo:input_type -> whatsapp.SendVisualRequest
-	15, // 18: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
-	0,  // 19: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
-	14, // 20: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
-	14, // 21: whatsapp.Message.SendInteractive:output_type -> whatsapp.SendMessageResponse
-	7,  // 22: whatsapp.Message.CDNLink:output_type -> whatsapp.CDNLinkResponse
-	9,  // 23: whatsapp.Message.DownloadMedia:output_type -> whatsapp.DownloadMediaResponse
-	14, // 24: whatsapp.Message.SendImage:output_type -> whatsapp.SendMessageResponse
-	14, // 25: whatsapp.Message.SendAudio:output_type -> whatsapp.SendMessageResponse
-	14, // 26: whatsapp.Message.SendFile:output_type -> whatsapp.SendMessageResponse
-	14, // 27: whatsapp.Message.SendSticker:output_type -> whatsapp.SendMessageResponse
-	14, // 28: whatsapp.Message.SendVideo:output_type -> whatsapp.SendMessageResponse
-	17, // 29: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
-	19, // [19:30] is the sub-list for method output_type
-	8,  // [8:19] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	1,  // 8: whatsapp.SendLinkRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 9: whatsapp.SendContactRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 10: whatsapp.SendLocationRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 11: whatsapp.SendPollRequest.reply:type_name -> whatsapp.TextReply
+	22, // 12: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
+	6,  // 13: whatsapp.Message.CDNLink:input_type -> whatsapp.CDNLinkRequest
+	8,  // 14: whatsapp.Message.DownloadMedia:input_type -> whatsapp.DownloadMediaRequest
+	15, // 15: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
+	2,  // 16: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
+	16, // 17: whatsapp.Message.SendLink:input_type -> whatsapp.SendLinkRequest
+	17, // 18: whatsapp.Message.SendContact:input_type -> whatsapp.SendContactRequest
+	18, // 19: whatsapp.Message.SendLocation:input_type -> whatsapp.SendLocationRequest
+	10, // 20: whatsapp.Message.SendImage:input_type -> whatsapp.SendVisualRequest
+	10, // 21: whatsapp.Message.SendVideo:input_type -> whatsapp.SendVisualRequest
+	11, // 22: whatsapp.Message.SendAudio:input_type -> whatsapp.SendAudioRequest
+	12, // 23: whatsapp.Message.SendFile:input_type -> whatsapp.SendFileRequest
+	13, // 24: whatsapp.Message.SendSticker:input_type -> whatsapp.SendMediaRequest
+	3,  // 25: whatsapp.Message.SendInteractive:input_type -> whatsapp.SendInteractiveRequest
+	19, // 26: whatsapp.Message.SendPoll:input_type -> whatsapp.SendPollRequest
+	20, // 27: whatsapp.Message.SendPresence:input_type -> whatsapp.SendPresenceRequest
+	21, // 28: whatsapp.Message.SendChatPresence:input_type -> whatsapp.SendChatPresenceRequest
+	0,  // 29: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
+	7,  // 30: whatsapp.Message.CDNLink:output_type -> whatsapp.CDNLinkResponse
+	9,  // 31: whatsapp.Message.DownloadMedia:output_type -> whatsapp.DownloadMediaResponse
+	23, // 32: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
+	14, // 33: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
+	14, // 34: whatsapp.Message.SendLink:output_type -> whatsapp.SendMessageResponse
+	14, // 35: whatsapp.Message.SendContact:output_type -> whatsapp.SendMessageResponse
+	14, // 36: whatsapp.Message.SendLocation:output_type -> whatsapp.SendMessageResponse
+	14, // 37: whatsapp.Message.SendImage:output_type -> whatsapp.SendMessageResponse
+	14, // 38: whatsapp.Message.SendVideo:output_type -> whatsapp.SendMessageResponse
+	14, // 39: whatsapp.Message.SendAudio:output_type -> whatsapp.SendMessageResponse
+	14, // 40: whatsapp.Message.SendFile:output_type -> whatsapp.SendMessageResponse
+	14, // 41: whatsapp.Message.SendSticker:output_type -> whatsapp.SendMessageResponse
+	14, // 42: whatsapp.Message.SendInteractive:output_type -> whatsapp.SendMessageResponse
+	14, // 43: whatsapp.Message.SendPoll:output_type -> whatsapp.SendMessageResponse
+	23, // 44: whatsapp.Message.SendPresence:output_type -> whatsapp.Empty
+	23, // 45: whatsapp.Message.SendChatPresence:output_type -> whatsapp.Empty
+	29, // [29:46] is the sub-list for method output_type
+	12, // [12:29] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_message_proto_init() }
@@ -1602,13 +2264,17 @@ func file_message_proto_init() {
 	file_message_proto_msgTypes[12].OneofWrappers = []any{}
 	file_message_proto_msgTypes[13].OneofWrappers = []any{}
 	file_message_proto_msgTypes[15].OneofWrappers = []any{}
+	file_message_proto_msgTypes[16].OneofWrappers = []any{}
+	file_message_proto_msgTypes[17].OneofWrappers = []any{}
+	file_message_proto_msgTypes[18].OneofWrappers = []any{}
+	file_message_proto_msgTypes[19].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_message_proto_rawDesc), len(file_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
