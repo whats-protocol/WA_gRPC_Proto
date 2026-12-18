@@ -19,21 +19,25 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	WALogin_LoginQR_FullMethodName       = "/whatsapp.WALogin/LoginQR"
-	WALogin_LoginCode_FullMethodName     = "/whatsapp.WALogin/LoginCode"
-	WALogin_Login5_FullMethodName        = "/whatsapp.WALogin/Login5"
-	WALogin_Login6_FullMethodName        = "/whatsapp.WALogin/Login6"
-	WALogin_LoginJSON_FullMethodName     = "/whatsapp.WALogin/LoginJSON"
-	WALogin_Companion6_FullMethodName    = "/whatsapp.WALogin/Companion6"
-	WALogin_CompanionJSON_FullMethodName = "/whatsapp.WALogin/CompanionJSON"
-	WALogin_Companion_FullMethodName     = "/whatsapp.WALogin/Companion"
-	WALogin_Reconnect_FullMethodName     = "/whatsapp.WALogin/Reconnect"
+	WALogin_MigrateBusiness_FullMethodName = "/whatsapp.WALogin/MigrateBusiness"
+	WALogin_LoginQR_FullMethodName         = "/whatsapp.WALogin/LoginQR"
+	WALogin_LoginCode_FullMethodName       = "/whatsapp.WALogin/LoginCode"
+	WALogin_Login5_FullMethodName          = "/whatsapp.WALogin/Login5"
+	WALogin_Login6_FullMethodName          = "/whatsapp.WALogin/Login6"
+	WALogin_LoginJSON_FullMethodName       = "/whatsapp.WALogin/LoginJSON"
+	WALogin_Companion6_FullMethodName      = "/whatsapp.WALogin/Companion6"
+	WALogin_CompanionJSON_FullMethodName   = "/whatsapp.WALogin/CompanionJSON"
+	WALogin_Companion_FullMethodName       = "/whatsapp.WALogin/Companion"
+	WALogin_Reconnect_FullMethodName       = "/whatsapp.WALogin/Reconnect"
 )
 
 // WALoginClient is the client API for WALogin service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type WALoginClient interface {
+	// 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
+	// @x-platforms ["ios","android"]
+	MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
 	// 获取当前登录二维码，扫码后通过账号状态确认登录结果。
 	// @x-platforms ["web","ios","android"]
 	LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponse, error)
@@ -69,6 +73,15 @@ type wALoginClient struct {
 
 func NewWALoginClient(cc grpc.ClientConnInterface) WALoginClient {
 	return &wALoginClient{cc}
+}
+
+func (c *wALoginClient) MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfo, error) {
+	out := new(DeviceInfo)
+	err := c.cc.Invoke(ctx, WALogin_MigrateBusiness_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *wALoginClient) LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponse, error) {
@@ -156,6 +169,9 @@ func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts .
 // All implementations must embed UnimplementedWALoginServer
 // for forward compatibility
 type WALoginServer interface {
+	// 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
+	// @x-platforms ["ios","android"]
+	MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfo, error)
 	// 获取当前登录二维码，扫码后通过账号状态确认登录结果。
 	// @x-platforms ["web","ios","android"]
 	LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponse, error)
@@ -190,6 +206,9 @@ type WALoginServer interface {
 type UnimplementedWALoginServer struct {
 }
 
+func (UnimplementedWALoginServer) MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method MigrateBusiness not implemented")
+}
 func (UnimplementedWALoginServer) LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LoginQR not implemented")
 }
@@ -228,6 +247,24 @@ type UnsafeWALoginServer interface {
 
 func RegisterWALoginServer(s grpc.ServiceRegistrar, srv WALoginServer) {
 	s.RegisterService(&WALogin_ServiceDesc, srv)
+}
+
+func _WALogin_MigrateBusiness_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MigrateBusinessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WALoginServer).MigrateBusiness(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WALogin_MigrateBusiness_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WALoginServer).MigrateBusiness(ctx, req.(*MigrateBusinessRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _WALogin_LoginQR_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -399,6 +436,10 @@ var WALogin_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "whatsapp.WALogin",
 	HandlerType: (*WALoginServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "MigrateBusiness",
+			Handler:    _WALogin_MigrateBusiness_Handler,
+		},
 		{
 			MethodName: "LoginQR",
 			Handler:    _WALogin_LoginQR_Handler,

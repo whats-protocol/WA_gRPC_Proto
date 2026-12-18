@@ -21,6 +21,61 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 个人主设备升级商业号，支持同平台和跨平台。
+type MigrateBusinessRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 原个人主设备 UUID v4，转换后保持不变。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 必填，目标平台 ios 或 android。
+	Platform      string `protobuf:"bytes,2,opt,name=platform,proto3" json:"platform,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MigrateBusinessRequest) Reset() {
+	*x = MigrateBusinessRequest{}
+	mi := &file_login_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MigrateBusinessRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MigrateBusinessRequest) ProtoMessage() {}
+
+func (x *MigrateBusinessRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MigrateBusinessRequest.ProtoReflect.Descriptor instead.
+func (*MigrateBusinessRequest) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *MigrateBusinessRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *MigrateBusinessRequest) GetPlatform() string {
+	if x != nil {
+		return x.Platform
+	}
+	return ""
+}
+
 // 请求当前设备的登录二维码。
 type LoginQRRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -34,7 +89,7 @@ type LoginQRRequest struct {
 
 func (x *LoginQRRequest) Reset() {
 	*x = LoginQRRequest{}
-	mi := &file_login_proto_msgTypes[0]
+	mi := &file_login_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -46,7 +101,7 @@ func (x *LoginQRRequest) String() string {
 func (*LoginQRRequest) ProtoMessage() {}
 
 func (x *LoginQRRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[0]
+	mi := &file_login_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -59,7 +114,7 @@ func (x *LoginQRRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginQRRequest.ProtoReflect.Descriptor instead.
 func (*LoginQRRequest) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{0}
+	return file_login_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *LoginQRRequest) GetDeviceId() string {
@@ -89,7 +144,7 @@ type LoginQRResponse struct {
 
 func (x *LoginQRResponse) Reset() {
 	*x = LoginQRResponse{}
-	mi := &file_login_proto_msgTypes[1]
+	mi := &file_login_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -101,7 +156,7 @@ func (x *LoginQRResponse) String() string {
 func (*LoginQRResponse) ProtoMessage() {}
 
 func (x *LoginQRResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[1]
+	mi := &file_login_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -114,7 +169,7 @@ func (x *LoginQRResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginQRResponse.ProtoReflect.Descriptor instead.
 func (*LoginQRResponse) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{1}
+	return file_login_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *LoginQRResponse) GetQrCode() string {
@@ -148,7 +203,7 @@ type LoginCodeRequest struct {
 
 func (x *LoginCodeRequest) Reset() {
 	*x = LoginCodeRequest{}
-	mi := &file_login_proto_msgTypes[2]
+	mi := &file_login_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -160,7 +215,7 @@ func (x *LoginCodeRequest) String() string {
 func (*LoginCodeRequest) ProtoMessage() {}
 
 func (x *LoginCodeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[2]
+	mi := &file_login_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -173,7 +228,7 @@ func (x *LoginCodeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginCodeRequest.ProtoReflect.Descriptor instead.
 func (*LoginCodeRequest) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{2}
+	return file_login_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *LoginCodeRequest) GetPhone() string {
@@ -217,7 +272,7 @@ type LoginCodeResponse struct {
 
 func (x *LoginCodeResponse) Reset() {
 	*x = LoginCodeResponse{}
-	mi := &file_login_proto_msgTypes[3]
+	mi := &file_login_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -229,7 +284,7 @@ func (x *LoginCodeResponse) String() string {
 func (*LoginCodeResponse) ProtoMessage() {}
 
 func (x *LoginCodeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[3]
+	mi := &file_login_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -242,7 +297,7 @@ func (x *LoginCodeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginCodeResponse.ProtoReflect.Descriptor instead.
 func (*LoginCodeResponse) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{3}
+	return file_login_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *LoginCodeResponse) GetDeviceId() string {
@@ -274,7 +329,7 @@ type Login5Request struct {
 
 func (x *Login5Request) Reset() {
 	*x = Login5Request{}
-	mi := &file_login_proto_msgTypes[4]
+	mi := &file_login_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -286,7 +341,7 @@ func (x *Login5Request) String() string {
 func (*Login5Request) ProtoMessage() {}
 
 func (x *Login5Request) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[4]
+	mi := &file_login_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -299,7 +354,7 @@ func (x *Login5Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Login5Request.ProtoReflect.Descriptor instead.
 func (*Login5Request) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{4}
+	return file_login_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Login5Request) GetCredential() string {
@@ -342,7 +397,7 @@ type Login6Request struct {
 
 func (x *Login6Request) Reset() {
 	*x = Login6Request{}
-	mi := &file_login_proto_msgTypes[5]
+	mi := &file_login_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -354,7 +409,7 @@ func (x *Login6Request) String() string {
 func (*Login6Request) ProtoMessage() {}
 
 func (x *Login6Request) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[5]
+	mi := &file_login_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -367,7 +422,7 @@ func (x *Login6Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Login6Request.ProtoReflect.Descriptor instead.
 func (*Login6Request) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{5}
+	return file_login_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Login6Request) GetPlatform() string {
@@ -424,7 +479,7 @@ type LoginJSONRequest struct {
 
 func (x *LoginJSONRequest) Reset() {
 	*x = LoginJSONRequest{}
-	mi := &file_login_proto_msgTypes[6]
+	mi := &file_login_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -436,7 +491,7 @@ func (x *LoginJSONRequest) String() string {
 func (*LoginJSONRequest) ProtoMessage() {}
 
 func (x *LoginJSONRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[6]
+	mi := &file_login_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -449,7 +504,7 @@ func (x *LoginJSONRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LoginJSONRequest.ProtoReflect.Descriptor instead.
 func (*LoginJSONRequest) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{6}
+	return file_login_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *LoginJSONRequest) GetPlatform() string {
@@ -506,7 +561,7 @@ type Companion6Request struct {
 
 func (x *Companion6Request) Reset() {
 	*x = Companion6Request{}
-	mi := &file_login_proto_msgTypes[7]
+	mi := &file_login_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -518,7 +573,7 @@ func (x *Companion6Request) String() string {
 func (*Companion6Request) ProtoMessage() {}
 
 func (x *Companion6Request) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[7]
+	mi := &file_login_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -531,7 +586,7 @@ func (x *Companion6Request) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Companion6Request.ProtoReflect.Descriptor instead.
 func (*Companion6Request) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{7}
+	return file_login_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Companion6Request) GetPrimaryPlatform() string {
@@ -588,7 +643,7 @@ type CompanionJSONRequest struct {
 
 func (x *CompanionJSONRequest) Reset() {
 	*x = CompanionJSONRequest{}
-	mi := &file_login_proto_msgTypes[8]
+	mi := &file_login_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -600,7 +655,7 @@ func (x *CompanionJSONRequest) String() string {
 func (*CompanionJSONRequest) ProtoMessage() {}
 
 func (x *CompanionJSONRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[8]
+	mi := &file_login_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -613,7 +668,7 @@ func (x *CompanionJSONRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompanionJSONRequest.ProtoReflect.Descriptor instead.
 func (*CompanionJSONRequest) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{8}
+	return file_login_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CompanionJSONRequest) GetPrimaryPlatform() string {
@@ -664,7 +719,7 @@ type CompanionRequest struct {
 
 func (x *CompanionRequest) Reset() {
 	*x = CompanionRequest{}
-	mi := &file_login_proto_msgTypes[9]
+	mi := &file_login_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -676,7 +731,7 @@ func (x *CompanionRequest) String() string {
 func (*CompanionRequest) ProtoMessage() {}
 
 func (x *CompanionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[9]
+	mi := &file_login_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -689,7 +744,7 @@ func (x *CompanionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompanionRequest.ProtoReflect.Descriptor instead.
 func (*CompanionRequest) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{9}
+	return file_login_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *CompanionRequest) GetDeviceId() string {
@@ -719,7 +774,7 @@ type CompanionResponse struct {
 
 func (x *CompanionResponse) Reset() {
 	*x = CompanionResponse{}
-	mi := &file_login_proto_msgTypes[10]
+	mi := &file_login_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -731,7 +786,7 @@ func (x *CompanionResponse) String() string {
 func (*CompanionResponse) ProtoMessage() {}
 
 func (x *CompanionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_login_proto_msgTypes[10]
+	mi := &file_login_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -744,7 +799,7 @@ func (x *CompanionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CompanionResponse.ProtoReflect.Descriptor instead.
 func (*CompanionResponse) Descriptor() ([]byte, []int) {
-	return file_login_proto_rawDescGZIP(), []int{10}
+	return file_login_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CompanionResponse) GetDevice() *DeviceInfo {
@@ -765,7 +820,10 @@ var File_login_proto protoreflect.FileDescriptor
 
 const file_login_proto_rawDesc = "" +
 	"\n" +
-	"\vlogin.proto\x12\bwhatsapp\x1a\raccount.proto\x1a\fcommon.proto\x1a\fdevice.proto\"X\n" +
+	"\vlogin.proto\x12\bwhatsapp\x1a\raccount.proto\x1a\fcommon.proto\x1a\fdevice.proto\"Q\n" +
+	"\x16MigrateBusinessRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1a\n" +
+	"\bplatform\x18\x02 \x01(\tR\bplatform\"X\n" +
 	"\x0eLoginQRRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1d\n" +
 	"\aisAgent\x18\x02 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
@@ -842,8 +900,9 @@ const file_login_proto_rawDesc = "" +
 	"\x11CompanionResponse\x12,\n" +
 	"\x06device\x18\x01 \x01(\v2\x14.whatsapp.DeviceInfoR\x06device\x12\x1f\n" +
 	"\vdevice_json\x18\x02 \x01(\tR\n" +
-	"deviceJson2\xdb\x04\n" +
-	"\aWALogin\x12>\n" +
+	"deviceJson2\xa6\x05\n" +
+	"\aWALogin\x12I\n" +
+	"\x0fMigrateBusiness\x12 .whatsapp.MigrateBusinessRequest\x1a\x14.whatsapp.DeviceInfo\x12>\n" +
 	"\aLoginQR\x12\x18.whatsapp.LoginQRRequest\x1a\x19.whatsapp.LoginQRResponse\x12D\n" +
 	"\tLoginCode\x12\x1a.whatsapp.LoginCodeRequest\x1a\x1b.whatsapp.LoginCodeResponse\x127\n" +
 	"\x06Login5\x12\x17.whatsapp.Login5Request\x1a\x14.whatsapp.DeviceInfo\x127\n" +
@@ -867,45 +926,48 @@ func file_login_proto_rawDescGZIP() []byte {
 	return file_login_proto_rawDescData
 }
 
-var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_login_proto_goTypes = []any{
-	(*LoginQRRequest)(nil),       // 0: whatsapp.LoginQRRequest
-	(*LoginQRResponse)(nil),      // 1: whatsapp.LoginQRResponse
-	(*LoginCodeRequest)(nil),     // 2: whatsapp.LoginCodeRequest
-	(*LoginCodeResponse)(nil),    // 3: whatsapp.LoginCodeResponse
-	(*Login5Request)(nil),        // 4: whatsapp.Login5Request
-	(*Login6Request)(nil),        // 5: whatsapp.Login6Request
-	(*LoginJSONRequest)(nil),     // 6: whatsapp.LoginJSONRequest
-	(*Companion6Request)(nil),    // 7: whatsapp.Companion6Request
-	(*CompanionJSONRequest)(nil), // 8: whatsapp.CompanionJSONRequest
-	(*CompanionRequest)(nil),     // 9: whatsapp.CompanionRequest
-	(*CompanionResponse)(nil),    // 10: whatsapp.CompanionResponse
-	(*DeviceInfo)(nil),           // 11: whatsapp.DeviceInfo
-	(*DeviceRequest)(nil),        // 12: whatsapp.DeviceRequest
-	(*AccountStatus)(nil),        // 13: whatsapp.AccountStatus
+	(*MigrateBusinessRequest)(nil), // 0: whatsapp.MigrateBusinessRequest
+	(*LoginQRRequest)(nil),         // 1: whatsapp.LoginQRRequest
+	(*LoginQRResponse)(nil),        // 2: whatsapp.LoginQRResponse
+	(*LoginCodeRequest)(nil),       // 3: whatsapp.LoginCodeRequest
+	(*LoginCodeResponse)(nil),      // 4: whatsapp.LoginCodeResponse
+	(*Login5Request)(nil),          // 5: whatsapp.Login5Request
+	(*Login6Request)(nil),          // 6: whatsapp.Login6Request
+	(*LoginJSONRequest)(nil),       // 7: whatsapp.LoginJSONRequest
+	(*Companion6Request)(nil),      // 8: whatsapp.Companion6Request
+	(*CompanionJSONRequest)(nil),   // 9: whatsapp.CompanionJSONRequest
+	(*CompanionRequest)(nil),       // 10: whatsapp.CompanionRequest
+	(*CompanionResponse)(nil),      // 11: whatsapp.CompanionResponse
+	(*DeviceInfo)(nil),             // 12: whatsapp.DeviceInfo
+	(*DeviceRequest)(nil),          // 13: whatsapp.DeviceRequest
+	(*AccountStatus)(nil),          // 14: whatsapp.AccountStatus
 }
 var file_login_proto_depIdxs = []int32{
-	11, // 0: whatsapp.CompanionResponse.device:type_name -> whatsapp.DeviceInfo
-	0,  // 1: whatsapp.WALogin.LoginQR:input_type -> whatsapp.LoginQRRequest
-	2,  // 2: whatsapp.WALogin.LoginCode:input_type -> whatsapp.LoginCodeRequest
-	4,  // 3: whatsapp.WALogin.Login5:input_type -> whatsapp.Login5Request
-	5,  // 4: whatsapp.WALogin.Login6:input_type -> whatsapp.Login6Request
-	6,  // 5: whatsapp.WALogin.LoginJSON:input_type -> whatsapp.LoginJSONRequest
-	7,  // 6: whatsapp.WALogin.Companion6:input_type -> whatsapp.Companion6Request
-	8,  // 7: whatsapp.WALogin.CompanionJSON:input_type -> whatsapp.CompanionJSONRequest
-	9,  // 8: whatsapp.WALogin.Companion:input_type -> whatsapp.CompanionRequest
-	12, // 9: whatsapp.WALogin.Reconnect:input_type -> whatsapp.DeviceRequest
-	1,  // 10: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
-	3,  // 11: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
-	11, // 12: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
-	11, // 13: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
-	11, // 14: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
-	10, // 15: whatsapp.WALogin.Companion6:output_type -> whatsapp.CompanionResponse
-	10, // 16: whatsapp.WALogin.CompanionJSON:output_type -> whatsapp.CompanionResponse
-	10, // 17: whatsapp.WALogin.Companion:output_type -> whatsapp.CompanionResponse
-	13, // 18: whatsapp.WALogin.Reconnect:output_type -> whatsapp.AccountStatus
-	10, // [10:19] is the sub-list for method output_type
-	1,  // [1:10] is the sub-list for method input_type
+	12, // 0: whatsapp.CompanionResponse.device:type_name -> whatsapp.DeviceInfo
+	0,  // 1: whatsapp.WALogin.MigrateBusiness:input_type -> whatsapp.MigrateBusinessRequest
+	1,  // 2: whatsapp.WALogin.LoginQR:input_type -> whatsapp.LoginQRRequest
+	3,  // 3: whatsapp.WALogin.LoginCode:input_type -> whatsapp.LoginCodeRequest
+	5,  // 4: whatsapp.WALogin.Login5:input_type -> whatsapp.Login5Request
+	6,  // 5: whatsapp.WALogin.Login6:input_type -> whatsapp.Login6Request
+	7,  // 6: whatsapp.WALogin.LoginJSON:input_type -> whatsapp.LoginJSONRequest
+	8,  // 7: whatsapp.WALogin.Companion6:input_type -> whatsapp.Companion6Request
+	9,  // 8: whatsapp.WALogin.CompanionJSON:input_type -> whatsapp.CompanionJSONRequest
+	10, // 9: whatsapp.WALogin.Companion:input_type -> whatsapp.CompanionRequest
+	13, // 10: whatsapp.WALogin.Reconnect:input_type -> whatsapp.DeviceRequest
+	12, // 11: whatsapp.WALogin.MigrateBusiness:output_type -> whatsapp.DeviceInfo
+	2,  // 12: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
+	4,  // 13: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
+	12, // 14: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
+	12, // 15: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
+	12, // 16: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
+	11, // 17: whatsapp.WALogin.Companion6:output_type -> whatsapp.CompanionResponse
+	11, // 18: whatsapp.WALogin.CompanionJSON:output_type -> whatsapp.CompanionResponse
+	11, // 19: whatsapp.WALogin.Companion:output_type -> whatsapp.CompanionResponse
+	14, // 20: whatsapp.WALogin.Reconnect:output_type -> whatsapp.AccountStatus
+	11, // [11:21] is the sub-list for method output_type
+	1,  // [1:11] is the sub-list for method input_type
 	1,  // [1:1] is the sub-list for extension type_name
 	1,  // [1:1] is the sub-list for extension extendee
 	0,  // [0:1] is the sub-list for field type_name
@@ -919,20 +981,20 @@ func file_login_proto_init() {
 	file_account_proto_init()
 	file_common_proto_init()
 	file_device_proto_init()
-	file_login_proto_msgTypes[0].OneofWrappers = []any{}
-	file_login_proto_msgTypes[2].OneofWrappers = []any{}
-	file_login_proto_msgTypes[4].OneofWrappers = []any{}
+	file_login_proto_msgTypes[1].OneofWrappers = []any{}
+	file_login_proto_msgTypes[3].OneofWrappers = []any{}
 	file_login_proto_msgTypes[5].OneofWrappers = []any{}
 	file_login_proto_msgTypes[6].OneofWrappers = []any{}
 	file_login_proto_msgTypes[7].OneofWrappers = []any{}
 	file_login_proto_msgTypes[8].OneofWrappers = []any{}
+	file_login_proto_msgTypes[9].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_login_proto_rawDesc), len(file_login_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

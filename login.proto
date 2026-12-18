@@ -10,6 +10,10 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // WA登录
 service WALogin {
+  // 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
+  // @x-platforms ["ios","android"]
+  rpc MigrateBusiness(MigrateBusinessRequest) returns (DeviceInfo);
+
   // 获取当前登录二维码，扫码后通过账号状态确认登录结果。
   // @x-platforms ["web","ios","android"]
   rpc LoginQR(LoginQRRequest) returns (LoginQRResponse);
@@ -45,6 +49,14 @@ service WALogin {
   // 恢复已配对账号的连接，等待本次登录结果。
   // @x-platforms ["web","ios","android"]
   rpc Reconnect(DeviceRequest) returns (AccountStatus);
+}
+
+// 个人主设备升级商业号，支持同平台和跨平台。
+message MigrateBusinessRequest {
+  // 原个人主设备 UUID v4，转换后保持不变。
+  string device_id = 1;
+  // 必填，目标平台 ios 或 android。
+  string platform = 2;
 }
 
 // 请求当前设备的登录二维码。
