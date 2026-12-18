@@ -24,6 +24,10 @@ service WAAccount {
   // @x-platforms ["web","ios","android"]
   rpc Status(DeviceRequest) returns (AccountStatus);
 
+  // 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
+  // @x-platforms ["web","ios","android"]
+  rpc StatusBatch(StatusBatchRequest) returns (StatusBatchResponse);
+
   // 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
   // @x-platforms ["web","ios","android"]
   rpc GetProfile(DeviceRequest) returns (AccountProfile);
@@ -259,4 +263,32 @@ message AvatarResult {
 message PrivacySettings {
   // 按隐私分类返回可见性，保留协议分类名。
   map<string, string> settings = 1;
+}
+
+// 批量查询账号状态。
+message StatusBatchRequest {
+  // 设备 UUID v4 列表，至少一个。
+  repeated string device_ids = 1;
+}
+
+// 批量账号状态查询结果。
+message StatusBatchResponse {
+  // 与 device_ids 顺序一一对应，单台失败不影响其他设备。
+  repeated AccountStatusResult results = 1;
+}
+
+// 单台设备的账号状态和最近确认的主动联系限制。
+message AccountStatusResult {
+  // 请求中的设备 ID。
+  string device_id = 1;
+  // SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
+  string code = 2;
+  // 成功说明或该设备的失败原因。
+  string message = 3;
+  // 查询成功时返回，offline 离线，online 在线，conflict 被顶，banned 封禁。
+  optional string status = 4;
+  // true 受限，false 未受限，尚未获取时省略。
+  optional bool is_active = 5;
+  // 解除时间，Unix 秒，未提供时省略。
+  optional int64 time_enforcement_ends = 6;
 }

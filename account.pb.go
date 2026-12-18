@@ -1263,6 +1263,189 @@ func (x *PrivacySettings) GetSettings() map[string]string {
 	return nil
 }
 
+// 批量查询账号状态。
+type StatusBatchRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4 列表，至少一个。
+	DeviceIds     []string `protobuf:"bytes,1,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatusBatchRequest) Reset() {
+	*x = StatusBatchRequest{}
+	mi := &file_account_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatusBatchRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatusBatchRequest) ProtoMessage() {}
+
+func (x *StatusBatchRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatusBatchRequest.ProtoReflect.Descriptor instead.
+func (*StatusBatchRequest) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *StatusBatchRequest) GetDeviceIds() []string {
+	if x != nil {
+		return x.DeviceIds
+	}
+	return nil
+}
+
+// 批量账号状态查询结果。
+type StatusBatchResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 与 device_ids 顺序一一对应，单台失败不影响其他设备。
+	Results       []*AccountStatusResult `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatusBatchResponse) Reset() {
+	*x = StatusBatchResponse{}
+	mi := &file_account_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatusBatchResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatusBatchResponse) ProtoMessage() {}
+
+func (x *StatusBatchResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatusBatchResponse.ProtoReflect.Descriptor instead.
+func (*StatusBatchResponse) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *StatusBatchResponse) GetResults() []*AccountStatusResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// 单台设备的账号状态和最近确认的主动联系限制。
+type AccountStatusResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 请求中的设备 ID。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
+	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 成功说明或该设备的失败原因。
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// 查询成功时返回，offline 离线，online 在线，conflict 被顶，banned 封禁。
+	Status *string `protobuf:"bytes,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
+	// true 受限，false 未受限，尚未获取时省略。
+	IsActive *bool `protobuf:"varint,5,opt,name=is_active,json=isActive,proto3,oneof" json:"is_active,omitempty"`
+	// 解除时间，Unix 秒，未提供时省略。
+	TimeEnforcementEnds *int64 `protobuf:"varint,6,opt,name=time_enforcement_ends,json=timeEnforcementEnds,proto3,oneof" json:"time_enforcement_ends,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AccountStatusResult) Reset() {
+	*x = AccountStatusResult{}
+	mi := &file_account_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountStatusResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountStatusResult) ProtoMessage() {}
+
+func (x *AccountStatusResult) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountStatusResult.ProtoReflect.Descriptor instead.
+func (*AccountStatusResult) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *AccountStatusResult) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *AccountStatusResult) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *AccountStatusResult) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AccountStatusResult) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
+	}
+	return ""
+}
+
+func (x *AccountStatusResult) GetIsActive() bool {
+	if x != nil && x.IsActive != nil {
+		return *x.IsActive
+	}
+	return false
+}
+
+func (x *AccountStatusResult) GetTimeEnforcementEnds() int64 {
+	if x != nil && x.TimeEnforcementEnds != nil {
+		return *x.TimeEnforcementEnds
+	}
+	return 0
+}
+
 var File_account_proto protoreflect.FileDescriptor
 
 const file_account_proto_rawDesc = "" +
@@ -1377,13 +1560,30 @@ const file_account_proto_rawDesc = "" +
 	"\bsettings\x18\x01 \x03(\v2'.whatsapp.PrivacySettings.SettingsEntryR\bsettings\x1a;\n" +
 	"\rSettingsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xcd\x06\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"3\n" +
+	"\x12StatusBatchRequest\x12\x1d\n" +
+	"\n" +
+	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"N\n" +
+	"\x13StatusBatchResponse\x127\n" +
+	"\aresults\x18\x01 \x03(\v2\x1d.whatsapp.AccountStatusResultR\aresults\"\x8b\x02\n" +
+	"\x13AccountStatusResult\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x1b\n" +
+	"\x06status\x18\x04 \x01(\tH\x00R\x06status\x88\x01\x01\x12 \n" +
+	"\tis_active\x18\x05 \x01(\bH\x01R\bisActive\x88\x01\x01\x127\n" +
+	"\x15time_enforcement_ends\x18\x06 \x01(\x03H\x02R\x13timeEnforcementEnds\x88\x01\x01B\t\n" +
+	"\a_statusB\f\n" +
+	"\n" +
+	"_is_activeB\x18\n" +
+	"\x16_time_enforcement_ends2\x99\a\n" +
 	"\tWAAccount\x12>\n" +
 	"\aExport5\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12>\n" +
 	"\aExport6\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12?\n" +
 	"\n" +
 	"ExportJSON\x12\x1b.whatsapp.ExportJSONRequest\x1a\x14.whatsapp.JSONExport\x12:\n" +
-	"\x06Status\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatus\x12?\n" +
+	"\x06Status\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatus\x12J\n" +
+	"\vStatusBatch\x12\x1c.whatsapp.StatusBatchRequest\x1a\x1d.whatsapp.StatusBatchResponse\x12?\n" +
 	"\n" +
 	"GetProfile\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.AccountProfile\x12=\n" +
 	"\bGetAgent\x12\x19.whatsapp.GetAgentRequest\x1a\x16.whatsapp.AgentResults\x12=\n" +
@@ -1408,7 +1608,7 @@ func file_account_proto_rawDescGZIP() []byte {
 	return file_account_proto_rawDescData
 }
 
-var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
+var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_account_proto_goTypes = []any{
 	(*ExportJSONRequest)(nil),     // 0: whatsapp.ExportJSONRequest
 	(*CredentialExport)(nil),      // 1: whatsapp.CredentialExport
@@ -1428,51 +1628,57 @@ var file_account_proto_goTypes = []any{
 	(*UserInfo)(nil),              // 15: whatsapp.UserInfo
 	(*AvatarResult)(nil),          // 16: whatsapp.AvatarResult
 	(*PrivacySettings)(nil),       // 17: whatsapp.PrivacySettings
-	nil,                           // 18: whatsapp.BusinessProfile.ProfileOptionsEntry
-	nil,                           // 19: whatsapp.PrivacySettings.SettingsEntry
-	(*DeviceRequest)(nil),         // 20: whatsapp.DeviceRequest
-	(*AvatarRequest)(nil),         // 21: whatsapp.AvatarRequest
-	(*Avatar)(nil),                // 22: whatsapp.Avatar
-	(*Empty)(nil),                 // 23: whatsapp.Empty
+	(*StatusBatchRequest)(nil),    // 18: whatsapp.StatusBatchRequest
+	(*StatusBatchResponse)(nil),   // 19: whatsapp.StatusBatchResponse
+	(*AccountStatusResult)(nil),   // 20: whatsapp.AccountStatusResult
+	nil,                           // 21: whatsapp.BusinessProfile.ProfileOptionsEntry
+	nil,                           // 22: whatsapp.PrivacySettings.SettingsEntry
+	(*DeviceRequest)(nil),         // 23: whatsapp.DeviceRequest
+	(*AvatarRequest)(nil),         // 24: whatsapp.AvatarRequest
+	(*Avatar)(nil),                // 25: whatsapp.Avatar
+	(*Empty)(nil),                 // 26: whatsapp.Empty
 }
 var file_account_proto_depIdxs = []int32{
 	5,  // 0: whatsapp.AccountProfile.business_profile:type_name -> whatsapp.BusinessProfile
 	5,  // 1: whatsapp.BusinessProfileResult.business_profile:type_name -> whatsapp.BusinessProfile
-	18, // 2: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
+	21, // 2: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
 	6,  // 3: whatsapp.BusinessProfile.business_hours:type_name -> whatsapp.BusinessHour
 	11, // 4: whatsapp.AgentResults.results:type_name -> whatsapp.AgentResult
-	19, // 5: whatsapp.PrivacySettings.settings:type_name -> whatsapp.PrivacySettings.SettingsEntry
-	20, // 6: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
-	20, // 7: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
-	0,  // 8: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
-	20, // 9: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
-	20, // 10: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
-	8,  // 11: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
-	9,  // 12: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
-	12, // 13: whatsapp.WAAccount.GetUserInfo:input_type -> whatsapp.UserInfoRequest
-	12, // 14: whatsapp.WAAccount.GetBusinessProfile:input_type -> whatsapp.UserInfoRequest
-	21, // 15: whatsapp.WAAccount.GetAvatar:input_type -> whatsapp.AvatarRequest
-	13, // 16: whatsapp.WAAccount.SetAvatar:input_type -> whatsapp.SetAvatarRequest
-	14, // 17: whatsapp.WAAccount.SetPushName:input_type -> whatsapp.PushNameRequest
-	20, // 18: whatsapp.WAAccount.GetPrivacy:input_type -> whatsapp.DeviceRequest
-	1,  // 19: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
-	1,  // 20: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
-	2,  // 21: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
-	7,  // 22: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
-	3,  // 23: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
-	10, // 24: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
-	10, // 25: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
-	15, // 26: whatsapp.WAAccount.GetUserInfo:output_type -> whatsapp.UserInfo
-	4,  // 27: whatsapp.WAAccount.GetBusinessProfile:output_type -> whatsapp.BusinessProfileResult
-	22, // 28: whatsapp.WAAccount.GetAvatar:output_type -> whatsapp.Avatar
-	16, // 29: whatsapp.WAAccount.SetAvatar:output_type -> whatsapp.AvatarResult
-	23, // 30: whatsapp.WAAccount.SetPushName:output_type -> whatsapp.Empty
-	17, // 31: whatsapp.WAAccount.GetPrivacy:output_type -> whatsapp.PrivacySettings
-	19, // [19:32] is the sub-list for method output_type
-	6,  // [6:19] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	22, // 5: whatsapp.PrivacySettings.settings:type_name -> whatsapp.PrivacySettings.SettingsEntry
+	20, // 6: whatsapp.StatusBatchResponse.results:type_name -> whatsapp.AccountStatusResult
+	23, // 7: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
+	23, // 8: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
+	0,  // 9: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
+	23, // 10: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
+	18, // 11: whatsapp.WAAccount.StatusBatch:input_type -> whatsapp.StatusBatchRequest
+	23, // 12: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
+	8,  // 13: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
+	9,  // 14: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
+	12, // 15: whatsapp.WAAccount.GetUserInfo:input_type -> whatsapp.UserInfoRequest
+	12, // 16: whatsapp.WAAccount.GetBusinessProfile:input_type -> whatsapp.UserInfoRequest
+	24, // 17: whatsapp.WAAccount.GetAvatar:input_type -> whatsapp.AvatarRequest
+	13, // 18: whatsapp.WAAccount.SetAvatar:input_type -> whatsapp.SetAvatarRequest
+	14, // 19: whatsapp.WAAccount.SetPushName:input_type -> whatsapp.PushNameRequest
+	23, // 20: whatsapp.WAAccount.GetPrivacy:input_type -> whatsapp.DeviceRequest
+	1,  // 21: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
+	1,  // 22: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
+	2,  // 23: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
+	7,  // 24: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
+	19, // 25: whatsapp.WAAccount.StatusBatch:output_type -> whatsapp.StatusBatchResponse
+	3,  // 26: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
+	10, // 27: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
+	10, // 28: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
+	15, // 29: whatsapp.WAAccount.GetUserInfo:output_type -> whatsapp.UserInfo
+	4,  // 30: whatsapp.WAAccount.GetBusinessProfile:output_type -> whatsapp.BusinessProfileResult
+	25, // 31: whatsapp.WAAccount.GetAvatar:output_type -> whatsapp.Avatar
+	16, // 32: whatsapp.WAAccount.SetAvatar:output_type -> whatsapp.AvatarResult
+	26, // 33: whatsapp.WAAccount.SetPushName:output_type -> whatsapp.Empty
+	17, // 34: whatsapp.WAAccount.GetPrivacy:output_type -> whatsapp.PrivacySettings
+	21, // [21:35] is the sub-list for method output_type
+	7,  // [7:21] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_account_proto_init() }
@@ -1483,13 +1689,14 @@ func file_account_proto_init() {
 	file_common_proto_init()
 	file_account_proto_msgTypes[9].OneofWrappers = []any{}
 	file_account_proto_msgTypes[11].OneofWrappers = []any{}
+	file_account_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_proto_rawDesc), len(file_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   20,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

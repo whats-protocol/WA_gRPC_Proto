@@ -23,6 +23,7 @@ const (
 	WAAccount_Export6_FullMethodName            = "/whatsapp.WAAccount/Export6"
 	WAAccount_ExportJSON_FullMethodName         = "/whatsapp.WAAccount/ExportJSON"
 	WAAccount_Status_FullMethodName             = "/whatsapp.WAAccount/Status"
+	WAAccount_StatusBatch_FullMethodName        = "/whatsapp.WAAccount/StatusBatch"
 	WAAccount_GetProfile_FullMethodName         = "/whatsapp.WAAccount/GetProfile"
 	WAAccount_GetAgent_FullMethodName           = "/whatsapp.WAAccount/GetAgent"
 	WAAccount_SetAgent_FullMethodName           = "/whatsapp.WAAccount/SetAgent"
@@ -50,6 +51,9 @@ type WAAccountClient interface {
 	// 获取账号当前状态。
 	// @x-platforms ["web","ios","android"]
 	Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error)
+	// 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
+	// @x-platforms ["web","ios","android"]
+	StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponse, error)
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
 	GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfile, error)
@@ -117,6 +121,15 @@ func (c *wAAccountClient) ExportJSON(ctx context.Context, in *ExportJSONRequest,
 func (c *wAAccountClient) Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error) {
 	out := new(AccountStatus)
 	err := c.cc.Invoke(ctx, WAAccount_Status_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wAAccountClient) StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponse, error) {
+	out := new(StatusBatchResponse)
+	err := c.cc.Invoke(ctx, WAAccount_StatusBatch_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -220,6 +233,9 @@ type WAAccountServer interface {
 	// 获取账号当前状态。
 	// @x-platforms ["web","ios","android"]
 	Status(context.Context, *DeviceRequest) (*AccountStatus, error)
+	// 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
+	// @x-platforms ["web","ios","android"]
+	StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponse, error)
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
 	GetProfile(context.Context, *DeviceRequest) (*AccountProfile, error)
@@ -265,6 +281,9 @@ func (UnimplementedWAAccountServer) ExportJSON(context.Context, *ExportJSONReque
 }
 func (UnimplementedWAAccountServer) Status(context.Context, *DeviceRequest) (*AccountStatus, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Status not implemented")
+}
+func (UnimplementedWAAccountServer) StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StatusBatch not implemented")
 }
 func (UnimplementedWAAccountServer) GetProfile(context.Context, *DeviceRequest) (*AccountProfile, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProfile not implemented")
@@ -374,6 +393,24 @@ func _WAAccount_Status_Handler(srv interface{}, ctx context.Context, dec func(in
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WAAccountServer).Status(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WAAccount_StatusBatch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatusBatchRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).StatusBatch(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_StatusBatch_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).StatusBatch(ctx, req.(*StatusBatchRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -562,6 +599,10 @@ var WAAccount_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Status",
 			Handler:    _WAAccount_Status_Handler,
+		},
+		{
+			MethodName: "StatusBatch",
+			Handler:    _WAAccount_StatusBatch_Handler,
 		},
 		{
 			MethodName: "GetProfile",
