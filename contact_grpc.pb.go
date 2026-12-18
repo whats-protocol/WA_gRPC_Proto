@@ -21,6 +21,8 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
+	Contact_BlockContact_FullMethodName = "/whatsapp.Contact/BlockContact"
+	Contact_AddContact_FullMethodName   = "/whatsapp.Contact/AddContact"
 	Contact_SyncContacts_FullMethodName = "/whatsapp.Contact/SyncContacts"
 	Contact_Sync_FullMethodName         = "/whatsapp.Contact/Sync"
 )
@@ -29,6 +31,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ContactClient interface {
+	// 拉黑或解除拉黑指定联系人，按 WhatsApp 返回的名单更新本机黑名单。
+	// @x-platforms ["web","ios","android"]
+	BlockContact(ctx context.Context, in *BlockContactRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 添加一个联系人并返回 WA 地址和保存的全名，Web 还会请求主手机保存到系统通讯录。
+	// @x-platforms ["web","ios","android"]
+	AddContact(ctx context.Context, in *AddContactRequest, opts ...grpc.CallOption) (*AddedContact, error)
 	// 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
 	// @x-platforms ["web","ios","android"]
 	SyncContacts(ctx context.Context, in *SyncContactsRequest, opts ...grpc.CallOption) (*SyncContactsResponse, error)
@@ -43,6 +51,24 @@ type contactClient struct {
 
 func NewContactClient(cc grpc.ClientConnInterface) ContactClient {
 	return &contactClient{cc}
+}
+
+func (c *contactClient) BlockContact(ctx context.Context, in *BlockContactRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Contact_BlockContact_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *contactClient) AddContact(ctx context.Context, in *AddContactRequest, opts ...grpc.CallOption) (*AddedContact, error) {
+	out := new(AddedContact)
+	err := c.cc.Invoke(ctx, Contact_AddContact_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *contactClient) SyncContacts(ctx context.Context, in *SyncContactsRequest, opts ...grpc.CallOption) (*SyncContactsResponse, error) {
@@ -67,6 +93,12 @@ func (c *contactClient) Sync(ctx context.Context, in *DeviceRequest, opts ...grp
 // All implementations must embed UnimplementedContactServer
 // for forward compatibility
 type ContactServer interface {
+	// 拉黑或解除拉黑指定联系人，按 WhatsApp 返回的名单更新本机黑名单。
+	// @x-platforms ["web","ios","android"]
+	BlockContact(context.Context, *BlockContactRequest) (*Empty, error)
+	// 添加一个联系人并返回 WA 地址和保存的全名，Web 还会请求主手机保存到系统通讯录。
+	// @x-platforms ["web","ios","android"]
+	AddContact(context.Context, *AddContactRequest) (*AddedContact, error)
 	// 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
 	// @x-platforms ["web","ios","android"]
 	SyncContacts(context.Context, *SyncContactsRequest) (*SyncContactsResponse, error)
@@ -80,6 +112,12 @@ type ContactServer interface {
 type UnimplementedContactServer struct {
 }
 
+func (UnimplementedContactServer) BlockContact(context.Context, *BlockContactRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method BlockContact not implemented")
+}
+func (UnimplementedContactServer) AddContact(context.Context, *AddContactRequest) (*AddedContact, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddContact not implemented")
+}
 func (UnimplementedContactServer) SyncContacts(context.Context, *SyncContactsRequest) (*SyncContactsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SyncContacts not implemented")
 }
@@ -97,6 +135,42 @@ type UnsafeContactServer interface {
 
 func RegisterContactServer(s grpc.ServiceRegistrar, srv ContactServer) {
 	s.RegisterService(&Contact_ServiceDesc, srv)
+}
+
+func _Contact_BlockContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(BlockContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContactServer).BlockContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Contact_BlockContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContactServer).BlockContact(ctx, req.(*BlockContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Contact_AddContact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddContactRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContactServer).AddContact(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Contact_AddContact_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContactServer).AddContact(ctx, req.(*AddContactRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Contact_SyncContacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -142,6 +216,14 @@ var Contact_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "whatsapp.Contact",
 	HandlerType: (*ContactServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "BlockContact",
+			Handler:    _Contact_BlockContact_Handler,
+		},
+		{
+			MethodName: "AddContact",
+			Handler:    _Contact_AddContact_Handler,
+		},
 		{
 			MethodName: "SyncContacts",
 			Handler:    _Contact_SyncContacts_Handler,

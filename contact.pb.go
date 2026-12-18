@@ -23,6 +23,234 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 设置指定联系人的黑名单状态。
+type BlockContactRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID 或 LID JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，true 拉黑，false 解除拉黑。
+	Blocked       *bool `protobuf:"varint,3,opt,name=blocked,proto3,oneof" json:"blocked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BlockContactRequest) Reset() {
+	*x = BlockContactRequest{}
+	mi := &file_contact_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BlockContactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BlockContactRequest) ProtoMessage() {}
+
+func (x *BlockContactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BlockContactRequest.ProtoReflect.Descriptor instead.
+func (*BlockContactRequest) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *BlockContactRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *BlockContactRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *BlockContactRequest) GetBlocked() bool {
+	if x != nil && x.Blocked != nil {
+		return *x.Blocked
+	}
+	return false
+}
+
+// 添加单个联系人。
+type AddContactRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号码。
+	Phone string `protobuf:"bytes,2,opt,name=phone,proto3" json:"phone,omitempty"`
+	// 名，可选。
+	FirstName string `protobuf:"bytes,3,opt,name=first_name,json=firstName,proto3" json:"first_name,omitempty"`
+	// 姓，可选。
+	LastName string `protobuf:"bytes,4,opt,name=last_name,json=lastName,proto3" json:"last_name,omitempty"`
+	// 全名，可选，优先于姓名拼接结果。
+	FullName      string `protobuf:"bytes,5,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddContactRequest) Reset() {
+	*x = AddContactRequest{}
+	mi := &file_contact_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddContactRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddContactRequest) ProtoMessage() {}
+
+func (x *AddContactRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddContactRequest.ProtoReflect.Descriptor instead.
+func (*AddContactRequest) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *AddContactRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *AddContactRequest) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+func (x *AddContactRequest) GetFirstName() string {
+	if x != nil {
+		return x.FirstName
+	}
+	return ""
+}
+
+func (x *AddContactRequest) GetLastName() string {
+	if x != nil {
+		return x.LastName
+	}
+	return ""
+}
+
+func (x *AddContactRequest) GetFullName() string {
+	if x != nil {
+		return x.FullName
+	}
+	return ""
+}
+
+// 已添加的联系人。
+type AddedContact struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 规范化后的提交号码。
+	Phone string `protobuf:"bytes,1,opt,name=phone,proto3" json:"phone,omitempty"`
+	// 联系人地址，有 LID 时使用 LID，否则使用号码地址。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// WhatsApp 确认的号码地址。
+	PnJid string `protobuf:"bytes,3,opt,name=pn_jid,json=pnJid,proto3" json:"pn_jid,omitempty"`
+	// WhatsApp 返回的 LID 地址，未提供时为空。
+	Lid string `protobuf:"bytes,4,opt,name=lid,proto3" json:"lid,omitempty"`
+	// 写入通讯录的全名。
+	FullName      string `protobuf:"bytes,5,opt,name=full_name,json=fullName,proto3" json:"full_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddedContact) Reset() {
+	*x = AddedContact{}
+	mi := &file_contact_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddedContact) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddedContact) ProtoMessage() {}
+
+func (x *AddedContact) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddedContact.ProtoReflect.Descriptor instead.
+func (*AddedContact) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AddedContact) GetPhone() string {
+	if x != nil {
+		return x.Phone
+	}
+	return ""
+}
+
+func (x *AddedContact) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *AddedContact) GetPnJid() string {
+	if x != nil {
+		return x.PnJid
+	}
+	return ""
+}
+
+func (x *AddedContact) GetLid() string {
+	if x != nil {
+		return x.Lid
+	}
+	return ""
+}
+
+func (x *AddedContact) GetFullName() string {
+	if x != nil {
+		return x.FullName
+	}
+	return ""
+}
+
 // 同步指定设备的通讯录。
 type SyncContactsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -36,7 +264,7 @@ type SyncContactsRequest struct {
 
 func (x *SyncContactsRequest) Reset() {
 	*x = SyncContactsRequest{}
-	mi := &file_contact_proto_msgTypes[0]
+	mi := &file_contact_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -48,7 +276,7 @@ func (x *SyncContactsRequest) String() string {
 func (*SyncContactsRequest) ProtoMessage() {}
 
 func (x *SyncContactsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[0]
+	mi := &file_contact_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -61,7 +289,7 @@ func (x *SyncContactsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncContactsRequest.ProtoReflect.Descriptor instead.
 func (*SyncContactsRequest) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{0}
+	return file_contact_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *SyncContactsRequest) GetDeviceId() string {
@@ -95,7 +323,7 @@ type ContactInput struct {
 
 func (x *ContactInput) Reset() {
 	*x = ContactInput{}
-	mi := &file_contact_proto_msgTypes[1]
+	mi := &file_contact_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -107,7 +335,7 @@ func (x *ContactInput) String() string {
 func (*ContactInput) ProtoMessage() {}
 
 func (x *ContactInput) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[1]
+	mi := &file_contact_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -120,7 +348,7 @@ func (x *ContactInput) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactInput.ProtoReflect.Descriptor instead.
 func (*ContactInput) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{1}
+	return file_contact_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ContactInput) GetPhone() string {
@@ -168,7 +396,7 @@ type SyncContactsResponse struct {
 
 func (x *SyncContactsResponse) Reset() {
 	*x = SyncContactsResponse{}
-	mi := &file_contact_proto_msgTypes[2]
+	mi := &file_contact_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -180,7 +408,7 @@ func (x *SyncContactsResponse) String() string {
 func (*SyncContactsResponse) ProtoMessage() {}
 
 func (x *SyncContactsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[2]
+	mi := &file_contact_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -193,7 +421,7 @@ func (x *SyncContactsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncContactsResponse.ProtoReflect.Descriptor instead.
 func (*SyncContactsResponse) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{2}
+	return file_contact_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SyncContactsResponse) GetTotal() int32 {
@@ -241,7 +469,7 @@ type SyncedContact struct {
 
 func (x *SyncedContact) Reset() {
 	*x = SyncedContact{}
-	mi := &file_contact_proto_msgTypes[3]
+	mi := &file_contact_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -253,7 +481,7 @@ func (x *SyncedContact) String() string {
 func (*SyncedContact) ProtoMessage() {}
 
 func (x *SyncedContact) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[3]
+	mi := &file_contact_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -266,7 +494,7 @@ func (x *SyncedContact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SyncedContact.ProtoReflect.Descriptor instead.
 func (*SyncedContact) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{3}
+	return file_contact_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *SyncedContact) GetPhone() string {
@@ -310,7 +538,7 @@ type ContactFailure struct {
 
 func (x *ContactFailure) Reset() {
 	*x = ContactFailure{}
-	mi := &file_contact_proto_msgTypes[4]
+	mi := &file_contact_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -322,7 +550,7 @@ func (x *ContactFailure) String() string {
 func (*ContactFailure) ProtoMessage() {}
 
 func (x *ContactFailure) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[4]
+	mi := &file_contact_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -335,7 +563,7 @@ func (x *ContactFailure) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactFailure.ProtoReflect.Descriptor instead.
 func (*ContactFailure) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{4}
+	return file_contact_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ContactFailure) GetPhone() string {
@@ -363,7 +591,7 @@ type ContactList struct {
 
 func (x *ContactList) Reset() {
 	*x = ContactList{}
-	mi := &file_contact_proto_msgTypes[5]
+	mi := &file_contact_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -375,7 +603,7 @@ func (x *ContactList) String() string {
 func (*ContactList) ProtoMessage() {}
 
 func (x *ContactList) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[5]
+	mi := &file_contact_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -388,7 +616,7 @@ func (x *ContactList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactList.ProtoReflect.Descriptor instead.
 func (*ContactList) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{5}
+	return file_contact_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ContactList) GetContacts() []*ContactInfo {
@@ -421,7 +649,7 @@ type ContactInfo struct {
 
 func (x *ContactInfo) Reset() {
 	*x = ContactInfo{}
-	mi := &file_contact_proto_msgTypes[6]
+	mi := &file_contact_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -433,7 +661,7 @@ func (x *ContactInfo) String() string {
 func (*ContactInfo) ProtoMessage() {}
 
 func (x *ContactInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_contact_proto_msgTypes[6]
+	mi := &file_contact_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -446,7 +674,7 @@ func (x *ContactInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactInfo.ProtoReflect.Descriptor instead.
 func (*ContactInfo) Descriptor() ([]byte, []int) {
-	return file_contact_proto_rawDescGZIP(), []int{6}
+	return file_contact_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ContactInfo) GetJid() string {
@@ -502,7 +730,26 @@ var File_contact_proto protoreflect.FileDescriptor
 
 const file_contact_proto_rawDesc = "" +
 	"\n" +
-	"\rcontact.proto\x12\bwhatsapp\x1a\fcommon.proto\"f\n" +
+	"\rcontact.proto\x12\bwhatsapp\x1a\fcommon.proto\"o\n" +
+	"\x13BlockContactRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x1d\n" +
+	"\ablocked\x18\x03 \x01(\bH\x00R\ablocked\x88\x01\x01B\n" +
+	"\n" +
+	"\b_blocked\"\x9f\x01\n" +
+	"\x11AddContactRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x14\n" +
+	"\x05phone\x18\x02 \x01(\tR\x05phone\x12\x1d\n" +
+	"\n" +
+	"first_name\x18\x03 \x01(\tR\tfirstName\x12\x1b\n" +
+	"\tlast_name\x18\x04 \x01(\tR\blastName\x12\x1b\n" +
+	"\tfull_name\x18\x05 \x01(\tR\bfullName\"|\n" +
+	"\fAddedContact\x12\x14\n" +
+	"\x05phone\x18\x01 \x01(\tR\x05phone\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x15\n" +
+	"\x06pn_jid\x18\x03 \x01(\tR\x05pnJid\x12\x10\n" +
+	"\x03lid\x18\x04 \x01(\tR\x03lid\x12\x1b\n" +
+	"\tfull_name\x18\x05 \x01(\tR\bfullName\"f\n" +
 	"\x13SyncContactsRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x122\n" +
 	"\bcontacts\x18\x02 \x03(\v2\x16.whatsapp.ContactInputR\bcontacts\"}\n" +
@@ -535,8 +782,11 @@ const file_contact_proto_rawDesc = "" +
 	"first_name\x18\x04 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tfull_name\x18\x05 \x01(\tR\bfullName\x12\x1b\n" +
 	"\tpush_name\x18\x06 \x01(\tR\bpushName\x12#\n" +
-	"\rbusiness_name\x18\a \x01(\tR\fbusinessName2\x90\x01\n" +
-	"\aContact\x12M\n" +
+	"\rbusiness_name\x18\a \x01(\tR\fbusinessName2\x93\x02\n" +
+	"\aContact\x12>\n" +
+	"\fBlockContact\x12\x1d.whatsapp.BlockContactRequest\x1a\x0f.whatsapp.Empty\x12A\n" +
+	"\n" +
+	"AddContact\x12\x1b.whatsapp.AddContactRequest\x1a\x16.whatsapp.AddedContact\x12M\n" +
 	"\fSyncContacts\x12\x1d.whatsapp.SyncContactsRequest\x1a\x1e.whatsapp.SyncContactsResponse\x126\n" +
 	"\x04Sync\x12\x17.whatsapp.DeviceRequest\x1a\x15.whatsapp.ContactListB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
@@ -552,31 +802,39 @@ func file_contact_proto_rawDescGZIP() []byte {
 	return file_contact_proto_rawDescData
 }
 
-var file_contact_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_contact_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_contact_proto_goTypes = []any{
-	(*SyncContactsRequest)(nil),  // 0: whatsapp.SyncContactsRequest
-	(*ContactInput)(nil),         // 1: whatsapp.ContactInput
-	(*SyncContactsResponse)(nil), // 2: whatsapp.SyncContactsResponse
-	(*SyncedContact)(nil),        // 3: whatsapp.SyncedContact
-	(*ContactFailure)(nil),       // 4: whatsapp.ContactFailure
-	(*ContactList)(nil),          // 5: whatsapp.ContactList
-	(*ContactInfo)(nil),          // 6: whatsapp.ContactInfo
-	(*DeviceRequest)(nil),        // 7: whatsapp.DeviceRequest
+	(*BlockContactRequest)(nil),  // 0: whatsapp.BlockContactRequest
+	(*AddContactRequest)(nil),    // 1: whatsapp.AddContactRequest
+	(*AddedContact)(nil),         // 2: whatsapp.AddedContact
+	(*SyncContactsRequest)(nil),  // 3: whatsapp.SyncContactsRequest
+	(*ContactInput)(nil),         // 4: whatsapp.ContactInput
+	(*SyncContactsResponse)(nil), // 5: whatsapp.SyncContactsResponse
+	(*SyncedContact)(nil),        // 6: whatsapp.SyncedContact
+	(*ContactFailure)(nil),       // 7: whatsapp.ContactFailure
+	(*ContactList)(nil),          // 8: whatsapp.ContactList
+	(*ContactInfo)(nil),          // 9: whatsapp.ContactInfo
+	(*DeviceRequest)(nil),        // 10: whatsapp.DeviceRequest
+	(*Empty)(nil),                // 11: whatsapp.Empty
 }
 var file_contact_proto_depIdxs = []int32{
-	1, // 0: whatsapp.SyncContactsRequest.contacts:type_name -> whatsapp.ContactInput
-	3, // 1: whatsapp.SyncContactsResponse.contacts:type_name -> whatsapp.SyncedContact
-	4, // 2: whatsapp.SyncContactsResponse.failed:type_name -> whatsapp.ContactFailure
-	6, // 3: whatsapp.ContactList.contacts:type_name -> whatsapp.ContactInfo
-	0, // 4: whatsapp.Contact.SyncContacts:input_type -> whatsapp.SyncContactsRequest
-	7, // 5: whatsapp.Contact.Sync:input_type -> whatsapp.DeviceRequest
-	2, // 6: whatsapp.Contact.SyncContacts:output_type -> whatsapp.SyncContactsResponse
-	5, // 7: whatsapp.Contact.Sync:output_type -> whatsapp.ContactList
-	6, // [6:8] is the sub-list for method output_type
-	4, // [4:6] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	4,  // 0: whatsapp.SyncContactsRequest.contacts:type_name -> whatsapp.ContactInput
+	6,  // 1: whatsapp.SyncContactsResponse.contacts:type_name -> whatsapp.SyncedContact
+	7,  // 2: whatsapp.SyncContactsResponse.failed:type_name -> whatsapp.ContactFailure
+	9,  // 3: whatsapp.ContactList.contacts:type_name -> whatsapp.ContactInfo
+	0,  // 4: whatsapp.Contact.BlockContact:input_type -> whatsapp.BlockContactRequest
+	1,  // 5: whatsapp.Contact.AddContact:input_type -> whatsapp.AddContactRequest
+	3,  // 6: whatsapp.Contact.SyncContacts:input_type -> whatsapp.SyncContactsRequest
+	10, // 7: whatsapp.Contact.Sync:input_type -> whatsapp.DeviceRequest
+	11, // 8: whatsapp.Contact.BlockContact:output_type -> whatsapp.Empty
+	2,  // 9: whatsapp.Contact.AddContact:output_type -> whatsapp.AddedContact
+	5,  // 10: whatsapp.Contact.SyncContacts:output_type -> whatsapp.SyncContactsResponse
+	8,  // 11: whatsapp.Contact.Sync:output_type -> whatsapp.ContactList
+	8,  // [8:12] is the sub-list for method output_type
+	4,  // [4:8] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_contact_proto_init() }
@@ -585,13 +843,14 @@ func file_contact_proto_init() {
 		return
 	}
 	file_common_proto_init()
+	file_contact_proto_msgTypes[0].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contact_proto_rawDesc), len(file_contact_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

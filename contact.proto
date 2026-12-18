@@ -9,6 +9,14 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 联系人管理
 service Contact {
+  // 拉黑或解除拉黑指定联系人，按 WhatsApp 返回的名单更新本机黑名单。
+  // @x-platforms ["web","ios","android"]
+  rpc BlockContact(BlockContactRequest) returns (Empty);
+
+  // 添加一个联系人并返回 WA 地址和保存的全名，Web 还会请求主手机保存到系统通讯录。
+  // @x-platforms ["web","ios","android"]
+  rpc AddContact(AddContactRequest) returns (AddedContact);
+
   // 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
   // @x-platforms ["web","ios","android"]
   rpc SyncContacts(SyncContactsRequest) returns (SyncContactsResponse);
@@ -16,6 +24,44 @@ service Contact {
   // 从 WhatsApp 同步联系人后返回本机完整联系人列表。
   // @x-platforms ["web","ios","android"]
   rpc Sync(DeviceRequest) returns (ContactList);
+}
+
+// 设置指定联系人的黑名单状态。
+message BlockContactRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID 或 LID JID。
+  string jid = 2;
+  // 必填，true 拉黑，false 解除拉黑。
+  optional bool blocked = 3;
+}
+
+// 添加单个联系人。
+message AddContactRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号码。
+  string phone = 2;
+  // 名，可选。
+  string first_name = 3;
+  // 姓，可选。
+  string last_name = 4;
+  // 全名，可选，优先于姓名拼接结果。
+  string full_name = 5;
+}
+
+// 已添加的联系人。
+message AddedContact {
+  // 规范化后的提交号码。
+  string phone = 1;
+  // 联系人地址，有 LID 时使用 LID，否则使用号码地址。
+  string jid = 2;
+  // WhatsApp 确认的号码地址。
+  string pn_jid = 3;
+  // WhatsApp 返回的 LID 地址，未提供时为空。
+  string lid = 4;
+  // 写入通讯录的全名。
+  string full_name = 5;
 }
 
 // 同步指定设备的通讯录。
