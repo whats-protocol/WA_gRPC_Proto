@@ -33,6 +33,12 @@ const (
 	Group_RemoveGroupParticipants_FullMethodName  = "/whatsapp.Group/RemoveGroupParticipants"
 	Group_PromoteGroupParticipants_FullMethodName = "/whatsapp.Group/PromoteGroupParticipants"
 	Group_DemoteGroupParticipants_FullMethodName  = "/whatsapp.Group/DemoteGroupParticipants"
+	Group_JoinGroupWithLink_FullMethodName        = "/whatsapp.Group/JoinGroupWithLink"
+	Group_GetGroupInfoFromLink_FullMethodName     = "/whatsapp.Group/GetGroupInfoFromLink"
+	Group_GetGroupInviteLink_FullMethodName       = "/whatsapp.Group/GetGroupInviteLink"
+	Group_ListGroupJoinRequests_FullMethodName    = "/whatsapp.Group/ListGroupJoinRequests"
+	Group_ApproveGroupJoinRequests_FullMethodName = "/whatsapp.Group/ApproveGroupJoinRequests"
+	Group_RejectGroupJoinRequests_FullMethodName  = "/whatsapp.Group/RejectGroupJoinRequests"
 )
 
 // GroupClient is the client API for Group service.
@@ -75,6 +81,24 @@ type GroupClient interface {
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	// 通过链接入群，需审批时只提交申请。
+	// @x-platforms ["web","ios","android"]
+	JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResult, error)
+	// 预览邀请链接对应的群资料，不加入群组。
+	// @x-platforms ["web","ios","android"]
+	GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetails, error)
+	// 查询现有群邀请链接或使旧链接失效并获取新链接。
+	// @x-platforms ["web","ios","android"]
+	GetGroupInviteLink(ctx context.Context, in *GroupInviteRequest, opts ...grpc.CallOption) (*GroupInviteLink, error)
+	// 查询等待管理员审批的入群申请。
+	// @x-platforms ["web","ios","android"]
+	ListGroupJoinRequests(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupJoinRequests, error)
+	// 批准指定成员的入群申请并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	ApproveGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	// 拒绝指定成员的入群申请并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
 }
 
 type groupClient struct {
@@ -193,6 +217,60 @@ func (c *groupClient) DemoteGroupParticipants(ctx context.Context, in *GroupPart
 	return out, nil
 }
 
+func (c *groupClient) JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResult, error) {
+	out := new(GroupJoinResult)
+	err := c.cc.Invoke(ctx, Group_JoinGroupWithLink_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetails, error) {
+	out := new(GroupDetails)
+	err := c.cc.Invoke(ctx, Group_GetGroupInfoFromLink_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) GetGroupInviteLink(ctx context.Context, in *GroupInviteRequest, opts ...grpc.CallOption) (*GroupInviteLink, error) {
+	out := new(GroupInviteLink)
+	err := c.cc.Invoke(ctx, Group_GetGroupInviteLink_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) ListGroupJoinRequests(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupJoinRequests, error) {
+	out := new(GroupJoinRequests)
+	err := c.cc.Invoke(ctx, Group_ListGroupJoinRequests_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) ApproveGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
+	out := new(GroupParticipantResults)
+	err := c.cc.Invoke(ctx, Group_ApproveGroupJoinRequests_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
+	out := new(GroupParticipantResults)
+	err := c.cc.Invoke(ctx, Group_RejectGroupJoinRequests_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GroupServer is the server API for Group service.
 // All implementations must embed UnimplementedGroupServer
 // for forward compatibility
@@ -233,6 +311,24 @@ type GroupServer interface {
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	// 通过链接入群，需审批时只提交申请。
+	// @x-platforms ["web","ios","android"]
+	JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResult, error)
+	// 预览邀请链接对应的群资料，不加入群组。
+	// @x-platforms ["web","ios","android"]
+	GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetails, error)
+	// 查询现有群邀请链接或使旧链接失效并获取新链接。
+	// @x-platforms ["web","ios","android"]
+	GetGroupInviteLink(context.Context, *GroupInviteRequest) (*GroupInviteLink, error)
+	// 查询等待管理员审批的入群申请。
+	// @x-platforms ["web","ios","android"]
+	ListGroupJoinRequests(context.Context, *GroupRequest) (*GroupJoinRequests, error)
+	// 批准指定成员的入群申请并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	ApproveGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	// 拒绝指定成员的入群申请并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
 	mustEmbedUnimplementedGroupServer()
 }
 
@@ -275,6 +371,24 @@ func (UnimplementedGroupServer) PromoteGroupParticipants(context.Context, *Group
 }
 func (UnimplementedGroupServer) DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DemoteGroupParticipants not implemented")
+}
+func (UnimplementedGroupServer) JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method JoinGroupWithLink not implemented")
+}
+func (UnimplementedGroupServer) GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetails, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetGroupInfoFromLink not implemented")
+}
+func (UnimplementedGroupServer) GetGroupInviteLink(context.Context, *GroupInviteRequest) (*GroupInviteLink, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetGroupInviteLink not implemented")
+}
+func (UnimplementedGroupServer) ListGroupJoinRequests(context.Context, *GroupRequest) (*GroupJoinRequests, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListGroupJoinRequests not implemented")
+}
+func (UnimplementedGroupServer) ApproveGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ApproveGroupJoinRequests not implemented")
+}
+func (UnimplementedGroupServer) RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RejectGroupJoinRequests not implemented")
 }
 func (UnimplementedGroupServer) mustEmbedUnimplementedGroupServer() {}
 
@@ -505,6 +619,114 @@ func _Group_DemoteGroupParticipants_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Group_JoinGroupWithLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupLinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).JoinGroupWithLink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_JoinGroupWithLink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).JoinGroupWithLink(ctx, req.(*GroupLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_GetGroupInfoFromLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupLinkRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).GetGroupInfoFromLink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_GetGroupInfoFromLink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).GetGroupInfoFromLink(ctx, req.(*GroupLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_GetGroupInviteLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupInviteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).GetGroupInviteLink(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_GetGroupInviteLink_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).GetGroupInviteLink(ctx, req.(*GroupInviteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_ListGroupJoinRequests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).ListGroupJoinRequests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_ListGroupJoinRequests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).ListGroupJoinRequests(ctx, req.(*GroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_ApproveGroupJoinRequests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupParticipantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).ApproveGroupJoinRequests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_ApproveGroupJoinRequests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).ApproveGroupJoinRequests(ctx, req.(*GroupParticipantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_RejectGroupJoinRequests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupParticipantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).RejectGroupJoinRequests(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_RejectGroupJoinRequests_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).RejectGroupJoinRequests(ctx, req.(*GroupParticipantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Group_ServiceDesc is the grpc.ServiceDesc for Group service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -559,6 +781,30 @@ var Group_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DemoteGroupParticipants",
 			Handler:    _Group_DemoteGroupParticipants_Handler,
+		},
+		{
+			MethodName: "JoinGroupWithLink",
+			Handler:    _Group_JoinGroupWithLink_Handler,
+		},
+		{
+			MethodName: "GetGroupInfoFromLink",
+			Handler:    _Group_GetGroupInfoFromLink_Handler,
+		},
+		{
+			MethodName: "GetGroupInviteLink",
+			Handler:    _Group_GetGroupInviteLink_Handler,
+		},
+		{
+			MethodName: "ListGroupJoinRequests",
+			Handler:    _Group_ListGroupJoinRequests_Handler,
+		},
+		{
+			MethodName: "ApproveGroupJoinRequests",
+			Handler:    _Group_ApproveGroupJoinRequests_Handler,
+		},
+		{
+			MethodName: "RejectGroupJoinRequests",
+			Handler:    _Group_RejectGroupJoinRequests_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

@@ -56,6 +56,30 @@ service Group {
   // 将指定管理员恢复为普通成员并逐个返回结果。
   // @x-platforms ["web","ios","android"]
   rpc DemoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+
+  // 通过链接入群，需审批时只提交申请。
+  // @x-platforms ["web","ios","android"]
+  rpc JoinGroupWithLink(GroupLinkRequest) returns (GroupJoinResult);
+
+  // 预览邀请链接对应的群资料，不加入群组。
+  // @x-platforms ["web","ios","android"]
+  rpc GetGroupInfoFromLink(GroupLinkRequest) returns (GroupDetails);
+
+  // 查询现有群邀请链接或使旧链接失效并获取新链接。
+  // @x-platforms ["web","ios","android"]
+  rpc GetGroupInviteLink(GroupInviteRequest) returns (GroupInviteLink);
+
+  // 查询等待管理员审批的入群申请。
+  // @x-platforms ["web","ios","android"]
+  rpc ListGroupJoinRequests(GroupRequest) returns (GroupJoinRequests);
+
+  // 批准指定成员的入群申请并逐个返回结果。
+  // @x-platforms ["web","ios","android"]
+  rpc ApproveGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResults);
+
+  // 拒绝指定成员的入群申请并逐个返回结果。
+  // @x-platforms ["web","ios","android"]
+  rpc RejectGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResults);
 }
 
 // 本账号已加入的群组，包含社群父群和子群。
@@ -212,4 +236,58 @@ message GroupParticipantResult {
   int64 add_request_expiration = 6;
   // 入群审批子错误码，0 表示未返回。
   int32 approval_error = 7;
+}
+
+// 通过分享链接查询或加入群组。
+message GroupLinkRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // WhatsApp 群邀请链接。
+  string link = 2;
+}
+
+// 获取或重置群邀请链接。
+message GroupInviteRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // true 使旧链接失效并生成新链接，false 或留空只查询。
+  optional bool reset = 3;
+}
+
+// 当前有效的邀请链接。
+message GroupInviteLink {
+  // 群邀请链接。
+  string link = 1;
+}
+
+// 通过链接入群的处理结果。
+message GroupJoinResult {
+  // 目标群 JID。
+  string jid = 1;
+  // true 仅提交申请，尚未入群，false 已成功入群。
+  bool membership_approval_request = 2;
+}
+
+// 等待审批的入群申请。
+message GroupJoinRequests {
+  // 入群申请列表，按 WA 返回顺序排列。
+  repeated GroupJoinRequest requests = 1;
+}
+
+// 单条入群申请。
+message GroupJoinRequest {
+  // 申请人的 JID，用于批准或拒绝。
+  string jid = 1;
+  // 申请人的完整号码，WA 未提供且无映射时为空。
+  string phone = 2;
+  // 申请人用户名，未提供时为空。
+  string username = 3;
+  // 代申请人 JID，未提供时为空。
+  string requestor = 4;
+  // invite_link 邀请链接，linked_group_join 关联群，non_admin_add 普通成员添加，空表示未提供。
+  string request_method = 5;
+  // 申请时间，Unix 秒。
+  int64 requested_at = 6;
 }
