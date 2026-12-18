@@ -32,7 +32,6 @@ const (
 	WAAccount_SetAvatar_FullMethodName          = "/whatsapp.WAAccount/SetAvatar"
 	WAAccount_SetPushName_FullMethodName        = "/whatsapp.WAAccount/SetPushName"
 	WAAccount_GetPrivacy_FullMethodName         = "/whatsapp.WAAccount/GetPrivacy"
-	WAAccount_GetRestrictions_FullMethodName    = "/whatsapp.WAAccount/GetRestrictions"
 )
 
 // WAAccountClient is the client API for WAAccount service.
@@ -78,9 +77,6 @@ type WAAccountClient interface {
 	// 查询当前账号的隐私设置，不包含例外名单。
 	// @x-platforms ["web","ios","android"]
 	GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettings, error)
-	// 实时查询 WA 返回的主动联系限制，不推算历史限制。
-	// @x-platforms ["web","ios","android"]
-	GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictions, error)
 }
 
 type wAAccountClient struct {
@@ -208,15 +204,6 @@ func (c *wAAccountClient) GetPrivacy(ctx context.Context, in *DeviceRequest, opt
 	return out, nil
 }
 
-func (c *wAAccountClient) GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictions, error) {
-	out := new(AccountRestrictions)
-	err := c.cc.Invoke(ctx, WAAccount_GetRestrictions_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // WAAccountServer is the server API for WAAccount service.
 // All implementations must embed UnimplementedWAAccountServer
 // for forward compatibility
@@ -260,9 +247,6 @@ type WAAccountServer interface {
 	// 查询当前账号的隐私设置，不包含例外名单。
 	// @x-platforms ["web","ios","android"]
 	GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettings, error)
-	// 实时查询 WA 返回的主动联系限制，不推算历史限制。
-	// @x-platforms ["web","ios","android"]
-	GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictions, error)
 	mustEmbedUnimplementedWAAccountServer()
 }
 
@@ -308,9 +292,6 @@ func (UnimplementedWAAccountServer) SetPushName(context.Context, *PushNameReques
 }
 func (UnimplementedWAAccountServer) GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettings, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPrivacy not implemented")
-}
-func (UnimplementedWAAccountServer) GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictions, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetRestrictions not implemented")
 }
 func (UnimplementedWAAccountServer) mustEmbedUnimplementedWAAccountServer() {}
 
@@ -559,24 +540,6 @@ func _WAAccount_GetPrivacy_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
-func _WAAccount_GetRestrictions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeviceRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WAAccountServer).GetRestrictions(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WAAccount_GetRestrictions_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WAAccountServer).GetRestrictions(ctx, req.(*DeviceRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // WAAccount_ServiceDesc is the grpc.ServiceDesc for WAAccount service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -635,10 +598,6 @@ var WAAccount_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetPrivacy",
 			Handler:    _WAAccount_GetPrivacy_Handler,
-		},
-		{
-			MethodName: "GetRestrictions",
-			Handler:    _WAAccount_GetRestrictions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

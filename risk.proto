@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 风控管理
+service Risk {
+  // 向 WA 查询主动联系限制和解除时间，并更新本地风控状态。
+  // @x-platforms ["web","ios","android"]
+  rpc GetRestrictions(DeviceRequest) returns (AccountRestrictions);
+
+  // 读取 WA 最近确认的主动联系限制和解除时间，不触发重连。
+  // @x-platforms ["web","ios","android"]
+  rpc GetStatus(DeviceRequest) returns (RiskStatus);
+}
+
+// 保留限制类型及服务端实际给出的截止时间。
+message AccountRestriction {
+  // reachout_timelock 表示主动联系受限。
+  string kind = 1;
+  // WA 返回的限制类型，未提供时为空。
+  string enforcement_type = 2;
+  // 解除时间，Unix 秒，未提供时省略。
+  optional int64 time_enforcement_ends = 3;
+}
+
+// 只返回 WA 确认生效的限制。
+message AccountRestrictions {
+  // 当前主动联系限制，明确未受限时为空列表。
+  repeated AccountRestriction restrictions = 1;
+}
+
+// 设备最近一次查询或通知确认的风控状态。
+message RiskStatus {
+  // reachout_timelock 表示主动联系限制，尚未获取时为空。
+  string kind = 1;
+  // WA 返回的限制类型，未提供或已解除时为空。
+  string enforcement_type = 2;
+  // 解除时间，Unix 秒，未提供或已解除时省略。
+  optional int64 time_enforcement_ends = 3;
+  // true 受限，false 未受限，尚未获取时省略。
+  optional bool is_active = 4;
+}

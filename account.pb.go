@@ -1263,116 +1263,6 @@ func (x *PrivacySettings) GetSettings() map[string]string {
 	return nil
 }
 
-// 保留限制类型及服务端实际给出的截止时间。
-type AccountRestriction struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// reachout_timelock 表示主动联系受限。
-	Kind string `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
-	// WA 返回的限制类型，未提供时为空。
-	EnforcementType string `protobuf:"bytes,2,opt,name=enforcement_type,json=enforcementType,proto3" json:"enforcement_type,omitempty"`
-	// 解除时间，Unix 秒，未提供时省略。
-	TimeEnforcementEnds *int64 `protobuf:"varint,3,opt,name=time_enforcement_ends,json=timeEnforcementEnds,proto3,oneof" json:"time_enforcement_ends,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
-}
-
-func (x *AccountRestriction) Reset() {
-	*x = AccountRestriction{}
-	mi := &file_account_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AccountRestriction) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AccountRestriction) ProtoMessage() {}
-
-func (x *AccountRestriction) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AccountRestriction.ProtoReflect.Descriptor instead.
-func (*AccountRestriction) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *AccountRestriction) GetKind() string {
-	if x != nil {
-		return x.Kind
-	}
-	return ""
-}
-
-func (x *AccountRestriction) GetEnforcementType() string {
-	if x != nil {
-		return x.EnforcementType
-	}
-	return ""
-}
-
-func (x *AccountRestriction) GetTimeEnforcementEnds() int64 {
-	if x != nil && x.TimeEnforcementEnds != nil {
-		return *x.TimeEnforcementEnds
-	}
-	return 0
-}
-
-// 只返回 WA 确认生效的限制。
-type AccountRestrictions struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 当前主动联系限制，明确未受限时为空列表。
-	Restrictions  []*AccountRestriction `protobuf:"bytes,1,rep,name=restrictions,proto3" json:"restrictions,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *AccountRestrictions) Reset() {
-	*x = AccountRestrictions{}
-	mi := &file_account_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *AccountRestrictions) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*AccountRestrictions) ProtoMessage() {}
-
-func (x *AccountRestrictions) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use AccountRestrictions.ProtoReflect.Descriptor instead.
-func (*AccountRestrictions) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *AccountRestrictions) GetRestrictions() []*AccountRestriction {
-	if x != nil {
-		return x.Restrictions
-	}
-	return nil
-}
-
 var File_account_proto protoreflect.FileDescriptor
 
 const file_account_proto_rawDesc = "" +
@@ -1487,14 +1377,7 @@ const file_account_proto_rawDesc = "" +
 	"\bsettings\x18\x01 \x03(\v2'.whatsapp.PrivacySettings.SettingsEntryR\bsettings\x1a;\n" +
 	"\rSettingsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xa6\x01\n" +
-	"\x12AccountRestriction\x12\x12\n" +
-	"\x04kind\x18\x01 \x01(\tR\x04kind\x12)\n" +
-	"\x10enforcement_type\x18\x02 \x01(\tR\x0fenforcementType\x127\n" +
-	"\x15time_enforcement_ends\x18\x03 \x01(\x03H\x00R\x13timeEnforcementEnds\x88\x01\x01B\x18\n" +
-	"\x16_time_enforcement_ends\"W\n" +
-	"\x13AccountRestrictions\x12@\n" +
-	"\frestrictions\x18\x01 \x03(\v2\x1c.whatsapp.AccountRestrictionR\frestrictions2\x98\a\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x012\xcd\x06\n" +
 	"\tWAAccount\x12>\n" +
 	"\aExport5\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12>\n" +
 	"\aExport6\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12?\n" +
@@ -1511,8 +1394,7 @@ const file_account_proto_rawDesc = "" +
 	"\tSetAvatar\x12\x1a.whatsapp.SetAvatarRequest\x1a\x16.whatsapp.AvatarResult\x129\n" +
 	"\vSetPushName\x12\x19.whatsapp.PushNameRequest\x1a\x0f.whatsapp.Empty\x12@\n" +
 	"\n" +
-	"GetPrivacy\x12\x17.whatsapp.DeviceRequest\x1a\x19.whatsapp.PrivacySettings\x12I\n" +
-	"\x0fGetRestrictions\x12\x17.whatsapp.DeviceRequest\x1a\x1d.whatsapp.AccountRestrictionsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"GetPrivacy\x12\x17.whatsapp.DeviceRequest\x1a\x19.whatsapp.PrivacySettingsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_account_proto_rawDescOnce sync.Once
@@ -1526,7 +1408,7 @@ func file_account_proto_rawDescGZIP() []byte {
 	return file_account_proto_rawDescData
 }
 
-var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
+var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
 var file_account_proto_goTypes = []any{
 	(*ExportJSONRequest)(nil),     // 0: whatsapp.ExportJSONRequest
 	(*CredentialExport)(nil),      // 1: whatsapp.CredentialExport
@@ -1546,56 +1428,51 @@ var file_account_proto_goTypes = []any{
 	(*UserInfo)(nil),              // 15: whatsapp.UserInfo
 	(*AvatarResult)(nil),          // 16: whatsapp.AvatarResult
 	(*PrivacySettings)(nil),       // 17: whatsapp.PrivacySettings
-	(*AccountRestriction)(nil),    // 18: whatsapp.AccountRestriction
-	(*AccountRestrictions)(nil),   // 19: whatsapp.AccountRestrictions
-	nil,                           // 20: whatsapp.BusinessProfile.ProfileOptionsEntry
-	nil,                           // 21: whatsapp.PrivacySettings.SettingsEntry
-	(*DeviceRequest)(nil),         // 22: whatsapp.DeviceRequest
-	(*AvatarRequest)(nil),         // 23: whatsapp.AvatarRequest
-	(*Avatar)(nil),                // 24: whatsapp.Avatar
-	(*Empty)(nil),                 // 25: whatsapp.Empty
+	nil,                           // 18: whatsapp.BusinessProfile.ProfileOptionsEntry
+	nil,                           // 19: whatsapp.PrivacySettings.SettingsEntry
+	(*DeviceRequest)(nil),         // 20: whatsapp.DeviceRequest
+	(*AvatarRequest)(nil),         // 21: whatsapp.AvatarRequest
+	(*Avatar)(nil),                // 22: whatsapp.Avatar
+	(*Empty)(nil),                 // 23: whatsapp.Empty
 }
 var file_account_proto_depIdxs = []int32{
 	5,  // 0: whatsapp.AccountProfile.business_profile:type_name -> whatsapp.BusinessProfile
 	5,  // 1: whatsapp.BusinessProfileResult.business_profile:type_name -> whatsapp.BusinessProfile
-	20, // 2: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
+	18, // 2: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
 	6,  // 3: whatsapp.BusinessProfile.business_hours:type_name -> whatsapp.BusinessHour
 	11, // 4: whatsapp.AgentResults.results:type_name -> whatsapp.AgentResult
-	21, // 5: whatsapp.PrivacySettings.settings:type_name -> whatsapp.PrivacySettings.SettingsEntry
-	18, // 6: whatsapp.AccountRestrictions.restrictions:type_name -> whatsapp.AccountRestriction
-	22, // 7: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
-	22, // 8: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
-	0,  // 9: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
-	22, // 10: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
-	22, // 11: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
-	8,  // 12: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
-	9,  // 13: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
-	12, // 14: whatsapp.WAAccount.GetUserInfo:input_type -> whatsapp.UserInfoRequest
-	12, // 15: whatsapp.WAAccount.GetBusinessProfile:input_type -> whatsapp.UserInfoRequest
-	23, // 16: whatsapp.WAAccount.GetAvatar:input_type -> whatsapp.AvatarRequest
-	13, // 17: whatsapp.WAAccount.SetAvatar:input_type -> whatsapp.SetAvatarRequest
-	14, // 18: whatsapp.WAAccount.SetPushName:input_type -> whatsapp.PushNameRequest
-	22, // 19: whatsapp.WAAccount.GetPrivacy:input_type -> whatsapp.DeviceRequest
-	22, // 20: whatsapp.WAAccount.GetRestrictions:input_type -> whatsapp.DeviceRequest
-	1,  // 21: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
-	1,  // 22: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
-	2,  // 23: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
-	7,  // 24: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
-	3,  // 25: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
-	10, // 26: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
-	10, // 27: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
-	15, // 28: whatsapp.WAAccount.GetUserInfo:output_type -> whatsapp.UserInfo
-	4,  // 29: whatsapp.WAAccount.GetBusinessProfile:output_type -> whatsapp.BusinessProfileResult
-	24, // 30: whatsapp.WAAccount.GetAvatar:output_type -> whatsapp.Avatar
-	16, // 31: whatsapp.WAAccount.SetAvatar:output_type -> whatsapp.AvatarResult
-	25, // 32: whatsapp.WAAccount.SetPushName:output_type -> whatsapp.Empty
-	17, // 33: whatsapp.WAAccount.GetPrivacy:output_type -> whatsapp.PrivacySettings
-	19, // 34: whatsapp.WAAccount.GetRestrictions:output_type -> whatsapp.AccountRestrictions
-	21, // [21:35] is the sub-list for method output_type
-	7,  // [7:21] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	19, // 5: whatsapp.PrivacySettings.settings:type_name -> whatsapp.PrivacySettings.SettingsEntry
+	20, // 6: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
+	20, // 7: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
+	0,  // 8: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
+	20, // 9: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
+	20, // 10: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
+	8,  // 11: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
+	9,  // 12: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
+	12, // 13: whatsapp.WAAccount.GetUserInfo:input_type -> whatsapp.UserInfoRequest
+	12, // 14: whatsapp.WAAccount.GetBusinessProfile:input_type -> whatsapp.UserInfoRequest
+	21, // 15: whatsapp.WAAccount.GetAvatar:input_type -> whatsapp.AvatarRequest
+	13, // 16: whatsapp.WAAccount.SetAvatar:input_type -> whatsapp.SetAvatarRequest
+	14, // 17: whatsapp.WAAccount.SetPushName:input_type -> whatsapp.PushNameRequest
+	20, // 18: whatsapp.WAAccount.GetPrivacy:input_type -> whatsapp.DeviceRequest
+	1,  // 19: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
+	1,  // 20: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
+	2,  // 21: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
+	7,  // 22: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
+	3,  // 23: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
+	10, // 24: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
+	10, // 25: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
+	15, // 26: whatsapp.WAAccount.GetUserInfo:output_type -> whatsapp.UserInfo
+	4,  // 27: whatsapp.WAAccount.GetBusinessProfile:output_type -> whatsapp.BusinessProfileResult
+	22, // 28: whatsapp.WAAccount.GetAvatar:output_type -> whatsapp.Avatar
+	16, // 29: whatsapp.WAAccount.SetAvatar:output_type -> whatsapp.AvatarResult
+	23, // 30: whatsapp.WAAccount.SetPushName:output_type -> whatsapp.Empty
+	17, // 31: whatsapp.WAAccount.GetPrivacy:output_type -> whatsapp.PrivacySettings
+	19, // [19:32] is the sub-list for method output_type
+	6,  // [6:19] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_account_proto_init() }
@@ -1606,14 +1483,13 @@ func file_account_proto_init() {
 	file_common_proto_init()
 	file_account_proto_msgTypes[9].OneofWrappers = []any{}
 	file_account_proto_msgTypes[11].OneofWrappers = []any{}
-	file_account_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_proto_rawDesc), len(file_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   22,
+			NumMessages:   20,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

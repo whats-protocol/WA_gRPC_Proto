@@ -59,10 +59,6 @@ service WAAccount {
   // 查询当前账号的隐私设置，不包含例外名单。
   // @x-platforms ["web","ios","android"]
   rpc GetPrivacy(DeviceRequest) returns (PrivacySettings);
-
-  // 实时查询 WA 返回的主动联系限制，不推算历史限制。
-  // @x-platforms ["web","ios","android"]
-  rpc GetRestrictions(DeviceRequest) returns (AccountRestrictions);
 }
 
 // JSON 导出参数。
@@ -263,20 +259,4 @@ message AvatarResult {
 message PrivacySettings {
   // 按隐私分类返回可见性，保留协议分类名。
   map<string, string> settings = 1;
-}
-
-// 保留限制类型及服务端实际给出的截止时间。
-message AccountRestriction {
-  // reachout_timelock 表示主动联系受限。
-  string kind = 1;
-  // WA 返回的限制类型，未提供时为空。
-  string enforcement_type = 2;
-  // 解除时间，Unix 秒，未提供时省略。
-  optional int64 time_enforcement_ends = 3;
-}
-
-// 只返回 WA 确认生效的限制。
-message AccountRestrictions {
-  // 当前主动联系限制，明确未受限时为空列表。
-  repeated AccountRestriction restrictions = 1;
 }
