@@ -54,13 +54,13 @@ type WALoginClient interface {
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
 	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
-	// @x-platforms ["web","ios","android"]
+	// @x-platforms ["ios","android"]
 	Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponse, error)
 	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
-	// @x-platforms ["web","ios","android"]
+	// @x-platforms ["ios","android"]
 	CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponse, error)
 	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
-	// @x-platforms ["web","ios","android"]
+	// @x-platforms ["ios","android"]
 	Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponse, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
 	// @x-platforms ["web","ios","android"]
@@ -188,13 +188,13 @@ type WALoginServer interface {
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error)
 	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
-	// @x-platforms ["web","ios","android"]
+	// @x-platforms ["ios","android"]
 	Companion6(context.Context, *Companion6Request) (*CompanionResponse, error)
 	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
-	// @x-platforms ["web","ios","android"]
+	// @x-platforms ["ios","android"]
 	CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponse, error)
 	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
-	// @x-platforms ["web","ios","android"]
+	// @x-platforms ["ios","android"]
 	Companion(context.Context, *CompanionRequest) (*CompanionResponse, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
 	// @x-platforms ["web","ios","android"]

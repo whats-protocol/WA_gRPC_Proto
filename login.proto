@@ -35,15 +35,15 @@ service WALogin {
   rpc LoginJSON(LoginJSONRequest) returns (DeviceInfo);
 
   // 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
-  // @x-platforms ["web","ios","android"]
+  // @x-platforms ["ios","android"]
   rpc Companion6(Companion6Request) returns (CompanionResponse);
 
   // 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
-  // @x-platforms ["web","ios","android"]
+  // @x-platforms ["ios","android"]
   rpc CompanionJSON(CompanionJSONRequest) returns (CompanionResponse);
 
   // 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
-  // @x-platforms ["web","ios","android"]
+  // @x-platforms ["ios","android"]
   rpc Companion(CompanionRequest) returns (CompanionResponse);
 
   // 恢复已配对账号的连接，等待本次登录结果。
