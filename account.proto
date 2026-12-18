@@ -35,6 +35,10 @@ service WAAccount {
   // 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
   // @x-platforms ["web","ios","android"]
   rpc SetAgent(SetAgentRequest) returns (AgentResults);
+
+  // 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
+  // @x-platforms ["web","ios","android"]
+  rpc GetBusinessProfile(UserInfoRequest) returns (BusinessProfileResult);
 }
 
 // JSON 导出参数。
@@ -85,6 +89,16 @@ message AccountProfile {
   repeated string devices = 12;
 }
 
+// 指定用户的企业资料查询结果。
+message BusinessProfileResult {
+  // 目标用户地址。
+  string jid = 1;
+  // true 商业账号，false 个人账号。
+  bool is_business = 2;
+  // 仅商业账号返回。
+  BusinessProfile business_profile = 3;
+}
+
 // 商业账号公开资料。
 message BusinessProfile {
   // 商业名称。
@@ -103,6 +117,20 @@ message BusinessProfile {
   string business_hours_timezone = 7;
   // 营业时段，保留服务端顺序。
   repeated BusinessHour business_hours = 8;
+  // 企业简介。
+  string description = 9;
+  // 网站列表，保留服务端顺序。
+  repeated string websites = 10;
+  // 企业认证名称。
+  string verified_name = 11;
+  // 认证等级，保留服务端原值。
+  string verified_level = 12;
+  // 企业类型，保留服务端原值。
+  string business_type = 13;
+  // 自定义链接。
+  string custom_url = 14;
+  // 封面图片原值。
+  string cover_photo = 15;
 }
 
 // 商业账号的一个营业时段。
@@ -153,4 +181,12 @@ message AgentResult {
   string message = 3;
   // 仅查询成功时返回，true 客服坐席，false 普通账号。
   optional bool isAgent = 4;
+}
+
+// 查询指定用户资料。
+message UserInfoRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的手机号、号码 JID 或 LID JID。
+  string jid = 2;
 }

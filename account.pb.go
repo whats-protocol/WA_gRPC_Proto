@@ -313,6 +313,70 @@ func (x *AccountProfile) GetDevices() []string {
 	return nil
 }
 
+// 指定用户的企业资料查询结果。
+type BusinessProfileResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 目标用户地址。
+	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
+	// true 商业账号，false 个人账号。
+	IsBusiness bool `protobuf:"varint,2,opt,name=is_business,json=isBusiness,proto3" json:"is_business,omitempty"`
+	// 仅商业账号返回。
+	BusinessProfile *BusinessProfile `protobuf:"bytes,3,opt,name=business_profile,json=businessProfile,proto3" json:"business_profile,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *BusinessProfileResult) Reset() {
+	*x = BusinessProfileResult{}
+	mi := &file_account_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BusinessProfileResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BusinessProfileResult) ProtoMessage() {}
+
+func (x *BusinessProfileResult) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BusinessProfileResult.ProtoReflect.Descriptor instead.
+func (*BusinessProfileResult) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *BusinessProfileResult) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *BusinessProfileResult) GetIsBusiness() bool {
+	if x != nil {
+		return x.IsBusiness
+	}
+	return false
+}
+
+func (x *BusinessProfileResult) GetBusinessProfile() *BusinessProfile {
+	if x != nil {
+		return x.BusinessProfile
+	}
+	return nil
+}
+
 // 商业账号公开资料。
 type BusinessProfile struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -332,13 +396,27 @@ type BusinessProfile struct {
 	BusinessHoursTimezone string `protobuf:"bytes,7,opt,name=business_hours_timezone,json=businessHoursTimezone,proto3" json:"business_hours_timezone,omitempty"`
 	// 营业时段，保留服务端顺序。
 	BusinessHours []*BusinessHour `protobuf:"bytes,8,rep,name=business_hours,json=businessHours,proto3" json:"business_hours,omitempty"`
+	// 企业简介。
+	Description string `protobuf:"bytes,9,opt,name=description,proto3" json:"description,omitempty"`
+	// 网站列表，保留服务端顺序。
+	Websites []string `protobuf:"bytes,10,rep,name=websites,proto3" json:"websites,omitempty"`
+	// 企业认证名称。
+	VerifiedName string `protobuf:"bytes,11,opt,name=verified_name,json=verifiedName,proto3" json:"verified_name,omitempty"`
+	// 认证等级，保留服务端原值。
+	VerifiedLevel string `protobuf:"bytes,12,opt,name=verified_level,json=verifiedLevel,proto3" json:"verified_level,omitempty"`
+	// 企业类型，保留服务端原值。
+	BusinessType string `protobuf:"bytes,13,opt,name=business_type,json=businessType,proto3" json:"business_type,omitempty"`
+	// 自定义链接。
+	CustomUrl string `protobuf:"bytes,14,opt,name=custom_url,json=customUrl,proto3" json:"custom_url,omitempty"`
+	// 封面图片原值。
+	CoverPhoto    string `protobuf:"bytes,15,opt,name=cover_photo,json=coverPhoto,proto3" json:"cover_photo,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *BusinessProfile) Reset() {
 	*x = BusinessProfile{}
-	mi := &file_account_proto_msgTypes[4]
+	mi := &file_account_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -350,7 +428,7 @@ func (x *BusinessProfile) String() string {
 func (*BusinessProfile) ProtoMessage() {}
 
 func (x *BusinessProfile) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[4]
+	mi := &file_account_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -363,7 +441,7 @@ func (x *BusinessProfile) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BusinessProfile.ProtoReflect.Descriptor instead.
 func (*BusinessProfile) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{4}
+	return file_account_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *BusinessProfile) GetName() string {
@@ -422,6 +500,55 @@ func (x *BusinessProfile) GetBusinessHours() []*BusinessHour {
 	return nil
 }
 
+func (x *BusinessProfile) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *BusinessProfile) GetWebsites() []string {
+	if x != nil {
+		return x.Websites
+	}
+	return nil
+}
+
+func (x *BusinessProfile) GetVerifiedName() string {
+	if x != nil {
+		return x.VerifiedName
+	}
+	return ""
+}
+
+func (x *BusinessProfile) GetVerifiedLevel() string {
+	if x != nil {
+		return x.VerifiedLevel
+	}
+	return ""
+}
+
+func (x *BusinessProfile) GetBusinessType() string {
+	if x != nil {
+		return x.BusinessType
+	}
+	return ""
+}
+
+func (x *BusinessProfile) GetCustomUrl() string {
+	if x != nil {
+		return x.CustomUrl
+	}
+	return ""
+}
+
+func (x *BusinessProfile) GetCoverPhoto() string {
+	if x != nil {
+		return x.CoverPhoto
+	}
+	return ""
+}
+
 // 商业账号的一个营业时段。
 type BusinessHour struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -439,7 +566,7 @@ type BusinessHour struct {
 
 func (x *BusinessHour) Reset() {
 	*x = BusinessHour{}
-	mi := &file_account_proto_msgTypes[5]
+	mi := &file_account_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -451,7 +578,7 @@ func (x *BusinessHour) String() string {
 func (*BusinessHour) ProtoMessage() {}
 
 func (x *BusinessHour) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[5]
+	mi := &file_account_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -464,7 +591,7 @@ func (x *BusinessHour) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BusinessHour.ProtoReflect.Descriptor instead.
 func (*BusinessHour) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{5}
+	return file_account_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *BusinessHour) GetDayOfWeek() string {
@@ -506,7 +633,7 @@ type AccountStatus struct {
 
 func (x *AccountStatus) Reset() {
 	*x = AccountStatus{}
-	mi := &file_account_proto_msgTypes[6]
+	mi := &file_account_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -518,7 +645,7 @@ func (x *AccountStatus) String() string {
 func (*AccountStatus) ProtoMessage() {}
 
 func (x *AccountStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[6]
+	mi := &file_account_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -531,7 +658,7 @@ func (x *AccountStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AccountStatus.ProtoReflect.Descriptor instead.
 func (*AccountStatus) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{6}
+	return file_account_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AccountStatus) GetStatus() string {
@@ -552,7 +679,7 @@ type GetAgentRequest struct {
 
 func (x *GetAgentRequest) Reset() {
 	*x = GetAgentRequest{}
-	mi := &file_account_proto_msgTypes[7]
+	mi := &file_account_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -564,7 +691,7 @@ func (x *GetAgentRequest) String() string {
 func (*GetAgentRequest) ProtoMessage() {}
 
 func (x *GetAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[7]
+	mi := &file_account_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -577,7 +704,7 @@ func (x *GetAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAgentRequest.ProtoReflect.Descriptor instead.
 func (*GetAgentRequest) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{7}
+	return file_account_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetAgentRequest) GetDeviceIds() []string {
@@ -600,7 +727,7 @@ type SetAgentRequest struct {
 
 func (x *SetAgentRequest) Reset() {
 	*x = SetAgentRequest{}
-	mi := &file_account_proto_msgTypes[8]
+	mi := &file_account_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -612,7 +739,7 @@ func (x *SetAgentRequest) String() string {
 func (*SetAgentRequest) ProtoMessage() {}
 
 func (x *SetAgentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[8]
+	mi := &file_account_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -625,7 +752,7 @@ func (x *SetAgentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAgentRequest.ProtoReflect.Descriptor instead.
 func (*SetAgentRequest) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{8}
+	return file_account_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SetAgentRequest) GetDeviceIds() []string {
@@ -653,7 +780,7 @@ type AgentResults struct {
 
 func (x *AgentResults) Reset() {
 	*x = AgentResults{}
-	mi := &file_account_proto_msgTypes[9]
+	mi := &file_account_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -665,7 +792,7 @@ func (x *AgentResults) String() string {
 func (*AgentResults) ProtoMessage() {}
 
 func (x *AgentResults) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[9]
+	mi := &file_account_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -678,7 +805,7 @@ func (x *AgentResults) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentResults.ProtoReflect.Descriptor instead.
 func (*AgentResults) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{9}
+	return file_account_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *AgentResults) GetResults() []*AgentResult {
@@ -705,7 +832,7 @@ type AgentResult struct {
 
 func (x *AgentResult) Reset() {
 	*x = AgentResult{}
-	mi := &file_account_proto_msgTypes[10]
+	mi := &file_account_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -717,7 +844,7 @@ func (x *AgentResult) String() string {
 func (*AgentResult) ProtoMessage() {}
 
 func (x *AgentResult) ProtoReflect() protoreflect.Message {
-	mi := &file_account_proto_msgTypes[10]
+	mi := &file_account_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -730,7 +857,7 @@ func (x *AgentResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AgentResult.ProtoReflect.Descriptor instead.
 func (*AgentResult) Descriptor() ([]byte, []int) {
-	return file_account_proto_rawDescGZIP(), []int{10}
+	return file_account_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *AgentResult) GetDeviceId() string {
@@ -759,6 +886,61 @@ func (x *AgentResult) GetIsAgent() bool {
 		return *x.IsAgent
 	}
 	return false
+}
+
+// 查询指定用户资料。
+type UserInfoRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID 或 LID JID。
+	Jid           string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserInfoRequest) Reset() {
+	*x = UserInfoRequest{}
+	mi := &file_account_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserInfoRequest) ProtoMessage() {}
+
+func (x *UserInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserInfoRequest.ProtoReflect.Descriptor instead.
+func (*UserInfoRequest) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *UserInfoRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *UserInfoRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
 }
 
 var File_account_proto protoreflect.FileDescriptor
@@ -792,7 +974,12 @@ const file_account_proto_rawDesc = "" +
 	"picture_id\x18\n" +
 	" \x01(\tR\tpictureId\x12#\n" +
 	"\rverified_name\x18\v \x01(\tR\fverifiedName\x12\x18\n" +
-	"\adevices\x18\f \x03(\tR\adevices\"\xaa\x03\n" +
+	"\adevices\x18\f \x03(\tR\adevices\"\x90\x01\n" +
+	"\x15BusinessProfileResult\x12\x10\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x1f\n" +
+	"\vis_business\x18\x02 \x01(\bR\n" +
+	"isBusiness\x12D\n" +
+	"\x10business_profile\x18\x03 \x01(\v2\x19.whatsapp.BusinessProfileR\x0fbusinessProfile\"\x99\x05\n" +
 	"\x0fBusinessProfile\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
 	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x14\n" +
@@ -803,7 +990,17 @@ const file_account_proto_rawDesc = "" +
 	"\fcategory_ids\x18\x05 \x03(\tR\vcategoryIds\x12V\n" +
 	"\x0fprofile_options\x18\x06 \x03(\v2-.whatsapp.BusinessProfile.ProfileOptionsEntryR\x0eprofileOptions\x126\n" +
 	"\x17business_hours_timezone\x18\a \x01(\tR\x15businessHoursTimezone\x12=\n" +
-	"\x0ebusiness_hours\x18\b \x03(\v2\x16.whatsapp.BusinessHourR\rbusinessHours\x1aA\n" +
+	"\x0ebusiness_hours\x18\b \x03(\v2\x16.whatsapp.BusinessHourR\rbusinessHours\x12 \n" +
+	"\vdescription\x18\t \x01(\tR\vdescription\x12\x1a\n" +
+	"\bwebsites\x18\n" +
+	" \x03(\tR\bwebsites\x12#\n" +
+	"\rverified_name\x18\v \x01(\tR\fverifiedName\x12%\n" +
+	"\x0everified_level\x18\f \x01(\tR\rverifiedLevel\x12#\n" +
+	"\rbusiness_type\x18\r \x01(\tR\fbusinessType\x12\x1d\n" +
+	"\n" +
+	"custom_url\x18\x0e \x01(\tR\tcustomUrl\x12\x1f\n" +
+	"\vcover_photo\x18\x0f \x01(\tR\n" +
+	"coverPhoto\x1aA\n" +
 	"\x13ProfileOptionsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"~\n" +
@@ -832,7 +1029,10 @@ const file_account_proto_rawDesc = "" +
 	"\amessage\x18\x03 \x01(\tR\amessage\x12\x1d\n" +
 	"\aisAgent\x18\x04 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
 	"\n" +
-	"\b_isAgent2\xc7\x03\n" +
+	"\b_isAgent\"@\n" +
+	"\x0fUserInfoRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid2\x99\x04\n" +
 	"\tWAAccount\x12>\n" +
 	"\aExport5\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12>\n" +
 	"\aExport6\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12?\n" +
@@ -842,7 +1042,8 @@ const file_account_proto_rawDesc = "" +
 	"\n" +
 	"GetProfile\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.AccountProfile\x12=\n" +
 	"\bGetAgent\x12\x19.whatsapp.GetAgentRequest\x1a\x16.whatsapp.AgentResults\x12=\n" +
-	"\bSetAgent\x12\x19.whatsapp.SetAgentRequest\x1a\x16.whatsapp.AgentResultsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\bSetAgent\x12\x19.whatsapp.SetAgentRequest\x1a\x16.whatsapp.AgentResults\x12P\n" +
+	"\x12GetBusinessProfile\x12\x19.whatsapp.UserInfoRequest\x1a\x1f.whatsapp.BusinessProfileResultB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_account_proto_rawDescOnce sync.Once
@@ -856,46 +1057,51 @@ func file_account_proto_rawDescGZIP() []byte {
 	return file_account_proto_rawDescData
 }
 
-var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_account_proto_goTypes = []any{
-	(*ExportJSONRequest)(nil), // 0: whatsapp.ExportJSONRequest
-	(*CredentialExport)(nil),  // 1: whatsapp.CredentialExport
-	(*JSONExport)(nil),        // 2: whatsapp.JSONExport
-	(*AccountProfile)(nil),    // 3: whatsapp.AccountProfile
-	(*BusinessProfile)(nil),   // 4: whatsapp.BusinessProfile
-	(*BusinessHour)(nil),      // 5: whatsapp.BusinessHour
-	(*AccountStatus)(nil),     // 6: whatsapp.AccountStatus
-	(*GetAgentRequest)(nil),   // 7: whatsapp.GetAgentRequest
-	(*SetAgentRequest)(nil),   // 8: whatsapp.SetAgentRequest
-	(*AgentResults)(nil),      // 9: whatsapp.AgentResults
-	(*AgentResult)(nil),       // 10: whatsapp.AgentResult
-	nil,                       // 11: whatsapp.BusinessProfile.ProfileOptionsEntry
-	(*DeviceRequest)(nil),     // 12: whatsapp.DeviceRequest
+	(*ExportJSONRequest)(nil),     // 0: whatsapp.ExportJSONRequest
+	(*CredentialExport)(nil),      // 1: whatsapp.CredentialExport
+	(*JSONExport)(nil),            // 2: whatsapp.JSONExport
+	(*AccountProfile)(nil),        // 3: whatsapp.AccountProfile
+	(*BusinessProfileResult)(nil), // 4: whatsapp.BusinessProfileResult
+	(*BusinessProfile)(nil),       // 5: whatsapp.BusinessProfile
+	(*BusinessHour)(nil),          // 6: whatsapp.BusinessHour
+	(*AccountStatus)(nil),         // 7: whatsapp.AccountStatus
+	(*GetAgentRequest)(nil),       // 8: whatsapp.GetAgentRequest
+	(*SetAgentRequest)(nil),       // 9: whatsapp.SetAgentRequest
+	(*AgentResults)(nil),          // 10: whatsapp.AgentResults
+	(*AgentResult)(nil),           // 11: whatsapp.AgentResult
+	(*UserInfoRequest)(nil),       // 12: whatsapp.UserInfoRequest
+	nil,                           // 13: whatsapp.BusinessProfile.ProfileOptionsEntry
+	(*DeviceRequest)(nil),         // 14: whatsapp.DeviceRequest
 }
 var file_account_proto_depIdxs = []int32{
-	4,  // 0: whatsapp.AccountProfile.business_profile:type_name -> whatsapp.BusinessProfile
-	11, // 1: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
-	5,  // 2: whatsapp.BusinessProfile.business_hours:type_name -> whatsapp.BusinessHour
-	10, // 3: whatsapp.AgentResults.results:type_name -> whatsapp.AgentResult
-	12, // 4: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
-	12, // 5: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
-	0,  // 6: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
-	12, // 7: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
-	12, // 8: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
-	7,  // 9: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
-	8,  // 10: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
-	1,  // 11: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
-	1,  // 12: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
-	2,  // 13: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
-	6,  // 14: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
-	3,  // 15: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
-	9,  // 16: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
-	9,  // 17: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
-	11, // [11:18] is the sub-list for method output_type
-	4,  // [4:11] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	5,  // 0: whatsapp.AccountProfile.business_profile:type_name -> whatsapp.BusinessProfile
+	5,  // 1: whatsapp.BusinessProfileResult.business_profile:type_name -> whatsapp.BusinessProfile
+	13, // 2: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
+	6,  // 3: whatsapp.BusinessProfile.business_hours:type_name -> whatsapp.BusinessHour
+	11, // 4: whatsapp.AgentResults.results:type_name -> whatsapp.AgentResult
+	14, // 5: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
+	14, // 6: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
+	0,  // 7: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
+	14, // 8: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
+	14, // 9: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
+	8,  // 10: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
+	9,  // 11: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
+	12, // 12: whatsapp.WAAccount.GetBusinessProfile:input_type -> whatsapp.UserInfoRequest
+	1,  // 13: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
+	1,  // 14: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
+	2,  // 15: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
+	7,  // 16: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
+	3,  // 17: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
+	10, // 18: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
+	10, // 19: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
+	4,  // 20: whatsapp.WAAccount.GetBusinessProfile:output_type -> whatsapp.BusinessProfileResult
+	13, // [13:21] is the sub-list for method output_type
+	5,  // [5:13] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_account_proto_init() }
@@ -904,15 +1110,15 @@ func file_account_proto_init() {
 		return
 	}
 	file_common_proto_init()
-	file_account_proto_msgTypes[8].OneofWrappers = []any{}
-	file_account_proto_msgTypes[10].OneofWrappers = []any{}
+	file_account_proto_msgTypes[9].OneofWrappers = []any{}
+	file_account_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_proto_rawDesc), len(file_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

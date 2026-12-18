@@ -19,13 +19,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	WAAccount_Export5_FullMethodName    = "/whatsapp.WAAccount/Export5"
-	WAAccount_Export6_FullMethodName    = "/whatsapp.WAAccount/Export6"
-	WAAccount_ExportJSON_FullMethodName = "/whatsapp.WAAccount/ExportJSON"
-	WAAccount_Status_FullMethodName     = "/whatsapp.WAAccount/Status"
-	WAAccount_GetProfile_FullMethodName = "/whatsapp.WAAccount/GetProfile"
-	WAAccount_GetAgent_FullMethodName   = "/whatsapp.WAAccount/GetAgent"
-	WAAccount_SetAgent_FullMethodName   = "/whatsapp.WAAccount/SetAgent"
+	WAAccount_Export5_FullMethodName            = "/whatsapp.WAAccount/Export5"
+	WAAccount_Export6_FullMethodName            = "/whatsapp.WAAccount/Export6"
+	WAAccount_ExportJSON_FullMethodName         = "/whatsapp.WAAccount/ExportJSON"
+	WAAccount_Status_FullMethodName             = "/whatsapp.WAAccount/Status"
+	WAAccount_GetProfile_FullMethodName         = "/whatsapp.WAAccount/GetProfile"
+	WAAccount_GetAgent_FullMethodName           = "/whatsapp.WAAccount/GetAgent"
+	WAAccount_SetAgent_FullMethodName           = "/whatsapp.WAAccount/SetAgent"
+	WAAccount_GetBusinessProfile_FullMethodName = "/whatsapp.WAAccount/GetBusinessProfile"
 )
 
 // WAAccountClient is the client API for WAAccount service.
@@ -53,6 +54,9 @@ type WAAccountClient interface {
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
 	// @x-platforms ["web","ios","android"]
 	SetAgent(ctx context.Context, in *SetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error)
+	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
+	// @x-platforms ["web","ios","android"]
+	GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResult, error)
 }
 
 type wAAccountClient struct {
@@ -126,6 +130,15 @@ func (c *wAAccountClient) SetAgent(ctx context.Context, in *SetAgentRequest, opt
 	return out, nil
 }
 
+func (c *wAAccountClient) GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResult, error) {
+	out := new(BusinessProfileResult)
+	err := c.cc.Invoke(ctx, WAAccount_GetBusinessProfile_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WAAccountServer is the server API for WAAccount service.
 // All implementations must embed UnimplementedWAAccountServer
 // for forward compatibility
@@ -151,6 +164,9 @@ type WAAccountServer interface {
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
 	// @x-platforms ["web","ios","android"]
 	SetAgent(context.Context, *SetAgentRequest) (*AgentResults, error)
+	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
+	// @x-platforms ["web","ios","android"]
+	GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResult, error)
 	mustEmbedUnimplementedWAAccountServer()
 }
 
@@ -178,6 +194,9 @@ func (UnimplementedWAAccountServer) GetAgent(context.Context, *GetAgentRequest) 
 }
 func (UnimplementedWAAccountServer) SetAgent(context.Context, *SetAgentRequest) (*AgentResults, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetAgent not implemented")
+}
+func (UnimplementedWAAccountServer) GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetBusinessProfile not implemented")
 }
 func (UnimplementedWAAccountServer) mustEmbedUnimplementedWAAccountServer() {}
 
@@ -318,6 +337,24 @@ func _WAAccount_SetAgent_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WAAccount_GetBusinessProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).GetBusinessProfile(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_GetBusinessProfile_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).GetBusinessProfile(ctx, req.(*UserInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // WAAccount_ServiceDesc is the grpc.ServiceDesc for WAAccount service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -352,6 +389,10 @@ var WAAccount_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetAgent",
 			Handler:    _WAAccount_SetAgent_Handler,
+		},
+		{
+			MethodName: "GetBusinessProfile",
+			Handler:    _WAAccount_GetBusinessProfile_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
