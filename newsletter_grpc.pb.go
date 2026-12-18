@@ -41,7 +41,7 @@ type NewsletterClient interface {
 	// 通过频道 JID 或分享链接退出频道。
 	// @x-platforms ["web","ios","android"]
 	LeaveNewsletter(ctx context.Context, in *NewsletterRequest, opts ...grpc.CallOption) (*Empty, error)
-	// 通过频道 JID 或分享链接查询频道公开资料，不改变关注状态。
+	// 通过频道 JID 或分享链接查询频道资料和当前账号的关注状态。
 	// @x-platforms ["web","ios","android"]
 	GetNewsletterInfo(ctx context.Context, in *NewsletterLinkRequest, opts ...grpc.CallOption) (*NewsletterDetails, error)
 	// 获取频道最新消息或指定编号之前的消息。
@@ -115,7 +115,7 @@ type NewsletterServer interface {
 	// 通过频道 JID 或分享链接退出频道。
 	// @x-platforms ["web","ios","android"]
 	LeaveNewsletter(context.Context, *NewsletterRequest) (*Empty, error)
-	// 通过频道 JID 或分享链接查询频道公开资料，不改变关注状态。
+	// 通过频道 JID 或分享链接查询频道资料和当前账号的关注状态。
 	// @x-platforms ["web","ios","android"]
 	GetNewsletterInfo(context.Context, *NewsletterLinkRequest) (*NewsletterDetails, error)
 	// 获取频道最新消息或指定编号之前的消息。
