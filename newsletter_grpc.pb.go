@@ -38,7 +38,7 @@ type NewsletterClient interface {
 	// 通过频道 JID 或分享链接加入频道。
 	// @x-platforms ["web","ios","android"]
 	JoinNewsletter(ctx context.Context, in *JoinNewsletterRequest, opts ...grpc.CallOption) (*Empty, error)
-	// 退出指定频道。
+	// 通过频道 JID 或分享链接退出频道。
 	// @x-platforms ["web","ios","android"]
 	LeaveNewsletter(ctx context.Context, in *NewsletterRequest, opts ...grpc.CallOption) (*Empty, error)
 	// 通过分享链接查询频道公开资料，不改变关注状态。
@@ -112,7 +112,7 @@ type NewsletterServer interface {
 	// 通过频道 JID 或分享链接加入频道。
 	// @x-platforms ["web","ios","android"]
 	JoinNewsletter(context.Context, *JoinNewsletterRequest) (*Empty, error)
-	// 退出指定频道。
+	// 通过频道 JID 或分享链接退出频道。
 	// @x-platforms ["web","ios","android"]
 	LeaveNewsletter(context.Context, *NewsletterRequest) (*Empty, error)
 	// 通过分享链接查询频道公开资料，不改变关注状态。

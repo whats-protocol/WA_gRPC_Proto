@@ -17,7 +17,7 @@ service Newsletter {
   // @x-platforms ["web","ios","android"]
   rpc JoinNewsletter(JoinNewsletterRequest) returns (Empty);
 
-  // 退出指定频道。
+  // 通过频道 JID 或分享链接退出频道。
   // @x-platforms ["web","ios","android"]
   rpc LeaveNewsletter(NewsletterRequest) returns (Empty);
 
@@ -34,8 +34,10 @@ service Newsletter {
 message NewsletterRequest {
   // 设备 UUID v4。
   string device_id = 1;
-  // 频道 JID，格式为数字@newsletter。
+  // 频道 JID，和 link 二选一。
   string jid = 2;
+  // WhatsApp 频道分享链接，和 jid 二选一。
+  string link = 3;
 }
 
 // 加入频道，原有设备和频道地址沿用原字段编号。
@@ -78,12 +80,14 @@ message NewsletterDetails {
 message NewsletterMessagesRequest {
   // 设备 UUID v4。
   string device_id = 1;
-  // 频道 JID，格式为数字@newsletter。
+  // 频道 JID，和 link 二选一。
   string jid = 2;
   // 条数，1 到 100，0 或未传取 50。
   int32 count = 3;
   // 取此 server_id 之前的消息，0 或未传取最新消息。
   int64 before = 4;
+  // WhatsApp 频道分享链接，和 jid 二选一。
+  string link = 5;
 }
 
 // 频道消息列表。

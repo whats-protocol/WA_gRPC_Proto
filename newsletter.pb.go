@@ -28,8 +28,10 @@ type NewsletterRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 频道 JID，格式为数字@newsletter。
-	Jid           string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 频道 JID，和 link 二选一。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// WhatsApp 频道分享链接，和 jid 二选一。
+	Link          string `protobuf:"bytes,3,opt,name=link,proto3" json:"link,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -74,6 +76,13 @@ func (x *NewsletterRequest) GetDeviceId() string {
 func (x *NewsletterRequest) GetJid() string {
 	if x != nil {
 		return x.Jid
+	}
+	return ""
+}
+
+func (x *NewsletterRequest) GetLink() string {
+	if x != nil {
+		return x.Link
 	}
 	return ""
 }
@@ -302,12 +311,14 @@ type NewsletterMessagesRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 频道 JID，格式为数字@newsletter。
+	// 频道 JID，和 link 二选一。
 	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
 	// 条数，1 到 100，0 或未传取 50。
 	Count int32 `protobuf:"varint,3,opt,name=count,proto3" json:"count,omitempty"`
 	// 取此 server_id 之前的消息，0 或未传取最新消息。
-	Before        int64 `protobuf:"varint,4,opt,name=before,proto3" json:"before,omitempty"`
+	Before int64 `protobuf:"varint,4,opt,name=before,proto3" json:"before,omitempty"`
+	// WhatsApp 频道分享链接，和 jid 二选一。
+	Link          string `protobuf:"bytes,5,opt,name=link,proto3" json:"link,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -368,6 +379,13 @@ func (x *NewsletterMessagesRequest) GetBefore() int64 {
 		return x.Before
 	}
 	return 0
+}
+
+func (x *NewsletterMessagesRequest) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
 }
 
 // 频道消息列表。
@@ -648,10 +666,11 @@ var File_newsletter_proto protoreflect.FileDescriptor
 
 const file_newsletter_proto_rawDesc = "" +
 	"\n" +
-	"\x10newsletter.proto\x12\bwhatsapp\x1a\fcommon.proto\"B\n" +
+	"\x10newsletter.proto\x12\bwhatsapp\x1a\fcommon.proto\"V\n" +
 	"\x11NewsletterRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
-	"\x03jid\x18\x02 \x01(\tR\x03jid\"Z\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
+	"\x04link\x18\x03 \x01(\tR\x04link\"Z\n" +
 	"\x15JoinNewsletterRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
@@ -667,12 +686,13 @@ const file_newsletter_proto_rawDesc = "" +
 	"\x05state\x18\x05 \x01(\tR\x05state\x12\"\n" +
 	"\fverification\x18\x06 \x01(\tR\fverification\x12#\n" +
 	"\rcreation_time\x18\a \x01(\tR\fcreationTimeB\x13\n" +
-	"\x11_subscriber_count\"x\n" +
+	"\x11_subscriber_count\"\x8c\x01\n" +
 	"\x19NewsletterMessagesRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05count\x18\x03 \x01(\x05R\x05count\x12\x16\n" +
-	"\x06before\x18\x04 \x01(\x03R\x06before\"M\n" +
+	"\x06before\x18\x04 \x01(\x03R\x06before\x12\x12\n" +
+	"\x04link\x18\x05 \x01(\tR\x04link\"M\n" +
 	"\x12NewsletterMessages\x127\n" +
 	"\bmessages\x18\x01 \x03(\v2\x1b.whatsapp.NewsletterMessageR\bmessages\"\xc2\x03\n" +
 	"\x11NewsletterMessage\x12\x1b\n" +
