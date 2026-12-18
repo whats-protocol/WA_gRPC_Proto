@@ -726,6 +726,61 @@ func (x *ContactInfo) GetBusinessName() string {
 	return ""
 }
 
+// 供他人扫码添加本账号的名片，不是登录码。
+type ProfileQR struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// WhatsApp 返回的联系人码。
+	Code string `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 可直接生成二维码的分享链接。
+	Link          string `protobuf:"bytes,2,opt,name=link,proto3" json:"link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProfileQR) Reset() {
+	*x = ProfileQR{}
+	mi := &file_contact_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProfileQR) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProfileQR) ProtoMessage() {}
+
+func (x *ProfileQR) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProfileQR.ProtoReflect.Descriptor instead.
+func (*ProfileQR) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ProfileQR) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *ProfileQR) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
+}
+
 var File_contact_proto protoreflect.FileDescriptor
 
 const file_contact_proto_rawDesc = "" +
@@ -782,13 +837,17 @@ const file_contact_proto_rawDesc = "" +
 	"first_name\x18\x04 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tfull_name\x18\x05 \x01(\tR\bfullName\x12\x1b\n" +
 	"\tpush_name\x18\x06 \x01(\tR\bpushName\x12#\n" +
-	"\rbusiness_name\x18\a \x01(\tR\fbusinessName2\x93\x02\n" +
+	"\rbusiness_name\x18\a \x01(\tR\fbusinessName\"3\n" +
+	"\tProfileQR\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
+	"\x04link\x18\x02 \x01(\tR\x04link2\xd1\x02\n" +
 	"\aContact\x12>\n" +
 	"\fBlockContact\x12\x1d.whatsapp.BlockContactRequest\x1a\x0f.whatsapp.Empty\x12A\n" +
 	"\n" +
 	"AddContact\x12\x1b.whatsapp.AddContactRequest\x1a\x16.whatsapp.AddedContact\x12M\n" +
 	"\fSyncContacts\x12\x1d.whatsapp.SyncContactsRequest\x1a\x1e.whatsapp.SyncContactsResponse\x126\n" +
-	"\x04Sync\x12\x17.whatsapp.DeviceRequest\x1a\x15.whatsapp.ContactListB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x04Sync\x12\x17.whatsapp.DeviceRequest\x1a\x15.whatsapp.ContactList\x12<\n" +
+	"\fGetProfileQR\x12\x17.whatsapp.DeviceRequest\x1a\x13.whatsapp.ProfileQRB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_contact_proto_rawDescOnce sync.Once
@@ -802,7 +861,7 @@ func file_contact_proto_rawDescGZIP() []byte {
 	return file_contact_proto_rawDescData
 }
 
-var file_contact_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_contact_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_contact_proto_goTypes = []any{
 	(*BlockContactRequest)(nil),  // 0: whatsapp.BlockContactRequest
 	(*AddContactRequest)(nil),    // 1: whatsapp.AddContactRequest
@@ -814,8 +873,9 @@ var file_contact_proto_goTypes = []any{
 	(*ContactFailure)(nil),       // 7: whatsapp.ContactFailure
 	(*ContactList)(nil),          // 8: whatsapp.ContactList
 	(*ContactInfo)(nil),          // 9: whatsapp.ContactInfo
-	(*DeviceRequest)(nil),        // 10: whatsapp.DeviceRequest
-	(*Empty)(nil),                // 11: whatsapp.Empty
+	(*ProfileQR)(nil),            // 10: whatsapp.ProfileQR
+	(*DeviceRequest)(nil),        // 11: whatsapp.DeviceRequest
+	(*Empty)(nil),                // 12: whatsapp.Empty
 }
 var file_contact_proto_depIdxs = []int32{
 	4,  // 0: whatsapp.SyncContactsRequest.contacts:type_name -> whatsapp.ContactInput
@@ -825,13 +885,15 @@ var file_contact_proto_depIdxs = []int32{
 	0,  // 4: whatsapp.Contact.BlockContact:input_type -> whatsapp.BlockContactRequest
 	1,  // 5: whatsapp.Contact.AddContact:input_type -> whatsapp.AddContactRequest
 	3,  // 6: whatsapp.Contact.SyncContacts:input_type -> whatsapp.SyncContactsRequest
-	10, // 7: whatsapp.Contact.Sync:input_type -> whatsapp.DeviceRequest
-	11, // 8: whatsapp.Contact.BlockContact:output_type -> whatsapp.Empty
-	2,  // 9: whatsapp.Contact.AddContact:output_type -> whatsapp.AddedContact
-	5,  // 10: whatsapp.Contact.SyncContacts:output_type -> whatsapp.SyncContactsResponse
-	8,  // 11: whatsapp.Contact.Sync:output_type -> whatsapp.ContactList
-	8,  // [8:12] is the sub-list for method output_type
-	4,  // [4:8] is the sub-list for method input_type
+	11, // 7: whatsapp.Contact.Sync:input_type -> whatsapp.DeviceRequest
+	11, // 8: whatsapp.Contact.GetProfileQR:input_type -> whatsapp.DeviceRequest
+	12, // 9: whatsapp.Contact.BlockContact:output_type -> whatsapp.Empty
+	2,  // 10: whatsapp.Contact.AddContact:output_type -> whatsapp.AddedContact
+	5,  // 11: whatsapp.Contact.SyncContacts:output_type -> whatsapp.SyncContactsResponse
+	8,  // 12: whatsapp.Contact.Sync:output_type -> whatsapp.ContactList
+	10, // 13: whatsapp.Contact.GetProfileQR:output_type -> whatsapp.ProfileQR
+	9,  // [9:14] is the sub-list for method output_type
+	4,  // [4:9] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -850,7 +912,7 @@ func file_contact_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contact_proto_rawDesc), len(file_contact_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

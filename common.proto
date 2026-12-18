@@ -13,3 +13,23 @@ message DeviceRequest {
 
 // 无请求参数或无返回数据。
 message Empty {}
+
+// 查询用户或社群头像。
+message AvatarRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 用户头像传手机号、号码 JID 或 LID JID，社群头像传父群 JID。
+  string jid = 2;
+  // true 预览图，false 或留空原图。
+  optional bool preview = 3;
+}
+
+// 用户和社群共用的头像地址。
+message Avatar {
+  // WA 原始 CDN 图片地址，未设置时为空。
+  string url = 1;
+  // 头像 ID。
+  string picture_id = 2;
+  // image 原图，preview 预览图，无头像时为空。
+  string type = 3;
+}

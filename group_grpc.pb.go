@@ -9,7 +9,10 @@
 package pb
 
 import (
+	context "context"
 	grpc "google.golang.org/grpc"
+	codes "google.golang.org/grpc/codes"
+	status "google.golang.org/grpc/status"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -17,12 +20,25 @@ import (
 // Requires gRPC-Go v1.32.0 or later.
 const _ = grpc.SupportPackageIsVersion7
 
-const ()
+const (
+	Group_ListGroups_FullMethodName         = "/whatsapp.Group/ListGroups"
+	Group_ListCommunities_FullMethodName    = "/whatsapp.Group/ListCommunities"
+	Group_GetCommunityAvatar_FullMethodName = "/whatsapp.Group/GetCommunityAvatar"
+)
 
 // GroupClient is the client API for Group service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type GroupClient interface {
+	// 查询本账号已加入的群组及本账号的群内角色。
+	// @x-platforms ["web","ios","android"]
+	ListGroups(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*GroupList, error)
+	// 从本账号已加入的群组中筛选社群父群。
+	// @x-platforms ["web","ios","android"]
+	ListCommunities(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CommunityList, error)
+	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
+	// @x-platforms ["web","ios","android"]
+	GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error)
 }
 
 type groupClient struct {
@@ -33,10 +49,46 @@ func NewGroupClient(cc grpc.ClientConnInterface) GroupClient {
 	return &groupClient{cc}
 }
 
+func (c *groupClient) ListGroups(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*GroupList, error) {
+	out := new(GroupList)
+	err := c.cc.Invoke(ctx, Group_ListGroups_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) ListCommunities(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CommunityList, error) {
+	out := new(CommunityList)
+	err := c.cc.Invoke(ctx, Group_ListCommunities_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error) {
+	out := new(Avatar)
+	err := c.cc.Invoke(ctx, Group_GetCommunityAvatar_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GroupServer is the server API for Group service.
 // All implementations must embed UnimplementedGroupServer
 // for forward compatibility
 type GroupServer interface {
+	// 查询本账号已加入的群组及本账号的群内角色。
+	// @x-platforms ["web","ios","android"]
+	ListGroups(context.Context, *DeviceRequest) (*GroupList, error)
+	// 从本账号已加入的群组中筛选社群父群。
+	// @x-platforms ["web","ios","android"]
+	ListCommunities(context.Context, *DeviceRequest) (*CommunityList, error)
+	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
+	// @x-platforms ["web","ios","android"]
+	GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error)
 	mustEmbedUnimplementedGroupServer()
 }
 
@@ -44,6 +96,15 @@ type GroupServer interface {
 type UnimplementedGroupServer struct {
 }
 
+func (UnimplementedGroupServer) ListGroups(context.Context, *DeviceRequest) (*GroupList, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListGroups not implemented")
+}
+func (UnimplementedGroupServer) ListCommunities(context.Context, *DeviceRequest) (*CommunityList, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListCommunities not implemented")
+}
+func (UnimplementedGroupServer) GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityAvatar not implemented")
+}
 func (UnimplementedGroupServer) mustEmbedUnimplementedGroupServer() {}
 
 // UnsafeGroupServer may be embedded to opt out of forward compatibility for this service.
@@ -57,13 +118,80 @@ func RegisterGroupServer(s grpc.ServiceRegistrar, srv GroupServer) {
 	s.RegisterService(&Group_ServiceDesc, srv)
 }
 
+func _Group_ListGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).ListGroups(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_ListGroups_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).ListGroups(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_ListCommunities_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).ListCommunities(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_ListCommunities_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).ListCommunities(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_GetCommunityAvatar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AvatarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).GetCommunityAvatar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_GetCommunityAvatar_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).GetCommunityAvatar(ctx, req.(*AvatarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Group_ServiceDesc is the grpc.ServiceDesc for Group service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Group_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "whatsapp.Group",
 	HandlerType: (*GroupServer)(nil),
-	Methods:     []grpc.MethodDesc{},
-	Streams:     []grpc.StreamDesc{},
-	Metadata:    "group.proto",
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListGroups",
+			Handler:    _Group_ListGroups_Handler,
+		},
+		{
+			MethodName: "ListCommunities",
+			Handler:    _Group_ListCommunities_Handler,
+		},
+		{
+			MethodName: "GetCommunityAvatar",
+			Handler:    _Group_GetCommunityAvatar_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "group.proto",
 }

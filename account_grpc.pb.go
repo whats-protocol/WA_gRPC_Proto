@@ -26,7 +26,13 @@ const (
 	WAAccount_GetProfile_FullMethodName         = "/whatsapp.WAAccount/GetProfile"
 	WAAccount_GetAgent_FullMethodName           = "/whatsapp.WAAccount/GetAgent"
 	WAAccount_SetAgent_FullMethodName           = "/whatsapp.WAAccount/SetAgent"
+	WAAccount_GetUserInfo_FullMethodName        = "/whatsapp.WAAccount/GetUserInfo"
 	WAAccount_GetBusinessProfile_FullMethodName = "/whatsapp.WAAccount/GetBusinessProfile"
+	WAAccount_GetAvatar_FullMethodName          = "/whatsapp.WAAccount/GetAvatar"
+	WAAccount_SetAvatar_FullMethodName          = "/whatsapp.WAAccount/SetAvatar"
+	WAAccount_SetPushName_FullMethodName        = "/whatsapp.WAAccount/SetPushName"
+	WAAccount_GetPrivacy_FullMethodName         = "/whatsapp.WAAccount/GetPrivacy"
+	WAAccount_GetRestrictions_FullMethodName    = "/whatsapp.WAAccount/GetRestrictions"
 )
 
 // WAAccountClient is the client API for WAAccount service.
@@ -54,9 +60,27 @@ type WAAccountClient interface {
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
 	// @x-platforms ["web","ios","android"]
 	SetAgent(ctx context.Context, in *SetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error)
+	// 按手机号或用户 JID 查询指定用户的公开资料。
+	// @x-platforms ["web","ios","android"]
+	GetUserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfo, error)
 	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
 	// @x-platforms ["web","ios","android"]
 	GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResult, error)
+	// 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
+	// @x-platforms ["web","ios","android"]
+	GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error)
+	// 用图片 cdn_link 设置当前账号头像，返回新头像 ID。
+	// @x-platforms ["web","ios","android"]
+	SetAvatar(ctx context.Context, in *SetAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error)
+	// 修改当前账号的显示名称。
+	// @x-platforms ["web","ios","android"]
+	SetPushName(ctx context.Context, in *PushNameRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 查询当前账号的隐私设置，不包含例外名单。
+	// @x-platforms ["web","ios","android"]
+	GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettings, error)
+	// 实时查询 WA 返回的主动联系限制，不推算历史限制。
+	// @x-platforms ["web","ios","android"]
+	GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictions, error)
 }
 
 type wAAccountClient struct {
@@ -130,9 +154,63 @@ func (c *wAAccountClient) SetAgent(ctx context.Context, in *SetAgentRequest, opt
 	return out, nil
 }
 
+func (c *wAAccountClient) GetUserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfo, error) {
+	out := new(UserInfo)
+	err := c.cc.Invoke(ctx, WAAccount_GetUserInfo_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *wAAccountClient) GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResult, error) {
 	out := new(BusinessProfileResult)
 	err := c.cc.Invoke(ctx, WAAccount_GetBusinessProfile_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wAAccountClient) GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error) {
+	out := new(Avatar)
+	err := c.cc.Invoke(ctx, WAAccount_GetAvatar_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wAAccountClient) SetAvatar(ctx context.Context, in *SetAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error) {
+	out := new(AvatarResult)
+	err := c.cc.Invoke(ctx, WAAccount_SetAvatar_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wAAccountClient) SetPushName(ctx context.Context, in *PushNameRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, WAAccount_SetPushName_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wAAccountClient) GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettings, error) {
+	out := new(PrivacySettings)
+	err := c.cc.Invoke(ctx, WAAccount_GetPrivacy_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wAAccountClient) GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictions, error) {
+	out := new(AccountRestrictions)
+	err := c.cc.Invoke(ctx, WAAccount_GetRestrictions_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -164,9 +242,27 @@ type WAAccountServer interface {
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
 	// @x-platforms ["web","ios","android"]
 	SetAgent(context.Context, *SetAgentRequest) (*AgentResults, error)
+	// 按手机号或用户 JID 查询指定用户的公开资料。
+	// @x-platforms ["web","ios","android"]
+	GetUserInfo(context.Context, *UserInfoRequest) (*UserInfo, error)
 	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
 	// @x-platforms ["web","ios","android"]
 	GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResult, error)
+	// 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
+	// @x-platforms ["web","ios","android"]
+	GetAvatar(context.Context, *AvatarRequest) (*Avatar, error)
+	// 用图片 cdn_link 设置当前账号头像，返回新头像 ID。
+	// @x-platforms ["web","ios","android"]
+	SetAvatar(context.Context, *SetAvatarRequest) (*AvatarResult, error)
+	// 修改当前账号的显示名称。
+	// @x-platforms ["web","ios","android"]
+	SetPushName(context.Context, *PushNameRequest) (*Empty, error)
+	// 查询当前账号的隐私设置，不包含例外名单。
+	// @x-platforms ["web","ios","android"]
+	GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettings, error)
+	// 实时查询 WA 返回的主动联系限制，不推算历史限制。
+	// @x-platforms ["web","ios","android"]
+	GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictions, error)
 	mustEmbedUnimplementedWAAccountServer()
 }
 
@@ -195,8 +291,26 @@ func (UnimplementedWAAccountServer) GetAgent(context.Context, *GetAgentRequest) 
 func (UnimplementedWAAccountServer) SetAgent(context.Context, *SetAgentRequest) (*AgentResults, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetAgent not implemented")
 }
+func (UnimplementedWAAccountServer) GetUserInfo(context.Context, *UserInfoRequest) (*UserInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserInfo not implemented")
+}
 func (UnimplementedWAAccountServer) GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResult, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBusinessProfile not implemented")
+}
+func (UnimplementedWAAccountServer) GetAvatar(context.Context, *AvatarRequest) (*Avatar, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetAvatar not implemented")
+}
+func (UnimplementedWAAccountServer) SetAvatar(context.Context, *SetAvatarRequest) (*AvatarResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetAvatar not implemented")
+}
+func (UnimplementedWAAccountServer) SetPushName(context.Context, *PushNameRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetPushName not implemented")
+}
+func (UnimplementedWAAccountServer) GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettings, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPrivacy not implemented")
+}
+func (UnimplementedWAAccountServer) GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictions, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRestrictions not implemented")
 }
 func (UnimplementedWAAccountServer) mustEmbedUnimplementedWAAccountServer() {}
 
@@ -337,6 +451,24 @@ func _WAAccount_SetAgent_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WAAccount_GetUserInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).GetUserInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_GetUserInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).GetUserInfo(ctx, req.(*UserInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WAAccount_GetBusinessProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserInfoRequest)
 	if err := dec(in); err != nil {
@@ -351,6 +483,96 @@ func _WAAccount_GetBusinessProfile_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(WAAccountServer).GetBusinessProfile(ctx, req.(*UserInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WAAccount_GetAvatar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AvatarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).GetAvatar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_GetAvatar_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).GetAvatar(ctx, req.(*AvatarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WAAccount_SetAvatar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetAvatarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).SetAvatar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_SetAvatar_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).SetAvatar(ctx, req.(*SetAvatarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WAAccount_SetPushName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PushNameRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).SetPushName(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_SetPushName_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).SetPushName(ctx, req.(*PushNameRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WAAccount_GetPrivacy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).GetPrivacy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_GetPrivacy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).GetPrivacy(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WAAccount_GetRestrictions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WAAccountServer).GetRestrictions(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WAAccount_GetRestrictions_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WAAccountServer).GetRestrictions(ctx, req.(*DeviceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -391,8 +613,32 @@ var WAAccount_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _WAAccount_SetAgent_Handler,
 		},
 		{
+			MethodName: "GetUserInfo",
+			Handler:    _WAAccount_GetUserInfo_Handler,
+		},
+		{
 			MethodName: "GetBusinessProfile",
 			Handler:    _WAAccount_GetBusinessProfile_Handler,
+		},
+		{
+			MethodName: "GetAvatar",
+			Handler:    _WAAccount_GetAvatar_Handler,
+		},
+		{
+			MethodName: "SetAvatar",
+			Handler:    _WAAccount_SetAvatar_Handler,
+		},
+		{
+			MethodName: "SetPushName",
+			Handler:    _WAAccount_SetPushName_Handler,
+		},
+		{
+			MethodName: "GetPrivacy",
+			Handler:    _WAAccount_GetPrivacy_Handler,
+		},
+		{
+			MethodName: "GetRestrictions",
+			Handler:    _WAAccount_GetRestrictions_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

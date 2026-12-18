@@ -24,6 +24,10 @@ service Contact {
   // 从 WhatsApp 同步联系人后返回本机完整联系人列表。
   // @x-platforms ["web","ios","android"]
   rpc Sync(DeviceRequest) returns (ContactList);
+
+  // 获取供他人扫码添加本账号的联系人码和分享链接。
+  // @x-platforms ["web","ios","android"]
+  rpc GetProfileQR(DeviceRequest) returns (ProfileQR);
 }
 
 // 设置指定联系人的黑名单状态。
@@ -138,4 +142,12 @@ message ContactInfo {
   string push_name = 6;
   // 商业名称。
   string business_name = 7;
+}
+
+// 供他人扫码添加本账号的名片，不是登录码。
+message ProfileQR {
+  // WhatsApp 返回的联系人码。
+  string code = 1;
+  // 可直接生成二维码的分享链接。
+  string link = 2;
 }

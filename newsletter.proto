@@ -1,0 +1,31 @@
+// 频道查询。
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 频道管理
+service Newsletter {
+  // 查询本账号已关注的频道。
+  // @x-platforms ["web","ios","android"]
+  rpc ListNewsletters(DeviceRequest) returns (NewsletterList);
+}
+
+// 本账号已关注的频道。
+message NewsletterList {
+  // 按 WA 返回的顺序排列。
+  repeated NewsletterInfo newsletters = 1;
+}
+
+// 频道摘要。
+message NewsletterInfo {
+  // 频道地址。
+  string jid = 1;
+  // 频道名称。
+  string name = 2;
+  // 关注人数，WA 未提供时省略。
+  optional int64 subscriber_count = 3;
+}

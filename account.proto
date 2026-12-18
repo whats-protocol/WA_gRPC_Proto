@@ -36,9 +36,33 @@ service WAAccount {
   // @x-platforms ["web","ios","android"]
   rpc SetAgent(SetAgentRequest) returns (AgentResults);
 
+  // 按手机号或用户 JID 查询指定用户的公开资料。
+  // @x-platforms ["web","ios","android"]
+  rpc GetUserInfo(UserInfoRequest) returns (UserInfo);
+
   // 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
   // @x-platforms ["web","ios","android"]
   rpc GetBusinessProfile(UserInfoRequest) returns (BusinessProfileResult);
+
+  // 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
+  // @x-platforms ["web","ios","android"]
+  rpc GetAvatar(AvatarRequest) returns (Avatar);
+
+  // 用图片 cdn_link 设置当前账号头像，返回新头像 ID。
+  // @x-platforms ["web","ios","android"]
+  rpc SetAvatar(SetAvatarRequest) returns (AvatarResult);
+
+  // 修改当前账号的显示名称。
+  // @x-platforms ["web","ios","android"]
+  rpc SetPushName(PushNameRequest) returns (Empty);
+
+  // 查询当前账号的隐私设置，不包含例外名单。
+  // @x-platforms ["web","ios","android"]
+  rpc GetPrivacy(DeviceRequest) returns (PrivacySettings);
+
+  // 实时查询 WA 返回的主动联系限制，不推算历史限制。
+  // @x-platforms ["web","ios","android"]
+  rpc GetRestrictions(DeviceRequest) returns (AccountRestrictions);
 }
 
 // JSON 导出参数。
@@ -189,4 +213,70 @@ message UserInfoRequest {
   string device_id = 1;
   // 含国家码的手机号、号码 JID 或 LID JID。
   string jid = 2;
+}
+
+// 修改本账号头像。
+message SetAvatarRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 图片上传或收到图片消息时取得的 cdn_link，不是普通网址。
+  string cdn_link = 2;
+}
+
+// 修改本账号的显示名称。
+message PushNameRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 新的显示名称。
+  string push_name = 2;
+}
+
+// 指定用户的公开资料，不包含本机设备配置。
+message UserInfo {
+  // 本次查询的用户地址。
+  string jid = 1;
+  // 含国家码的号码，无映射时为空。
+  string phone = 2;
+  // 用户 LID 地址，未知时为空。
+  string lid = 3;
+  // 本机通讯录中的显示名。
+  string name = 4;
+  // 公开用户名。
+  string username = 5;
+  // 商业认证名称。
+  string verified_name = 6;
+  // 该用户可见的个人简介。
+  string about = 7;
+  // 头像 ID。
+  string picture_id = 8;
+  // 用户设备 JID 列表。
+  repeated string devices = 9;
+}
+
+// 修改本机头像后的服务器确认。
+message AvatarResult {
+  // 新头像 ID。
+  string picture_id = 1;
+}
+
+// 本账号的可见性设置，不含例外名单。
+message PrivacySettings {
+  // 按隐私分类返回可见性，保留协议分类名。
+  map<string, string> settings = 1;
+}
+
+// 保留限制类型及服务端实际给出的截止时间。
+message AccountRestriction {
+  // reachout_timelock 表示主动联系受限。
+  string kind = 1;
+  // WA 返回的限制类型，未提供时为空。
+  string enforcement_type = 2;
+  // 解除时间，Unix 秒，未提供时省略。
+  optional int64 time_enforcement_ends = 3;
+}
+
+// 只返回 WA 确认生效的限制。
+message AccountRestrictions {
+  // 当前主动联系限制，明确未受限时为空列表。
+  repeated AccountRestriction restrictions = 1;
 }

@@ -25,6 +25,7 @@ const (
 	Contact_AddContact_FullMethodName   = "/whatsapp.Contact/AddContact"
 	Contact_SyncContacts_FullMethodName = "/whatsapp.Contact/SyncContacts"
 	Contact_Sync_FullMethodName         = "/whatsapp.Contact/Sync"
+	Contact_GetProfileQR_FullMethodName = "/whatsapp.Contact/GetProfileQR"
 )
 
 // ContactClient is the client API for Contact service.
@@ -43,6 +44,9 @@ type ContactClient interface {
 	// 从 WhatsApp 同步联系人后返回本机完整联系人列表。
 	// @x-platforms ["web","ios","android"]
 	Sync(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ContactList, error)
+	// 获取供他人扫码添加本账号的联系人码和分享链接。
+	// @x-platforms ["web","ios","android"]
+	GetProfileQR(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ProfileQR, error)
 }
 
 type contactClient struct {
@@ -89,6 +93,15 @@ func (c *contactClient) Sync(ctx context.Context, in *DeviceRequest, opts ...grp
 	return out, nil
 }
 
+func (c *contactClient) GetProfileQR(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ProfileQR, error) {
+	out := new(ProfileQR)
+	err := c.cc.Invoke(ctx, Contact_GetProfileQR_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // ContactServer is the server API for Contact service.
 // All implementations must embed UnimplementedContactServer
 // for forward compatibility
@@ -105,6 +118,9 @@ type ContactServer interface {
 	// 从 WhatsApp 同步联系人后返回本机完整联系人列表。
 	// @x-platforms ["web","ios","android"]
 	Sync(context.Context, *DeviceRequest) (*ContactList, error)
+	// 获取供他人扫码添加本账号的联系人码和分享链接。
+	// @x-platforms ["web","ios","android"]
+	GetProfileQR(context.Context, *DeviceRequest) (*ProfileQR, error)
 	mustEmbedUnimplementedContactServer()
 }
 
@@ -123,6 +139,9 @@ func (UnimplementedContactServer) SyncContacts(context.Context, *SyncContactsReq
 }
 func (UnimplementedContactServer) Sync(context.Context, *DeviceRequest) (*ContactList, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Sync not implemented")
+}
+func (UnimplementedContactServer) GetProfileQR(context.Context, *DeviceRequest) (*ProfileQR, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetProfileQR not implemented")
 }
 func (UnimplementedContactServer) mustEmbedUnimplementedContactServer() {}
 
@@ -209,6 +228,24 @@ func _Contact_Sync_Handler(srv interface{}, ctx context.Context, dec func(interf
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Contact_GetProfileQR_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContactServer).GetProfileQR(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Contact_GetProfileQR_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContactServer).GetProfileQR(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Contact_ServiceDesc is the grpc.ServiceDesc for Contact service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -231,6 +268,10 @@ var Contact_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Sync",
 			Handler:    _Contact_Sync_Handler,
+		},
+		{
+			MethodName: "GetProfileQR",
+			Handler:    _Contact_GetProfileQR_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

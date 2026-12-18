@@ -3,7 +3,65 @@ syntax = "proto3";
 
 package whatsapp;
 
+import "common.proto";
+
 option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 群组管理
-service Group {}
+service Group {
+  // 查询本账号已加入的群组及本账号的群内角色。
+  // @x-platforms ["web","ios","android"]
+  rpc ListGroups(DeviceRequest) returns (GroupList);
+
+  // 从本账号已加入的群组中筛选社群父群。
+  // @x-platforms ["web","ios","android"]
+  rpc ListCommunities(DeviceRequest) returns (CommunityList);
+
+  // 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
+  // @x-platforms ["web","ios","android"]
+  rpc GetCommunityAvatar(AvatarRequest) returns (Avatar);
+}
+
+// 本账号已加入的群组，包含社群父群和子群。
+message GroupList {
+  // 按群 JID 排序。
+  repeated GroupInfo groups = 1;
+}
+
+// 本账号已加入的社群。
+message CommunityList {
+  // 仅包含社群父群。
+  repeated GroupInfo communities = 1;
+}
+
+// 群组资料和本账号在群中的角色。
+message GroupInfo {
+  // 群 JID。
+  string jid = 1;
+  // 群名称。
+  string name = 2;
+  // 建群时间，Unix 秒，0 表示未提供。
+  int64 creation = 3;
+  // 群成员人数。
+  int32 participant_count = 4;
+  // true 仅管理员能修改群资料，false 所有成员可修改。
+  bool is_locked = 5;
+  // true 仅管理员可发言，false 所有成员可发言。
+  bool is_announce = 6;
+  // true 入群须审批，false 无需审批。
+  bool is_join_approval_required = 7;
+  // admin_add 仅管理员可添加成员，all_member_add 全员可添加，空表示未提供。
+  string member_add_mode = 8;
+  // true 群已暂停，false 未暂停。
+  bool suspended = 9;
+  // true 社群父群，false 非父群。
+  bool is_parent = 10;
+  // true 社群默认公告群，false 非默认公告群。
+  bool is_default_sub_group = 11;
+  // 所属社群父群 JID，无关联时为空。
+  string linked_parent_jid = 12;
+  // true 本账号是管理员或群主，false 不是。
+  bool self_is_admin = 13;
+  // true 本账号是群主，false 不是。
+  bool self_is_super_admin = 14;
+}
