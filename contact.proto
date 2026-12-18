@@ -1,0 +1,95 @@
+// 联系人查询与管理。
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 联系人管理
+service Contact {
+  // 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
+  // @x-platforms ["web","ios","android"]
+  rpc SyncContacts(SyncContactsRequest) returns (SyncContactsResponse);
+
+  // 从 WhatsApp 同步联系人后返回本机完整联系人列表。
+  // @x-platforms ["web","ios","android"]
+  rpc Sync(DeviceRequest) returns (ContactList);
+}
+
+// 同步指定设备的通讯录。
+message SyncContactsRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 待同步的联系人，至少一条。
+  repeated ContactInput contacts = 2;
+}
+
+// 待同步的联系人。
+message ContactInput {
+  // 含国家码的手机号码。
+  string phone = 1;
+  // 名，可选。
+  string first_name = 2;
+  // 姓，可选。
+  string last_name = 3;
+  // 全名，可选，优先于姓名拼接结果。
+  string full_name = 4;
+}
+
+// 通讯录同步结果。
+message SyncContactsResponse {
+  // 提交的联系人总数。
+  int32 total = 1;
+  // 同步成功的联系人数量。
+  int32 success = 2;
+  // 成功联系人的号码及地址。
+  repeated SyncedContact contacts = 3;
+  // 失败的号码及原因。
+  repeated ContactFailure failed = 4;
+}
+
+// 已同步的联系人地址。
+message SyncedContact {
+  // 规范化后的提交号码。
+  string phone = 1;
+  // 联系人地址，有 LID 时使用 LID，否则使用号码地址。
+  string jid = 2;
+  // WhatsApp 确认的号码地址。
+  string pn_jid = 3;
+  // WhatsApp 返回的 LID 地址，未提供时为空。
+  string lid = 4;
+}
+
+// 单个联系人同步失败的原因。
+message ContactFailure {
+  // 提交的手机号码。
+  string phone = 1;
+  // 本条联系人未同步成功的原因。
+  string reason = 2;
+}
+
+// 设备已同步的联系人列表。
+message ContactList {
+  // 按联系人地址排序。
+  repeated ContactInfo contacts = 1;
+}
+
+// 联系人地址及名称。
+message ContactInfo {
+  // 联系人 JID。
+  string jid = 1;
+  // 已关联的 LID 地址。
+  string lid = 2;
+  // 含国家码的完整号码，尚无映射时为空。
+  string phone = 3;
+  // 通讯录名字。
+  string first_name = 4;
+  // 通讯录全名。
+  string full_name = 5;
+  // 对方设置的昵称。
+  string push_name = 6;
+  // 商业名称。
+  string business_name = 7;
+}

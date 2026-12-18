@@ -1,0 +1,31 @@
+// 消息操作与结果。
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 消息管理
+service Message {
+  // 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
+  // @x-platforms ["web","ios","android"]
+  rpc RequestHistory(HistoryRequest) returns (Empty);
+}
+
+// 以业务端已有的最早一条消息为起点向前补历史。
+message HistoryRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 单聊或群聊 JID。
+  string chat_id = 2;
+  // 已知最早消息的 ID。
+  string message_id = 3;
+  // 必填，true 本账号发送，false 对方发送。
+  optional bool from_me = 4;
+  // 已知最早消息的 Unix 时间戳，单位秒。
+  int64 timestamp = 5;
+  // 向前请求的消息条数。
+  int32 count = 6;
+}

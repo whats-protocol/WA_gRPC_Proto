@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package whatsapp;
+
+import "device.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// WA登录
+service WALogin {
+  // 获取当前登录二维码，扫码后通过账号状态确认登录结果。
+  // @x-platforms ["web","ios","android"]
+  rpc LoginQR(LoginQRRequest) returns (LoginQRResponse);
+
+  // 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
+  // @x-platforms ["web"]
+  rpc LoginCode(LoginCodeRequest) returns (LoginCodeResponse);
+
+  // 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+  // @x-platforms ["web"]
+  rpc Login5(Login5Request) returns (DeviceInfo);
+
+  // 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+  // @x-platforms ["ios","android"]
+  rpc Login6(Login6Request) returns (DeviceInfo);
+
+  // 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+  // @x-platforms ["ios","android","web"]
+  rpc LoginJSON(LoginJSONRequest) returns (DeviceInfo);
+}
+
+// 请求当前设备的登录二维码。
+message LoginQRRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // true 客服坐席，false 普通账号，未传保留原设置。
+  optional bool isAgent = 2;
+}
+
+// 当前有效二维码，由调用方生成图片。
+message LoginQRResponse {
+  // 二维码原文。
+  string qr_code = 1;
+  // 剩余展示时间，单位秒。
+  int32 expires_in = 2;
+}
+
+// 用手机号申请本次 Web 登录的配对码。
+message LoginCodeRequest {
+  // 国际手机号，含国家区号，可带前导 +。
+  string phone = 1;
+  // 留空随机生成；自定义为 8 位数字或字母，不含 0、I、O、U，可带空格和短横线。
+  string preset_code = 2;
+  // 代理地址，留空直连。
+  string proxy_url = 3;
+  // true 客服坐席，false 普通账号，未传默认 false。
+  optional bool isAgent = 4;
+}
+
+// 取码成功后仍需主手机确认。
+message LoginCodeResponse {
+  // 本次创建的 Web 设备 UUID v4。
+  string device_id = 1;
+  // 在主手机输入的配对码，格式为 XXXX-XXXX。
+  string pair_code = 2;
+}
+
+// 请求用五段凭证还原 Web 账号。
+message Login5Request {
+  // 五段凭证：phone[:device],noisePub,noisePriv,identityPub,identityPriv。
+  string credential = 1;
+  // true 客服坐席，false 普通账号，未传默认 false。
+  optional bool isAgent = 2;
+  // 代理地址，留空直连。
+  string proxy_url = 3;
+}
+
+// 请求用六段凭证还原 iOS 或 Android 账号。
+message Login6Request {
+  // 必填，本机平台 ios 或 android。
+  string platform = 1;
+  // 必填，phone[:device],noisePub,noisePriv,identityPub,identityPriv,PhoneID；第6段同时作为设备 ID 候选值。
+  string credential = 2;
+  // true 商业版，false 个人版，未传默认 false。
+  optional bool is_business = 3;
+  // 代理地址，留空直连。
+  string proxy_url = 4;
+  // true 客服坐席，false 普通账号，未传默认 false。
+  optional bool isAgent = 5;
+}
+
+// 导入账号凭证并等待本次登录结果。
+message LoginJSONRequest {
+  // 本机平台 ios、android 或 web；未传沿用 JSON 的本机平台。
+  string platform = 1;
+  // 账号资料和凭证的 JSON 文本，不是嵌套对象；不预校验账号有效性。
+  string device_json = 2;
+  // 移动端 true 商业版，false 个人版；未传沿用资料，资料未指定时为个人版。
+  optional bool is_business = 3;
+  // 首次连接即使用的代理地址，留空直连。
+  string proxy_url = 4;
+  // true 客服坐席，false 普通账号，未传默认 false。
+  optional bool isAgent = 5;
+}

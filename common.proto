@@ -1,0 +1,15 @@
+// 跨服务共用的设备标识和基础类型。
+syntax = "proto3";
+
+package whatsapp;
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 通过设备 ID 查找已创建的实例。
+message DeviceRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+}
+
+// 无请求参数或无返回数据。
+message Empty {}

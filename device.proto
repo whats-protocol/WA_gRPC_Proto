@@ -1,0 +1,99 @@
+// 设备管理和客户端运行状态。
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 设备管理
+service Device {
+  // 新建离线设备，返回实际分配的设备 ID。
+  // @x-platforms ["web","ios","android"]
+  rpc Create(CreateDeviceRequest) returns (DeviceInfo);
+
+  // 获取指定设备的信息。
+  // @x-platforms ["web","ios","android"]
+  rpc Get(DeviceRequest) returns (DeviceInfo);
+
+  // 获取当前服务器的设备列表。
+  // @x-platforms ["web","ios","android"]
+  rpc List(Empty) returns (DeviceList);
+
+  // 获取设备总数和在线数。
+  // @x-platforms ["web","ios","android"]
+  rpc Counts(Empty) returns (DeviceCounts);
+
+  // 修改设备代理，下次连接生效。
+  // @x-platforms ["web","ios","android"]
+  rpc SetProxy(SetProxyRequest) returns (Empty);
+
+  // 手动断开并保留设备数据，调用断线重连后才恢复连接。
+  // @x-platforms ["web","ios","android"]
+  rpc Disconnect(DeviceRequest) returns (Empty);
+
+  // 删除设备及其全部本地数据。
+  // @x-platforms ["web","ios","android"]
+  rpc Delete(DeviceRequest) returns (Empty);
+}
+
+// 创建设备的参数。
+message CreateDeviceRequest {
+  // 设备 UUID v4，留空、无效或已占用时自动分配新 ID。
+  string device_id = 1;
+  // 代理地址，留空直连。
+  string proxy_url = 2;
+  // 必填，设备平台 ios、web 或 android。
+  string platform = 3;
+  // true 商业版，false 个人版（默认），Web 登录后查询。
+  bool is_business = 4;
+}
+
+// 设备当前信息。
+message DeviceInfo {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 设备平台 web、ios 或 android。
+  string platform = 2;
+  // true 商业版，false 个人版，未知时省略。
+  optional bool is_business = 3;
+  // 当前协议版本。
+  string version = 4;
+  // 含国家码的手机号。
+  string phone = 5;
+  // WhatsApp 地址。
+  string jid = 6;
+  // 账号匿名标识。
+  string lid = 7;
+  // 账号昵称。
+  string push_name = 8;
+  // offline 离线，online 在线，conflict 被顶，banned 封禁。
+  string status = 9;
+  // true 客服坐席，false 普通账号。
+  bool isAgent = 10;
+  // 仅凭证登录返回，true 表示导入资料缺少完整 ADV 身份，false 表示完整，不控制消息发送。
+  optional bool receive_only = 11;
+}
+
+// 当前服务器的设备列表。
+message DeviceList {
+  // 已创建的设备，包含离线设备。
+  repeated DeviceInfo devices = 1;
+}
+
+// 本机设备统计。
+message DeviceCounts {
+  // 设备总数。
+  uint32 total = 1;
+  // 在线设备数。
+  uint32 online = 2;
+}
+
+// 修改设备后续连接的代理。
+message SetProxyRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 必填，支持 socks5、socks5h、http、https，传空字符串直连。
+  optional string proxy_url = 2;
+}

@@ -1,0 +1,160 @@
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// WA账号
+service WAAccount {
+  // 离线导出 Web 五段凭证。
+  // @x-platforms ["web"]
+  rpc Export5(DeviceRequest) returns (CredentialExport);
+
+  // 离线导出 iOS、Android 六段凭证。
+  // @x-platforms ["ios","android"]
+  rpc Export6(DeviceRequest) returns (CredentialExport);
+
+  // 按格式导出已有凭证，缺字段省略，未指定或不匹配的格式使用统一全参。
+  // @x-platforms ["web","ios","android"]
+  rpc ExportJSON(ExportJSONRequest) returns (JSONExport);
+
+  // 获取账号当前状态。
+  // @x-platforms ["web","ios","android"]
+  rpc Status(DeviceRequest) returns (AccountStatus);
+
+  // 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
+  // @x-platforms ["web","ios","android"]
+  rpc GetProfile(DeviceRequest) returns (AccountProfile);
+
+  // 恢复已配对账号的连接，等待本次登录结果。
+  // @x-platforms ["web","ios","android"]
+  rpc Reconnect(DeviceRequest) returns (AccountStatus);
+
+  // 按设备列表顺序返回各账号的客服开关或失败原因。
+  // @x-platforms ["web","ios","android"]
+  rpc GetAgent(GetAgentRequest) returns (AgentResults);
+
+  // 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
+  // @x-platforms ["web","ios","android"]
+  rpc SetAgent(SetAgentRequest) returns (AgentResults);
+}
+
+// JSON 导出参数。
+message ExportJSONRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // json、json2 仅 Web；json3、json4 仅 iOS；json6、json7 仅 Android；json5、all-params 三端共用。未传或不匹配时用 all-params。
+  string format = 2;
+}
+
+// 五段、六段导出结果。
+message CredentialExport {
+  // 固定段数的凭证文本，缺失材料保留空段。
+  string credential = 1;
+}
+
+// 单个账号的 JSON 导出结果。
+message JSONExport {
+  // JSON 文本而非嵌套对象，仅包含已有字段。
+  string device_json = 1;
+}
+
+// 本机账号资料。
+message AccountProfile {
+  // 账号设备 JID。
+  string jid = 1;
+  // 设备的 LID 地址。
+  string lid = 2;
+  // 含国家码的手机号。
+  string phone = 3;
+  // 账号昵称。
+  string push_name = 4;
+  // 头像地址，无头像时为空。
+  string avatar = 5;
+  // 个人简介，优先使用已同步的新版签名。
+  string about = 6;
+  // true 商业账号，false 个人账号。
+  bool is_business = 7;
+  // 商业账号的公开资料。
+  BusinessProfile business_profile = 8;
+  // 已同步的公开用户名，未设置或未同步时为空。
+  string username = 9;
+  // 头像 ID。
+  string picture_id = 10;
+  // 认证名称，未认证时为空。
+  string verified_name = 11;
+  // 当前账号的设备 JID 列表。
+  repeated string devices = 12;
+}
+
+// 商业账号公开资料。
+message BusinessProfile {
+  // 商业名称。
+  string name = 1;
+  // 营业地址。
+  string address = 2;
+  // 联系邮箱。
+  string email = 3;
+  // 业务类别名称。
+  repeated string categories = 4;
+  // 业务类别 ID，与 categories 按下标一一对应。
+  repeated string category_ids = 5;
+  // 公开资料选项的名称和原值。
+  map<string, string> profile_options = 6;
+  // 营业时间所在时区。
+  string business_hours_timezone = 7;
+  // 营业时段，保留服务端顺序。
+  repeated BusinessHour business_hours = 8;
+}
+
+// 商业账号的一个营业时段。
+message BusinessHour {
+  // 星期，保留服务端原值。
+  string day_of_week = 1;
+  // 营业模式，保留服务端原值。
+  string mode = 2;
+  // 当地开门时间，保留服务端原值。
+  string open_time = 3;
+  // 当地关门时间，保留服务端原值。
+  string close_time = 4;
+}
+
+// 账号当前状态。
+message AccountStatus {
+  // offline 离线，online 在线，conflict 被顶，banned 封禁。
+  string status = 1;
+}
+
+// 批量查询客服坐席。
+message GetAgentRequest {
+  // 设备 UUID v4 列表，至少一个。
+  repeated string device_ids = 1;
+}
+
+// 批量设置客服坐席。
+message SetAgentRequest {
+  // 设备 UUID v4 列表，至少一个。
+  repeated string device_ids = 1;
+  // 必填，true 客服坐席，false 普通账号。
+  optional bool isAgent = 2;
+}
+
+// 客服坐席批量处理结果。
+message AgentResults {
+  // 与 device_ids 顺序一一对应，单台失败不影响其他设备。
+  repeated AgentResult results = 1;
+}
+
+// 单台设备的客服坐席查询或设置结果。
+message AgentResult {
+  // 请求中的设备 ID。
+  string device_id = 1;
+  // SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
+  string code = 2;
+  // 成功说明或该设备的失败原因。
+  string message = 3;
+  // 仅查询成功时返回，true 客服坐席，false 普通账号。
+  optional bool isAgent = 4;
+}

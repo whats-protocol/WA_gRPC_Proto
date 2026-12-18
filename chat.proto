@@ -1,0 +1,9 @@
+// 会话信息与会话操作。
+syntax = "proto3";
+
+package whatsapp;
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 会话管理
+service Chat {}

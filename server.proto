@@ -1,0 +1,6 @@
+// 协议服务器身份、运行信息和恢复进度。
+syntax = "proto3";
+
+package whatsapp;
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
