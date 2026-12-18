@@ -26,6 +26,7 @@ const (
 	Message_DownloadMedia_FullMethodName     = "/whatsapp.Message/DownloadMedia"
 	Message_RequestHistory_FullMethodName    = "/whatsapp.Message/RequestHistory"
 	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
+	Message_SendBusiness_FullMethodName      = "/whatsapp.Message/SendBusiness"
 	Message_SendLink_FullMethodName          = "/whatsapp.Message/SendLink"
 	Message_SendContact_FullMethodName       = "/whatsapp.Message/SendContact"
 	Message_SendLocation_FullMethodName      = "/whatsapp.Message/SendLocation"
@@ -67,6 +68,9 @@ type MessageClient interface {
 	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
 	// @x-platforms ["web","ios","android"]
 	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	// 按手机号确认收件人后发送商业消息，text 和 cards 至少提供一个，同时提供时只发送卡片。
+	// @x-platforms ["web","ios","android"]
+	SendBusiness(ctx context.Context, in *SendBusinessRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 发送带网页标题、描述和预览图的链接，支持说明和提及。
 	// @x-platforms ["web","ios","android"]
 	SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
@@ -176,6 +180,15 @@ func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, 
 func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
 	out := new(SendMessageResponse)
 	err := c.cc.Invoke(ctx, Message_SendText_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendBusiness(ctx context.Context, in *SendBusinessRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendBusiness_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -381,6 +394,9 @@ type MessageServer interface {
 	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
 	// @x-platforms ["web","ios","android"]
 	SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error)
+	// 按手机号确认收件人后发送商业消息，text 和 cards 至少提供一个，同时提供时只发送卡片。
+	// @x-platforms ["web","ios","android"]
+	SendBusiness(context.Context, *SendBusinessRequest) (*SendMessageResponse, error)
 	// 发送带网页标题、描述和预览图的链接，支持说明和提及。
 	// @x-platforms ["web","ios","android"]
 	SendLink(context.Context, *SendLinkRequest) (*SendMessageResponse, error)
@@ -462,6 +478,9 @@ func (UnimplementedMessageServer) RequestHistory(context.Context, *HistoryReques
 }
 func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendText not implemented")
+}
+func (UnimplementedMessageServer) SendBusiness(context.Context, *SendBusinessRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendBusiness not implemented")
 }
 func (UnimplementedMessageServer) SendLink(context.Context, *SendLinkRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendLink not implemented")
@@ -622,6 +641,24 @@ func _Message_SendText_Handler(srv interface{}, ctx context.Context, dec func(in
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MessageServer).SendText(ctx, req.(*SendTextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendBusiness_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendBusinessRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendBusiness(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendBusiness_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendBusiness(ctx, req.(*SendBusinessRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1012,6 +1049,10 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SendText",
 			Handler:    _Message_SendText_Handler,
+		},
+		{
+			MethodName: "SendBusiness",
+			Handler:    _Message_SendBusiness_Handler,
 		},
 		{
 			MethodName: "SendLink",

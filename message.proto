@@ -24,6 +24,9 @@ service Message {
   // 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
   // @x-platforms ["web","ios","android"]
   rpc SendText(SendTextRequest) returns (SendMessageResponse);
+  // 按手机号确认收件人后发送商业消息，text 和 cards 至少提供一个，同时提供时只发送卡片。
+  // @x-platforms ["web","ios","android"]
+  rpc SendBusiness(SendBusinessRequest) returns (SendMessageResponse);
   // 发送带网页标题、描述和预览图的链接，支持说明和提及。
   // @x-platforms ["web","ios","android"]
   rpc SendLink(SendLinkRequest) returns (SendMessageResponse);
@@ -120,6 +123,20 @@ message SendTextRequest {
   optional bool is_forwarded = 7;
   // 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
   optional uint32 duration = 8;
+}
+
+// 按手机号发送一条商业消息。
+message SendBusinessRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 必填，含国家码的收件人手机号。
+  string phone = 2;
+  // 可选，留空按设备平台生成。
+  string message_id = 3;
+  // 文本正文，与 cards 至少提供一个，保留原始空格和换行。
+  string text = 4;
+  // 交互卡片，非空时优先于 text；只发文本时省略或传空数组。
+  repeated InteractiveCard cards = 5;
 }
 
 // 向单聊或群聊发送一条交互消息。
