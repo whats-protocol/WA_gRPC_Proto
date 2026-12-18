@@ -151,13 +151,15 @@ func (x *JoinNewsletterRequest) GetLink() string {
 	return ""
 }
 
-// 通过频道链接查询资料。
+// 查询频道资料。
 type NewsletterLinkRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// WhatsApp 频道分享链接。
-	Link          string `protobuf:"bytes,2,opt,name=link,proto3" json:"link,omitempty"`
+	// WhatsApp 频道分享链接，和 jid 二选一。
+	Link string `protobuf:"bytes,2,opt,name=link,proto3" json:"link,omitempty"`
+	// 频道 JID，和 link 二选一。
+	Jid           string `protobuf:"bytes,3,opt,name=jid,proto3" json:"jid,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -202,6 +204,13 @@ func (x *NewsletterLinkRequest) GetDeviceId() string {
 func (x *NewsletterLinkRequest) GetLink() string {
 	if x != nil {
 		return x.Link
+	}
+	return ""
+}
+
+func (x *NewsletterLinkRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
 	}
 	return ""
 }
@@ -674,10 +683,11 @@ const file_newsletter_proto_rawDesc = "" +
 	"\x15JoinNewsletterRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
-	"\x04link\x18\x03 \x01(\tR\x04link\"H\n" +
+	"\x04link\x18\x03 \x01(\tR\x04link\"Z\n" +
 	"\x15NewsletterLinkRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
-	"\x04link\x18\x02 \x01(\tR\x04link\"\xff\x01\n" +
+	"\x04link\x18\x02 \x01(\tR\x04link\x12\x10\n" +
+	"\x03jid\x18\x03 \x01(\tR\x03jid\"\xff\x01\n" +
 	"\x11NewsletterDetails\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +

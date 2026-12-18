@@ -21,7 +21,7 @@ service Newsletter {
   // @x-platforms ["web","ios","android"]
   rpc LeaveNewsletter(NewsletterRequest) returns (Empty);
 
-  // 通过分享链接查询频道公开资料，不改变关注状态。
+  // 通过频道 JID 或分享链接查询频道公开资料，不改变关注状态。
   // @x-platforms ["web","ios","android"]
   rpc GetNewsletterInfo(NewsletterLinkRequest) returns (NewsletterDetails);
 
@@ -50,12 +50,14 @@ message JoinNewsletterRequest {
   string link = 3;
 }
 
-// 通过频道链接查询资料。
+// 查询频道资料。
 message NewsletterLinkRequest {
   // 设备 UUID v4。
   string device_id = 1;
-  // WhatsApp 频道分享链接。
+  // WhatsApp 频道分享链接，和 jid 二选一。
   string link = 2;
+  // 频道 JID，和 link 二选一。
+  string jid = 3;
 }
 
 // 频道公开资料。
