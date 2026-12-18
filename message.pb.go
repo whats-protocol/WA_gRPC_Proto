@@ -23,6 +23,289 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// 供业务端在发送前关联回执。
+type MessageIDResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 按设备平台生成的消息 ID。
+	MessageId     string `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessageIDResponse) Reset() {
+	*x = MessageIDResponse{}
+	mi := &file_message_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageIDResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageIDResponse) ProtoMessage() {}
+
+func (x *MessageIDResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageIDResponse.ProtoReflect.Descriptor instead.
+func (*MessageIDResponse) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *MessageIDResponse) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+// 引用当前会话的原文，业务端从消息事件中取值。
+type TextReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 原消息 ID。
+	MessageId string `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 原消息发送人的手机号、号码 JID 或 LID JID。
+	Sender string `protobuf:"bytes,2,opt,name=sender,proto3" json:"sender,omitempty"`
+	// 被引用的原文。
+	Text          string `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TextReply) Reset() {
+	*x = TextReply{}
+	mi := &file_message_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TextReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TextReply) ProtoMessage() {}
+
+func (x *TextReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TextReply.ProtoReflect.Descriptor instead.
+func (*TextReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *TextReply) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *TextReply) GetSender() string {
+	if x != nil {
+		return x.Sender
+	}
+	return ""
+}
+
+func (x *TextReply) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+// 向一个单聊或群聊发送文本。
+type SendTextRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 文本正文，保留原始空格和换行。
+	Text string `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
+	// 可选，提供时原样使用，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,4,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 提及的手机号、号码 JID 或 LID JID；@all 表示所有人，不改写正文。
+	Mentions []string `protobuf:"bytes,5,rep,name=mentions,proto3" json:"mentions,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,6,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,7,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration      *uint32 `protobuf:"varint,8,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendTextRequest) Reset() {
+	*x = SendTextRequest{}
+	mi := &file_message_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendTextRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendTextRequest) ProtoMessage() {}
+
+func (x *SendTextRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendTextRequest.ProtoReflect.Descriptor instead.
+func (*SendTextRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *SendTextRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendTextRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendTextRequest) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *SendTextRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendTextRequest) GetMentions() []string {
+	if x != nil {
+		return x.Mentions
+	}
+	return nil
+}
+
+func (x *SendTextRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendTextRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendTextRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+// 服务器确认的发送结果，不代表对方已收到。
+type SendMessageResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 实际发送的消息 ID。
+	MessageId string `protobuf:"bytes,1,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 实际发送的会话 JID，号码可能已转为 LID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 服务器确认的 Unix 时间戳，单位秒。
+	Timestamp     int64 `protobuf:"varint,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendMessageResponse) Reset() {
+	*x = SendMessageResponse{}
+	mi := &file_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendMessageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendMessageResponse) ProtoMessage() {}
+
+func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendMessageResponse.ProtoReflect.Descriptor instead.
+func (*SendMessageResponse) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *SendMessageResponse) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendMessageResponse) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendMessageResponse) GetTimestamp() int64 {
+	if x != nil {
+		return x.Timestamp
+	}
+	return 0
+}
+
 // 以业务端已有的最早一条消息为起点向前补历史。
 type HistoryRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -44,7 +327,7 @@ type HistoryRequest struct {
 
 func (x *HistoryRequest) Reset() {
 	*x = HistoryRequest{}
-	mi := &file_message_proto_msgTypes[0]
+	mi := &file_message_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -56,7 +339,7 @@ func (x *HistoryRequest) String() string {
 func (*HistoryRequest) ProtoMessage() {}
 
 func (x *HistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[0]
+	mi := &file_message_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -69,7 +352,7 @@ func (x *HistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HistoryRequest.ProtoReflect.Descriptor instead.
 func (*HistoryRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{0}
+	return file_message_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *HistoryRequest) GetDeviceId() string {
@@ -118,7 +401,32 @@ var File_message_proto protoreflect.FileDescriptor
 
 const file_message_proto_rawDesc = "" +
 	"\n" +
-	"\rmessage.proto\x12\bwhatsapp\x1a\fcommon.proto\"\xc3\x01\n" +
+	"\rmessage.proto\x12\bwhatsapp\x1a\fcommon.proto\"2\n" +
+	"\x11MessageIDResponse\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x01 \x01(\tR\tmessageId\"V\n" +
+	"\tTextReply\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x16\n" +
+	"\x06sender\x18\x02 \x01(\tR\x06sender\x12\x12\n" +
+	"\x04text\x18\x03 \x01(\tR\x04text\"\xa8\x02\n" +
+	"\x0fSendTextRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x12\n" +
+	"\x04text\x18\x03 \x01(\tR\x04text\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12\x1a\n" +
+	"\bmentions\x18\x05 \x03(\tR\bmentions\x12)\n" +
+	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\a \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\b \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_duration\"k\n" +
+	"\x13SendMessageResponse\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1c\n" +
+	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\"\xc3\x01\n" +
 	"\x0eHistoryRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1d\n" +
@@ -128,8 +436,10 @@ const file_message_proto_rawDesc = "" +
 	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\x12\x14\n" +
 	"\x05count\x18\x06 \x01(\x05R\x05countB\n" +
 	"\n" +
-	"\b_from_me2F\n" +
-	"\aMessage\x12;\n" +
+	"\b_from_me2\xd7\x01\n" +
+	"\aMessage\x12I\n" +
+	"\x11GenerateMessageID\x12\x17.whatsapp.DeviceRequest\x1a\x1b.whatsapp.MessageIDResponse\x12D\n" +
+	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12;\n" +
 	"\x0eRequestHistory\x12\x18.whatsapp.HistoryRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
@@ -144,19 +454,29 @@ func file_message_proto_rawDescGZIP() []byte {
 	return file_message_proto_rawDescData
 }
 
-var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_message_proto_goTypes = []any{
-	(*HistoryRequest)(nil), // 0: whatsapp.HistoryRequest
-	(*Empty)(nil),          // 1: whatsapp.Empty
+	(*MessageIDResponse)(nil),   // 0: whatsapp.MessageIDResponse
+	(*TextReply)(nil),           // 1: whatsapp.TextReply
+	(*SendTextRequest)(nil),     // 2: whatsapp.SendTextRequest
+	(*SendMessageResponse)(nil), // 3: whatsapp.SendMessageResponse
+	(*HistoryRequest)(nil),      // 4: whatsapp.HistoryRequest
+	(*DeviceRequest)(nil),       // 5: whatsapp.DeviceRequest
+	(*Empty)(nil),               // 6: whatsapp.Empty
 }
 var file_message_proto_depIdxs = []int32{
-	0, // 0: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
-	1, // 1: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: whatsapp.SendTextRequest.reply:type_name -> whatsapp.TextReply
+	5, // 1: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
+	2, // 2: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
+	4, // 3: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
+	0, // 4: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
+	3, // 5: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
+	6, // 6: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
+	4, // [4:7] is the sub-list for method output_type
+	1, // [1:4] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_message_proto_init() }
@@ -165,14 +485,15 @@ func file_message_proto_init() {
 		return
 	}
 	file_common_proto_init()
-	file_message_proto_msgTypes[0].OneofWrappers = []any{}
+	file_message_proto_msgTypes[2].OneofWrappers = []any{}
+	file_message_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_message_proto_rawDesc), len(file_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -21,13 +21,21 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Message_RequestHistory_FullMethodName = "/whatsapp.Message/RequestHistory"
+	Message_GenerateMessageID_FullMethodName = "/whatsapp.Message/GenerateMessageID"
+	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
+	Message_RequestHistory_FullMethodName    = "/whatsapp.Message/RequestHistory"
 )
 
 // MessageClient is the client API for Message service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type MessageClient interface {
+	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
+	// @x-platforms ["web","ios","android"]
+	GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error)
+	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
+	// @x-platforms ["web","ios","android"]
+	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
 	// @x-platforms ["web","ios","android"]
 	RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error)
@@ -39,6 +47,24 @@ type messageClient struct {
 
 func NewMessageClient(cc grpc.ClientConnInterface) MessageClient {
 	return &messageClient{cc}
+}
+
+func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error) {
+	out := new(MessageIDResponse)
+	err := c.cc.Invoke(ctx, Message_GenerateMessageID_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
+	out := new(SendMessageResponse)
+	err := c.cc.Invoke(ctx, Message_SendText_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error) {
@@ -54,6 +80,12 @@ func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, 
 // All implementations must embed UnimplementedMessageServer
 // for forward compatibility
 type MessageServer interface {
+	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
+	// @x-platforms ["web","ios","android"]
+	GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error)
+	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
+	// @x-platforms ["web","ios","android"]
+	SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error)
 	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
 	// @x-platforms ["web","ios","android"]
 	RequestHistory(context.Context, *HistoryRequest) (*Empty, error)
@@ -64,6 +96,12 @@ type MessageServer interface {
 type UnimplementedMessageServer struct {
 }
 
+func (UnimplementedMessageServer) GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GenerateMessageID not implemented")
+}
+func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SendText not implemented")
+}
 func (UnimplementedMessageServer) RequestHistory(context.Context, *HistoryRequest) (*Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RequestHistory not implemented")
 }
@@ -78,6 +116,42 @@ type UnsafeMessageServer interface {
 
 func RegisterMessageServer(s grpc.ServiceRegistrar, srv MessageServer) {
 	s.RegisterService(&Message_ServiceDesc, srv)
+}
+
+func _Message_GenerateMessageID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).GenerateMessageID(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_GenerateMessageID_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).GenerateMessageID(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_SendText_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SendTextRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).SendText(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_SendText_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).SendText(ctx, req.(*SendTextRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Message_RequestHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -105,6 +179,14 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "whatsapp.Message",
 	HandlerType: (*MessageServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "GenerateMessageID",
+			Handler:    _Message_GenerateMessageID_Handler,
+		},
+		{
+			MethodName: "SendText",
+			Handler:    _Message_SendText_Handler,
+		},
 		{
 			MethodName: "RequestHistory",
 			Handler:    _Message_RequestHistory_Handler,
