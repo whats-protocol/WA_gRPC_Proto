@@ -24,7 +24,6 @@ const (
 	WAAccount_ExportJSON_FullMethodName = "/whatsapp.WAAccount/ExportJSON"
 	WAAccount_Status_FullMethodName     = "/whatsapp.WAAccount/Status"
 	WAAccount_GetProfile_FullMethodName = "/whatsapp.WAAccount/GetProfile"
-	WAAccount_Reconnect_FullMethodName  = "/whatsapp.WAAccount/Reconnect"
 	WAAccount_GetAgent_FullMethodName   = "/whatsapp.WAAccount/GetAgent"
 	WAAccount_SetAgent_FullMethodName   = "/whatsapp.WAAccount/SetAgent"
 )
@@ -48,9 +47,6 @@ type WAAccountClient interface {
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
 	GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfile, error)
-	// 恢复已配对账号的连接，等待本次登录结果。
-	// @x-platforms ["web","ios","android"]
-	Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error)
 	// 按设备列表顺序返回各账号的客服开关或失败原因。
 	// @x-platforms ["web","ios","android"]
 	GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error)
@@ -112,15 +108,6 @@ func (c *wAAccountClient) GetProfile(ctx context.Context, in *DeviceRequest, opt
 	return out, nil
 }
 
-func (c *wAAccountClient) Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error) {
-	out := new(AccountStatus)
-	err := c.cc.Invoke(ctx, WAAccount_Reconnect_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *wAAccountClient) GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error) {
 	out := new(AgentResults)
 	err := c.cc.Invoke(ctx, WAAccount_GetAgent_FullMethodName, in, out, opts...)
@@ -158,9 +145,6 @@ type WAAccountServer interface {
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
 	GetProfile(context.Context, *DeviceRequest) (*AccountProfile, error)
-	// 恢复已配对账号的连接，等待本次登录结果。
-	// @x-platforms ["web","ios","android"]
-	Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error)
 	// 按设备列表顺序返回各账号的客服开关或失败原因。
 	// @x-platforms ["web","ios","android"]
 	GetAgent(context.Context, *GetAgentRequest) (*AgentResults, error)
@@ -188,9 +172,6 @@ func (UnimplementedWAAccountServer) Status(context.Context, *DeviceRequest) (*Ac
 }
 func (UnimplementedWAAccountServer) GetProfile(context.Context, *DeviceRequest) (*AccountProfile, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProfile not implemented")
-}
-func (UnimplementedWAAccountServer) Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method Reconnect not implemented")
 }
 func (UnimplementedWAAccountServer) GetAgent(context.Context, *GetAgentRequest) (*AgentResults, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetAgent not implemented")
@@ -301,24 +282,6 @@ func _WAAccount_GetProfile_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
-func _WAAccount_Reconnect_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeviceRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(WAAccountServer).Reconnect(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: WAAccount_Reconnect_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(WAAccountServer).Reconnect(ctx, req.(*DeviceRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _WAAccount_GetAgent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(GetAgentRequest)
 	if err := dec(in); err != nil {
@@ -381,10 +344,6 @@ var WAAccount_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetProfile",
 			Handler:    _WAAccount_GetProfile_Handler,
-		},
-		{
-			MethodName: "Reconnect",
-			Handler:    _WAAccount_Reconnect_Handler,
 		},
 		{
 			MethodName: "GetAgent",

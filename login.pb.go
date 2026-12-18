@@ -491,7 +491,7 @@ var File_login_proto protoreflect.FileDescriptor
 
 const file_login_proto_rawDesc = "" +
 	"\n" +
-	"\vlogin.proto\x12\bwhatsapp\x1a\fdevice.proto\"X\n" +
+	"\vlogin.proto\x12\bwhatsapp\x1a\raccount.proto\x1a\fcommon.proto\x1a\fdevice.proto\"X\n" +
 	"\x0eLoginQRRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1d\n" +
 	"\aisAgent\x18\x02 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
@@ -542,13 +542,14 @@ const file_login_proto_rawDesc = "" +
 	"\aisAgent\x18\x05 \x01(\bH\x01R\aisAgent\x88\x01\x01B\x0e\n" +
 	"\f_is_businessB\n" +
 	"\n" +
-	"\b_isAgent2\xc0\x02\n" +
+	"\b_isAgent2\xff\x02\n" +
 	"\aWALogin\x12>\n" +
 	"\aLoginQR\x12\x18.whatsapp.LoginQRRequest\x1a\x19.whatsapp.LoginQRResponse\x12D\n" +
 	"\tLoginCode\x12\x1a.whatsapp.LoginCodeRequest\x1a\x1b.whatsapp.LoginCodeResponse\x127\n" +
 	"\x06Login5\x12\x17.whatsapp.Login5Request\x1a\x14.whatsapp.DeviceInfo\x127\n" +
 	"\x06Login6\x12\x17.whatsapp.Login6Request\x1a\x14.whatsapp.DeviceInfo\x12=\n" +
-	"\tLoginJSON\x12\x1a.whatsapp.LoginJSONRequest\x1a\x14.whatsapp.DeviceInfoB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\tLoginJSON\x12\x1a.whatsapp.LoginJSONRequest\x1a\x14.whatsapp.DeviceInfo\x12=\n" +
+	"\tReconnect\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_login_proto_rawDescOnce sync.Once
@@ -571,7 +572,9 @@ var file_login_proto_goTypes = []any{
 	(*Login5Request)(nil),     // 4: whatsapp.Login5Request
 	(*Login6Request)(nil),     // 5: whatsapp.Login6Request
 	(*LoginJSONRequest)(nil),  // 6: whatsapp.LoginJSONRequest
-	(*DeviceInfo)(nil),        // 7: whatsapp.DeviceInfo
+	(*DeviceRequest)(nil),     // 7: whatsapp.DeviceRequest
+	(*DeviceInfo)(nil),        // 8: whatsapp.DeviceInfo
+	(*AccountStatus)(nil),     // 9: whatsapp.AccountStatus
 }
 var file_login_proto_depIdxs = []int32{
 	0, // 0: whatsapp.WALogin.LoginQR:input_type -> whatsapp.LoginQRRequest
@@ -579,13 +582,15 @@ var file_login_proto_depIdxs = []int32{
 	4, // 2: whatsapp.WALogin.Login5:input_type -> whatsapp.Login5Request
 	5, // 3: whatsapp.WALogin.Login6:input_type -> whatsapp.Login6Request
 	6, // 4: whatsapp.WALogin.LoginJSON:input_type -> whatsapp.LoginJSONRequest
-	1, // 5: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
-	3, // 6: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
-	7, // 7: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
-	7, // 8: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
-	7, // 9: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
-	5, // [5:10] is the sub-list for method output_type
-	0, // [0:5] is the sub-list for method input_type
+	7, // 5: whatsapp.WALogin.Reconnect:input_type -> whatsapp.DeviceRequest
+	1, // 6: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
+	3, // 7: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
+	8, // 8: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
+	8, // 9: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
+	8, // 10: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
+	9, // 11: whatsapp.WALogin.Reconnect:output_type -> whatsapp.AccountStatus
+	6, // [6:12] is the sub-list for method output_type
+	0, // [0:6] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
@@ -596,6 +601,8 @@ func file_login_proto_init() {
 	if File_login_proto != nil {
 		return
 	}
+	file_account_proto_init()
+	file_common_proto_init()
 	file_device_proto_init()
 	file_login_proto_msgTypes[0].OneofWrappers = []any{}
 	file_login_proto_msgTypes[2].OneofWrappers = []any{}

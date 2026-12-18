@@ -242,6 +242,588 @@ func (x *SendTextRequest) GetDuration() uint32 {
 	return 0
 }
 
+// 上传本地二进制或远程文件。
+type CDNLinkRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 上传设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 消息类型：image 图片、audio 音频、file 文件、sticker 贴纸、video 视频。
+	MediaType string `protobuf:"bytes,2,opt,name=media_type,json=mediaType,proto3" json:"media_type,omitempty"`
+	// 文件原始字节，与 url 二选一。整个 gRPC 请求最多 250 MiB。
+	File []byte `protobuf:"bytes,3,opt,name=file,proto3" json:"file,omitempty"`
+	// HTTP 或 HTTPS 文件地址，与 file 二选一。
+	Url string `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
+	// 可选，原始文件名，文件消息默认使用该名称。
+	FileName      string `protobuf:"bytes,5,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CDNLinkRequest) Reset() {
+	*x = CDNLinkRequest{}
+	mi := &file_message_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CDNLinkRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CDNLinkRequest) ProtoMessage() {}
+
+func (x *CDNLinkRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CDNLinkRequest.ProtoReflect.Descriptor instead.
+func (*CDNLinkRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CDNLinkRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *CDNLinkRequest) GetMediaType() string {
+	if x != nil {
+		return x.MediaType
+	}
+	return ""
+}
+
+func (x *CDNLinkRequest) GetFile() []byte {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *CDNLinkRequest) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *CDNLinkRequest) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+// 跨账号和服务器复用的媒体信息。
+type CDNLinkResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 含解密密钥的媒体凭据，不是公开网址。
+	CdnLink       string `protobuf:"bytes,1,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CDNLinkResponse) Reset() {
+	*x = CDNLinkResponse{}
+	mi := &file_message_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CDNLinkResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CDNLinkResponse) ProtoMessage() {}
+
+func (x *CDNLinkResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CDNLinkResponse.ProtoReflect.Descriptor instead.
+func (*CDNLinkResponse) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CDNLinkResponse) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+// 向单聊或群聊发送图片或视频。
+type SendVisualRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 对应媒体类型的 cdn-link 上传结果。
+	CdnLink string `protobuf:"bytes,3,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,4,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,5,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,6,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration *uint32 `protobuf:"varint,7,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	// 可选，图片或视频说明。
+	Caption string `protobuf:"bytes,8,opt,name=caption,proto3" json:"caption,omitempty"`
+	// 提及手机号、号码 JID 或 LID JID；@all 表示所有人。
+	Mentions []string `protobuf:"bytes,9,rep,name=mentions,proto3" json:"mentions,omitempty"`
+	// true 仅可查看一次，false 或留空普通发送。
+	ViewOnce      *bool `protobuf:"varint,10,opt,name=view_once,json=viewOnce,proto3,oneof" json:"view_once,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendVisualRequest) Reset() {
+	*x = SendVisualRequest{}
+	mi := &file_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendVisualRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendVisualRequest) ProtoMessage() {}
+
+func (x *SendVisualRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendVisualRequest.ProtoReflect.Descriptor instead.
+func (*SendVisualRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *SendVisualRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendVisualRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendVisualRequest) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+func (x *SendVisualRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendVisualRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendVisualRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendVisualRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+func (x *SendVisualRequest) GetCaption() string {
+	if x != nil {
+		return x.Caption
+	}
+	return ""
+}
+
+func (x *SendVisualRequest) GetMentions() []string {
+	if x != nil {
+		return x.Mentions
+	}
+	return nil
+}
+
+func (x *SendVisualRequest) GetViewOnce() bool {
+	if x != nil && x.ViewOnce != nil {
+		return *x.ViewOnce
+	}
+	return false
+}
+
+// 向单聊或群聊发送音频或语音。
+type SendAudioRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 对应媒体类型的 cdn-link 上传结果。
+	CdnLink string `protobuf:"bytes,3,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,4,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,5,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,6,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration *uint32 `protobuf:"varint,7,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	// true 按语音发送 Ogg Opus，false 或留空按普通音频发送。
+	Ptt           *bool `protobuf:"varint,8,opt,name=ptt,proto3,oneof" json:"ptt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendAudioRequest) Reset() {
+	*x = SendAudioRequest{}
+	mi := &file_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendAudioRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendAudioRequest) ProtoMessage() {}
+
+func (x *SendAudioRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendAudioRequest.ProtoReflect.Descriptor instead.
+func (*SendAudioRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *SendAudioRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendAudioRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendAudioRequest) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+func (x *SendAudioRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendAudioRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendAudioRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendAudioRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+func (x *SendAudioRequest) GetPtt() bool {
+	if x != nil && x.Ptt != nil {
+		return *x.Ptt
+	}
+	return false
+}
+
+// 向单聊或群聊发送文件。
+type SendFileRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 对应媒体类型的 cdn-link 上传结果。
+	CdnLink string `protobuf:"bytes,3,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,4,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,5,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,6,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration *uint32 `protobuf:"varint,7,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	// 可选，留空使用上传时的文件名。
+	FileName string `protobuf:"bytes,8,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	// 可选，文件说明。
+	Caption       string `protobuf:"bytes,9,opt,name=caption,proto3" json:"caption,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendFileRequest) Reset() {
+	*x = SendFileRequest{}
+	mi := &file_message_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendFileRequest) ProtoMessage() {}
+
+func (x *SendFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendFileRequest.ProtoReflect.Descriptor instead.
+func (*SendFileRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SendFileRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendFileRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendFileRequest) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+func (x *SendFileRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendFileRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendFileRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendFileRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
+func (x *SendFileRequest) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *SendFileRequest) GetCaption() string {
+	if x != nil {
+		return x.Caption
+	}
+	return ""
+}
+
+// 向单聊或群聊发送贴纸。
+type SendMediaRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 含国家码的手机号、号码 JID、LID JID 或群 JID。
+	ChatId string `protobuf:"bytes,2,opt,name=chat_id,json=chatId,proto3" json:"chat_id,omitempty"`
+	// 对应媒体类型的 cdn-link 上传结果。
+	CdnLink string `protobuf:"bytes,3,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	// 可选，留空按设备平台生成。
+	MessageId string `protobuf:"bytes,4,opt,name=message_id,json=messageId,proto3" json:"message_id,omitempty"`
+	// 可选，引用当前会话中的原消息。
+	Reply *TextReply `protobuf:"bytes,5,opt,name=reply,proto3" json:"reply,omitempty"`
+	// true 标记为转发，false 或留空不标记。
+	IsForwarded *bool `protobuf:"varint,6,opt,name=is_forwarded,json=isForwarded,proto3,oneof" json:"is_forwarded,omitempty"`
+	// 消失时间（秒），留空继承会话，0 仅本条不过期，正数仅覆盖本条。
+	Duration      *uint32 `protobuf:"varint,7,opt,name=duration,proto3,oneof" json:"duration,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendMediaRequest) Reset() {
+	*x = SendMediaRequest{}
+	mi := &file_message_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendMediaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendMediaRequest) ProtoMessage() {}
+
+func (x *SendMediaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendMediaRequest.ProtoReflect.Descriptor instead.
+func (*SendMediaRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *SendMediaRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *SendMediaRequest) GetChatId() string {
+	if x != nil {
+		return x.ChatId
+	}
+	return ""
+}
+
+func (x *SendMediaRequest) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+func (x *SendMediaRequest) GetMessageId() string {
+	if x != nil {
+		return x.MessageId
+	}
+	return ""
+}
+
+func (x *SendMediaRequest) GetReply() *TextReply {
+	if x != nil {
+		return x.Reply
+	}
+	return nil
+}
+
+func (x *SendMediaRequest) GetIsForwarded() bool {
+	if x != nil && x.IsForwarded != nil {
+		return *x.IsForwarded
+	}
+	return false
+}
+
+func (x *SendMediaRequest) GetDuration() uint32 {
+	if x != nil && x.Duration != nil {
+		return *x.Duration
+	}
+	return 0
+}
+
 // 服务器确认的发送结果，不代表对方已收到。
 type SendMessageResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -257,7 +839,7 @@ type SendMessageResponse struct {
 
 func (x *SendMessageResponse) Reset() {
 	*x = SendMessageResponse{}
-	mi := &file_message_proto_msgTypes[3]
+	mi := &file_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -269,7 +851,7 @@ func (x *SendMessageResponse) String() string {
 func (*SendMessageResponse) ProtoMessage() {}
 
 func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[3]
+	mi := &file_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -282,7 +864,7 @@ func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendMessageResponse.ProtoReflect.Descriptor instead.
 func (*SendMessageResponse) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{3}
+	return file_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SendMessageResponse) GetMessageId() string {
@@ -327,7 +909,7 @@ type HistoryRequest struct {
 
 func (x *HistoryRequest) Reset() {
 	*x = HistoryRequest{}
-	mi := &file_message_proto_msgTypes[4]
+	mi := &file_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -339,7 +921,7 @@ func (x *HistoryRequest) String() string {
 func (*HistoryRequest) ProtoMessage() {}
 
 func (x *HistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[4]
+	mi := &file_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -352,7 +934,7 @@ func (x *HistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HistoryRequest.ProtoReflect.Descriptor instead.
 func (*HistoryRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{4}
+	return file_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *HistoryRequest) GetDeviceId() string {
@@ -421,6 +1003,69 @@ const file_message_proto_rawDesc = "" +
 	"\fis_forwarded\x18\a \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\b \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
+	"\t_duration\"\x8f\x01\n" +
+	"\x0eCDNLinkRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1d\n" +
+	"\n" +
+	"media_type\x18\x02 \x01(\tR\tmediaType\x12\x12\n" +
+	"\x04file\x18\x03 \x01(\fR\x04file\x12\x10\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\x12\x1b\n" +
+	"\tfile_name\x18\x05 \x01(\tR\bfileName\",\n" +
+	"\x0fCDNLinkResponse\x12\x19\n" +
+	"\bcdn_link\x18\x01 \x01(\tR\acdnLink\"\xfb\x02\n" +
+	"\x11SendVisualRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
+	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01\x12\x18\n" +
+	"\acaption\x18\b \x01(\tR\acaption\x12\x1a\n" +
+	"\bmentions\x18\t \x03(\tR\bmentions\x12 \n" +
+	"\tview_once\x18\n" +
+	" \x01(\bH\x02R\bviewOnce\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_durationB\f\n" +
+	"\n" +
+	"_view_once\"\xb3\x02\n" +
+	"\x10SendAudioRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
+	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01\x12\x15\n" +
+	"\x03ptt\x18\b \x01(\bH\x02R\x03ptt\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_durationB\x06\n" +
+	"\x04_ptt\"\xca\x02\n" +
+	"\x0fSendFileRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
+	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01\x12\x1b\n" +
+	"\tfile_name\x18\b \x01(\tR\bfileName\x12\x18\n" +
+	"\acaption\x18\t \x01(\tR\acaptionB\x0f\n" +
+	"\r_is_forwardedB\v\n" +
+	"\t_duration\"\x94\x02\n" +
+	"\x10SendMediaRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
+	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
+	"\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
+	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
+	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
+	"\r_is_forwardedB\v\n" +
 	"\t_duration\"k\n" +
 	"\x13SendMessageResponse\x12\x1d\n" +
 	"\n" +
@@ -436,10 +1081,16 @@ const file_message_proto_rawDesc = "" +
 	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\x12\x14\n" +
 	"\x05count\x18\x06 \x01(\x05R\x05countB\n" +
 	"\n" +
-	"\b_from_me2\xd7\x01\n" +
+	"\b_from_me2\x81\x05\n" +
 	"\aMessage\x12I\n" +
 	"\x11GenerateMessageID\x12\x17.whatsapp.DeviceRequest\x1a\x1b.whatsapp.MessageIDResponse\x12D\n" +
-	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12;\n" +
+	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12>\n" +
+	"\aCDNLink\x12\x18.whatsapp.CDNLinkRequest\x1a\x19.whatsapp.CDNLinkResponse\x12G\n" +
+	"\tSendImage\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12F\n" +
+	"\tSendAudio\x12\x1a.whatsapp.SendAudioRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
+	"\bSendFile\x12\x19.whatsapp.SendFileRequest\x1a\x1d.whatsapp.SendMessageResponse\x12H\n" +
+	"\vSendSticker\x12\x1a.whatsapp.SendMediaRequest\x1a\x1d.whatsapp.SendMessageResponse\x12G\n" +
+	"\tSendVideo\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12;\n" +
 	"\x0eRequestHistory\x12\x18.whatsapp.HistoryRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
@@ -454,29 +1105,51 @@ func file_message_proto_rawDescGZIP() []byte {
 	return file_message_proto_rawDescData
 }
 
-var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_message_proto_goTypes = []any{
 	(*MessageIDResponse)(nil),   // 0: whatsapp.MessageIDResponse
 	(*TextReply)(nil),           // 1: whatsapp.TextReply
 	(*SendTextRequest)(nil),     // 2: whatsapp.SendTextRequest
-	(*SendMessageResponse)(nil), // 3: whatsapp.SendMessageResponse
-	(*HistoryRequest)(nil),      // 4: whatsapp.HistoryRequest
-	(*DeviceRequest)(nil),       // 5: whatsapp.DeviceRequest
-	(*Empty)(nil),               // 6: whatsapp.Empty
+	(*CDNLinkRequest)(nil),      // 3: whatsapp.CDNLinkRequest
+	(*CDNLinkResponse)(nil),     // 4: whatsapp.CDNLinkResponse
+	(*SendVisualRequest)(nil),   // 5: whatsapp.SendVisualRequest
+	(*SendAudioRequest)(nil),    // 6: whatsapp.SendAudioRequest
+	(*SendFileRequest)(nil),     // 7: whatsapp.SendFileRequest
+	(*SendMediaRequest)(nil),    // 8: whatsapp.SendMediaRequest
+	(*SendMessageResponse)(nil), // 9: whatsapp.SendMessageResponse
+	(*HistoryRequest)(nil),      // 10: whatsapp.HistoryRequest
+	(*DeviceRequest)(nil),       // 11: whatsapp.DeviceRequest
+	(*Empty)(nil),               // 12: whatsapp.Empty
 }
 var file_message_proto_depIdxs = []int32{
-	1, // 0: whatsapp.SendTextRequest.reply:type_name -> whatsapp.TextReply
-	5, // 1: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
-	2, // 2: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
-	4, // 3: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
-	0, // 4: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
-	3, // 5: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
-	6, // 6: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1,  // 0: whatsapp.SendTextRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 1: whatsapp.SendVisualRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 2: whatsapp.SendAudioRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 3: whatsapp.SendFileRequest.reply:type_name -> whatsapp.TextReply
+	1,  // 4: whatsapp.SendMediaRequest.reply:type_name -> whatsapp.TextReply
+	11, // 5: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
+	2,  // 6: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
+	3,  // 7: whatsapp.Message.CDNLink:input_type -> whatsapp.CDNLinkRequest
+	5,  // 8: whatsapp.Message.SendImage:input_type -> whatsapp.SendVisualRequest
+	6,  // 9: whatsapp.Message.SendAudio:input_type -> whatsapp.SendAudioRequest
+	7,  // 10: whatsapp.Message.SendFile:input_type -> whatsapp.SendFileRequest
+	8,  // 11: whatsapp.Message.SendSticker:input_type -> whatsapp.SendMediaRequest
+	5,  // 12: whatsapp.Message.SendVideo:input_type -> whatsapp.SendVisualRequest
+	10, // 13: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
+	0,  // 14: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
+	9,  // 15: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
+	4,  // 16: whatsapp.Message.CDNLink:output_type -> whatsapp.CDNLinkResponse
+	9,  // 17: whatsapp.Message.SendImage:output_type -> whatsapp.SendMessageResponse
+	9,  // 18: whatsapp.Message.SendAudio:output_type -> whatsapp.SendMessageResponse
+	9,  // 19: whatsapp.Message.SendFile:output_type -> whatsapp.SendMessageResponse
+	9,  // 20: whatsapp.Message.SendSticker:output_type -> whatsapp.SendMessageResponse
+	9,  // 21: whatsapp.Message.SendVideo:output_type -> whatsapp.SendMessageResponse
+	12, // 22: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_message_proto_init() }
@@ -486,14 +1159,18 @@ func file_message_proto_init() {
 	}
 	file_common_proto_init()
 	file_message_proto_msgTypes[2].OneofWrappers = []any{}
-	file_message_proto_msgTypes[4].OneofWrappers = []any{}
+	file_message_proto_msgTypes[5].OneofWrappers = []any{}
+	file_message_proto_msgTypes[6].OneofWrappers = []any{}
+	file_message_proto_msgTypes[7].OneofWrappers = []any{}
+	file_message_proto_msgTypes[8].OneofWrappers = []any{}
+	file_message_proto_msgTypes[10].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_message_proto_rawDesc), len(file_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

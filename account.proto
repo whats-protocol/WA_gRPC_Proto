@@ -28,10 +28,6 @@ service WAAccount {
   // @x-platforms ["web","ios","android"]
   rpc GetProfile(DeviceRequest) returns (AccountProfile);
 
-  // 恢复已配对账号的连接，等待本次登录结果。
-  // @x-platforms ["web","ios","android"]
-  rpc Reconnect(DeviceRequest) returns (AccountStatus);
-
   // 按设备列表顺序返回各账号的客服开关或失败原因。
   // @x-platforms ["web","ios","android"]
   rpc GetAgent(GetAgentRequest) returns (AgentResults);

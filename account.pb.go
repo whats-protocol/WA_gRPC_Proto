@@ -832,7 +832,7 @@ const file_account_proto_rawDesc = "" +
 	"\amessage\x18\x03 \x01(\tR\amessage\x12\x1d\n" +
 	"\aisAgent\x18\x04 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
 	"\n" +
-	"\b_isAgent2\x86\x04\n" +
+	"\b_isAgent2\xc7\x03\n" +
 	"\tWAAccount\x12>\n" +
 	"\aExport5\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12>\n" +
 	"\aExport6\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12?\n" +
@@ -841,7 +841,6 @@ const file_account_proto_rawDesc = "" +
 	"\x06Status\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatus\x12?\n" +
 	"\n" +
 	"GetProfile\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.AccountProfile\x12=\n" +
-	"\tReconnect\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatus\x12=\n" +
 	"\bGetAgent\x12\x19.whatsapp.GetAgentRequest\x1a\x16.whatsapp.AgentResults\x12=\n" +
 	"\bSetAgent\x12\x19.whatsapp.SetAgentRequest\x1a\x16.whatsapp.AgentResultsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
@@ -883,19 +882,17 @@ var file_account_proto_depIdxs = []int32{
 	0,  // 6: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
 	12, // 7: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
 	12, // 8: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
-	12, // 9: whatsapp.WAAccount.Reconnect:input_type -> whatsapp.DeviceRequest
-	7,  // 10: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
-	8,  // 11: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
-	1,  // 12: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
-	1,  // 13: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
-	2,  // 14: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
-	6,  // 15: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
-	3,  // 16: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
-	6,  // 17: whatsapp.WAAccount.Reconnect:output_type -> whatsapp.AccountStatus
-	9,  // 18: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
-	9,  // 19: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
-	12, // [12:20] is the sub-list for method output_type
-	4,  // [4:12] is the sub-list for method input_type
+	7,  // 9: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
+	8,  // 10: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
+	1,  // 11: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
+	1,  // 12: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
+	2,  // 13: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
+	6,  // 14: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
+	3,  // 15: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
+	9,  // 16: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
+	9,  // 17: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
+	11, // [11:18] is the sub-list for method output_type
+	4,  // [4:11] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name

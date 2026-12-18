@@ -24,6 +24,7 @@ const (
 	WALogin_Login5_FullMethodName    = "/whatsapp.WALogin/Login5"
 	WALogin_Login6_FullMethodName    = "/whatsapp.WALogin/Login6"
 	WALogin_LoginJSON_FullMethodName = "/whatsapp.WALogin/LoginJSON"
+	WALogin_Reconnect_FullMethodName = "/whatsapp.WALogin/Reconnect"
 )
 
 // WALoginClient is the client API for WALogin service.
@@ -45,6 +46,9 @@ type WALoginClient interface {
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	// 恢复已配对账号的连接，等待本次登录结果。
+	// @x-platforms ["web","ios","android"]
+	Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error)
 }
 
 type wALoginClient struct {
@@ -100,6 +104,15 @@ func (c *wALoginClient) LoginJSON(ctx context.Context, in *LoginJSONRequest, opt
 	return out, nil
 }
 
+func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error) {
+	out := new(AccountStatus)
+	err := c.cc.Invoke(ctx, WALogin_Reconnect_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WALoginServer is the server API for WALogin service.
 // All implementations must embed UnimplementedWALoginServer
 // for forward compatibility
@@ -119,6 +132,9 @@ type WALoginServer interface {
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error)
+	// 恢复已配对账号的连接，等待本次登录结果。
+	// @x-platforms ["web","ios","android"]
+	Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error)
 	mustEmbedUnimplementedWALoginServer()
 }
 
@@ -140,6 +156,9 @@ func (UnimplementedWALoginServer) Login6(context.Context, *Login6Request) (*Devi
 }
 func (UnimplementedWALoginServer) LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LoginJSON not implemented")
+}
+func (UnimplementedWALoginServer) Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Reconnect not implemented")
 }
 func (UnimplementedWALoginServer) mustEmbedUnimplementedWALoginServer() {}
 
@@ -244,6 +263,24 @@ func _WALogin_LoginJSON_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WALogin_Reconnect_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeviceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WALoginServer).Reconnect(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WALogin_Reconnect_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WALoginServer).Reconnect(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // WALogin_ServiceDesc is the grpc.ServiceDesc for WALogin service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -270,6 +307,10 @@ var WALogin_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LoginJSON",
 			Handler:    _WALogin_LoginJSON_Handler,
+		},
+		{
+			MethodName: "Reconnect",
+			Handler:    _WALogin_Reconnect_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

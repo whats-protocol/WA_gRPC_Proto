@@ -2,6 +2,8 @@ syntax = "proto3";
 
 package whatsapp;
 
+import "account.proto";
+import "common.proto";
 import "device.proto";
 
 option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
@@ -27,6 +29,10 @@ service WALogin {
   // 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
   // @x-platforms ["ios","android","web"]
   rpc LoginJSON(LoginJSONRequest) returns (DeviceInfo);
+
+  // 恢复已配对账号的连接，等待本次登录结果。
+  // @x-platforms ["web","ios","android"]
+  rpc Reconnect(DeviceRequest) returns (AccountStatus);
 }
 
 // 请求当前设备的登录二维码。
