@@ -1,4 +1,4 @@
-// 频道查询。
+// 频道管理。
 syntax = "proto3";
 
 package whatsapp;
@@ -12,6 +12,22 @@ service Newsletter {
   // 查询本账号已关注的频道。
   // @x-platforms ["web","ios","android"]
   rpc ListNewsletters(DeviceRequest) returns (NewsletterList);
+
+  // 加入指定频道。
+  // @x-platforms ["web","ios","android"]
+  rpc JoinNewsletter(NewsletterRequest) returns (Empty);
+
+  // 退出指定频道。
+  // @x-platforms ["web","ios","android"]
+  rpc LeaveNewsletter(NewsletterRequest) returns (Empty);
+}
+
+// 加入和退出频道共用的参数。
+message NewsletterRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 频道 JID，格式为数字@newsletter。
+  string jid = 2;
 }
 
 // 本账号已关注的频道。
