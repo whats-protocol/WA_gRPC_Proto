@@ -24,6 +24,7 @@ const (
 	Message_GenerateMessageID_FullMethodName = "/whatsapp.Message/GenerateMessageID"
 	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
 	Message_CDNLink_FullMethodName           = "/whatsapp.Message/CDNLink"
+	Message_DownloadMedia_FullMethodName     = "/whatsapp.Message/DownloadMedia"
 	Message_SendImage_FullMethodName         = "/whatsapp.Message/SendImage"
 	Message_SendAudio_FullMethodName         = "/whatsapp.Message/SendAudio"
 	Message_SendFile_FullMethodName          = "/whatsapp.Message/SendFile"
@@ -45,6 +46,9 @@ type MessageClient interface {
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error)
+	// 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
+	// @x-platforms ["web","ios","android"]
+	DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponse, error)
 	// 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
 	SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
@@ -94,6 +98,15 @@ func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts 
 func (c *messageClient) CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error) {
 	out := new(CDNLinkResponse)
 	err := c.cc.Invoke(ctx, Message_CDNLink_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponse, error) {
+	out := new(DownloadMediaResponse)
+	err := c.cc.Invoke(ctx, Message_DownloadMedia_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -167,6 +180,9 @@ type MessageServer interface {
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error)
+	// 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
+	// @x-platforms ["web","ios","android"]
+	DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponse, error)
 	// 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
 	SendImage(context.Context, *SendVisualRequest) (*SendMessageResponse, error)
@@ -200,6 +216,9 @@ func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*
 }
 func (UnimplementedMessageServer) CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CDNLink not implemented")
+}
+func (UnimplementedMessageServer) DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DownloadMedia not implemented")
 }
 func (UnimplementedMessageServer) SendImage(context.Context, *SendVisualRequest) (*SendMessageResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendImage not implemented")
@@ -282,6 +301,24 @@ func _Message_CDNLink_Handler(srv interface{}, ctx context.Context, dec func(int
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MessageServer).CDNLink(ctx, req.(*CDNLinkRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_DownloadMedia_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DownloadMediaRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).DownloadMedia(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_DownloadMedia_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).DownloadMedia(ctx, req.(*DownloadMediaRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -412,6 +449,10 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CDNLink",
 			Handler:    _Message_CDNLink_Handler,
+		},
+		{
+			MethodName: "DownloadMedia",
+			Handler:    _Message_DownloadMedia_Handler,
 		},
 		{
 			MethodName: "SendImage",

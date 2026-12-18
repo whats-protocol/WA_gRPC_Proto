@@ -18,6 +18,9 @@ service Message {
   // 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
   // @x-platforms ["web","ios","android"]
   rpc CDNLink(CDNLinkRequest) returns (CDNLinkResponse);
+  // 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
+  // @x-platforms ["web","ios","android"]
+  rpc DownloadMedia(DownloadMediaRequest) returns (DownloadMediaResponse);
   // 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
   // @x-platforms ["web","ios","android"]
   rpc SendImage(SendVisualRequest) returns (SendMessageResponse);
@@ -92,6 +95,24 @@ message CDNLinkRequest {
 message CDNLinkResponse {
   // 含解密密钥的媒体凭据，不是公开网址。
   string cdn_link = 1;
+}
+
+// 通过指定设备的媒体连接下载文件。
+message DownloadMediaRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 原样传入 message、history.sync 中单条消息或上传结果的 cdn_link。
+  string cdn_link = 2;
+}
+
+// 已完成校验的媒体文件，仅在本次调用中返回。
+message DownloadMediaResponse {
+  // 原始文件字节，大文件请按文件大小调整客户端的最大接收消息长度。
+  bytes file = 1;
+  // 原始文件名，未提供时为空。
+  string file_name = 2;
+  // 媒体 MIME 类型，未提供时为空。
+  string mimetype = 3;
 }
 
 // 向单聊或群聊发送图片或视频。

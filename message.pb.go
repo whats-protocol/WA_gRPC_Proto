@@ -370,6 +370,125 @@ func (x *CDNLinkResponse) GetCdnLink() string {
 	return ""
 }
 
+// 通过指定设备的媒体连接下载文件。
+type DownloadMediaRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 原样传入 message、history.sync 中单条消息或上传结果的 cdn_link。
+	CdnLink       string `protobuf:"bytes,2,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadMediaRequest) Reset() {
+	*x = DownloadMediaRequest{}
+	mi := &file_message_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadMediaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadMediaRequest) ProtoMessage() {}
+
+func (x *DownloadMediaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadMediaRequest.ProtoReflect.Descriptor instead.
+func (*DownloadMediaRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DownloadMediaRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *DownloadMediaRequest) GetCdnLink() string {
+	if x != nil {
+		return x.CdnLink
+	}
+	return ""
+}
+
+// 已完成校验的媒体文件，仅在本次调用中返回。
+type DownloadMediaResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 原始文件字节，大文件请按文件大小调整客户端的最大接收消息长度。
+	File []byte `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	// 原始文件名，未提供时为空。
+	FileName string `protobuf:"bytes,2,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	// 媒体 MIME 类型，未提供时为空。
+	Mimetype      string `protobuf:"bytes,3,opt,name=mimetype,proto3" json:"mimetype,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadMediaResponse) Reset() {
+	*x = DownloadMediaResponse{}
+	mi := &file_message_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadMediaResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadMediaResponse) ProtoMessage() {}
+
+func (x *DownloadMediaResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadMediaResponse.ProtoReflect.Descriptor instead.
+func (*DownloadMediaResponse) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DownloadMediaResponse) GetFile() []byte {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *DownloadMediaResponse) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *DownloadMediaResponse) GetMimetype() string {
+	if x != nil {
+		return x.Mimetype
+	}
+	return ""
+}
+
 // 向单聊或群聊发送图片或视频。
 type SendVisualRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -399,7 +518,7 @@ type SendVisualRequest struct {
 
 func (x *SendVisualRequest) Reset() {
 	*x = SendVisualRequest{}
-	mi := &file_message_proto_msgTypes[5]
+	mi := &file_message_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -411,7 +530,7 @@ func (x *SendVisualRequest) String() string {
 func (*SendVisualRequest) ProtoMessage() {}
 
 func (x *SendVisualRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[5]
+	mi := &file_message_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -424,7 +543,7 @@ func (x *SendVisualRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendVisualRequest.ProtoReflect.Descriptor instead.
 func (*SendVisualRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{5}
+	return file_message_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *SendVisualRequest) GetDeviceId() string {
@@ -522,7 +641,7 @@ type SendAudioRequest struct {
 
 func (x *SendAudioRequest) Reset() {
 	*x = SendAudioRequest{}
-	mi := &file_message_proto_msgTypes[6]
+	mi := &file_message_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -534,7 +653,7 @@ func (x *SendAudioRequest) String() string {
 func (*SendAudioRequest) ProtoMessage() {}
 
 func (x *SendAudioRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[6]
+	mi := &file_message_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -547,7 +666,7 @@ func (x *SendAudioRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendAudioRequest.ProtoReflect.Descriptor instead.
 func (*SendAudioRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{6}
+	return file_message_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *SendAudioRequest) GetDeviceId() string {
@@ -633,7 +752,7 @@ type SendFileRequest struct {
 
 func (x *SendFileRequest) Reset() {
 	*x = SendFileRequest{}
-	mi := &file_message_proto_msgTypes[7]
+	mi := &file_message_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -645,7 +764,7 @@ func (x *SendFileRequest) String() string {
 func (*SendFileRequest) ProtoMessage() {}
 
 func (x *SendFileRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[7]
+	mi := &file_message_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -658,7 +777,7 @@ func (x *SendFileRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendFileRequest.ProtoReflect.Descriptor instead.
 func (*SendFileRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{7}
+	return file_message_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *SendFileRequest) GetDeviceId() string {
@@ -747,7 +866,7 @@ type SendMediaRequest struct {
 
 func (x *SendMediaRequest) Reset() {
 	*x = SendMediaRequest{}
-	mi := &file_message_proto_msgTypes[8]
+	mi := &file_message_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -759,7 +878,7 @@ func (x *SendMediaRequest) String() string {
 func (*SendMediaRequest) ProtoMessage() {}
 
 func (x *SendMediaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[8]
+	mi := &file_message_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -772,7 +891,7 @@ func (x *SendMediaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendMediaRequest.ProtoReflect.Descriptor instead.
 func (*SendMediaRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{8}
+	return file_message_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *SendMediaRequest) GetDeviceId() string {
@@ -839,7 +958,7 @@ type SendMessageResponse struct {
 
 func (x *SendMessageResponse) Reset() {
 	*x = SendMessageResponse{}
-	mi := &file_message_proto_msgTypes[9]
+	mi := &file_message_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -851,7 +970,7 @@ func (x *SendMessageResponse) String() string {
 func (*SendMessageResponse) ProtoMessage() {}
 
 func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[9]
+	mi := &file_message_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -864,7 +983,7 @@ func (x *SendMessageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendMessageResponse.ProtoReflect.Descriptor instead.
 func (*SendMessageResponse) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{9}
+	return file_message_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *SendMessageResponse) GetMessageId() string {
@@ -909,7 +1028,7 @@ type HistoryRequest struct {
 
 func (x *HistoryRequest) Reset() {
 	*x = HistoryRequest{}
-	mi := &file_message_proto_msgTypes[10]
+	mi := &file_message_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -921,7 +1040,7 @@ func (x *HistoryRequest) String() string {
 func (*HistoryRequest) ProtoMessage() {}
 
 func (x *HistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[10]
+	mi := &file_message_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -934,7 +1053,7 @@ func (x *HistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use HistoryRequest.ProtoReflect.Descriptor instead.
 func (*HistoryRequest) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{10}
+	return file_message_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *HistoryRequest) GetDeviceId() string {
@@ -1012,7 +1131,14 @@ const file_message_proto_rawDesc = "" +
 	"\x03url\x18\x04 \x01(\tR\x03url\x12\x1b\n" +
 	"\tfile_name\x18\x05 \x01(\tR\bfileName\",\n" +
 	"\x0fCDNLinkResponse\x12\x19\n" +
-	"\bcdn_link\x18\x01 \x01(\tR\acdnLink\"\xfb\x02\n" +
+	"\bcdn_link\x18\x01 \x01(\tR\acdnLink\"N\n" +
+	"\x14DownloadMediaRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x19\n" +
+	"\bcdn_link\x18\x02 \x01(\tR\acdnLink\"d\n" +
+	"\x15DownloadMediaResponse\x12\x12\n" +
+	"\x04file\x18\x01 \x01(\fR\x04file\x12\x1b\n" +
+	"\tfile_name\x18\x02 \x01(\tR\bfileName\x12\x1a\n" +
+	"\bmimetype\x18\x03 \x01(\tR\bmimetype\"\xfb\x02\n" +
 	"\x11SendVisualRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
@@ -1081,11 +1207,12 @@ const file_message_proto_rawDesc = "" +
 	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\x12\x14\n" +
 	"\x05count\x18\x06 \x01(\x05R\x05countB\n" +
 	"\n" +
-	"\b_from_me2\x81\x05\n" +
+	"\b_from_me2\xd3\x05\n" +
 	"\aMessage\x12I\n" +
 	"\x11GenerateMessageID\x12\x17.whatsapp.DeviceRequest\x1a\x1b.whatsapp.MessageIDResponse\x12D\n" +
 	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12>\n" +
-	"\aCDNLink\x12\x18.whatsapp.CDNLinkRequest\x1a\x19.whatsapp.CDNLinkResponse\x12G\n" +
+	"\aCDNLink\x12\x18.whatsapp.CDNLinkRequest\x1a\x19.whatsapp.CDNLinkResponse\x12P\n" +
+	"\rDownloadMedia\x12\x1e.whatsapp.DownloadMediaRequest\x1a\x1f.whatsapp.DownloadMediaResponse\x12G\n" +
 	"\tSendImage\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12F\n" +
 	"\tSendAudio\x12\x1a.whatsapp.SendAudioRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
 	"\bSendFile\x12\x19.whatsapp.SendFileRequest\x1a\x1d.whatsapp.SendMessageResponse\x12H\n" +
@@ -1105,21 +1232,23 @@ func file_message_proto_rawDescGZIP() []byte {
 	return file_message_proto_rawDescData
 }
 
-var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_message_proto_goTypes = []any{
-	(*MessageIDResponse)(nil),   // 0: whatsapp.MessageIDResponse
-	(*TextReply)(nil),           // 1: whatsapp.TextReply
-	(*SendTextRequest)(nil),     // 2: whatsapp.SendTextRequest
-	(*CDNLinkRequest)(nil),      // 3: whatsapp.CDNLinkRequest
-	(*CDNLinkResponse)(nil),     // 4: whatsapp.CDNLinkResponse
-	(*SendVisualRequest)(nil),   // 5: whatsapp.SendVisualRequest
-	(*SendAudioRequest)(nil),    // 6: whatsapp.SendAudioRequest
-	(*SendFileRequest)(nil),     // 7: whatsapp.SendFileRequest
-	(*SendMediaRequest)(nil),    // 8: whatsapp.SendMediaRequest
-	(*SendMessageResponse)(nil), // 9: whatsapp.SendMessageResponse
-	(*HistoryRequest)(nil),      // 10: whatsapp.HistoryRequest
-	(*DeviceRequest)(nil),       // 11: whatsapp.DeviceRequest
-	(*Empty)(nil),               // 12: whatsapp.Empty
+	(*MessageIDResponse)(nil),     // 0: whatsapp.MessageIDResponse
+	(*TextReply)(nil),             // 1: whatsapp.TextReply
+	(*SendTextRequest)(nil),       // 2: whatsapp.SendTextRequest
+	(*CDNLinkRequest)(nil),        // 3: whatsapp.CDNLinkRequest
+	(*CDNLinkResponse)(nil),       // 4: whatsapp.CDNLinkResponse
+	(*DownloadMediaRequest)(nil),  // 5: whatsapp.DownloadMediaRequest
+	(*DownloadMediaResponse)(nil), // 6: whatsapp.DownloadMediaResponse
+	(*SendVisualRequest)(nil),     // 7: whatsapp.SendVisualRequest
+	(*SendAudioRequest)(nil),      // 8: whatsapp.SendAudioRequest
+	(*SendFileRequest)(nil),       // 9: whatsapp.SendFileRequest
+	(*SendMediaRequest)(nil),      // 10: whatsapp.SendMediaRequest
+	(*SendMessageResponse)(nil),   // 11: whatsapp.SendMessageResponse
+	(*HistoryRequest)(nil),        // 12: whatsapp.HistoryRequest
+	(*DeviceRequest)(nil),         // 13: whatsapp.DeviceRequest
+	(*Empty)(nil),                 // 14: whatsapp.Empty
 }
 var file_message_proto_depIdxs = []int32{
 	1,  // 0: whatsapp.SendTextRequest.reply:type_name -> whatsapp.TextReply
@@ -1127,26 +1256,28 @@ var file_message_proto_depIdxs = []int32{
 	1,  // 2: whatsapp.SendAudioRequest.reply:type_name -> whatsapp.TextReply
 	1,  // 3: whatsapp.SendFileRequest.reply:type_name -> whatsapp.TextReply
 	1,  // 4: whatsapp.SendMediaRequest.reply:type_name -> whatsapp.TextReply
-	11, // 5: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
+	13, // 5: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
 	2,  // 6: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
 	3,  // 7: whatsapp.Message.CDNLink:input_type -> whatsapp.CDNLinkRequest
-	5,  // 8: whatsapp.Message.SendImage:input_type -> whatsapp.SendVisualRequest
-	6,  // 9: whatsapp.Message.SendAudio:input_type -> whatsapp.SendAudioRequest
-	7,  // 10: whatsapp.Message.SendFile:input_type -> whatsapp.SendFileRequest
-	8,  // 11: whatsapp.Message.SendSticker:input_type -> whatsapp.SendMediaRequest
-	5,  // 12: whatsapp.Message.SendVideo:input_type -> whatsapp.SendVisualRequest
-	10, // 13: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
-	0,  // 14: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
-	9,  // 15: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
-	4,  // 16: whatsapp.Message.CDNLink:output_type -> whatsapp.CDNLinkResponse
-	9,  // 17: whatsapp.Message.SendImage:output_type -> whatsapp.SendMessageResponse
-	9,  // 18: whatsapp.Message.SendAudio:output_type -> whatsapp.SendMessageResponse
-	9,  // 19: whatsapp.Message.SendFile:output_type -> whatsapp.SendMessageResponse
-	9,  // 20: whatsapp.Message.SendSticker:output_type -> whatsapp.SendMessageResponse
-	9,  // 21: whatsapp.Message.SendVideo:output_type -> whatsapp.SendMessageResponse
-	12, // 22: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
-	14, // [14:23] is the sub-list for method output_type
-	5,  // [5:14] is the sub-list for method input_type
+	5,  // 8: whatsapp.Message.DownloadMedia:input_type -> whatsapp.DownloadMediaRequest
+	7,  // 9: whatsapp.Message.SendImage:input_type -> whatsapp.SendVisualRequest
+	8,  // 10: whatsapp.Message.SendAudio:input_type -> whatsapp.SendAudioRequest
+	9,  // 11: whatsapp.Message.SendFile:input_type -> whatsapp.SendFileRequest
+	10, // 12: whatsapp.Message.SendSticker:input_type -> whatsapp.SendMediaRequest
+	7,  // 13: whatsapp.Message.SendVideo:input_type -> whatsapp.SendVisualRequest
+	12, // 14: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
+	0,  // 15: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
+	11, // 16: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
+	4,  // 17: whatsapp.Message.CDNLink:output_type -> whatsapp.CDNLinkResponse
+	6,  // 18: whatsapp.Message.DownloadMedia:output_type -> whatsapp.DownloadMediaResponse
+	11, // 19: whatsapp.Message.SendImage:output_type -> whatsapp.SendMessageResponse
+	11, // 20: whatsapp.Message.SendAudio:output_type -> whatsapp.SendMessageResponse
+	11, // 21: whatsapp.Message.SendFile:output_type -> whatsapp.SendMessageResponse
+	11, // 22: whatsapp.Message.SendSticker:output_type -> whatsapp.SendMessageResponse
+	11, // 23: whatsapp.Message.SendVideo:output_type -> whatsapp.SendMessageResponse
+	14, // 24: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
+	15, // [15:25] is the sub-list for method output_type
+	5,  // [5:15] is the sub-list for method input_type
 	5,  // [5:5] is the sub-list for extension type_name
 	5,  // [5:5] is the sub-list for extension extendee
 	0,  // [0:5] is the sub-list for field type_name
@@ -1159,18 +1290,18 @@ func file_message_proto_init() {
 	}
 	file_common_proto_init()
 	file_message_proto_msgTypes[2].OneofWrappers = []any{}
-	file_message_proto_msgTypes[5].OneofWrappers = []any{}
-	file_message_proto_msgTypes[6].OneofWrappers = []any{}
 	file_message_proto_msgTypes[7].OneofWrappers = []any{}
 	file_message_proto_msgTypes[8].OneofWrappers = []any{}
+	file_message_proto_msgTypes[9].OneofWrappers = []any{}
 	file_message_proto_msgTypes[10].OneofWrappers = []any{}
+	file_message_proto_msgTypes[12].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_message_proto_rawDesc), len(file_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   11,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
