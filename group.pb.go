@@ -1329,11 +1329,523 @@ func (x *GroupJoinRequest) GetRequestedAt() int64 {
 	return 0
 }
 
+// 设置或删除群头像。
+type GroupAvatarRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，图片上传接口返回的 cdn_link，空字符串删除群头像，省略或 null 为参数错误。
+	CdnLink       *string `protobuf:"bytes,3,opt,name=cdn_link,json=cdnLink,proto3,oneof" json:"cdn_link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupAvatarRequest) Reset() {
+	*x = GroupAvatarRequest{}
+	mi := &file_group_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupAvatarRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupAvatarRequest) ProtoMessage() {}
+
+func (x *GroupAvatarRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupAvatarRequest.ProtoReflect.Descriptor instead.
+func (*GroupAvatarRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *GroupAvatarRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupAvatarRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupAvatarRequest) GetCdnLink() string {
+	if x != nil && x.CdnLink != nil {
+		return *x.CdnLink
+	}
+	return ""
+}
+
+// 修改群名称。
+type GroupNameRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 新群名称，不能为空。
+	Name          string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupNameRequest) Reset() {
+	*x = GroupNameRequest{}
+	mi := &file_group_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupNameRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupNameRequest) ProtoMessage() {}
+
+func (x *GroupNameRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupNameRequest.ProtoReflect.Descriptor instead.
+func (*GroupNameRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GroupNameRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupNameRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupNameRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// 修改或清空群描述。
+type GroupDescriptionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，新群描述，空字符串清空，省略或 null 为参数错误。
+	Description   *string `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupDescriptionRequest) Reset() {
+	*x = GroupDescriptionRequest{}
+	mi := &file_group_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupDescriptionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupDescriptionRequest) ProtoMessage() {}
+
+func (x *GroupDescriptionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupDescriptionRequest.ProtoReflect.Descriptor instead.
+func (*GroupDescriptionRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *GroupDescriptionRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupDescriptionRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupDescriptionRequest) GetDescription() string {
+	if x != nil && x.Description != nil {
+		return *x.Description
+	}
+	return ""
+}
+
+// 设置群资料编辑权限。
+type GroupLockedRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，true 仅管理员可修改，false 所有成员可修改。
+	Locked        *bool `protobuf:"varint,3,opt,name=locked,proto3,oneof" json:"locked,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupLockedRequest) Reset() {
+	*x = GroupLockedRequest{}
+	mi := &file_group_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupLockedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupLockedRequest) ProtoMessage() {}
+
+func (x *GroupLockedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupLockedRequest.ProtoReflect.Descriptor instead.
+func (*GroupLockedRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *GroupLockedRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupLockedRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupLockedRequest) GetLocked() bool {
+	if x != nil && x.Locked != nil {
+		return *x.Locked
+	}
+	return false
+}
+
+// 设置群发言权限。
+type GroupAnnounceRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，true 仅管理员可发言，false 所有成员可发言。
+	Announce      *bool `protobuf:"varint,3,opt,name=announce,proto3,oneof" json:"announce,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupAnnounceRequest) Reset() {
+	*x = GroupAnnounceRequest{}
+	mi := &file_group_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupAnnounceRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupAnnounceRequest) ProtoMessage() {}
+
+func (x *GroupAnnounceRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupAnnounceRequest.ProtoReflect.Descriptor instead.
+func (*GroupAnnounceRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GroupAnnounceRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupAnnounceRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupAnnounceRequest) GetAnnounce() bool {
+	if x != nil && x.Announce != nil {
+		return *x.Announce
+	}
+	return false
+}
+
+// 设置入群审批。
+type GroupJoinApprovalRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，true 入群须审批，false 无需审批。
+	Enabled       *bool `protobuf:"varint,3,opt,name=enabled,proto3,oneof" json:"enabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupJoinApprovalRequest) Reset() {
+	*x = GroupJoinApprovalRequest{}
+	mi := &file_group_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupJoinApprovalRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupJoinApprovalRequest) ProtoMessage() {}
+
+func (x *GroupJoinApprovalRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupJoinApprovalRequest.ProtoReflect.Descriptor instead.
+func (*GroupJoinApprovalRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *GroupJoinApprovalRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupJoinApprovalRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupJoinApprovalRequest) GetEnabled() bool {
+	if x != nil && x.Enabled != nil {
+		return *x.Enabled
+	}
+	return false
+}
+
+// 设置添加成员权限。
+type GroupMemberAddModeRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，true 所有成员可添加，false 仅管理员可添加。
+	AllMembersCanAdd *bool `protobuf:"varint,3,opt,name=all_members_can_add,json=allMembersCanAdd,proto3,oneof" json:"all_members_can_add,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GroupMemberAddModeRequest) Reset() {
+	*x = GroupMemberAddModeRequest{}
+	mi := &file_group_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupMemberAddModeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupMemberAddModeRequest) ProtoMessage() {}
+
+func (x *GroupMemberAddModeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupMemberAddModeRequest.ProtoReflect.Descriptor instead.
+func (*GroupMemberAddModeRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *GroupMemberAddModeRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupMemberAddModeRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupMemberAddModeRequest) GetAllMembersCanAdd() bool {
+	if x != nil && x.AllMembersCanAdd != nil {
+		return *x.AllMembersCanAdd
+	}
+	return false
+}
+
+// 设置群链接邀请权限。
+type GroupLinkModeRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 必填，true 所有成员可邀请，false 仅管理员可邀请。
+	AllMembersCanInvite *bool `protobuf:"varint,3,opt,name=all_members_can_invite,json=allMembersCanInvite,proto3,oneof" json:"all_members_can_invite,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *GroupLinkModeRequest) Reset() {
+	*x = GroupLinkModeRequest{}
+	mi := &file_group_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupLinkModeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupLinkModeRequest) ProtoMessage() {}
+
+func (x *GroupLinkModeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupLinkModeRequest.ProtoReflect.Descriptor instead.
+func (*GroupLinkModeRequest) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *GroupLinkModeRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *GroupLinkModeRequest) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupLinkModeRequest) GetAllMembersCanInvite() bool {
+	if x != nil && x.AllMembersCanInvite != nil {
+		return *x.AllMembersCanInvite
+	}
+	return false
+}
+
 var File_group_proto protoreflect.FileDescriptor
 
 const file_group_proto_rawDesc = "" +
 	"\n" +
-	"\vgroup.proto\x12\bwhatsapp\x1a\fcommon.proto\"8\n" +
+	"\vgroup.proto\x12\bwhatsapp\x1a\fcommon.proto\x1a\raccount.proto\"8\n" +
 	"\tGroupList\x12+\n" +
 	"\x06groups\x18\x01 \x03(\v2\x13.whatsapp.GroupInfoR\x06groups\"F\n" +
 	"\rCommunityList\x125\n" +
@@ -1422,7 +1934,47 @@ const file_group_proto_rawDesc = "" +
 	"\busername\x18\x03 \x01(\tR\busername\x12\x1c\n" +
 	"\trequestor\x18\x04 \x01(\tR\trequestor\x12%\n" +
 	"\x0erequest_method\x18\x05 \x01(\tR\rrequestMethod\x12!\n" +
-	"\frequested_at\x18\x06 \x01(\x03R\vrequestedAt2\xa0\v\n" +
+	"\frequested_at\x18\x06 \x01(\x03R\vrequestedAt\"p\n" +
+	"\x12GroupAvatarRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x1e\n" +
+	"\bcdn_link\x18\x03 \x01(\tH\x00R\acdnLink\x88\x01\x01B\v\n" +
+	"\t_cdn_link\"U\n" +
+	"\x10GroupNameRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\x7f\n" +
+	"\x17GroupDescriptionRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12%\n" +
+	"\vdescription\x18\x03 \x01(\tH\x00R\vdescription\x88\x01\x01B\x0e\n" +
+	"\f_description\"k\n" +
+	"\x12GroupLockedRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x1b\n" +
+	"\x06locked\x18\x03 \x01(\bH\x00R\x06locked\x88\x01\x01B\t\n" +
+	"\a_locked\"s\n" +
+	"\x14GroupAnnounceRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x1f\n" +
+	"\bannounce\x18\x03 \x01(\bH\x00R\bannounce\x88\x01\x01B\v\n" +
+	"\t_announce\"t\n" +
+	"\x18GroupJoinApprovalRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x1d\n" +
+	"\aenabled\x18\x03 \x01(\bH\x00R\aenabled\x88\x01\x01B\n" +
+	"\n" +
+	"\b_enabled\"\x96\x01\n" +
+	"\x19GroupMemberAddModeRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x122\n" +
+	"\x13all_members_can_add\x18\x03 \x01(\bH\x00R\x10allMembersCanAdd\x88\x01\x01B\x16\n" +
+	"\x14_all_members_can_add\"\x9a\x01\n" +
+	"\x14GroupLinkModeRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
+	"\x03jid\x18\x02 \x01(\tR\x03jid\x128\n" +
+	"\x16all_members_can_invite\x18\x03 \x01(\bH\x00R\x13allMembersCanInvite\x88\x01\x01B\x19\n" +
+	"\x17_all_members_can_invite2\xd7\x0f\n" +
 	"\x05Group\x12:\n" +
 	"\n" +
 	"ListGroups\x12\x17.whatsapp.DeviceRequest\x1a\x13.whatsapp.GroupList\x12C\n" +
@@ -1443,7 +1995,15 @@ const file_group_proto_rawDesc = "" +
 	"\x12GetGroupInviteLink\x12\x1c.whatsapp.GroupInviteRequest\x1a\x19.whatsapp.GroupInviteLink\x12L\n" +
 	"\x15ListGroupJoinRequests\x12\x16.whatsapp.GroupRequest\x1a\x1b.whatsapp.GroupJoinRequests\x12a\n" +
 	"\x18ApproveGroupJoinRequests\x12\".whatsapp.GroupParticipantsRequest\x1a!.whatsapp.GroupParticipantResults\x12`\n" +
-	"\x17RejectGroupJoinRequests\x12\".whatsapp.GroupParticipantsRequest\x1a!.whatsapp.GroupParticipantResultsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x17RejectGroupJoinRequests\x12\".whatsapp.GroupParticipantsRequest\x1a!.whatsapp.GroupParticipantResults\x12F\n" +
+	"\x0eSetGroupAvatar\x12\x1c.whatsapp.GroupAvatarRequest\x1a\x16.whatsapp.AvatarResult\x12;\n" +
+	"\fSetGroupName\x12\x1a.whatsapp.GroupNameRequest\x1a\x0f.whatsapp.Empty\x12I\n" +
+	"\x13SetGroupDescription\x12!.whatsapp.GroupDescriptionRequest\x1a\x0f.whatsapp.Empty\x12?\n" +
+	"\x0eSetGroupLocked\x12\x1c.whatsapp.GroupLockedRequest\x1a\x0f.whatsapp.Empty\x12C\n" +
+	"\x10SetGroupAnnounce\x12\x1e.whatsapp.GroupAnnounceRequest\x1a\x0f.whatsapp.Empty\x12K\n" +
+	"\x14SetGroupJoinApproval\x12\".whatsapp.GroupJoinApprovalRequest\x1a\x0f.whatsapp.Empty\x12M\n" +
+	"\x15SetGroupMemberAddMode\x12#.whatsapp.GroupMemberAddModeRequest\x1a\x0f.whatsapp.Empty\x12C\n" +
+	"\x10SetGroupLinkMode\x12\x1e.whatsapp.GroupLinkModeRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_group_proto_rawDescOnce sync.Once
@@ -1457,31 +2017,40 @@ func file_group_proto_rawDescGZIP() []byte {
 	return file_group_proto_rawDescData
 }
 
-var file_group_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
+var file_group_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
 var file_group_proto_goTypes = []any{
-	(*GroupList)(nil),                // 0: whatsapp.GroupList
-	(*CommunityList)(nil),            // 1: whatsapp.CommunityList
-	(*GroupInfo)(nil),                // 2: whatsapp.GroupInfo
-	(*GroupRequest)(nil),             // 3: whatsapp.GroupRequest
-	(*CreateGroupRequest)(nil),       // 4: whatsapp.CreateGroupRequest
-	(*GroupCreated)(nil),             // 5: whatsapp.GroupCreated
-	(*GroupDetails)(nil),             // 6: whatsapp.GroupDetails
-	(*GroupAccessStatus)(nil),        // 7: whatsapp.GroupAccessStatus
-	(*GroupParticipant)(nil),         // 8: whatsapp.GroupParticipant
-	(*GroupParticipants)(nil),        // 9: whatsapp.GroupParticipants
-	(*GroupParticipantsRequest)(nil), // 10: whatsapp.GroupParticipantsRequest
-	(*GroupParticipantResults)(nil),  // 11: whatsapp.GroupParticipantResults
-	(*GroupParticipantResult)(nil),   // 12: whatsapp.GroupParticipantResult
-	(*GroupLinkRequest)(nil),         // 13: whatsapp.GroupLinkRequest
-	(*GroupInviteRequest)(nil),       // 14: whatsapp.GroupInviteRequest
-	(*GroupInviteLink)(nil),          // 15: whatsapp.GroupInviteLink
-	(*GroupJoinResult)(nil),          // 16: whatsapp.GroupJoinResult
-	(*GroupJoinRequests)(nil),        // 17: whatsapp.GroupJoinRequests
-	(*GroupJoinRequest)(nil),         // 18: whatsapp.GroupJoinRequest
-	(*DeviceRequest)(nil),            // 19: whatsapp.DeviceRequest
-	(*AvatarRequest)(nil),            // 20: whatsapp.AvatarRequest
-	(*Avatar)(nil),                   // 21: whatsapp.Avatar
-	(*Empty)(nil),                    // 22: whatsapp.Empty
+	(*GroupList)(nil),                 // 0: whatsapp.GroupList
+	(*CommunityList)(nil),             // 1: whatsapp.CommunityList
+	(*GroupInfo)(nil),                 // 2: whatsapp.GroupInfo
+	(*GroupRequest)(nil),              // 3: whatsapp.GroupRequest
+	(*CreateGroupRequest)(nil),        // 4: whatsapp.CreateGroupRequest
+	(*GroupCreated)(nil),              // 5: whatsapp.GroupCreated
+	(*GroupDetails)(nil),              // 6: whatsapp.GroupDetails
+	(*GroupAccessStatus)(nil),         // 7: whatsapp.GroupAccessStatus
+	(*GroupParticipant)(nil),          // 8: whatsapp.GroupParticipant
+	(*GroupParticipants)(nil),         // 9: whatsapp.GroupParticipants
+	(*GroupParticipantsRequest)(nil),  // 10: whatsapp.GroupParticipantsRequest
+	(*GroupParticipantResults)(nil),   // 11: whatsapp.GroupParticipantResults
+	(*GroupParticipantResult)(nil),    // 12: whatsapp.GroupParticipantResult
+	(*GroupLinkRequest)(nil),          // 13: whatsapp.GroupLinkRequest
+	(*GroupInviteRequest)(nil),        // 14: whatsapp.GroupInviteRequest
+	(*GroupInviteLink)(nil),           // 15: whatsapp.GroupInviteLink
+	(*GroupJoinResult)(nil),           // 16: whatsapp.GroupJoinResult
+	(*GroupJoinRequests)(nil),         // 17: whatsapp.GroupJoinRequests
+	(*GroupJoinRequest)(nil),          // 18: whatsapp.GroupJoinRequest
+	(*GroupAvatarRequest)(nil),        // 19: whatsapp.GroupAvatarRequest
+	(*GroupNameRequest)(nil),          // 20: whatsapp.GroupNameRequest
+	(*GroupDescriptionRequest)(nil),   // 21: whatsapp.GroupDescriptionRequest
+	(*GroupLockedRequest)(nil),        // 22: whatsapp.GroupLockedRequest
+	(*GroupAnnounceRequest)(nil),      // 23: whatsapp.GroupAnnounceRequest
+	(*GroupJoinApprovalRequest)(nil),  // 24: whatsapp.GroupJoinApprovalRequest
+	(*GroupMemberAddModeRequest)(nil), // 25: whatsapp.GroupMemberAddModeRequest
+	(*GroupLinkModeRequest)(nil),      // 26: whatsapp.GroupLinkModeRequest
+	(*DeviceRequest)(nil),             // 27: whatsapp.DeviceRequest
+	(*AvatarRequest)(nil),             // 28: whatsapp.AvatarRequest
+	(*Avatar)(nil),                    // 29: whatsapp.Avatar
+	(*Empty)(nil),                     // 30: whatsapp.Empty
+	(*AvatarResult)(nil),              // 31: whatsapp.AvatarResult
 }
 var file_group_proto_depIdxs = []int32{
 	2,  // 0: whatsapp.GroupList.groups:type_name -> whatsapp.GroupInfo
@@ -1491,9 +2060,9 @@ var file_group_proto_depIdxs = []int32{
 	8,  // 4: whatsapp.GroupParticipants.participants:type_name -> whatsapp.GroupParticipant
 	12, // 5: whatsapp.GroupParticipantResults.participants:type_name -> whatsapp.GroupParticipantResult
 	18, // 6: whatsapp.GroupJoinRequests.requests:type_name -> whatsapp.GroupJoinRequest
-	19, // 7: whatsapp.Group.ListGroups:input_type -> whatsapp.DeviceRequest
-	19, // 8: whatsapp.Group.ListCommunities:input_type -> whatsapp.DeviceRequest
-	20, // 9: whatsapp.Group.GetCommunityAvatar:input_type -> whatsapp.AvatarRequest
+	27, // 7: whatsapp.Group.ListGroups:input_type -> whatsapp.DeviceRequest
+	27, // 8: whatsapp.Group.ListCommunities:input_type -> whatsapp.DeviceRequest
+	28, // 9: whatsapp.Group.GetCommunityAvatar:input_type -> whatsapp.AvatarRequest
 	4,  // 10: whatsapp.Group.CreateGroup:input_type -> whatsapp.CreateGroupRequest
 	3,  // 11: whatsapp.Group.GetGroupInfo:input_type -> whatsapp.GroupRequest
 	3,  // 12: whatsapp.Group.GetGroupAccessStatus:input_type -> whatsapp.GroupRequest
@@ -1509,26 +2078,42 @@ var file_group_proto_depIdxs = []int32{
 	3,  // 22: whatsapp.Group.ListGroupJoinRequests:input_type -> whatsapp.GroupRequest
 	10, // 23: whatsapp.Group.ApproveGroupJoinRequests:input_type -> whatsapp.GroupParticipantsRequest
 	10, // 24: whatsapp.Group.RejectGroupJoinRequests:input_type -> whatsapp.GroupParticipantsRequest
-	0,  // 25: whatsapp.Group.ListGroups:output_type -> whatsapp.GroupList
-	1,  // 26: whatsapp.Group.ListCommunities:output_type -> whatsapp.CommunityList
-	21, // 27: whatsapp.Group.GetCommunityAvatar:output_type -> whatsapp.Avatar
-	5,  // 28: whatsapp.Group.CreateGroup:output_type -> whatsapp.GroupCreated
-	6,  // 29: whatsapp.Group.GetGroupInfo:output_type -> whatsapp.GroupDetails
-	7,  // 30: whatsapp.Group.GetGroupAccessStatus:output_type -> whatsapp.GroupAccessStatus
-	22, // 31: whatsapp.Group.LeaveGroup:output_type -> whatsapp.Empty
-	9,  // 32: whatsapp.Group.ListGroupParticipants:output_type -> whatsapp.GroupParticipants
-	11, // 33: whatsapp.Group.AddGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	11, // 34: whatsapp.Group.RemoveGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	11, // 35: whatsapp.Group.PromoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	11, // 36: whatsapp.Group.DemoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	16, // 37: whatsapp.Group.JoinGroupWithLink:output_type -> whatsapp.GroupJoinResult
-	6,  // 38: whatsapp.Group.GetGroupInfoFromLink:output_type -> whatsapp.GroupDetails
-	15, // 39: whatsapp.Group.GetGroupInviteLink:output_type -> whatsapp.GroupInviteLink
-	17, // 40: whatsapp.Group.ListGroupJoinRequests:output_type -> whatsapp.GroupJoinRequests
-	11, // 41: whatsapp.Group.ApproveGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
-	11, // 42: whatsapp.Group.RejectGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
-	25, // [25:43] is the sub-list for method output_type
-	7,  // [7:25] is the sub-list for method input_type
+	19, // 25: whatsapp.Group.SetGroupAvatar:input_type -> whatsapp.GroupAvatarRequest
+	20, // 26: whatsapp.Group.SetGroupName:input_type -> whatsapp.GroupNameRequest
+	21, // 27: whatsapp.Group.SetGroupDescription:input_type -> whatsapp.GroupDescriptionRequest
+	22, // 28: whatsapp.Group.SetGroupLocked:input_type -> whatsapp.GroupLockedRequest
+	23, // 29: whatsapp.Group.SetGroupAnnounce:input_type -> whatsapp.GroupAnnounceRequest
+	24, // 30: whatsapp.Group.SetGroupJoinApproval:input_type -> whatsapp.GroupJoinApprovalRequest
+	25, // 31: whatsapp.Group.SetGroupMemberAddMode:input_type -> whatsapp.GroupMemberAddModeRequest
+	26, // 32: whatsapp.Group.SetGroupLinkMode:input_type -> whatsapp.GroupLinkModeRequest
+	0,  // 33: whatsapp.Group.ListGroups:output_type -> whatsapp.GroupList
+	1,  // 34: whatsapp.Group.ListCommunities:output_type -> whatsapp.CommunityList
+	29, // 35: whatsapp.Group.GetCommunityAvatar:output_type -> whatsapp.Avatar
+	5,  // 36: whatsapp.Group.CreateGroup:output_type -> whatsapp.GroupCreated
+	6,  // 37: whatsapp.Group.GetGroupInfo:output_type -> whatsapp.GroupDetails
+	7,  // 38: whatsapp.Group.GetGroupAccessStatus:output_type -> whatsapp.GroupAccessStatus
+	30, // 39: whatsapp.Group.LeaveGroup:output_type -> whatsapp.Empty
+	9,  // 40: whatsapp.Group.ListGroupParticipants:output_type -> whatsapp.GroupParticipants
+	11, // 41: whatsapp.Group.AddGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	11, // 42: whatsapp.Group.RemoveGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	11, // 43: whatsapp.Group.PromoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	11, // 44: whatsapp.Group.DemoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	16, // 45: whatsapp.Group.JoinGroupWithLink:output_type -> whatsapp.GroupJoinResult
+	6,  // 46: whatsapp.Group.GetGroupInfoFromLink:output_type -> whatsapp.GroupDetails
+	15, // 47: whatsapp.Group.GetGroupInviteLink:output_type -> whatsapp.GroupInviteLink
+	17, // 48: whatsapp.Group.ListGroupJoinRequests:output_type -> whatsapp.GroupJoinRequests
+	11, // 49: whatsapp.Group.ApproveGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
+	11, // 50: whatsapp.Group.RejectGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
+	31, // 51: whatsapp.Group.SetGroupAvatar:output_type -> whatsapp.AvatarResult
+	30, // 52: whatsapp.Group.SetGroupName:output_type -> whatsapp.Empty
+	30, // 53: whatsapp.Group.SetGroupDescription:output_type -> whatsapp.Empty
+	30, // 54: whatsapp.Group.SetGroupLocked:output_type -> whatsapp.Empty
+	30, // 55: whatsapp.Group.SetGroupAnnounce:output_type -> whatsapp.Empty
+	30, // 56: whatsapp.Group.SetGroupJoinApproval:output_type -> whatsapp.Empty
+	30, // 57: whatsapp.Group.SetGroupMemberAddMode:output_type -> whatsapp.Empty
+	30, // 58: whatsapp.Group.SetGroupLinkMode:output_type -> whatsapp.Empty
+	33, // [33:59] is the sub-list for method output_type
+	7,  // [7:33] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name
 	7,  // [7:7] is the sub-list for extension extendee
 	0,  // [0:7] is the sub-list for field type_name
@@ -1540,14 +2125,22 @@ func file_group_proto_init() {
 		return
 	}
 	file_common_proto_init()
+	file_account_proto_init()
 	file_group_proto_msgTypes[14].OneofWrappers = []any{}
+	file_group_proto_msgTypes[19].OneofWrappers = []any{}
+	file_group_proto_msgTypes[21].OneofWrappers = []any{}
+	file_group_proto_msgTypes[22].OneofWrappers = []any{}
+	file_group_proto_msgTypes[23].OneofWrappers = []any{}
+	file_group_proto_msgTypes[24].OneofWrappers = []any{}
+	file_group_proto_msgTypes[25].OneofWrappers = []any{}
+	file_group_proto_msgTypes[26].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_group_proto_rawDesc), len(file_group_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   19,
+			NumMessages:   27,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

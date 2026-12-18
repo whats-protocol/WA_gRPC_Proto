@@ -4,6 +4,7 @@ syntax = "proto3";
 package whatsapp;
 
 import "common.proto";
+import "account.proto";
 
 option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
@@ -80,6 +81,38 @@ service Group {
   // 拒绝指定成员的入群申请并逐个返回结果。
   // @x-platforms ["web","ios","android"]
   rpc RejectGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResults);
+
+  // 使用图片 cdn_link 设置群头像，明确传空字符串删除头像。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupAvatar(GroupAvatarRequest) returns (AvatarResult);
+
+  // 修改指定群组的名称。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupName(GroupNameRequest) returns (Empty);
+
+  // 更新群描述，明确传空字符串清空描述。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupDescription(GroupDescriptionRequest) returns (Empty);
+
+  // 指定是否仅管理员能修改群资料。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupLocked(GroupLockedRequest) returns (Empty);
+
+  // 指定是否仅管理员能在群内发言。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupAnnounce(GroupAnnounceRequest) returns (Empty);
+
+  // 开启或关闭入群审批。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupJoinApproval(GroupJoinApprovalRequest) returns (Empty);
+
+  // 指定是否允许普通成员直接添加群成员。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupMemberAddMode(GroupMemberAddModeRequest) returns (Empty);
+
+  // 指定是否允许普通成员通过链接邀请他人入群。
+  // @x-platforms ["web","ios","android"]
+  rpc SetGroupLinkMode(GroupLinkModeRequest) returns (Empty);
 }
 
 // 本账号已加入的群组，包含社群父群和子群。
@@ -290,4 +323,84 @@ message GroupJoinRequest {
   string request_method = 5;
   // 申请时间，Unix 秒。
   int64 requested_at = 6;
+}
+
+// 设置或删除群头像。
+message GroupAvatarRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，图片上传接口返回的 cdn_link，空字符串删除群头像，省略或 null 为参数错误。
+  optional string cdn_link = 3;
+}
+
+// 修改群名称。
+message GroupNameRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 新群名称，不能为空。
+  string name = 3;
+}
+
+// 修改或清空群描述。
+message GroupDescriptionRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，新群描述，空字符串清空，省略或 null 为参数错误。
+  optional string description = 3;
+}
+
+// 设置群资料编辑权限。
+message GroupLockedRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，true 仅管理员可修改，false 所有成员可修改。
+  optional bool locked = 3;
+}
+
+// 设置群发言权限。
+message GroupAnnounceRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，true 仅管理员可发言，false 所有成员可发言。
+  optional bool announce = 3;
+}
+
+// 设置入群审批。
+message GroupJoinApprovalRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，true 入群须审批，false 无需审批。
+  optional bool enabled = 3;
+}
+
+// 设置添加成员权限。
+message GroupMemberAddModeRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，true 所有成员可添加，false 仅管理员可添加。
+  optional bool all_members_can_add = 3;
+}
+
+// 设置群链接邀请权限。
+message GroupLinkModeRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 必填，true 所有成员可邀请，false 仅管理员可邀请。
+  optional bool all_members_can_invite = 3;
 }

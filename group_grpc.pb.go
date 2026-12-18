@@ -39,6 +39,14 @@ const (
 	Group_ListGroupJoinRequests_FullMethodName    = "/whatsapp.Group/ListGroupJoinRequests"
 	Group_ApproveGroupJoinRequests_FullMethodName = "/whatsapp.Group/ApproveGroupJoinRequests"
 	Group_RejectGroupJoinRequests_FullMethodName  = "/whatsapp.Group/RejectGroupJoinRequests"
+	Group_SetGroupAvatar_FullMethodName           = "/whatsapp.Group/SetGroupAvatar"
+	Group_SetGroupName_FullMethodName             = "/whatsapp.Group/SetGroupName"
+	Group_SetGroupDescription_FullMethodName      = "/whatsapp.Group/SetGroupDescription"
+	Group_SetGroupLocked_FullMethodName           = "/whatsapp.Group/SetGroupLocked"
+	Group_SetGroupAnnounce_FullMethodName         = "/whatsapp.Group/SetGroupAnnounce"
+	Group_SetGroupJoinApproval_FullMethodName     = "/whatsapp.Group/SetGroupJoinApproval"
+	Group_SetGroupMemberAddMode_FullMethodName    = "/whatsapp.Group/SetGroupMemberAddMode"
+	Group_SetGroupLinkMode_FullMethodName         = "/whatsapp.Group/SetGroupLinkMode"
 )
 
 // GroupClient is the client API for Group service.
@@ -99,6 +107,30 @@ type GroupClient interface {
 	// 拒绝指定成员的入群申请并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	// 使用图片 cdn_link 设置群头像，明确传空字符串删除头像。
+	// @x-platforms ["web","ios","android"]
+	SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error)
+	// 修改指定群组的名称。
+	// @x-platforms ["web","ios","android"]
+	SetGroupName(ctx context.Context, in *GroupNameRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 更新群描述，明确传空字符串清空描述。
+	// @x-platforms ["web","ios","android"]
+	SetGroupDescription(ctx context.Context, in *GroupDescriptionRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 指定是否仅管理员能修改群资料。
+	// @x-platforms ["web","ios","android"]
+	SetGroupLocked(ctx context.Context, in *GroupLockedRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 指定是否仅管理员能在群内发言。
+	// @x-platforms ["web","ios","android"]
+	SetGroupAnnounce(ctx context.Context, in *GroupAnnounceRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 开启或关闭入群审批。
+	// @x-platforms ["web","ios","android"]
+	SetGroupJoinApproval(ctx context.Context, in *GroupJoinApprovalRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 指定是否允许普通成员直接添加群成员。
+	// @x-platforms ["web","ios","android"]
+	SetGroupMemberAddMode(ctx context.Context, in *GroupMemberAddModeRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 指定是否允许普通成员通过链接邀请他人入群。
+	// @x-platforms ["web","ios","android"]
+	SetGroupLinkMode(ctx context.Context, in *GroupLinkModeRequest, opts ...grpc.CallOption) (*Empty, error)
 }
 
 type groupClient struct {
@@ -271,6 +303,78 @@ func (c *groupClient) RejectGroupJoinRequests(ctx context.Context, in *GroupPart
 	return out, nil
 }
 
+func (c *groupClient) SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error) {
+	out := new(AvatarResult)
+	err := c.cc.Invoke(ctx, Group_SetGroupAvatar_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupName(ctx context.Context, in *GroupNameRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupName_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupDescription(ctx context.Context, in *GroupDescriptionRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupDescription_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupLocked(ctx context.Context, in *GroupLockedRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupLocked_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupAnnounce(ctx context.Context, in *GroupAnnounceRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupAnnounce_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupJoinApproval(ctx context.Context, in *GroupJoinApprovalRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupJoinApproval_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupMemberAddMode(ctx context.Context, in *GroupMemberAddModeRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupMemberAddMode_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) SetGroupLinkMode(ctx context.Context, in *GroupLinkModeRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_SetGroupLinkMode_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GroupServer is the server API for Group service.
 // All implementations must embed UnimplementedGroupServer
 // for forward compatibility
@@ -329,6 +433,30 @@ type GroupServer interface {
 	// 拒绝指定成员的入群申请并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	// 使用图片 cdn_link 设置群头像，明确传空字符串删除头像。
+	// @x-platforms ["web","ios","android"]
+	SetGroupAvatar(context.Context, *GroupAvatarRequest) (*AvatarResult, error)
+	// 修改指定群组的名称。
+	// @x-platforms ["web","ios","android"]
+	SetGroupName(context.Context, *GroupNameRequest) (*Empty, error)
+	// 更新群描述，明确传空字符串清空描述。
+	// @x-platforms ["web","ios","android"]
+	SetGroupDescription(context.Context, *GroupDescriptionRequest) (*Empty, error)
+	// 指定是否仅管理员能修改群资料。
+	// @x-platforms ["web","ios","android"]
+	SetGroupLocked(context.Context, *GroupLockedRequest) (*Empty, error)
+	// 指定是否仅管理员能在群内发言。
+	// @x-platforms ["web","ios","android"]
+	SetGroupAnnounce(context.Context, *GroupAnnounceRequest) (*Empty, error)
+	// 开启或关闭入群审批。
+	// @x-platforms ["web","ios","android"]
+	SetGroupJoinApproval(context.Context, *GroupJoinApprovalRequest) (*Empty, error)
+	// 指定是否允许普通成员直接添加群成员。
+	// @x-platforms ["web","ios","android"]
+	SetGroupMemberAddMode(context.Context, *GroupMemberAddModeRequest) (*Empty, error)
+	// 指定是否允许普通成员通过链接邀请他人入群。
+	// @x-platforms ["web","ios","android"]
+	SetGroupLinkMode(context.Context, *GroupLinkModeRequest) (*Empty, error)
 	mustEmbedUnimplementedGroupServer()
 }
 
@@ -389,6 +517,30 @@ func (UnimplementedGroupServer) ApproveGroupJoinRequests(context.Context, *Group
 }
 func (UnimplementedGroupServer) RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RejectGroupJoinRequests not implemented")
+}
+func (UnimplementedGroupServer) SetGroupAvatar(context.Context, *GroupAvatarRequest) (*AvatarResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupAvatar not implemented")
+}
+func (UnimplementedGroupServer) SetGroupName(context.Context, *GroupNameRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupName not implemented")
+}
+func (UnimplementedGroupServer) SetGroupDescription(context.Context, *GroupDescriptionRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupDescription not implemented")
+}
+func (UnimplementedGroupServer) SetGroupLocked(context.Context, *GroupLockedRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupLocked not implemented")
+}
+func (UnimplementedGroupServer) SetGroupAnnounce(context.Context, *GroupAnnounceRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupAnnounce not implemented")
+}
+func (UnimplementedGroupServer) SetGroupJoinApproval(context.Context, *GroupJoinApprovalRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupJoinApproval not implemented")
+}
+func (UnimplementedGroupServer) SetGroupMemberAddMode(context.Context, *GroupMemberAddModeRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupMemberAddMode not implemented")
+}
+func (UnimplementedGroupServer) SetGroupLinkMode(context.Context, *GroupLinkModeRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetGroupLinkMode not implemented")
 }
 func (UnimplementedGroupServer) mustEmbedUnimplementedGroupServer() {}
 
@@ -727,6 +879,150 @@ func _Group_RejectGroupJoinRequests_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Group_SetGroupAvatar_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupAvatarRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupAvatar(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupAvatar_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupAvatar(ctx, req.(*GroupAvatarRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupName_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupNameRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupName(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupName_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupName(ctx, req.(*GroupNameRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupDescription_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupDescriptionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupDescription(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupDescription_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupDescription(ctx, req.(*GroupDescriptionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupLocked_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupLockedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupLocked(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupLocked_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupLocked(ctx, req.(*GroupLockedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupAnnounce_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupAnnounceRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupAnnounce(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupAnnounce_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupAnnounce(ctx, req.(*GroupAnnounceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupJoinApproval_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupJoinApprovalRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupJoinApproval(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupJoinApproval_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupJoinApproval(ctx, req.(*GroupJoinApprovalRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupMemberAddMode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupMemberAddModeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupMemberAddMode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupMemberAddMode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupMemberAddMode(ctx, req.(*GroupMemberAddModeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_SetGroupLinkMode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupLinkModeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).SetGroupLinkMode(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_SetGroupLinkMode_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).SetGroupLinkMode(ctx, req.(*GroupLinkModeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Group_ServiceDesc is the grpc.ServiceDesc for Group service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -805,6 +1101,38 @@ var Group_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "RejectGroupJoinRequests",
 			Handler:    _Group_RejectGroupJoinRequests_Handler,
+		},
+		{
+			MethodName: "SetGroupAvatar",
+			Handler:    _Group_SetGroupAvatar_Handler,
+		},
+		{
+			MethodName: "SetGroupName",
+			Handler:    _Group_SetGroupName_Handler,
+		},
+		{
+			MethodName: "SetGroupDescription",
+			Handler:    _Group_SetGroupDescription_Handler,
+		},
+		{
+			MethodName: "SetGroupLocked",
+			Handler:    _Group_SetGroupLocked_Handler,
+		},
+		{
+			MethodName: "SetGroupAnnounce",
+			Handler:    _Group_SetGroupAnnounce_Handler,
+		},
+		{
+			MethodName: "SetGroupJoinApproval",
+			Handler:    _Group_SetGroupJoinApproval_Handler,
+		},
+		{
+			MethodName: "SetGroupMemberAddMode",
+			Handler:    _Group_SetGroupMemberAddMode_Handler,
+		},
+		{
+			MethodName: "SetGroupLinkMode",
+			Handler:    _Group_SetGroupLinkMode_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
