@@ -19,12 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	WALogin_LoginQR_FullMethodName   = "/whatsapp.WALogin/LoginQR"
-	WALogin_LoginCode_FullMethodName = "/whatsapp.WALogin/LoginCode"
-	WALogin_Login5_FullMethodName    = "/whatsapp.WALogin/Login5"
-	WALogin_Login6_FullMethodName    = "/whatsapp.WALogin/Login6"
-	WALogin_LoginJSON_FullMethodName = "/whatsapp.WALogin/LoginJSON"
-	WALogin_Reconnect_FullMethodName = "/whatsapp.WALogin/Reconnect"
+	WALogin_LoginQR_FullMethodName       = "/whatsapp.WALogin/LoginQR"
+	WALogin_LoginCode_FullMethodName     = "/whatsapp.WALogin/LoginCode"
+	WALogin_Login5_FullMethodName        = "/whatsapp.WALogin/Login5"
+	WALogin_Login6_FullMethodName        = "/whatsapp.WALogin/Login6"
+	WALogin_LoginJSON_FullMethodName     = "/whatsapp.WALogin/LoginJSON"
+	WALogin_Companion6_FullMethodName    = "/whatsapp.WALogin/Companion6"
+	WALogin_CompanionJSON_FullMethodName = "/whatsapp.WALogin/CompanionJSON"
+	WALogin_Companion_FullMethodName     = "/whatsapp.WALogin/Companion"
+	WALogin_Reconnect_FullMethodName     = "/whatsapp.WALogin/Reconnect"
 )
 
 // WALoginClient is the client API for WALogin service.
@@ -46,6 +49,15 @@ type WALoginClient interface {
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// @x-platforms ["web","ios","android"]
+	Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponse, error)
+	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// @x-platforms ["web","ios","android"]
+	CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponse, error)
+	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
+	// @x-platforms ["web","ios","android"]
+	Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponse, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
 	// @x-platforms ["web","ios","android"]
 	Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error)
@@ -104,6 +116,33 @@ func (c *wALoginClient) LoginJSON(ctx context.Context, in *LoginJSONRequest, opt
 	return out, nil
 }
 
+func (c *wALoginClient) Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponse, error) {
+	out := new(CompanionResponse)
+	err := c.cc.Invoke(ctx, WALogin_Companion6_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wALoginClient) CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponse, error) {
+	out := new(CompanionResponse)
+	err := c.cc.Invoke(ctx, WALogin_CompanionJSON_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *wALoginClient) Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponse, error) {
+	out := new(CompanionResponse)
+	err := c.cc.Invoke(ctx, WALogin_Companion_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error) {
 	out := new(AccountStatus)
 	err := c.cc.Invoke(ctx, WALogin_Reconnect_FullMethodName, in, out, opts...)
@@ -132,6 +171,15 @@ type WALoginServer interface {
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error)
+	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// @x-platforms ["web","ios","android"]
+	Companion6(context.Context, *Companion6Request) (*CompanionResponse, error)
+	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// @x-platforms ["web","ios","android"]
+	CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponse, error)
+	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
+	// @x-platforms ["web","ios","android"]
+	Companion(context.Context, *CompanionRequest) (*CompanionResponse, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
 	// @x-platforms ["web","ios","android"]
 	Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error)
@@ -156,6 +204,15 @@ func (UnimplementedWALoginServer) Login6(context.Context, *Login6Request) (*Devi
 }
 func (UnimplementedWALoginServer) LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LoginJSON not implemented")
+}
+func (UnimplementedWALoginServer) Companion6(context.Context, *Companion6Request) (*CompanionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Companion6 not implemented")
+}
+func (UnimplementedWALoginServer) CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CompanionJSON not implemented")
+}
+func (UnimplementedWALoginServer) Companion(context.Context, *CompanionRequest) (*CompanionResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Companion not implemented")
 }
 func (UnimplementedWALoginServer) Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Reconnect not implemented")
@@ -263,6 +320,60 @@ func _WALogin_LoginJSON_Handler(srv interface{}, ctx context.Context, dec func(i
 	return interceptor(ctx, in, info, handler)
 }
 
+func _WALogin_Companion6_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Companion6Request)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WALoginServer).Companion6(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WALogin_Companion6_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WALoginServer).Companion6(ctx, req.(*Companion6Request))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WALogin_CompanionJSON_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompanionJSONRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WALoginServer).CompanionJSON(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WALogin_CompanionJSON_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WALoginServer).CompanionJSON(ctx, req.(*CompanionJSONRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _WALogin_Companion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompanionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WALoginServer).Companion(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: WALogin_Companion_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WALoginServer).Companion(ctx, req.(*CompanionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _WALogin_Reconnect_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeviceRequest)
 	if err := dec(in); err != nil {
@@ -307,6 +418,18 @@ var WALogin_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "LoginJSON",
 			Handler:    _WALogin_LoginJSON_Handler,
+		},
+		{
+			MethodName: "Companion6",
+			Handler:    _WALogin_Companion6_Handler,
+		},
+		{
+			MethodName: "CompanionJSON",
+			Handler:    _WALogin_CompanionJSON_Handler,
+		},
+		{
+			MethodName: "Companion",
+			Handler:    _WALogin_Companion_Handler,
 		},
 		{
 			MethodName: "Reconnect",

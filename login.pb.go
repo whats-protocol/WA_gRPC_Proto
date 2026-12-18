@@ -487,6 +487,280 @@ func (x *LoginJSONRequest) GetIsAgent() bool {
 	return false
 }
 
+// 使用六段主设备凭证关联新设备，达到 4 台时先移除最早关联的一台，成功后返回完整参数。
+type Companion6Request struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 主设备平台，只能是 ios 或 android。
+	PrimaryPlatform string `protobuf:"bytes,1,opt,name=primary_platform,json=primaryPlatform,proto3" json:"primary_platform,omitempty"`
+	// 主设备六段：phone,noisePub,noisePriv,identityPub,identityPriv,PhoneID。
+	Credential string `protobuf:"bytes,2,opt,name=credential,proto3" json:"credential,omitempty"`
+	// 新协作设备平台 web、ios 或 android。
+	Platform string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
+	// 主设备 true 商业版，false 个人版，未传默认 false；移动协作端继承。
+	IsBusiness *bool `protobuf:"varint,4,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
+	// 主设备及新协作设备共用的代理，留空直连。
+	ProxyUrl      string `protobuf:"bytes,5,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Companion6Request) Reset() {
+	*x = Companion6Request{}
+	mi := &file_login_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Companion6Request) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Companion6Request) ProtoMessage() {}
+
+func (x *Companion6Request) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Companion6Request.ProtoReflect.Descriptor instead.
+func (*Companion6Request) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *Companion6Request) GetPrimaryPlatform() string {
+	if x != nil {
+		return x.PrimaryPlatform
+	}
+	return ""
+}
+
+func (x *Companion6Request) GetCredential() string {
+	if x != nil {
+		return x.Credential
+	}
+	return ""
+}
+
+func (x *Companion6Request) GetPlatform() string {
+	if x != nil {
+		return x.Platform
+	}
+	return ""
+}
+
+func (x *Companion6Request) GetIsBusiness() bool {
+	if x != nil && x.IsBusiness != nil {
+		return *x.IsBusiness
+	}
+	return false
+}
+
+func (x *Companion6Request) GetProxyUrl() string {
+	if x != nil {
+		return x.ProxyUrl
+	}
+	return ""
+}
+
+// 使用主设备 JSON 关联新设备，达到 4 台时先移除最早关联的一台，成功后返回完整参数。
+type CompanionJSONRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 主设备平台 ios 或 android；未传沿用 JSON 本机平台。
+	PrimaryPlatform string `protobuf:"bytes,1,opt,name=primary_platform,json=primaryPlatform,proto3" json:"primary_platform,omitempty"`
+	// 主设备账号资料和凭证的 JSON 文本，不是嵌套对象。
+	DeviceJson string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
+	// 新协作设备平台 web、ios 或 android。
+	Platform string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
+	// 主设备 true 商业版，false 个人版；未传沿用 JSON，移动协作端继承。
+	IsBusiness *bool `protobuf:"varint,4,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
+	// 主设备及新协作设备共用的代理，留空直连。
+	ProxyUrl      string `protobuf:"bytes,5,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompanionJSONRequest) Reset() {
+	*x = CompanionJSONRequest{}
+	mi := &file_login_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompanionJSONRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompanionJSONRequest) ProtoMessage() {}
+
+func (x *CompanionJSONRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompanionJSONRequest.ProtoReflect.Descriptor instead.
+func (*CompanionJSONRequest) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *CompanionJSONRequest) GetPrimaryPlatform() string {
+	if x != nil {
+		return x.PrimaryPlatform
+	}
+	return ""
+}
+
+func (x *CompanionJSONRequest) GetDeviceJson() string {
+	if x != nil {
+		return x.DeviceJson
+	}
+	return ""
+}
+
+func (x *CompanionJSONRequest) GetPlatform() string {
+	if x != nil {
+		return x.Platform
+	}
+	return ""
+}
+
+func (x *CompanionJSONRequest) GetIsBusiness() bool {
+	if x != nil && x.IsBusiness != nil {
+		return *x.IsBusiness
+	}
+	return false
+}
+
+func (x *CompanionJSONRequest) GetProxyUrl() string {
+	if x != nil {
+		return x.ProxyUrl
+	}
+	return ""
+}
+
+// 复用已有主设备的资料、账号类型和代理。
+type CompanionRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 主设备 UUID v4。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 新协作设备平台 web、ios 或 android。
+	Platform      string `protobuf:"bytes,2,opt,name=platform,proto3" json:"platform,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompanionRequest) Reset() {
+	*x = CompanionRequest{}
+	mi := &file_login_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompanionRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompanionRequest) ProtoMessage() {}
+
+func (x *CompanionRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompanionRequest.ProtoReflect.Descriptor instead.
+func (*CompanionRequest) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *CompanionRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *CompanionRequest) GetPlatform() string {
+	if x != nil {
+		return x.Platform
+	}
+	return ""
+}
+
+// 协作设备已经认证上线，返回完整参数后仍维持连接。
+type CompanionResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 已完成正式认证的新协作设备。
+	Device *DeviceInfo `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
+	// all-params 格式完整参数 JSON 文本，可供 JSON 登录使用。
+	DeviceJson    string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompanionResponse) Reset() {
+	*x = CompanionResponse{}
+	mi := &file_login_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompanionResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompanionResponse) ProtoMessage() {}
+
+func (x *CompanionResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompanionResponse.ProtoReflect.Descriptor instead.
+func (*CompanionResponse) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CompanionResponse) GetDevice() *DeviceInfo {
+	if x != nil {
+		return x.Device
+	}
+	return nil
+}
+
+func (x *CompanionResponse) GetDeviceJson() string {
+	if x != nil {
+		return x.DeviceJson
+	}
+	return ""
+}
+
 var File_login_proto protoreflect.FileDescriptor
 
 const file_login_proto_rawDesc = "" +
@@ -542,13 +816,43 @@ const file_login_proto_rawDesc = "" +
 	"\aisAgent\x18\x05 \x01(\bH\x01R\aisAgent\x88\x01\x01B\x0e\n" +
 	"\f_is_businessB\n" +
 	"\n" +
-	"\b_isAgent2\xff\x02\n" +
+	"\b_isAgent\"\xcd\x01\n" +
+	"\x11Companion6Request\x12)\n" +
+	"\x10primary_platform\x18\x01 \x01(\tR\x0fprimaryPlatform\x12\x1e\n" +
+	"\n" +
+	"credential\x18\x02 \x01(\tR\n" +
+	"credential\x12\x1a\n" +
+	"\bplatform\x18\x03 \x01(\tR\bplatform\x12$\n" +
+	"\vis_business\x18\x04 \x01(\bH\x00R\n" +
+	"isBusiness\x88\x01\x01\x12\x1b\n" +
+	"\tproxy_url\x18\x05 \x01(\tR\bproxyUrlB\x0e\n" +
+	"\f_is_business\"\xd1\x01\n" +
+	"\x14CompanionJSONRequest\x12)\n" +
+	"\x10primary_platform\x18\x01 \x01(\tR\x0fprimaryPlatform\x12\x1f\n" +
+	"\vdevice_json\x18\x02 \x01(\tR\n" +
+	"deviceJson\x12\x1a\n" +
+	"\bplatform\x18\x03 \x01(\tR\bplatform\x12$\n" +
+	"\vis_business\x18\x04 \x01(\bH\x00R\n" +
+	"isBusiness\x88\x01\x01\x12\x1b\n" +
+	"\tproxy_url\x18\x05 \x01(\tR\bproxyUrlB\x0e\n" +
+	"\f_is_business\"K\n" +
+	"\x10CompanionRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1a\n" +
+	"\bplatform\x18\x02 \x01(\tR\bplatform\"b\n" +
+	"\x11CompanionResponse\x12,\n" +
+	"\x06device\x18\x01 \x01(\v2\x14.whatsapp.DeviceInfoR\x06device\x12\x1f\n" +
+	"\vdevice_json\x18\x02 \x01(\tR\n" +
+	"deviceJson2\xdb\x04\n" +
 	"\aWALogin\x12>\n" +
 	"\aLoginQR\x12\x18.whatsapp.LoginQRRequest\x1a\x19.whatsapp.LoginQRResponse\x12D\n" +
 	"\tLoginCode\x12\x1a.whatsapp.LoginCodeRequest\x1a\x1b.whatsapp.LoginCodeResponse\x127\n" +
 	"\x06Login5\x12\x17.whatsapp.Login5Request\x1a\x14.whatsapp.DeviceInfo\x127\n" +
 	"\x06Login6\x12\x17.whatsapp.Login6Request\x1a\x14.whatsapp.DeviceInfo\x12=\n" +
-	"\tLoginJSON\x12\x1a.whatsapp.LoginJSONRequest\x1a\x14.whatsapp.DeviceInfo\x12=\n" +
+	"\tLoginJSON\x12\x1a.whatsapp.LoginJSONRequest\x1a\x14.whatsapp.DeviceInfo\x12F\n" +
+	"\n" +
+	"Companion6\x12\x1b.whatsapp.Companion6Request\x1a\x1b.whatsapp.CompanionResponse\x12L\n" +
+	"\rCompanionJSON\x12\x1e.whatsapp.CompanionJSONRequest\x1a\x1b.whatsapp.CompanionResponse\x12D\n" +
+	"\tCompanion\x12\x1a.whatsapp.CompanionRequest\x1a\x1b.whatsapp.CompanionResponse\x12=\n" +
 	"\tReconnect\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
@@ -563,37 +867,48 @@ func file_login_proto_rawDescGZIP() []byte {
 	return file_login_proto_rawDescData
 }
 
-var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_login_proto_goTypes = []any{
-	(*LoginQRRequest)(nil),    // 0: whatsapp.LoginQRRequest
-	(*LoginQRResponse)(nil),   // 1: whatsapp.LoginQRResponse
-	(*LoginCodeRequest)(nil),  // 2: whatsapp.LoginCodeRequest
-	(*LoginCodeResponse)(nil), // 3: whatsapp.LoginCodeResponse
-	(*Login5Request)(nil),     // 4: whatsapp.Login5Request
-	(*Login6Request)(nil),     // 5: whatsapp.Login6Request
-	(*LoginJSONRequest)(nil),  // 6: whatsapp.LoginJSONRequest
-	(*DeviceRequest)(nil),     // 7: whatsapp.DeviceRequest
-	(*DeviceInfo)(nil),        // 8: whatsapp.DeviceInfo
-	(*AccountStatus)(nil),     // 9: whatsapp.AccountStatus
+	(*LoginQRRequest)(nil),       // 0: whatsapp.LoginQRRequest
+	(*LoginQRResponse)(nil),      // 1: whatsapp.LoginQRResponse
+	(*LoginCodeRequest)(nil),     // 2: whatsapp.LoginCodeRequest
+	(*LoginCodeResponse)(nil),    // 3: whatsapp.LoginCodeResponse
+	(*Login5Request)(nil),        // 4: whatsapp.Login5Request
+	(*Login6Request)(nil),        // 5: whatsapp.Login6Request
+	(*LoginJSONRequest)(nil),     // 6: whatsapp.LoginJSONRequest
+	(*Companion6Request)(nil),    // 7: whatsapp.Companion6Request
+	(*CompanionJSONRequest)(nil), // 8: whatsapp.CompanionJSONRequest
+	(*CompanionRequest)(nil),     // 9: whatsapp.CompanionRequest
+	(*CompanionResponse)(nil),    // 10: whatsapp.CompanionResponse
+	(*DeviceInfo)(nil),           // 11: whatsapp.DeviceInfo
+	(*DeviceRequest)(nil),        // 12: whatsapp.DeviceRequest
+	(*AccountStatus)(nil),        // 13: whatsapp.AccountStatus
 }
 var file_login_proto_depIdxs = []int32{
-	0, // 0: whatsapp.WALogin.LoginQR:input_type -> whatsapp.LoginQRRequest
-	2, // 1: whatsapp.WALogin.LoginCode:input_type -> whatsapp.LoginCodeRequest
-	4, // 2: whatsapp.WALogin.Login5:input_type -> whatsapp.Login5Request
-	5, // 3: whatsapp.WALogin.Login6:input_type -> whatsapp.Login6Request
-	6, // 4: whatsapp.WALogin.LoginJSON:input_type -> whatsapp.LoginJSONRequest
-	7, // 5: whatsapp.WALogin.Reconnect:input_type -> whatsapp.DeviceRequest
-	1, // 6: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
-	3, // 7: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
-	8, // 8: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
-	8, // 9: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
-	8, // 10: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
-	9, // 11: whatsapp.WALogin.Reconnect:output_type -> whatsapp.AccountStatus
-	6, // [6:12] is the sub-list for method output_type
-	0, // [0:6] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	11, // 0: whatsapp.CompanionResponse.device:type_name -> whatsapp.DeviceInfo
+	0,  // 1: whatsapp.WALogin.LoginQR:input_type -> whatsapp.LoginQRRequest
+	2,  // 2: whatsapp.WALogin.LoginCode:input_type -> whatsapp.LoginCodeRequest
+	4,  // 3: whatsapp.WALogin.Login5:input_type -> whatsapp.Login5Request
+	5,  // 4: whatsapp.WALogin.Login6:input_type -> whatsapp.Login6Request
+	6,  // 5: whatsapp.WALogin.LoginJSON:input_type -> whatsapp.LoginJSONRequest
+	7,  // 6: whatsapp.WALogin.Companion6:input_type -> whatsapp.Companion6Request
+	8,  // 7: whatsapp.WALogin.CompanionJSON:input_type -> whatsapp.CompanionJSONRequest
+	9,  // 8: whatsapp.WALogin.Companion:input_type -> whatsapp.CompanionRequest
+	12, // 9: whatsapp.WALogin.Reconnect:input_type -> whatsapp.DeviceRequest
+	1,  // 10: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
+	3,  // 11: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
+	11, // 12: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
+	11, // 13: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
+	11, // 14: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
+	10, // 15: whatsapp.WALogin.Companion6:output_type -> whatsapp.CompanionResponse
+	10, // 16: whatsapp.WALogin.CompanionJSON:output_type -> whatsapp.CompanionResponse
+	10, // 17: whatsapp.WALogin.Companion:output_type -> whatsapp.CompanionResponse
+	13, // 18: whatsapp.WALogin.Reconnect:output_type -> whatsapp.AccountStatus
+	10, // [10:19] is the sub-list for method output_type
+	1,  // [1:10] is the sub-list for method input_type
+	1,  // [1:1] is the sub-list for extension type_name
+	1,  // [1:1] is the sub-list for extension extendee
+	0,  // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_login_proto_init() }
@@ -609,13 +924,15 @@ func file_login_proto_init() {
 	file_login_proto_msgTypes[4].OneofWrappers = []any{}
 	file_login_proto_msgTypes[5].OneofWrappers = []any{}
 	file_login_proto_msgTypes[6].OneofWrappers = []any{}
+	file_login_proto_msgTypes[7].OneofWrappers = []any{}
+	file_login_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_login_proto_rawDesc), len(file_login_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

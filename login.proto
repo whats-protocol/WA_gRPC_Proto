@@ -30,6 +30,18 @@ service WALogin {
   // @x-platforms ["ios","android","web"]
   rpc LoginJSON(LoginJSONRequest) returns (DeviceInfo);
 
+  // 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+  // @x-platforms ["web","ios","android"]
+  rpc Companion6(Companion6Request) returns (CompanionResponse);
+
+  // 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+  // @x-platforms ["web","ios","android"]
+  rpc CompanionJSON(CompanionJSONRequest) returns (CompanionResponse);
+
+  // 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
+  // @x-platforms ["web","ios","android"]
+  rpc Companion(CompanionRequest) returns (CompanionResponse);
+
   // 恢复已配对账号的连接，等待本次登录结果。
   // @x-platforms ["web","ios","android"]
   rpc Reconnect(DeviceRequest) returns (AccountStatus);
@@ -107,4 +119,48 @@ message LoginJSONRequest {
   string proxy_url = 4;
   // true 客服坐席，false 普通账号，未传默认 false。
   optional bool isAgent = 5;
+}
+
+// 使用六段主设备凭证关联新设备，达到 4 台时先移除最早关联的一台，成功后返回完整参数。
+message Companion6Request {
+  // 主设备平台，只能是 ios 或 android。
+  string primary_platform = 1;
+  // 主设备六段：phone,noisePub,noisePriv,identityPub,identityPriv,PhoneID。
+  string credential = 2;
+  // 新协作设备平台 web、ios 或 android。
+  string platform = 3;
+  // 主设备 true 商业版，false 个人版，未传默认 false；移动协作端继承。
+  optional bool is_business = 4;
+  // 主设备及新协作设备共用的代理，留空直连。
+  string proxy_url = 5;
+}
+
+// 使用主设备 JSON 关联新设备，达到 4 台时先移除最早关联的一台，成功后返回完整参数。
+message CompanionJSONRequest {
+  // 主设备平台 ios 或 android；未传沿用 JSON 本机平台。
+  string primary_platform = 1;
+  // 主设备账号资料和凭证的 JSON 文本，不是嵌套对象。
+  string device_json = 2;
+  // 新协作设备平台 web、ios 或 android。
+  string platform = 3;
+  // 主设备 true 商业版，false 个人版；未传沿用 JSON，移动协作端继承。
+  optional bool is_business = 4;
+  // 主设备及新协作设备共用的代理，留空直连。
+  string proxy_url = 5;
+}
+
+// 复用已有主设备的资料、账号类型和代理。
+message CompanionRequest {
+  // 主设备 UUID v4。
+  string device_id = 1;
+  // 新协作设备平台 web、ios 或 android。
+  string platform = 2;
+}
+
+// 协作设备已经认证上线，返回完整参数后仍维持连接。
+message CompanionResponse {
+  // 已完成正式认证的新协作设备。
+  DeviceInfo device = 1;
+  // all-params 格式完整参数 JSON 文本，可供 JSON 登录使用。
+  string device_json = 2;
 }
