@@ -231,7 +231,11 @@ type NewsletterDetails struct {
 	// WA 返回的认证状态，如 VERIFIED 表示已认证。
 	Verification string `protobuf:"bytes,6,opt,name=verification,proto3" json:"verification,omitempty"`
 	// WA 返回的创建时间，Unix 秒字符串。
-	CreationTime  string `protobuf:"bytes,7,opt,name=creation_time,json=creationTime,proto3" json:"creation_time,omitempty"`
+	CreationTime string `protobuf:"bytes,7,opt,name=creation_time,json=creationTime,proto3" json:"creation_time,omitempty"`
+	// WA 头像 CDN 地址，优先原图，其次预览图，无头像时为空。
+	Avatar string `protobuf:"bytes,8,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	// 频道分享链接，WA 未提供邀请码时为空。
+	Link          string `protobuf:"bytes,9,opt,name=link,proto3" json:"link,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -311,6 +315,20 @@ func (x *NewsletterDetails) GetVerification() string {
 func (x *NewsletterDetails) GetCreationTime() string {
 	if x != nil {
 		return x.CreationTime
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetAvatar() string {
+	if x != nil {
+		return x.Avatar
+	}
+	return ""
+}
+
+func (x *NewsletterDetails) GetLink() string {
+	if x != nil {
+		return x.Link
 	}
 	return ""
 }
@@ -616,8 +634,12 @@ type NewsletterInfo struct {
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// 关注人数，WA 未提供时省略。
 	SubscriberCount *int64 `protobuf:"varint,3,opt,name=subscriber_count,json=subscriberCount,proto3,oneof" json:"subscriber_count,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// WA 头像 CDN 地址，优先原图，其次预览图，无头像时为空。
+	Avatar string `protobuf:"bytes,4,opt,name=avatar,proto3" json:"avatar,omitempty"`
+	// 频道分享链接，WA 未提供邀请码时为空。
+	Link          string `protobuf:"bytes,5,opt,name=link,proto3" json:"link,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *NewsletterInfo) Reset() {
@@ -671,6 +693,20 @@ func (x *NewsletterInfo) GetSubscriberCount() int64 {
 	return 0
 }
 
+func (x *NewsletterInfo) GetAvatar() string {
+	if x != nil {
+		return x.Avatar
+	}
+	return ""
+}
+
+func (x *NewsletterInfo) GetLink() string {
+	if x != nil {
+		return x.Link
+	}
+	return ""
+}
+
 var File_newsletter_proto protoreflect.FileDescriptor
 
 const file_newsletter_proto_rawDesc = "" +
@@ -687,7 +723,7 @@ const file_newsletter_proto_rawDesc = "" +
 	"\x15NewsletterLinkRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04link\x18\x02 \x01(\tR\x04link\x12\x10\n" +
-	"\x03jid\x18\x03 \x01(\tR\x03jid\"\xff\x01\n" +
+	"\x03jid\x18\x03 \x01(\tR\x03jid\"\xab\x02\n" +
 	"\x11NewsletterDetails\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
@@ -695,7 +731,9 @@ const file_newsletter_proto_rawDesc = "" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x14\n" +
 	"\x05state\x18\x05 \x01(\tR\x05state\x12\"\n" +
 	"\fverification\x18\x06 \x01(\tR\fverification\x12#\n" +
-	"\rcreation_time\x18\a \x01(\tR\fcreationTimeB\x13\n" +
+	"\rcreation_time\x18\a \x01(\tR\fcreationTime\x12\x16\n" +
+	"\x06avatar\x18\b \x01(\tR\x06avatar\x12\x12\n" +
+	"\x04link\x18\t \x01(\tR\x04linkB\x13\n" +
 	"\x11_subscriber_count\"\x8c\x01\n" +
 	"\x19NewsletterMessagesRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
@@ -723,11 +761,13 @@ const file_newsletter_proto_rawDesc = "" +
 	"\f_views_countB\x11\n" +
 	"\x0f_forwards_count\"L\n" +
 	"\x0eNewsletterList\x12:\n" +
-	"\vnewsletters\x18\x01 \x03(\v2\x18.whatsapp.NewsletterInfoR\vnewsletters\"{\n" +
+	"\vnewsletters\x18\x01 \x03(\v2\x18.whatsapp.NewsletterInfoR\vnewsletters\"\xa7\x01\n" +
 	"\x0eNewsletterInfo\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
-	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01B\x13\n" +
+	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01\x12\x16\n" +
+	"\x06avatar\x18\x04 \x01(\tR\x06avatar\x12\x12\n" +
+	"\x04link\x18\x05 \x01(\tR\x04linkB\x13\n" +
 	"\x11_subscriber_count2\x86\x03\n" +
 	"\n" +
 	"Newsletter\x12D\n" +

@@ -76,6 +76,10 @@ message NewsletterDetails {
   string verification = 6;
   // WA 返回的创建时间，Unix 秒字符串。
   string creation_time = 7;
+  // WA 头像 CDN 地址，优先原图，其次预览图，无头像时为空。
+  string avatar = 8;
+  // 频道分享链接，WA 未提供邀请码时为空。
+  string link = 9;
 }
 
 // 查询频道消息。
@@ -134,4 +138,8 @@ message NewsletterInfo {
   string name = 2;
   // 关注人数，WA 未提供时省略。
   optional int64 subscriber_count = 3;
+  // WA 头像 CDN 地址，优先原图，其次预览图，无头像时为空。
+  string avatar = 4;
+  // 频道分享链接，WA 未提供邀请码时为空。
+  string link = 5;
 }
