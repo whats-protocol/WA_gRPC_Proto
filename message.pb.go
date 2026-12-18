@@ -360,7 +360,7 @@ type InteractiveCard struct {
 	Footer string `protobuf:"bytes,2,opt,name=footer,proto3" json:"footer,omitempty"`
 	// 可选，头图只接受 image 类型的 cdn_link。
 	CdnLink string `protobuf:"bytes,3,opt,name=cdn_link,json=cdnLink,proto3" json:"cdn_link,omitempty"`
-	// 可选，四种按钮可混用；无按钮时省略或传空数组。
+	// 可选，按传入顺序显示；无按钮时省略或传空数组。
 	Buttons       []*InteractiveButton `protobuf:"bytes,4,rep,name=buttons,proto3" json:"buttons,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -427,15 +427,15 @@ func (x *InteractiveCard) GetButtons() []*InteractiveButton {
 // 按类型填写对应的动作参数。
 type InteractiveButton struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 必填，cta_url 打开链接、cta_call 拨号、cta_copy 复制、quick_reply 快捷回复。
+	// 必填，cta_url 打开链接、cta_call 拨号、cta_copy 复制（仅限商业账号使用）、quick_reply 快捷回复、send_location 请求位置、request_contact_info 请求联系人信息、voice_call 语音通话、video_call 视频通话。
 	Type string `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
-	// 必填，按钮显示文字。
+	// 按钮文字。send_location 和 request_contact_info 由客户端显示，无需传；其他类型必填。
 	DisplayText string `protobuf:"bytes,2,opt,name=display_text,json=displayText,proto3" json:"display_text,omitempty"`
 	// cta_url 必填，跳转地址。
 	Url string `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
 	// cta_call 必填，拨打的电话号码。
 	PhoneNumber string `protobuf:"bytes,4,opt,name=phone_number,json=phoneNumber,proto3" json:"phone_number,omitempty"`
-	// cta_copy 必填，复制的内容。
+	// cta_copy 必填，复制的内容，仅限商业账号使用。
 	CopyCode string `protobuf:"bytes,5,opt,name=copy_code,json=copyCode,proto3" json:"copy_code,omitempty"`
 	// quick_reply 的回复标识，可留空。
 	Id            string `protobuf:"bytes,6,opt,name=id,proto3" json:"id,omitempty"`

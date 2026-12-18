@@ -91,7 +91,7 @@ type MessageClient interface {
 	// 使用 cdn_link 发送静态或动态 WebP 贴纸。
 	// @x-platforms ["web","ios","android"]
 	SendSticker(ctx context.Context, in *SendMediaRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
-	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
+	// 发送单张交互卡片或多张轮播卡片，支持图片、页脚及链接、拨号、复制（仅限商业账号使用）、快捷回复、位置请求、联系人信息请求、语音和视频通话按钮。
 	// @x-platforms ["web","ios","android"]
 	SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
 	// 按选项顺序创建单选或多选投票。
@@ -405,7 +405,7 @@ type MessageServer interface {
 	// 使用 cdn_link 发送静态或动态 WebP 贴纸。
 	// @x-platforms ["web","ios","android"]
 	SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponse, error)
-	// 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
+	// 发送单张交互卡片或多张轮播卡片，支持图片、页脚及链接、拨号、复制（仅限商业账号使用）、快捷回复、位置请求、联系人信息请求、语音和视频通话按钮。
 	// @x-platforms ["web","ios","android"]
 	SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error)
 	// 按选项顺序创建单选或多选投票。

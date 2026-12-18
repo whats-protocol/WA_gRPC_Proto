@@ -48,7 +48,7 @@ service Message {
   // 使用 cdn_link 发送静态或动态 WebP 贴纸。
   // @x-platforms ["web","ios","android"]
   rpc SendSticker(SendMediaRequest) returns (SendMessageResponse);
-  // 发送单张交互卡片或一条轮播消息，支持同卡混用按钮和使用图片 cdn_link。
+  // 发送单张交互卡片或多张轮播卡片，支持图片、页脚及链接、拨号、复制（仅限商业账号使用）、快捷回复、位置请求、联系人信息请求、语音和视频通话按钮。
   // @x-platforms ["web","ios","android"]
   rpc SendInteractive(SendInteractiveRequest) returns (SendMessageResponse);
   // 按选项顺序创建单选或多选投票。
@@ -150,21 +150,21 @@ message InteractiveCard {
   string footer = 2;
   // 可选，头图只接受 image 类型的 cdn_link。
   string cdn_link = 3;
-  // 可选，四种按钮可混用；无按钮时省略或传空数组。
+  // 可选，按传入顺序显示；无按钮时省略或传空数组。
   repeated InteractiveButton buttons = 4;
 }
 
 // 按类型填写对应的动作参数。
 message InteractiveButton {
-  // 必填，cta_url 打开链接、cta_call 拨号、cta_copy 复制、quick_reply 快捷回复。
+  // 必填，cta_url 打开链接、cta_call 拨号、cta_copy 复制（仅限商业账号使用）、quick_reply 快捷回复、send_location 请求位置、request_contact_info 请求联系人信息、voice_call 语音通话、video_call 视频通话。
   string type = 1;
-  // 必填，按钮显示文字。
+  // 按钮文字。send_location 和 request_contact_info 由客户端显示，无需传；其他类型必填。
   string display_text = 2;
   // cta_url 必填，跳转地址。
   string url = 3;
   // cta_call 必填，拨打的电话号码。
   string phone_number = 4;
-  // cta_copy 必填，复制的内容。
+  // cta_copy 必填，复制的内容，仅限商业账号使用。
   string copy_code = 5;
   // quick_reply 的回复标识，可留空。
   string id = 6;
