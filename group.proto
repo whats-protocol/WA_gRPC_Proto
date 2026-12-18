@@ -20,6 +20,42 @@ service Group {
   // 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
   // @x-platforms ["web","ios","android"]
   rpc GetCommunityAvatar(AvatarRequest) returns (Avatar);
+
+  // 创建群组，可同时指定初始成员和消息消失时间。
+  // @x-platforms ["web","ios","android"]
+  rpc CreateGroup(CreateGroupRequest) returns (GroupCreated);
+
+  // 按群 JID 查询群资料、权限和成员。
+  // @x-platforms ["web","ios","android"]
+  rpc GetGroupInfo(GroupRequest) returns (GroupDetails);
+
+  // 查询当前账号能否访问指定群组。
+  // @x-platforms ["web","ios","android"]
+  rpc GetGroupAccessStatus(GroupRequest) returns (GroupAccessStatus);
+
+  // 当前账号退出指定群组。
+  // @x-platforms ["web","ios","android"]
+  rpc LeaveGroup(GroupRequest) returns (Empty);
+
+  // 查询指定群组成员的地址和角色。
+  // @x-platforms ["web","ios","android"]
+  rpc ListGroupParticipants(GroupRequest) returns (GroupParticipants);
+
+  // 添加指定成员并逐个返回结果。
+  // @x-platforms ["web","ios","android"]
+  rpc AddGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+
+  // 移除指定成员并逐个返回结果。
+  // @x-platforms ["web","ios","android"]
+  rpc RemoveGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+
+  // 将指定成员提升为管理员并逐个返回结果。
+  // @x-platforms ["web","ios","android"]
+  rpc PromoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+
+  // 将指定管理员恢复为普通成员并逐个返回结果。
+  // @x-platforms ["web","ios","android"]
+  rpc DemoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
 }
 
 // 本账号已加入的群组，包含社群父群和子群。
@@ -64,4 +100,116 @@ message GroupInfo {
   bool self_is_admin = 13;
   // true 本账号是群主，false 不是。
   bool self_is_super_admin = 14;
+}
+
+// 指定群组。
+message GroupRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID，格式为群号@g.us。
+  string jid = 2;
+}
+
+// 创建群组。
+message CreateGroupRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群名称。
+  string name = 2;
+  // 可选的初始成员，填写手机号、号码 JID 或 LID JID，留空仅创建者入群。
+  repeated string participants = 3;
+  // 消息消失时间，秒，0 或留空关闭，86400 一天，604800 七天，7776000 九十天。
+  uint32 duration = 4;
+}
+
+// 创建成功的群组。
+message GroupCreated {
+  // 新群 JID。
+  string jid = 1;
+}
+
+// 指定群组的详细资料。
+message GroupDetails {
+  // 群资料和本账号角色。
+  GroupInfo group = 1;
+  // 群描述。
+  string description = 2;
+  // 群创建者 JID，未提供时为空。
+  string owner_jid = 3;
+  // 群消息消失时间，秒，0 表示关闭。
+  uint32 duration = 4;
+  // 成员寻址方式，pn 号码，lid 隐私地址，空表示未提供。
+  string addressing_mode = 5;
+  // admin_link 仅管理员可邀请，all_member_link 全员可邀请，空表示未提供。
+  string member_link_mode = 6;
+  // 群成员，按 WA 返回顺序排列。
+  repeated GroupParticipant participants = 7;
+}
+
+// 当前账号对指定群组的访问状态。
+message GroupAccessStatus {
+  // normal 正常，suspended 群已暂停，not_member 不在群内，invalid 群不存在。
+  string status = 1;
+  // true 可以访问，false 无法访问。
+  bool is_accessible = 2;
+  // 群名称，不可查询时为空。
+  string name = 3;
+  // 成员人数，不可查询时为 0。
+  int32 participant_count = 4;
+}
+
+// 群成员的地址与角色。
+message GroupParticipant {
+  // 成员 JID。
+  string jid = 1;
+  // 含国家码的号码，未知时为空。
+  string phone = 2;
+  // 成员 LID 地址，未知时为空。
+  string lid = 3;
+  // WA 提供的显示名称。
+  string display_name = 4;
+  // true 管理员或群主，false 普通成员。
+  bool is_admin = 5;
+  // true 群主，false 非群主。
+  bool is_super_admin = 6;
+}
+
+// 指定群组的成员列表。
+message GroupParticipants {
+  // 群成员，按 WA 返回顺序排列。
+  repeated GroupParticipant participants = 1;
+}
+
+// 批量操作群成员或入群申请。
+message GroupParticipantsRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 群 JID。
+  string jid = 2;
+  // 至少一名成员，填写手机号、号码 JID 或 LID JID。
+  repeated string participants = 3;
+}
+
+// WA 对本次成员操作的逐项回复。
+message GroupParticipantResults {
+  // 各成员的操作结果，按 WA 回复顺序排列。
+  repeated GroupParticipantResult participants = 1;
+}
+
+// 单名成员的处理结果。
+message GroupParticipantResult {
+  // 成员 JID。
+  string jid = 1;
+  // 含国家码的号码，未知时为空。
+  string phone = 2;
+  // 成员 LID 地址，未知时为空。
+  string lid = 3;
+  // WA 原始错误码，0 表示成功。
+  int32 code = 4;
+  // 直接添加受限时 WA 签发的个人邀请码。
+  string add_request_code = 5;
+  // 个人邀请码失效时间，Unix 秒，0 表示未签发。
+  int64 add_request_expiration = 6;
+  // 入群审批子错误码，0 表示未返回。
+  int32 approval_error = 7;
 }

@@ -21,9 +21,18 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Group_ListGroups_FullMethodName         = "/whatsapp.Group/ListGroups"
-	Group_ListCommunities_FullMethodName    = "/whatsapp.Group/ListCommunities"
-	Group_GetCommunityAvatar_FullMethodName = "/whatsapp.Group/GetCommunityAvatar"
+	Group_ListGroups_FullMethodName               = "/whatsapp.Group/ListGroups"
+	Group_ListCommunities_FullMethodName          = "/whatsapp.Group/ListCommunities"
+	Group_GetCommunityAvatar_FullMethodName       = "/whatsapp.Group/GetCommunityAvatar"
+	Group_CreateGroup_FullMethodName              = "/whatsapp.Group/CreateGroup"
+	Group_GetGroupInfo_FullMethodName             = "/whatsapp.Group/GetGroupInfo"
+	Group_GetGroupAccessStatus_FullMethodName     = "/whatsapp.Group/GetGroupAccessStatus"
+	Group_LeaveGroup_FullMethodName               = "/whatsapp.Group/LeaveGroup"
+	Group_ListGroupParticipants_FullMethodName    = "/whatsapp.Group/ListGroupParticipants"
+	Group_AddGroupParticipants_FullMethodName     = "/whatsapp.Group/AddGroupParticipants"
+	Group_RemoveGroupParticipants_FullMethodName  = "/whatsapp.Group/RemoveGroupParticipants"
+	Group_PromoteGroupParticipants_FullMethodName = "/whatsapp.Group/PromoteGroupParticipants"
+	Group_DemoteGroupParticipants_FullMethodName  = "/whatsapp.Group/DemoteGroupParticipants"
 )
 
 // GroupClient is the client API for Group service.
@@ -39,6 +48,33 @@ type GroupClient interface {
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
 	GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error)
+	// 创建群组，可同时指定初始成员和消息消失时间。
+	// @x-platforms ["web","ios","android"]
+	CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreated, error)
+	// 按群 JID 查询群资料、权限和成员。
+	// @x-platforms ["web","ios","android"]
+	GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetails, error)
+	// 查询当前账号能否访问指定群组。
+	// @x-platforms ["web","ios","android"]
+	GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatus, error)
+	// 当前账号退出指定群组。
+	// @x-platforms ["web","ios","android"]
+	LeaveGroup(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*Empty, error)
+	// 查询指定群组成员的地址和角色。
+	// @x-platforms ["web","ios","android"]
+	ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipants, error)
+	// 添加指定成员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	// 移除指定成员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	RemoveGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	// 将指定成员提升为管理员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	PromoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	// 将指定管理员恢复为普通成员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
 }
 
 type groupClient struct {
@@ -76,6 +112,87 @@ func (c *groupClient) GetCommunityAvatar(ctx context.Context, in *AvatarRequest,
 	return out, nil
 }
 
+func (c *groupClient) CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreated, error) {
+	out := new(GroupCreated)
+	err := c.cc.Invoke(ctx, Group_CreateGroup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetails, error) {
+	out := new(GroupDetails)
+	err := c.cc.Invoke(ctx, Group_GetGroupInfo_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatus, error) {
+	out := new(GroupAccessStatus)
+	err := c.cc.Invoke(ctx, Group_GetGroupAccessStatus_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) LeaveGroup(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*Empty, error) {
+	out := new(Empty)
+	err := c.cc.Invoke(ctx, Group_LeaveGroup_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipants, error) {
+	out := new(GroupParticipants)
+	err := c.cc.Invoke(ctx, Group_ListGroupParticipants_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
+	out := new(GroupParticipantResults)
+	err := c.cc.Invoke(ctx, Group_AddGroupParticipants_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) RemoveGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
+	out := new(GroupParticipantResults)
+	err := c.cc.Invoke(ctx, Group_RemoveGroupParticipants_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) PromoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
+	out := new(GroupParticipantResults)
+	err := c.cc.Invoke(ctx, Group_PromoteGroupParticipants_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *groupClient) DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
+	out := new(GroupParticipantResults)
+	err := c.cc.Invoke(ctx, Group_DemoteGroupParticipants_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // GroupServer is the server API for Group service.
 // All implementations must embed UnimplementedGroupServer
 // for forward compatibility
@@ -89,6 +206,33 @@ type GroupServer interface {
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
 	GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error)
+	// 创建群组，可同时指定初始成员和消息消失时间。
+	// @x-platforms ["web","ios","android"]
+	CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreated, error)
+	// 按群 JID 查询群资料、权限和成员。
+	// @x-platforms ["web","ios","android"]
+	GetGroupInfo(context.Context, *GroupRequest) (*GroupDetails, error)
+	// 查询当前账号能否访问指定群组。
+	// @x-platforms ["web","ios","android"]
+	GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatus, error)
+	// 当前账号退出指定群组。
+	// @x-platforms ["web","ios","android"]
+	LeaveGroup(context.Context, *GroupRequest) (*Empty, error)
+	// 查询指定群组成员的地址和角色。
+	// @x-platforms ["web","ios","android"]
+	ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipants, error)
+	// 添加指定成员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	// 移除指定成员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	RemoveGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	// 将指定成员提升为管理员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	PromoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	// 将指定管理员恢复为普通成员并逐个返回结果。
+	// @x-platforms ["web","ios","android"]
+	DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
 	mustEmbedUnimplementedGroupServer()
 }
 
@@ -104,6 +248,33 @@ func (UnimplementedGroupServer) ListCommunities(context.Context, *DeviceRequest)
 }
 func (UnimplementedGroupServer) GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityAvatar not implemented")
+}
+func (UnimplementedGroupServer) CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreated, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateGroup not implemented")
+}
+func (UnimplementedGroupServer) GetGroupInfo(context.Context, *GroupRequest) (*GroupDetails, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetGroupInfo not implemented")
+}
+func (UnimplementedGroupServer) GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatus, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetGroupAccessStatus not implemented")
+}
+func (UnimplementedGroupServer) LeaveGroup(context.Context, *GroupRequest) (*Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method LeaveGroup not implemented")
+}
+func (UnimplementedGroupServer) ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipants, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListGroupParticipants not implemented")
+}
+func (UnimplementedGroupServer) AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddGroupParticipants not implemented")
+}
+func (UnimplementedGroupServer) RemoveGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method RemoveGroupParticipants not implemented")
+}
+func (UnimplementedGroupServer) PromoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PromoteGroupParticipants not implemented")
+}
+func (UnimplementedGroupServer) DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DemoteGroupParticipants not implemented")
 }
 func (UnimplementedGroupServer) mustEmbedUnimplementedGroupServer() {}
 
@@ -172,6 +343,168 @@ func _Group_GetCommunityAvatar_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Group_CreateGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateGroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).CreateGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_CreateGroup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).CreateGroup(ctx, req.(*CreateGroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_GetGroupInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).GetGroupInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_GetGroupInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).GetGroupInfo(ctx, req.(*GroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_GetGroupAccessStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).GetGroupAccessStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_GetGroupAccessStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).GetGroupAccessStatus(ctx, req.(*GroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_LeaveGroup_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).LeaveGroup(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_LeaveGroup_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).LeaveGroup(ctx, req.(*GroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_ListGroupParticipants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).ListGroupParticipants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_ListGroupParticipants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).ListGroupParticipants(ctx, req.(*GroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_AddGroupParticipants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupParticipantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).AddGroupParticipants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_AddGroupParticipants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).AddGroupParticipants(ctx, req.(*GroupParticipantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_RemoveGroupParticipants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupParticipantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).RemoveGroupParticipants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_RemoveGroupParticipants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).RemoveGroupParticipants(ctx, req.(*GroupParticipantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_PromoteGroupParticipants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupParticipantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).PromoteGroupParticipants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_PromoteGroupParticipants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).PromoteGroupParticipants(ctx, req.(*GroupParticipantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Group_DemoteGroupParticipants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GroupParticipantsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GroupServer).DemoteGroupParticipants(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Group_DemoteGroupParticipants_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GroupServer).DemoteGroupParticipants(ctx, req.(*GroupParticipantsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Group_ServiceDesc is the grpc.ServiceDesc for Group service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -190,6 +523,42 @@ var Group_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetCommunityAvatar",
 			Handler:    _Group_GetCommunityAvatar_Handler,
+		},
+		{
+			MethodName: "CreateGroup",
+			Handler:    _Group_CreateGroup_Handler,
+		},
+		{
+			MethodName: "GetGroupInfo",
+			Handler:    _Group_GetGroupInfo_Handler,
+		},
+		{
+			MethodName: "GetGroupAccessStatus",
+			Handler:    _Group_GetGroupAccessStatus_Handler,
+		},
+		{
+			MethodName: "LeaveGroup",
+			Handler:    _Group_LeaveGroup_Handler,
+		},
+		{
+			MethodName: "ListGroupParticipants",
+			Handler:    _Group_ListGroupParticipants_Handler,
+		},
+		{
+			MethodName: "AddGroupParticipants",
+			Handler:    _Group_AddGroupParticipants_Handler,
+		},
+		{
+			MethodName: "RemoveGroupParticipants",
+			Handler:    _Group_RemoveGroupParticipants_Handler,
+		},
+		{
+			MethodName: "PromoteGroupParticipants",
+			Handler:    _Group_PromoteGroupParticipants_Handler,
+		},
+		{
+			MethodName: "DemoteGroupParticipants",
+			Handler:    _Group_DemoteGroupParticipants_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
