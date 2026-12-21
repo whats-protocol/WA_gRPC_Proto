@@ -22,7 +22,7 @@ service Group {
   // @x-platforms ["web","ios","android"]
   rpc GetCommunityAvatar(AvatarRequest) returns (Avatar);
 
-  // 创建群组，可同时指定初始成员和消息消失时间。
+  // 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
   // @x-platforms ["web","ios","android"]
   rpc CreateGroup(CreateGroupRequest) returns (GroupCreated);
 
@@ -183,6 +183,8 @@ message CreateGroupRequest {
 message GroupCreated {
   // 新群 JID。
   string jid = 1;
+  // 仅包含 WA 明确拒绝的初始成员，不代表完整群成员列表。
+  repeated GroupParticipantResult participants = 2;
 }
 
 // 指定群组的详细资料。
@@ -269,6 +271,8 @@ message GroupParticipantResult {
   int64 add_request_expiration = 6;
   // 入群审批子错误码，0 表示未返回。
   int32 approval_error = 7;
+  // WA 原始失败原因，未提供时省略。
+  optional string wa_reason = 8;
 }
 
 // 通过分享链接查询或加入群组。

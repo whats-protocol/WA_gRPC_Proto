@@ -106,6 +106,61 @@ func (*Empty) Descriptor() ([]byte, []int) {
 	return file_common_proto_rawDescGZIP(), []int{1}
 }
 
+// WA 协议失败时附在 gRPC 状态的 details 中，多条错误只返回第一条。
+type WAError struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// WA 原始错误码，未提供时省略。
+	WaCode *string `protobuf:"bytes,1,opt,name=wa_code,json=waCode,proto3,oneof" json:"wa_code,omitempty"`
+	// WA 原始失败原因，未提供时省略。
+	WaReason      *string `protobuf:"bytes,2,opt,name=wa_reason,json=waReason,proto3,oneof" json:"wa_reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WAError) Reset() {
+	*x = WAError{}
+	mi := &file_common_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WAError) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WAError) ProtoMessage() {}
+
+func (x *WAError) ProtoReflect() protoreflect.Message {
+	mi := &file_common_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WAError.ProtoReflect.Descriptor instead.
+func (*WAError) Descriptor() ([]byte, []int) {
+	return file_common_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *WAError) GetWaCode() string {
+	if x != nil && x.WaCode != nil {
+		return *x.WaCode
+	}
+	return ""
+}
+
+func (x *WAError) GetWaReason() string {
+	if x != nil && x.WaReason != nil {
+		return *x.WaReason
+	}
+	return ""
+}
+
 // 查询用户或社群头像。
 type AvatarRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -121,7 +176,7 @@ type AvatarRequest struct {
 
 func (x *AvatarRequest) Reset() {
 	*x = AvatarRequest{}
-	mi := &file_common_proto_msgTypes[2]
+	mi := &file_common_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -133,7 +188,7 @@ func (x *AvatarRequest) String() string {
 func (*AvatarRequest) ProtoMessage() {}
 
 func (x *AvatarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_common_proto_msgTypes[2]
+	mi := &file_common_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -146,7 +201,7 @@ func (x *AvatarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AvatarRequest.ProtoReflect.Descriptor instead.
 func (*AvatarRequest) Descriptor() ([]byte, []int) {
-	return file_common_proto_rawDescGZIP(), []int{2}
+	return file_common_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AvatarRequest) GetDeviceId() string {
@@ -185,7 +240,7 @@ type Avatar struct {
 
 func (x *Avatar) Reset() {
 	*x = Avatar{}
-	mi := &file_common_proto_msgTypes[3]
+	mi := &file_common_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -197,7 +252,7 @@ func (x *Avatar) String() string {
 func (*Avatar) ProtoMessage() {}
 
 func (x *Avatar) ProtoReflect() protoreflect.Message {
-	mi := &file_common_proto_msgTypes[3]
+	mi := &file_common_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -210,7 +265,7 @@ func (x *Avatar) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Avatar.ProtoReflect.Descriptor instead.
 func (*Avatar) Descriptor() ([]byte, []int) {
-	return file_common_proto_rawDescGZIP(), []int{3}
+	return file_common_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Avatar) GetUrl() string {
@@ -241,7 +296,14 @@ const file_common_proto_rawDesc = "" +
 	"\fcommon.proto\x12\bwhatsapp\",\n" +
 	"\rDeviceRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\"\a\n" +
-	"\x05Empty\"i\n" +
+	"\x05Empty\"c\n" +
+	"\aWAError\x12\x1c\n" +
+	"\awa_code\x18\x01 \x01(\tH\x00R\x06waCode\x88\x01\x01\x12 \n" +
+	"\twa_reason\x18\x02 \x01(\tH\x01R\bwaReason\x88\x01\x01B\n" +
+	"\n" +
+	"\b_wa_codeB\f\n" +
+	"\n" +
+	"_wa_reason\"i\n" +
 	"\rAvatarRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x1d\n" +
@@ -266,12 +328,13 @@ func file_common_proto_rawDescGZIP() []byte {
 	return file_common_proto_rawDescData
 }
 
-var file_common_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_common_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_common_proto_goTypes = []any{
 	(*DeviceRequest)(nil), // 0: whatsapp.DeviceRequest
 	(*Empty)(nil),         // 1: whatsapp.Empty
-	(*AvatarRequest)(nil), // 2: whatsapp.AvatarRequest
-	(*Avatar)(nil),        // 3: whatsapp.Avatar
+	(*WAError)(nil),       // 2: whatsapp.WAError
+	(*AvatarRequest)(nil), // 3: whatsapp.AvatarRequest
+	(*Avatar)(nil),        // 4: whatsapp.Avatar
 }
 var file_common_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -287,13 +350,14 @@ func file_common_proto_init() {
 		return
 	}
 	file_common_proto_msgTypes[2].OneofWrappers = []any{}
+	file_common_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_common_proto_rawDesc), len(file_common_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

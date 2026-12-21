@@ -410,7 +410,9 @@ func (x *CreateGroupRequest) GetDuration() uint32 {
 type GroupCreated struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 新群 JID。
-	Jid           string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
+	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 仅包含 WA 明确拒绝的初始成员，不代表完整群成员列表。
+	Participants  []*GroupParticipantResult `protobuf:"bytes,2,rep,name=participants,proto3" json:"participants,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -450,6 +452,13 @@ func (x *GroupCreated) GetJid() string {
 		return x.Jid
 	}
 	return ""
+}
+
+func (x *GroupCreated) GetParticipants() []*GroupParticipantResult {
+	if x != nil {
+		return x.Participants
+	}
+	return nil
 }
 
 // 指定群组的详细资料。
@@ -889,6 +898,8 @@ type GroupParticipantResult struct {
 	AddRequestExpiration int64 `protobuf:"varint,6,opt,name=add_request_expiration,json=addRequestExpiration,proto3" json:"add_request_expiration,omitempty"`
 	// 入群审批子错误码，0 表示未返回。
 	ApprovalError int32 `protobuf:"varint,7,opt,name=approval_error,json=approvalError,proto3" json:"approval_error,omitempty"`
+	// WA 原始失败原因，未提供时省略。
+	WaReason      *string `protobuf:"bytes,8,opt,name=wa_reason,json=waReason,proto3,oneof" json:"wa_reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -970,6 +981,13 @@ func (x *GroupParticipantResult) GetApprovalError() int32 {
 		return x.ApprovalError
 	}
 	return 0
+}
+
+func (x *GroupParticipantResult) GetWaReason() string {
+	if x != nil && x.WaReason != nil {
+		return *x.WaReason
+	}
+	return ""
 }
 
 // 通过分享链接查询或加入群组。
@@ -1874,9 +1892,10 @@ const file_group_proto_rawDesc = "" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\"\n" +
 	"\fparticipants\x18\x03 \x03(\tR\fparticipants\x12\x1a\n" +
-	"\bduration\x18\x04 \x01(\rR\bduration\" \n" +
+	"\bduration\x18\x04 \x01(\rR\bduration\"f\n" +
 	"\fGroupCreated\x12\x10\n" +
-	"\x03jid\x18\x01 \x01(\tR\x03jid\"\xa7\x02\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12D\n" +
+	"\fparticipants\x18\x02 \x03(\v2 .whatsapp.GroupParticipantResultR\fparticipants\"\xa7\x02\n" +
 	"\fGroupDetails\x12)\n" +
 	"\x05group\x18\x01 \x01(\v2\x13.whatsapp.GroupInfoR\x05group\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1b\n" +
@@ -1904,7 +1923,7 @@ const file_group_proto_rawDesc = "" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\"\n" +
 	"\fparticipants\x18\x03 \x03(\tR\fparticipants\"_\n" +
 	"\x17GroupParticipantResults\x12D\n" +
-	"\fparticipants\x18\x01 \x03(\v2 .whatsapp.GroupParticipantResultR\fparticipants\"\xed\x01\n" +
+	"\fparticipants\x18\x01 \x03(\v2 .whatsapp.GroupParticipantResultR\fparticipants\"\x9d\x02\n" +
 	"\x16GroupParticipantResult\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05phone\x18\x02 \x01(\tR\x05phone\x12\x10\n" +
@@ -1912,7 +1931,10 @@ const file_group_proto_rawDesc = "" +
 	"\x04code\x18\x04 \x01(\x05R\x04code\x12(\n" +
 	"\x10add_request_code\x18\x05 \x01(\tR\x0eaddRequestCode\x124\n" +
 	"\x16add_request_expiration\x18\x06 \x01(\x03R\x14addRequestExpiration\x12%\n" +
-	"\x0eapproval_error\x18\a \x01(\x05R\rapprovalError\"C\n" +
+	"\x0eapproval_error\x18\a \x01(\x05R\rapprovalError\x12 \n" +
+	"\twa_reason\x18\b \x01(\tH\x00R\bwaReason\x88\x01\x01B\f\n" +
+	"\n" +
+	"_wa_reason\"C\n" +
 	"\x10GroupLinkRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04link\x18\x02 \x01(\tR\x04link\"h\n" +
@@ -2055,68 +2077,69 @@ var file_group_proto_goTypes = []any{
 var file_group_proto_depIdxs = []int32{
 	2,  // 0: whatsapp.GroupList.groups:type_name -> whatsapp.GroupInfo
 	2,  // 1: whatsapp.CommunityList.communities:type_name -> whatsapp.GroupInfo
-	2,  // 2: whatsapp.GroupDetails.group:type_name -> whatsapp.GroupInfo
-	8,  // 3: whatsapp.GroupDetails.participants:type_name -> whatsapp.GroupParticipant
-	8,  // 4: whatsapp.GroupParticipants.participants:type_name -> whatsapp.GroupParticipant
-	12, // 5: whatsapp.GroupParticipantResults.participants:type_name -> whatsapp.GroupParticipantResult
-	18, // 6: whatsapp.GroupJoinRequests.requests:type_name -> whatsapp.GroupJoinRequest
-	27, // 7: whatsapp.Group.ListGroups:input_type -> whatsapp.DeviceRequest
-	27, // 8: whatsapp.Group.ListCommunities:input_type -> whatsapp.DeviceRequest
-	28, // 9: whatsapp.Group.GetCommunityAvatar:input_type -> whatsapp.AvatarRequest
-	4,  // 10: whatsapp.Group.CreateGroup:input_type -> whatsapp.CreateGroupRequest
-	3,  // 11: whatsapp.Group.GetGroupInfo:input_type -> whatsapp.GroupRequest
-	3,  // 12: whatsapp.Group.GetGroupAccessStatus:input_type -> whatsapp.GroupRequest
-	3,  // 13: whatsapp.Group.LeaveGroup:input_type -> whatsapp.GroupRequest
-	3,  // 14: whatsapp.Group.ListGroupParticipants:input_type -> whatsapp.GroupRequest
-	10, // 15: whatsapp.Group.AddGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
-	10, // 16: whatsapp.Group.RemoveGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
-	10, // 17: whatsapp.Group.PromoteGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
-	10, // 18: whatsapp.Group.DemoteGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
-	13, // 19: whatsapp.Group.JoinGroupWithLink:input_type -> whatsapp.GroupLinkRequest
-	13, // 20: whatsapp.Group.GetGroupInfoFromLink:input_type -> whatsapp.GroupLinkRequest
-	14, // 21: whatsapp.Group.GetGroupInviteLink:input_type -> whatsapp.GroupInviteRequest
-	3,  // 22: whatsapp.Group.ListGroupJoinRequests:input_type -> whatsapp.GroupRequest
-	10, // 23: whatsapp.Group.ApproveGroupJoinRequests:input_type -> whatsapp.GroupParticipantsRequest
-	10, // 24: whatsapp.Group.RejectGroupJoinRequests:input_type -> whatsapp.GroupParticipantsRequest
-	19, // 25: whatsapp.Group.SetGroupAvatar:input_type -> whatsapp.GroupAvatarRequest
-	20, // 26: whatsapp.Group.SetGroupName:input_type -> whatsapp.GroupNameRequest
-	21, // 27: whatsapp.Group.SetGroupDescription:input_type -> whatsapp.GroupDescriptionRequest
-	22, // 28: whatsapp.Group.SetGroupLocked:input_type -> whatsapp.GroupLockedRequest
-	23, // 29: whatsapp.Group.SetGroupAnnounce:input_type -> whatsapp.GroupAnnounceRequest
-	24, // 30: whatsapp.Group.SetGroupJoinApproval:input_type -> whatsapp.GroupJoinApprovalRequest
-	25, // 31: whatsapp.Group.SetGroupMemberAddMode:input_type -> whatsapp.GroupMemberAddModeRequest
-	26, // 32: whatsapp.Group.SetGroupLinkMode:input_type -> whatsapp.GroupLinkModeRequest
-	0,  // 33: whatsapp.Group.ListGroups:output_type -> whatsapp.GroupList
-	1,  // 34: whatsapp.Group.ListCommunities:output_type -> whatsapp.CommunityList
-	29, // 35: whatsapp.Group.GetCommunityAvatar:output_type -> whatsapp.Avatar
-	5,  // 36: whatsapp.Group.CreateGroup:output_type -> whatsapp.GroupCreated
-	6,  // 37: whatsapp.Group.GetGroupInfo:output_type -> whatsapp.GroupDetails
-	7,  // 38: whatsapp.Group.GetGroupAccessStatus:output_type -> whatsapp.GroupAccessStatus
-	30, // 39: whatsapp.Group.LeaveGroup:output_type -> whatsapp.Empty
-	9,  // 40: whatsapp.Group.ListGroupParticipants:output_type -> whatsapp.GroupParticipants
-	11, // 41: whatsapp.Group.AddGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	11, // 42: whatsapp.Group.RemoveGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	11, // 43: whatsapp.Group.PromoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	11, // 44: whatsapp.Group.DemoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
-	16, // 45: whatsapp.Group.JoinGroupWithLink:output_type -> whatsapp.GroupJoinResult
-	6,  // 46: whatsapp.Group.GetGroupInfoFromLink:output_type -> whatsapp.GroupDetails
-	15, // 47: whatsapp.Group.GetGroupInviteLink:output_type -> whatsapp.GroupInviteLink
-	17, // 48: whatsapp.Group.ListGroupJoinRequests:output_type -> whatsapp.GroupJoinRequests
-	11, // 49: whatsapp.Group.ApproveGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
-	11, // 50: whatsapp.Group.RejectGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
-	31, // 51: whatsapp.Group.SetGroupAvatar:output_type -> whatsapp.AvatarResult
-	30, // 52: whatsapp.Group.SetGroupName:output_type -> whatsapp.Empty
-	30, // 53: whatsapp.Group.SetGroupDescription:output_type -> whatsapp.Empty
-	30, // 54: whatsapp.Group.SetGroupLocked:output_type -> whatsapp.Empty
-	30, // 55: whatsapp.Group.SetGroupAnnounce:output_type -> whatsapp.Empty
-	30, // 56: whatsapp.Group.SetGroupJoinApproval:output_type -> whatsapp.Empty
-	30, // 57: whatsapp.Group.SetGroupMemberAddMode:output_type -> whatsapp.Empty
-	30, // 58: whatsapp.Group.SetGroupLinkMode:output_type -> whatsapp.Empty
-	33, // [33:59] is the sub-list for method output_type
-	7,  // [7:33] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	12, // 2: whatsapp.GroupCreated.participants:type_name -> whatsapp.GroupParticipantResult
+	2,  // 3: whatsapp.GroupDetails.group:type_name -> whatsapp.GroupInfo
+	8,  // 4: whatsapp.GroupDetails.participants:type_name -> whatsapp.GroupParticipant
+	8,  // 5: whatsapp.GroupParticipants.participants:type_name -> whatsapp.GroupParticipant
+	12, // 6: whatsapp.GroupParticipantResults.participants:type_name -> whatsapp.GroupParticipantResult
+	18, // 7: whatsapp.GroupJoinRequests.requests:type_name -> whatsapp.GroupJoinRequest
+	27, // 8: whatsapp.Group.ListGroups:input_type -> whatsapp.DeviceRequest
+	27, // 9: whatsapp.Group.ListCommunities:input_type -> whatsapp.DeviceRequest
+	28, // 10: whatsapp.Group.GetCommunityAvatar:input_type -> whatsapp.AvatarRequest
+	4,  // 11: whatsapp.Group.CreateGroup:input_type -> whatsapp.CreateGroupRequest
+	3,  // 12: whatsapp.Group.GetGroupInfo:input_type -> whatsapp.GroupRequest
+	3,  // 13: whatsapp.Group.GetGroupAccessStatus:input_type -> whatsapp.GroupRequest
+	3,  // 14: whatsapp.Group.LeaveGroup:input_type -> whatsapp.GroupRequest
+	3,  // 15: whatsapp.Group.ListGroupParticipants:input_type -> whatsapp.GroupRequest
+	10, // 16: whatsapp.Group.AddGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
+	10, // 17: whatsapp.Group.RemoveGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
+	10, // 18: whatsapp.Group.PromoteGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
+	10, // 19: whatsapp.Group.DemoteGroupParticipants:input_type -> whatsapp.GroupParticipantsRequest
+	13, // 20: whatsapp.Group.JoinGroupWithLink:input_type -> whatsapp.GroupLinkRequest
+	13, // 21: whatsapp.Group.GetGroupInfoFromLink:input_type -> whatsapp.GroupLinkRequest
+	14, // 22: whatsapp.Group.GetGroupInviteLink:input_type -> whatsapp.GroupInviteRequest
+	3,  // 23: whatsapp.Group.ListGroupJoinRequests:input_type -> whatsapp.GroupRequest
+	10, // 24: whatsapp.Group.ApproveGroupJoinRequests:input_type -> whatsapp.GroupParticipantsRequest
+	10, // 25: whatsapp.Group.RejectGroupJoinRequests:input_type -> whatsapp.GroupParticipantsRequest
+	19, // 26: whatsapp.Group.SetGroupAvatar:input_type -> whatsapp.GroupAvatarRequest
+	20, // 27: whatsapp.Group.SetGroupName:input_type -> whatsapp.GroupNameRequest
+	21, // 28: whatsapp.Group.SetGroupDescription:input_type -> whatsapp.GroupDescriptionRequest
+	22, // 29: whatsapp.Group.SetGroupLocked:input_type -> whatsapp.GroupLockedRequest
+	23, // 30: whatsapp.Group.SetGroupAnnounce:input_type -> whatsapp.GroupAnnounceRequest
+	24, // 31: whatsapp.Group.SetGroupJoinApproval:input_type -> whatsapp.GroupJoinApprovalRequest
+	25, // 32: whatsapp.Group.SetGroupMemberAddMode:input_type -> whatsapp.GroupMemberAddModeRequest
+	26, // 33: whatsapp.Group.SetGroupLinkMode:input_type -> whatsapp.GroupLinkModeRequest
+	0,  // 34: whatsapp.Group.ListGroups:output_type -> whatsapp.GroupList
+	1,  // 35: whatsapp.Group.ListCommunities:output_type -> whatsapp.CommunityList
+	29, // 36: whatsapp.Group.GetCommunityAvatar:output_type -> whatsapp.Avatar
+	5,  // 37: whatsapp.Group.CreateGroup:output_type -> whatsapp.GroupCreated
+	6,  // 38: whatsapp.Group.GetGroupInfo:output_type -> whatsapp.GroupDetails
+	7,  // 39: whatsapp.Group.GetGroupAccessStatus:output_type -> whatsapp.GroupAccessStatus
+	30, // 40: whatsapp.Group.LeaveGroup:output_type -> whatsapp.Empty
+	9,  // 41: whatsapp.Group.ListGroupParticipants:output_type -> whatsapp.GroupParticipants
+	11, // 42: whatsapp.Group.AddGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	11, // 43: whatsapp.Group.RemoveGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	11, // 44: whatsapp.Group.PromoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	11, // 45: whatsapp.Group.DemoteGroupParticipants:output_type -> whatsapp.GroupParticipantResults
+	16, // 46: whatsapp.Group.JoinGroupWithLink:output_type -> whatsapp.GroupJoinResult
+	6,  // 47: whatsapp.Group.GetGroupInfoFromLink:output_type -> whatsapp.GroupDetails
+	15, // 48: whatsapp.Group.GetGroupInviteLink:output_type -> whatsapp.GroupInviteLink
+	17, // 49: whatsapp.Group.ListGroupJoinRequests:output_type -> whatsapp.GroupJoinRequests
+	11, // 50: whatsapp.Group.ApproveGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
+	11, // 51: whatsapp.Group.RejectGroupJoinRequests:output_type -> whatsapp.GroupParticipantResults
+	31, // 52: whatsapp.Group.SetGroupAvatar:output_type -> whatsapp.AvatarResult
+	30, // 53: whatsapp.Group.SetGroupName:output_type -> whatsapp.Empty
+	30, // 54: whatsapp.Group.SetGroupDescription:output_type -> whatsapp.Empty
+	30, // 55: whatsapp.Group.SetGroupLocked:output_type -> whatsapp.Empty
+	30, // 56: whatsapp.Group.SetGroupAnnounce:output_type -> whatsapp.Empty
+	30, // 57: whatsapp.Group.SetGroupJoinApproval:output_type -> whatsapp.Empty
+	30, // 58: whatsapp.Group.SetGroupMemberAddMode:output_type -> whatsapp.Empty
+	30, // 59: whatsapp.Group.SetGroupLinkMode:output_type -> whatsapp.Empty
+	34, // [34:60] is the sub-list for method output_type
+	8,  // [8:34] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_group_proto_init() }
@@ -2126,6 +2149,7 @@ func file_group_proto_init() {
 	}
 	file_common_proto_init()
 	file_account_proto_init()
+	file_group_proto_msgTypes[12].OneofWrappers = []any{}
 	file_group_proto_msgTypes[14].OneofWrappers = []any{}
 	file_group_proto_msgTypes[19].OneofWrappers = []any{}
 	file_group_proto_msgTypes[21].OneofWrappers = []any{}

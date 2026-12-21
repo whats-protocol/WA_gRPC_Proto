@@ -44,13 +44,13 @@ type WALoginClient interface {
 	// 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
 	// @x-platforms ["web"]
 	LoginCode(ctx context.Context, in *LoginCodeRequest, opts ...grpc.CallOption) (*LoginCodeResponse, error)
-	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["web"]
 	Login5(ctx context.Context, in *Login5Request, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+	// 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["ios","android"]
 	Login6(ctx context.Context, in *Login6Request, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
 	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
@@ -178,13 +178,13 @@ type WALoginServer interface {
 	// 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
 	// @x-platforms ["web"]
 	LoginCode(context.Context, *LoginCodeRequest) (*LoginCodeResponse, error)
-	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["web"]
 	Login5(context.Context, *Login5Request) (*DeviceInfo, error)
-	// 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+	// 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["ios","android"]
 	Login6(context.Context, *Login6Request) (*DeviceInfo, error)
-	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时仅在 details 附清理前的 AccountStatus。
+	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error)
 	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。

@@ -14,6 +14,14 @@ message DeviceRequest {
 // 无请求参数或无返回数据。
 message Empty {}
 
+// WA 协议失败时附在 gRPC 状态的 details 中，多条错误只返回第一条。
+message WAError {
+  // WA 原始错误码，未提供时省略。
+  optional string wa_code = 1;
+  // WA 原始失败原因，未提供时省略。
+  optional string wa_reason = 2;
+}
+
 // 查询用户或社群头像。
 message AvatarRequest {
   // 设备 UUID v4。

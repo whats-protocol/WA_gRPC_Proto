@@ -62,7 +62,7 @@ type GroupClient interface {
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
 	GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error)
-	// 创建群组，可同时指定初始成员和消息消失时间。
+	// 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
 	// @x-platforms ["web","ios","android"]
 	CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreated, error)
 	// 按群 JID 查询群资料、权限和成员。
@@ -388,7 +388,7 @@ type GroupServer interface {
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
 	GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error)
-	// 创建群组，可同时指定初始成员和消息消失时间。
+	// 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
 	// @x-platforms ["web","ios","android"]
 	CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreated, error)
 	// 按群 JID 查询群资料、权限和成员。

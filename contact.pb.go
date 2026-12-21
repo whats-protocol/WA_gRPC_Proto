@@ -531,7 +531,11 @@ type ContactFailure struct {
 	// 提交的手机号码。
 	Phone string `protobuf:"bytes,1,opt,name=phone,proto3" json:"phone,omitempty"`
 	// 本条联系人未同步成功的原因。
-	Reason        string `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	Reason string `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	// WA 原始错误码，未提供时省略。
+	WaCode *string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3,oneof" json:"wa_code,omitempty"`
+	// WA 原始失败原因，未提供时省略。
+	WaReason      *string `protobuf:"bytes,4,opt,name=wa_reason,json=waReason,proto3,oneof" json:"wa_reason,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -576,6 +580,20 @@ func (x *ContactFailure) GetPhone() string {
 func (x *ContactFailure) GetReason() string {
 	if x != nil {
 		return x.Reason
+	}
+	return ""
+}
+
+func (x *ContactFailure) GetWaCode() string {
+	if x != nil && x.WaCode != nil {
+		return *x.WaCode
+	}
+	return ""
+}
+
+func (x *ContactFailure) GetWaReason() string {
+	if x != nil && x.WaReason != nil {
+		return *x.WaReason
 	}
 	return ""
 }
@@ -823,10 +841,16 @@ const file_contact_proto_rawDesc = "" +
 	"\x05phone\x18\x01 \x01(\tR\x05phone\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x15\n" +
 	"\x06pn_jid\x18\x03 \x01(\tR\x05pnJid\x12\x10\n" +
-	"\x03lid\x18\x04 \x01(\tR\x03lid\">\n" +
+	"\x03lid\x18\x04 \x01(\tR\x03lid\"\x98\x01\n" +
 	"\x0eContactFailure\x12\x14\n" +
 	"\x05phone\x18\x01 \x01(\tR\x05phone\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\"@\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\x12\x1c\n" +
+	"\awa_code\x18\x03 \x01(\tH\x00R\x06waCode\x88\x01\x01\x12 \n" +
+	"\twa_reason\x18\x04 \x01(\tH\x01R\bwaReason\x88\x01\x01B\n" +
+	"\n" +
+	"\b_wa_codeB\f\n" +
+	"\n" +
+	"_wa_reason\"@\n" +
 	"\vContactList\x121\n" +
 	"\bcontacts\x18\x01 \x03(\v2\x15.whatsapp.ContactInfoR\bcontacts\"\xc5\x01\n" +
 	"\vContactInfo\x12\x10\n" +
@@ -906,6 +930,7 @@ func file_contact_proto_init() {
 	}
 	file_common_proto_init()
 	file_contact_proto_msgTypes[0].OneofWrappers = []any{}
+	file_contact_proto_msgTypes[7].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

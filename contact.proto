@@ -118,6 +118,10 @@ message ContactFailure {
   string phone = 1;
   // 本条联系人未同步成功的原因。
   string reason = 2;
+  // WA 原始错误码，未提供时省略。
+  optional string wa_code = 3;
+  // WA 原始失败原因，未提供时省略。
+  optional string wa_reason = 4;
 }
 
 // 设备已同步的联系人列表。
