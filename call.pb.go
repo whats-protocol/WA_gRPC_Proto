@@ -409,7 +409,7 @@ func (x *CallInfo) GetPlaybackDurationMs() int64 {
 // 对方单声道音频，不含本机播放内容。
 type CallAudioFrame struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 16 kHz 有符号 16 位小端 PCM，无文件头。
+	// 32 kHz 有符号 16 位小端 PCM，无文件头。
 	Pcm           []byte `protobuf:"bytes,1,opt,name=pcm,proto3" json:"pcm,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

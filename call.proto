@@ -30,7 +30,7 @@ service Call {
   // 停止播放文件，保持通话。
   // @x-platforms ["ios","android"]
   rpc StopCallMedia(CallRequest) returns (Empty);
-  // 实时拉取对方 16 kHz 单声道 PCM S16LE 音频，挂断后结束。
+  // 实时拉取对方 32 kHz 单声道 PCM S16LE 音频，挂断后结束。
   // @x-platforms ["ios","android"]
   rpc SubscribeCallAudio(CallRequest) returns (stream CallAudioFrame);
 }
@@ -101,6 +101,6 @@ message CallInfo {
 
 // 对方单声道音频，不含本机播放内容。
 message CallAudioFrame {
-  // 16 kHz 有符号 16 位小端 PCM，无文件头。
+  // 32 kHz 有符号 16 位小端 PCM，无文件头。
   bytes pcm = 1;
 }

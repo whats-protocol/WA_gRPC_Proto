@@ -56,7 +56,7 @@ type CallClient interface {
 	// 停止播放文件，保持通话。
 	// @x-platforms ["ios","android"]
 	StopCallMedia(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error)
-	// 实时拉取对方 16 kHz 单声道 PCM S16LE 音频，挂断后结束。
+	// 实时拉取对方 32 kHz 单声道 PCM S16LE 音频，挂断后结束。
 	// @x-platforms ["ios","android"]
 	SubscribeCallAudio(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (Call_SubscribeCallAudioClient, error)
 }
@@ -189,7 +189,7 @@ type CallServer interface {
 	// 停止播放文件，保持通话。
 	// @x-platforms ["ios","android"]
 	StopCallMedia(context.Context, *CallRequest) (*Empty, error)
-	// 实时拉取对方 16 kHz 单声道 PCM S16LE 音频，挂断后结束。
+	// 实时拉取对方 32 kHz 单声道 PCM S16LE 音频，挂断后结束。
 	// @x-platforms ["ios","android"]
 	SubscribeCallAudio(*CallRequest, Call_SubscribeCallAudioServer) error
 	mustEmbedUnimplementedCallServer()
