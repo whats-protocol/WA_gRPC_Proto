@@ -24,6 +24,7 @@ const (
 	Contact_BlockContact_FullMethodName = "/whatsapp.Contact/BlockContact"
 	Contact_AddContact_FullMethodName   = "/whatsapp.Contact/AddContact"
 	Contact_SyncContacts_FullMethodName = "/whatsapp.Contact/SyncContacts"
+	Contact_SyncQR_FullMethodName       = "/whatsapp.Contact/SyncQR"
 	Contact_Sync_FullMethodName         = "/whatsapp.Contact/Sync"
 	Contact_GetProfileQR_FullMethodName = "/whatsapp.Contact/GetProfileQR"
 )
@@ -41,6 +42,9 @@ type ContactClient interface {
 	// 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
 	// @x-platforms ["web","ios","android"]
 	SyncContacts(ctx context.Context, in *SyncContactsRequest, opts ...grpc.CallOption) (*SyncContactsResponse, error)
+	// 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
+	// @x-platforms ["web","ios","android"]
+	SyncQR(ctx context.Context, in *SyncQRRequest, opts ...grpc.CallOption) (*SyncedContact, error)
 	// 从 WhatsApp 同步联系人后返回本机完整联系人列表。
 	// @x-platforms ["web","ios","android"]
 	Sync(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ContactList, error)
@@ -84,6 +88,15 @@ func (c *contactClient) SyncContacts(ctx context.Context, in *SyncContactsReques
 	return out, nil
 }
 
+func (c *contactClient) SyncQR(ctx context.Context, in *SyncQRRequest, opts ...grpc.CallOption) (*SyncedContact, error) {
+	out := new(SyncedContact)
+	err := c.cc.Invoke(ctx, Contact_SyncQR_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *contactClient) Sync(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ContactList, error) {
 	out := new(ContactList)
 	err := c.cc.Invoke(ctx, Contact_Sync_FullMethodName, in, out, opts...)
@@ -115,6 +128,9 @@ type ContactServer interface {
 	// 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
 	// @x-platforms ["web","ios","android"]
 	SyncContacts(context.Context, *SyncContactsRequest) (*SyncContactsResponse, error)
+	// 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
+	// @x-platforms ["web","ios","android"]
+	SyncQR(context.Context, *SyncQRRequest) (*SyncedContact, error)
 	// 从 WhatsApp 同步联系人后返回本机完整联系人列表。
 	// @x-platforms ["web","ios","android"]
 	Sync(context.Context, *DeviceRequest) (*ContactList, error)
@@ -136,6 +152,9 @@ func (UnimplementedContactServer) AddContact(context.Context, *AddContactRequest
 }
 func (UnimplementedContactServer) SyncContacts(context.Context, *SyncContactsRequest) (*SyncContactsResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SyncContacts not implemented")
+}
+func (UnimplementedContactServer) SyncQR(context.Context, *SyncQRRequest) (*SyncedContact, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SyncQR not implemented")
 }
 func (UnimplementedContactServer) Sync(context.Context, *DeviceRequest) (*ContactList, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Sync not implemented")
@@ -210,6 +229,24 @@ func _Contact_SyncContacts_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Contact_SyncQR_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SyncQRRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ContactServer).SyncQR(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Contact_SyncQR_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ContactServer).SyncQR(ctx, req.(*SyncQRRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Contact_Sync_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DeviceRequest)
 	if err := dec(in); err != nil {
@@ -264,6 +301,10 @@ var Contact_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SyncContacts",
 			Handler:    _Contact_SyncContacts_Handler,
+		},
+		{
+			MethodName: "SyncQR",
+			Handler:    _Contact_SyncQR_Handler,
 		},
 		{
 			MethodName: "Sync",

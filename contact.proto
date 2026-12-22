@@ -21,6 +21,10 @@ service Contact {
   // @x-platforms ["web","ios","android"]
   rpc SyncContacts(SyncContactsRequest) returns (SyncContactsResponse);
 
+  // 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
+  // @x-platforms ["web","ios","android"]
+  rpc SyncQR(SyncQRRequest) returns (SyncedContact);
+
   // 从 WhatsApp 同步联系人后返回本机完整联系人列表。
   // @x-platforms ["web","ios","android"]
   rpc Sync(DeviceRequest) returns (ContactList);
@@ -98,6 +102,14 @@ message SyncContactsResponse {
   repeated SyncedContact contacts = 3;
   // 失败的号码及原因。
   repeated ContactFailure failed = 4;
+}
+
+// 同步单个联系人。
+message SyncQRRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 含国家码的单个手机号码。
+  string phone = 2;
 }
 
 // 已同步的联系人地址。
