@@ -1,0 +1,106 @@
+// 一对一通话和语音播放。
+syntax = "proto3";
+
+package whatsapp;
+
+import "common.proto";
+
+option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
+
+// 通话管理
+service Call {
+  // 向单个联系人拨打语音通话，媒体连通后播放可选文件。
+  // @x-platforms ["ios","android"]
+  rpc StartCall(StartCallRequest) returns (CallResult);
+  // 接听当前语音来电，媒体连通后播放可选文件。
+  // @x-platforms ["ios","android"]
+  rpc AnswerCall(CallMediaRequest) returns (CallResult);
+  // 拒接尚未接听的语音来电。
+  // @x-platforms ["ios","android"]
+  rpc RejectCall(CallRequest) returns (Empty);
+  // 取消去电或结束已接听的通话。
+  // @x-platforms ["ios","android"]
+  rpc EndCall(CallRequest) returns (Empty);
+  // 读取本机通话状态，空闲时返回 idle。
+  // @x-platforms ["ios","android"]
+  rpc GetCurrentCall(DeviceRequest) returns (CallInfo);
+  // 替换当前播放的语音文件，从头播放一次。
+  // @x-platforms ["ios","android"]
+  rpc PlayCallMedia(CallMediaRequest) returns (Empty);
+  // 停止播放语音文件，保持通话。
+  // @x-platforms ["ios","android"]
+  rpc StopCallMedia(CallRequest) returns (Empty);
+  // 实时拉取对方 16 kHz 单声道 PCM S16LE 音频，挂断后结束。
+  // @x-platforms ["ios","android"]
+  rpc SubscribeCallAudio(CallRequest) returns (stream CallAudioFrame);
+}
+
+// 拨打通话，可不传音频地址。
+message StartCallRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 对方号码、PN 或 LID。
+  string chat_id = 2;
+  // false 语音，true 视频（暂不支持），必填。
+  optional bool video = 3;
+  // HTTP 或 HTTPS 音频文件地址，支持 MP3、WAV、M4A、Ogg Opus，留空不播放。
+  string url = 4;
+  // true 播完自动挂断，false 或留空保持通话。
+  bool auto_hangup = 5;
+}
+
+// 指定设备当前的通话。
+message CallRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 当前通话 ID。
+  string call_id = 2;
+}
+
+// 接听时音频地址可选，主动播放时必填。
+message CallMediaRequest {
+  // 设备 UUID v4。
+  string device_id = 1;
+  // 当前通话 ID。
+  string call_id = 2;
+  // HTTP 或 HTTPS 音频文件地址，支持 MP3、WAV、M4A、Ogg Opus，接听时可留空，单独播放时必填。
+  string url = 3;
+  // true 播完自动挂断，false 或留空保持通话。
+  bool auto_hangup = 4;
+}
+
+// 拨打或接听的即时结果，不表示媒体已连通。
+message CallResult {
+  // 通话 ID。
+  string call_id = 1;
+  // calling 呼叫中，ringing 响铃，connecting 连接中，connected 已接通。
+  string state = 2;
+}
+
+// 当前设备的通话状态。
+message CallInfo {
+  // idle 空闲，calling 呼叫中，incoming 来电，ringing 响铃，connecting 连接中，connected 已接通。
+  string state = 1;
+  // 当前通话 ID。
+  string call_id = 2;
+  // 对端会话 JID。
+  string chat_id = 3;
+  // incoming 来电，outgoing 去电。
+  string direction = 4;
+  // false 语音，true 视频。
+  bool video = 5;
+  // 接通时长，毫秒。
+  int64 duration_ms = 6;
+  // true 正在播放，false 未播放。
+  bool playing = 7;
+  // 播放位置，毫秒。
+  int64 playback_position_ms = 8;
+  // 文件时长，毫秒。
+  int64 playback_duration_ms = 9;
+}
+
+// 对方单声道音频，不含本机播放内容。
+message CallAudioFrame {
+  // 16 kHz 有符号 16 位小端 PCM，无文件头。
+  bytes pcm = 1;
+}
