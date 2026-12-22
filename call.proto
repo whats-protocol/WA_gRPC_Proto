@@ -1,4 +1,4 @@
-// 一对一通话和语音播放。
+// 一对一语音、视频通话和文件播放。
 syntax = "proto3";
 
 package whatsapp;
@@ -9,13 +9,13 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 通话管理
 service Call {
-  // 向单个联系人拨打语音通话，媒体连通后播放可选文件。
+  // 向单个联系人发起语音或视频通话，媒体连通后播放指定文件一次。
   // @x-platforms ["ios","android"]
   rpc StartCall(StartCallRequest) returns (CallResult);
-  // 接听当前语音来电，媒体连通后播放可选文件。
+  // 按来电类型接听语音或视频通话，媒体连通后播放指定文件一次。
   // @x-platforms ["ios","android"]
   rpc AnswerCall(CallMediaRequest) returns (CallResult);
-  // 拒接尚未接听的语音来电。
+  // 拒接尚未接听的语音或视频来电。
   // @x-platforms ["ios","android"]
   rpc RejectCall(CallRequest) returns (Empty);
   // 取消去电或结束已接听的通话。
@@ -24,10 +24,10 @@ service Call {
   // 读取本机通话状态，空闲时返回 idle。
   // @x-platforms ["ios","android"]
   rpc GetCurrentCall(DeviceRequest) returns (CallInfo);
-  // 替换当前播放的语音文件，从头播放一次。
+  // 按当前通话类型替换文件，从头播放一次，不循环。
   // @x-platforms ["ios","android"]
   rpc PlayCallMedia(CallMediaRequest) returns (Empty);
-  // 停止播放语音文件，保持通话。
+  // 停止播放文件，保持通话。
   // @x-platforms ["ios","android"]
   rpc StopCallMedia(CallRequest) returns (Empty);
   // 实时拉取对方 16 kHz 单声道 PCM S16LE 音频，挂断后结束。
@@ -35,17 +35,17 @@ service Call {
   rpc SubscribeCallAudio(CallRequest) returns (stream CallAudioFrame);
 }
 
-// 拨打通话，可不传音频地址。
+// 拨打通话，可不传媒体地址。
 message StartCallRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // 对方号码、PN 或 LID。
   string chat_id = 2;
-  // false 语音，true 视频（暂不支持），必填。
+  // false 语音，true 视频，必填。
   optional bool video = 3;
-  // HTTP 或 HTTPS 音频文件地址，支持 MP3、WAV、M4A、Ogg Opus，留空不播放。
+  // HTTP 或 HTTPS 文件地址；语音支持 MP3、WAV、M4A、Ogg Opus；视频支持 MP4、MOV、WebM，使用自带声音，无音轨时静音，留空不播放。
   string url = 4;
-  // true 播完自动挂断，false 或留空保持通话。
+  // true 自然播完自动挂断，false 或留空保持通话。
   bool auto_hangup = 5;
 }
 
@@ -57,15 +57,15 @@ message CallRequest {
   string call_id = 2;
 }
 
-// 接听时音频地址可选，主动播放时必填。
+// 接听时媒体地址可选，主动播放时必填。
 message CallMediaRequest {
   // 设备 UUID v4。
   string device_id = 1;
   // 当前通话 ID。
   string call_id = 2;
-  // HTTP 或 HTTPS 音频文件地址，支持 MP3、WAV、M4A、Ogg Opus，接听时可留空，单独播放时必填。
+  // HTTP 或 HTTPS 文件地址；语音支持 MP3、WAV、M4A、Ogg Opus；视频支持 MP4、MOV、WebM，使用自带声音，无音轨时静音，接听时可留空，单独播放时必填。
   string url = 3;
-  // true 播完自动挂断，false 或留空保持通话。
+  // true 自然播完自动挂断，false 或留空保持通话。
   bool auto_hangup = 4;
 }
 
