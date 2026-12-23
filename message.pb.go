@@ -2682,6 +2682,199 @@ func (x *MessageReceipt) GetTimestamp() int64 {
 	return 0
 }
 
+// 一台设备需要生成的消息 ID 数量。
+type MessageIDCount struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4，重复设备的数量合并计算。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 生成数量，必须大于 0。
+	Count         int32 `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessageIDCount) Reset() {
+	*x = MessageIDCount{}
+	mi := &file_message_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageIDCount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageIDCount) ProtoMessage() {}
+
+func (x *MessageIDCount) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageIDCount.ProtoReflect.Descriptor instead.
+func (*MessageIDCount) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *MessageIDCount) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *MessageIDCount) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+// 批量生成消息 ID。
+type GenerateMessageIDsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 至少提交一台设备及生成数量。
+	Items         []*MessageIDCount `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GenerateMessageIDsRequest) Reset() {
+	*x = GenerateMessageIDsRequest{}
+	mi := &file_message_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateMessageIDsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateMessageIDsRequest) ProtoMessage() {}
+
+func (x *GenerateMessageIDsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateMessageIDsRequest.ProtoReflect.Descriptor instead.
+func (*GenerateMessageIDsRequest) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *GenerateMessageIDsRequest) GetItems() []*MessageIDCount {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// 单台设备的生成结果。
+type MessageIDList struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 按设备平台生成的消息 ID，设备不存在时为空数组。
+	MessageIds    []string `protobuf:"bytes,1,rep,name=message_ids,json=messageIds,proto3" json:"message_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessageIDList) Reset() {
+	*x = MessageIDList{}
+	mi := &file_message_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageIDList) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageIDList) ProtoMessage() {}
+
+func (x *MessageIDList) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageIDList.ProtoReflect.Descriptor instead.
+func (*MessageIDList) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *MessageIDList) GetMessageIds() []string {
+	if x != nil {
+		return x.MessageIds
+	}
+	return nil
+}
+
+// 按设备返回批量生成的消息 ID。
+type GenerateMessageIDsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 键为设备 ID，值为该设备的消息 ID 列表。
+	Results       map[string]*MessageIDList `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GenerateMessageIDsResponse) Reset() {
+	*x = GenerateMessageIDsResponse{}
+	mi := &file_message_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateMessageIDsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateMessageIDsResponse) ProtoMessage() {}
+
+func (x *GenerateMessageIDsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateMessageIDsResponse.ProtoReflect.Descriptor instead.
+func (*GenerateMessageIDsResponse) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *GenerateMessageIDsResponse) GetResults() map[string]*MessageIDList {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_message_proto protoreflect.FileDescriptor
 
 const file_message_proto_rawDesc = "" +
@@ -2947,9 +3140,23 @@ const file_message_proto_rawDesc = "" +
 	"\x0eMessageReceipt\x12\x16\n" +
 	"\x06sender\x18\x01 \x01(\tR\x06sender\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1c\n" +
-	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp2\xd9\v\n" +
+	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\"C\n" +
+	"\x0eMessageIDCount\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\"E\n" +
+	"\x19GenerateMessageIDsRequest\x12(\n" +
+	"\x05items\x18\x01 \x03(\v2\x12.wa.MessageIDCountR\x05items\"0\n" +
+	"\rMessageIDList\x12\x1f\n" +
+	"\vmessage_ids\x18\x01 \x03(\tR\n" +
+	"messageIds\"\xb2\x01\n" +
+	"\x1aGenerateMessageIDsResponse\x12E\n" +
+	"\aresults\x18\x01 \x03(\v2+.wa.GenerateMessageIDsResponse.ResultsEntryR\aresults\x1aM\n" +
+	"\fResultsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12'\n" +
+	"\x05value\x18\x02 \x01(\v2\x11.wa.MessageIDListR\x05value:\x028\x012\xae\f\n" +
 	"\aMessage\x12=\n" +
-	"\x11GenerateMessageID\x12\x11.wa.DeviceRequest\x1a\x15.wa.MessageIDResponse\x122\n" +
+	"\x11GenerateMessageID\x12\x11.wa.DeviceRequest\x1a\x15.wa.MessageIDResponse\x12S\n" +
+	"\x12GenerateMessageIDs\x12\x1d.wa.GenerateMessageIDsRequest\x1a\x1e.wa.GenerateMessageIDsResponse\x122\n" +
 	"\aCDNLink\x12\x12.wa.CDNLinkRequest\x1a\x13.wa.CDNLinkResponse\x12D\n" +
 	"\rDownloadMedia\x12\x18.wa.DownloadMediaRequest\x1a\x19.wa.DownloadMediaResponse\x12/\n" +
 	"\x0eRequestHistory\x12\x12.wa.HistoryRequest\x1a\t.wa.Empty\x128\n" +
@@ -2988,41 +3195,46 @@ func file_message_proto_rawDescGZIP() []byte {
 	return file_message_proto_rawDescData
 }
 
-var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
+var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
 var file_message_proto_goTypes = []any{
-	(*MessageIDResponse)(nil),       // 0: wa.MessageIDResponse
-	(*TextReply)(nil),               // 1: wa.TextReply
-	(*SendTextRequest)(nil),         // 2: wa.SendTextRequest
-	(*SendInteractiveRequest)(nil),  // 3: wa.SendInteractiveRequest
-	(*InteractiveCard)(nil),         // 4: wa.InteractiveCard
-	(*InteractiveButton)(nil),       // 5: wa.InteractiveButton
-	(*CDNLinkRequest)(nil),          // 6: wa.CDNLinkRequest
-	(*CDNLinkResponse)(nil),         // 7: wa.CDNLinkResponse
-	(*DownloadMediaRequest)(nil),    // 8: wa.DownloadMediaRequest
-	(*DownloadMediaResponse)(nil),   // 9: wa.DownloadMediaResponse
-	(*SendVisualRequest)(nil),       // 10: wa.SendVisualRequest
-	(*SendAudioRequest)(nil),        // 11: wa.SendAudioRequest
-	(*SendFileRequest)(nil),         // 12: wa.SendFileRequest
-	(*SendMediaRequest)(nil),        // 13: wa.SendMediaRequest
-	(*SendMessageResponse)(nil),     // 14: wa.SendMessageResponse
-	(*HistoryRequest)(nil),          // 15: wa.HistoryRequest
-	(*SendLinkRequest)(nil),         // 16: wa.SendLinkRequest
-	(*SendContactRequest)(nil),      // 17: wa.SendContactRequest
-	(*SendLocationRequest)(nil),     // 18: wa.SendLocationRequest
-	(*SendPollRequest)(nil),         // 19: wa.SendPollRequest
-	(*SendPresenceRequest)(nil),     // 20: wa.SendPresenceRequest
-	(*SendChatPresenceRequest)(nil), // 21: wa.SendChatPresenceRequest
-	(*DeleteMessageRequest)(nil),    // 22: wa.DeleteMessageRequest
-	(*ReactMessageRequest)(nil),     // 23: wa.ReactMessageRequest
-	(*EditMessageRequest)(nil),      // 24: wa.EditMessageRequest
-	(*MarkAsReadRequest)(nil),       // 25: wa.MarkAsReadRequest
-	(*MessageReference)(nil),        // 26: wa.MessageReference
-	(*ForwardMessageRequest)(nil),   // 27: wa.ForwardMessageRequest
-	(*MessageInfoRequest)(nil),      // 28: wa.MessageInfoRequest
-	(*MessageInfoResponse)(nil),     // 29: wa.MessageInfoResponse
-	(*MessageReceipt)(nil),          // 30: wa.MessageReceipt
-	(*DeviceRequest)(nil),           // 31: wa.DeviceRequest
-	(*Empty)(nil),                   // 32: wa.Empty
+	(*MessageIDResponse)(nil),          // 0: wa.MessageIDResponse
+	(*TextReply)(nil),                  // 1: wa.TextReply
+	(*SendTextRequest)(nil),            // 2: wa.SendTextRequest
+	(*SendInteractiveRequest)(nil),     // 3: wa.SendInteractiveRequest
+	(*InteractiveCard)(nil),            // 4: wa.InteractiveCard
+	(*InteractiveButton)(nil),          // 5: wa.InteractiveButton
+	(*CDNLinkRequest)(nil),             // 6: wa.CDNLinkRequest
+	(*CDNLinkResponse)(nil),            // 7: wa.CDNLinkResponse
+	(*DownloadMediaRequest)(nil),       // 8: wa.DownloadMediaRequest
+	(*DownloadMediaResponse)(nil),      // 9: wa.DownloadMediaResponse
+	(*SendVisualRequest)(nil),          // 10: wa.SendVisualRequest
+	(*SendAudioRequest)(nil),           // 11: wa.SendAudioRequest
+	(*SendFileRequest)(nil),            // 12: wa.SendFileRequest
+	(*SendMediaRequest)(nil),           // 13: wa.SendMediaRequest
+	(*SendMessageResponse)(nil),        // 14: wa.SendMessageResponse
+	(*HistoryRequest)(nil),             // 15: wa.HistoryRequest
+	(*SendLinkRequest)(nil),            // 16: wa.SendLinkRequest
+	(*SendContactRequest)(nil),         // 17: wa.SendContactRequest
+	(*SendLocationRequest)(nil),        // 18: wa.SendLocationRequest
+	(*SendPollRequest)(nil),            // 19: wa.SendPollRequest
+	(*SendPresenceRequest)(nil),        // 20: wa.SendPresenceRequest
+	(*SendChatPresenceRequest)(nil),    // 21: wa.SendChatPresenceRequest
+	(*DeleteMessageRequest)(nil),       // 22: wa.DeleteMessageRequest
+	(*ReactMessageRequest)(nil),        // 23: wa.ReactMessageRequest
+	(*EditMessageRequest)(nil),         // 24: wa.EditMessageRequest
+	(*MarkAsReadRequest)(nil),          // 25: wa.MarkAsReadRequest
+	(*MessageReference)(nil),           // 26: wa.MessageReference
+	(*ForwardMessageRequest)(nil),      // 27: wa.ForwardMessageRequest
+	(*MessageInfoRequest)(nil),         // 28: wa.MessageInfoRequest
+	(*MessageInfoResponse)(nil),        // 29: wa.MessageInfoResponse
+	(*MessageReceipt)(nil),             // 30: wa.MessageReceipt
+	(*MessageIDCount)(nil),             // 31: wa.MessageIDCount
+	(*GenerateMessageIDsRequest)(nil),  // 32: wa.GenerateMessageIDsRequest
+	(*MessageIDList)(nil),              // 33: wa.MessageIDList
+	(*GenerateMessageIDsResponse)(nil), // 34: wa.GenerateMessageIDsResponse
+	nil,                                // 35: wa.GenerateMessageIDsResponse.ResultsEntry
+	(*DeviceRequest)(nil),              // 36: wa.DeviceRequest
+	(*Empty)(nil),                      // 37: wa.Empty
 }
 var file_message_proto_depIdxs = []int32{
 	1,  // 0: wa.SendTextRequest.reply:type_name -> wa.TextReply
@@ -3038,61 +3250,66 @@ var file_message_proto_depIdxs = []int32{
 	1,  // 10: wa.SendLocationRequest.reply:type_name -> wa.TextReply
 	1,  // 11: wa.SendPollRequest.reply:type_name -> wa.TextReply
 	30, // 12: wa.MessageInfoResponse.receipts:type_name -> wa.MessageReceipt
-	31, // 13: wa.Message.GenerateMessageID:input_type -> wa.DeviceRequest
-	6,  // 14: wa.Message.CDNLink:input_type -> wa.CDNLinkRequest
-	8,  // 15: wa.Message.DownloadMedia:input_type -> wa.DownloadMediaRequest
-	15, // 16: wa.Message.RequestHistory:input_type -> wa.HistoryRequest
-	2,  // 17: wa.Message.SendText:input_type -> wa.SendTextRequest
-	16, // 18: wa.Message.SendLink:input_type -> wa.SendLinkRequest
-	17, // 19: wa.Message.SendContact:input_type -> wa.SendContactRequest
-	18, // 20: wa.Message.SendLocation:input_type -> wa.SendLocationRequest
-	10, // 21: wa.Message.SendImage:input_type -> wa.SendVisualRequest
-	10, // 22: wa.Message.SendVideo:input_type -> wa.SendVisualRequest
-	11, // 23: wa.Message.SendAudio:input_type -> wa.SendAudioRequest
-	12, // 24: wa.Message.SendFile:input_type -> wa.SendFileRequest
-	13, // 25: wa.Message.SendSticker:input_type -> wa.SendMediaRequest
-	3,  // 26: wa.Message.SendInteractive:input_type -> wa.SendInteractiveRequest
-	19, // 27: wa.Message.SendPoll:input_type -> wa.SendPollRequest
-	20, // 28: wa.Message.SendPresence:input_type -> wa.SendPresenceRequest
-	21, // 29: wa.Message.SendChatPresence:input_type -> wa.SendChatPresenceRequest
-	22, // 30: wa.Message.DeleteMessage:input_type -> wa.DeleteMessageRequest
-	23, // 31: wa.Message.ReactMessage:input_type -> wa.ReactMessageRequest
-	24, // 32: wa.Message.EditMessage:input_type -> wa.EditMessageRequest
-	25, // 33: wa.Message.MarkAsRead:input_type -> wa.MarkAsReadRequest
-	26, // 34: wa.Message.StarMessage:input_type -> wa.MessageReference
-	26, // 35: wa.Message.UnstarMessage:input_type -> wa.MessageReference
-	27, // 36: wa.Message.ForwardMessage:input_type -> wa.ForwardMessageRequest
-	28, // 37: wa.Message.MessageInfo:input_type -> wa.MessageInfoRequest
-	0,  // 38: wa.Message.GenerateMessageID:output_type -> wa.MessageIDResponse
-	7,  // 39: wa.Message.CDNLink:output_type -> wa.CDNLinkResponse
-	9,  // 40: wa.Message.DownloadMedia:output_type -> wa.DownloadMediaResponse
-	32, // 41: wa.Message.RequestHistory:output_type -> wa.Empty
-	14, // 42: wa.Message.SendText:output_type -> wa.SendMessageResponse
-	14, // 43: wa.Message.SendLink:output_type -> wa.SendMessageResponse
-	14, // 44: wa.Message.SendContact:output_type -> wa.SendMessageResponse
-	14, // 45: wa.Message.SendLocation:output_type -> wa.SendMessageResponse
-	14, // 46: wa.Message.SendImage:output_type -> wa.SendMessageResponse
-	14, // 47: wa.Message.SendVideo:output_type -> wa.SendMessageResponse
-	14, // 48: wa.Message.SendAudio:output_type -> wa.SendMessageResponse
-	14, // 49: wa.Message.SendFile:output_type -> wa.SendMessageResponse
-	14, // 50: wa.Message.SendSticker:output_type -> wa.SendMessageResponse
-	14, // 51: wa.Message.SendInteractive:output_type -> wa.SendMessageResponse
-	14, // 52: wa.Message.SendPoll:output_type -> wa.SendMessageResponse
-	32, // 53: wa.Message.SendPresence:output_type -> wa.Empty
-	32, // 54: wa.Message.SendChatPresence:output_type -> wa.Empty
-	32, // 55: wa.Message.DeleteMessage:output_type -> wa.Empty
-	14, // 56: wa.Message.ReactMessage:output_type -> wa.SendMessageResponse
-	14, // 57: wa.Message.EditMessage:output_type -> wa.SendMessageResponse
-	32, // 58: wa.Message.MarkAsRead:output_type -> wa.Empty
-	32, // 59: wa.Message.StarMessage:output_type -> wa.Empty
-	32, // 60: wa.Message.UnstarMessage:output_type -> wa.Empty
-	14, // 61: wa.Message.ForwardMessage:output_type -> wa.SendMessageResponse
-	29, // 62: wa.Message.MessageInfo:output_type -> wa.MessageInfoResponse
-	38, // [38:63] is the sub-list for method output_type
-	13, // [13:38] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	31, // 13: wa.GenerateMessageIDsRequest.items:type_name -> wa.MessageIDCount
+	35, // 14: wa.GenerateMessageIDsResponse.results:type_name -> wa.GenerateMessageIDsResponse.ResultsEntry
+	33, // 15: wa.GenerateMessageIDsResponse.ResultsEntry.value:type_name -> wa.MessageIDList
+	36, // 16: wa.Message.GenerateMessageID:input_type -> wa.DeviceRequest
+	32, // 17: wa.Message.GenerateMessageIDs:input_type -> wa.GenerateMessageIDsRequest
+	6,  // 18: wa.Message.CDNLink:input_type -> wa.CDNLinkRequest
+	8,  // 19: wa.Message.DownloadMedia:input_type -> wa.DownloadMediaRequest
+	15, // 20: wa.Message.RequestHistory:input_type -> wa.HistoryRequest
+	2,  // 21: wa.Message.SendText:input_type -> wa.SendTextRequest
+	16, // 22: wa.Message.SendLink:input_type -> wa.SendLinkRequest
+	17, // 23: wa.Message.SendContact:input_type -> wa.SendContactRequest
+	18, // 24: wa.Message.SendLocation:input_type -> wa.SendLocationRequest
+	10, // 25: wa.Message.SendImage:input_type -> wa.SendVisualRequest
+	10, // 26: wa.Message.SendVideo:input_type -> wa.SendVisualRequest
+	11, // 27: wa.Message.SendAudio:input_type -> wa.SendAudioRequest
+	12, // 28: wa.Message.SendFile:input_type -> wa.SendFileRequest
+	13, // 29: wa.Message.SendSticker:input_type -> wa.SendMediaRequest
+	3,  // 30: wa.Message.SendInteractive:input_type -> wa.SendInteractiveRequest
+	19, // 31: wa.Message.SendPoll:input_type -> wa.SendPollRequest
+	20, // 32: wa.Message.SendPresence:input_type -> wa.SendPresenceRequest
+	21, // 33: wa.Message.SendChatPresence:input_type -> wa.SendChatPresenceRequest
+	22, // 34: wa.Message.DeleteMessage:input_type -> wa.DeleteMessageRequest
+	23, // 35: wa.Message.ReactMessage:input_type -> wa.ReactMessageRequest
+	24, // 36: wa.Message.EditMessage:input_type -> wa.EditMessageRequest
+	25, // 37: wa.Message.MarkAsRead:input_type -> wa.MarkAsReadRequest
+	26, // 38: wa.Message.StarMessage:input_type -> wa.MessageReference
+	26, // 39: wa.Message.UnstarMessage:input_type -> wa.MessageReference
+	27, // 40: wa.Message.ForwardMessage:input_type -> wa.ForwardMessageRequest
+	28, // 41: wa.Message.MessageInfo:input_type -> wa.MessageInfoRequest
+	0,  // 42: wa.Message.GenerateMessageID:output_type -> wa.MessageIDResponse
+	34, // 43: wa.Message.GenerateMessageIDs:output_type -> wa.GenerateMessageIDsResponse
+	7,  // 44: wa.Message.CDNLink:output_type -> wa.CDNLinkResponse
+	9,  // 45: wa.Message.DownloadMedia:output_type -> wa.DownloadMediaResponse
+	37, // 46: wa.Message.RequestHistory:output_type -> wa.Empty
+	14, // 47: wa.Message.SendText:output_type -> wa.SendMessageResponse
+	14, // 48: wa.Message.SendLink:output_type -> wa.SendMessageResponse
+	14, // 49: wa.Message.SendContact:output_type -> wa.SendMessageResponse
+	14, // 50: wa.Message.SendLocation:output_type -> wa.SendMessageResponse
+	14, // 51: wa.Message.SendImage:output_type -> wa.SendMessageResponse
+	14, // 52: wa.Message.SendVideo:output_type -> wa.SendMessageResponse
+	14, // 53: wa.Message.SendAudio:output_type -> wa.SendMessageResponse
+	14, // 54: wa.Message.SendFile:output_type -> wa.SendMessageResponse
+	14, // 55: wa.Message.SendSticker:output_type -> wa.SendMessageResponse
+	14, // 56: wa.Message.SendInteractive:output_type -> wa.SendMessageResponse
+	14, // 57: wa.Message.SendPoll:output_type -> wa.SendMessageResponse
+	37, // 58: wa.Message.SendPresence:output_type -> wa.Empty
+	37, // 59: wa.Message.SendChatPresence:output_type -> wa.Empty
+	37, // 60: wa.Message.DeleteMessage:output_type -> wa.Empty
+	14, // 61: wa.Message.ReactMessage:output_type -> wa.SendMessageResponse
+	14, // 62: wa.Message.EditMessage:output_type -> wa.SendMessageResponse
+	37, // 63: wa.Message.MarkAsRead:output_type -> wa.Empty
+	37, // 64: wa.Message.StarMessage:output_type -> wa.Empty
+	37, // 65: wa.Message.UnstarMessage:output_type -> wa.Empty
+	14, // 66: wa.Message.ForwardMessage:output_type -> wa.SendMessageResponse
+	29, // 67: wa.Message.MessageInfo:output_type -> wa.MessageInfoResponse
+	42, // [42:68] is the sub-list for method output_type
+	16, // [16:42] is the sub-list for method input_type
+	16, // [16:16] is the sub-list for extension type_name
+	16, // [16:16] is the sub-list for extension extendee
+	0,  // [0:16] is the sub-list for field type_name
 }
 
 func init() { file_message_proto_init() }
@@ -3122,7 +3339,7 @@ func file_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_message_proto_rawDesc), len(file_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   31,
+			NumMessages:   36,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

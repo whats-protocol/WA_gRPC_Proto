@@ -21,31 +21,32 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Message_GenerateMessageID_FullMethodName = "/wa.Message/GenerateMessageID"
-	Message_CDNLink_FullMethodName           = "/wa.Message/CDNLink"
-	Message_DownloadMedia_FullMethodName     = "/wa.Message/DownloadMedia"
-	Message_RequestHistory_FullMethodName    = "/wa.Message/RequestHistory"
-	Message_SendText_FullMethodName          = "/wa.Message/SendText"
-	Message_SendLink_FullMethodName          = "/wa.Message/SendLink"
-	Message_SendContact_FullMethodName       = "/wa.Message/SendContact"
-	Message_SendLocation_FullMethodName      = "/wa.Message/SendLocation"
-	Message_SendImage_FullMethodName         = "/wa.Message/SendImage"
-	Message_SendVideo_FullMethodName         = "/wa.Message/SendVideo"
-	Message_SendAudio_FullMethodName         = "/wa.Message/SendAudio"
-	Message_SendFile_FullMethodName          = "/wa.Message/SendFile"
-	Message_SendSticker_FullMethodName       = "/wa.Message/SendSticker"
-	Message_SendInteractive_FullMethodName   = "/wa.Message/SendInteractive"
-	Message_SendPoll_FullMethodName          = "/wa.Message/SendPoll"
-	Message_SendPresence_FullMethodName      = "/wa.Message/SendPresence"
-	Message_SendChatPresence_FullMethodName  = "/wa.Message/SendChatPresence"
-	Message_DeleteMessage_FullMethodName     = "/wa.Message/DeleteMessage"
-	Message_ReactMessage_FullMethodName      = "/wa.Message/ReactMessage"
-	Message_EditMessage_FullMethodName       = "/wa.Message/EditMessage"
-	Message_MarkAsRead_FullMethodName        = "/wa.Message/MarkAsRead"
-	Message_StarMessage_FullMethodName       = "/wa.Message/StarMessage"
-	Message_UnstarMessage_FullMethodName     = "/wa.Message/UnstarMessage"
-	Message_ForwardMessage_FullMethodName    = "/wa.Message/ForwardMessage"
-	Message_MessageInfo_FullMethodName       = "/wa.Message/MessageInfo"
+	Message_GenerateMessageID_FullMethodName  = "/wa.Message/GenerateMessageID"
+	Message_GenerateMessageIDs_FullMethodName = "/wa.Message/GenerateMessageIDs"
+	Message_CDNLink_FullMethodName            = "/wa.Message/CDNLink"
+	Message_DownloadMedia_FullMethodName      = "/wa.Message/DownloadMedia"
+	Message_RequestHistory_FullMethodName     = "/wa.Message/RequestHistory"
+	Message_SendText_FullMethodName           = "/wa.Message/SendText"
+	Message_SendLink_FullMethodName           = "/wa.Message/SendLink"
+	Message_SendContact_FullMethodName        = "/wa.Message/SendContact"
+	Message_SendLocation_FullMethodName       = "/wa.Message/SendLocation"
+	Message_SendImage_FullMethodName          = "/wa.Message/SendImage"
+	Message_SendVideo_FullMethodName          = "/wa.Message/SendVideo"
+	Message_SendAudio_FullMethodName          = "/wa.Message/SendAudio"
+	Message_SendFile_FullMethodName           = "/wa.Message/SendFile"
+	Message_SendSticker_FullMethodName        = "/wa.Message/SendSticker"
+	Message_SendInteractive_FullMethodName    = "/wa.Message/SendInteractive"
+	Message_SendPoll_FullMethodName           = "/wa.Message/SendPoll"
+	Message_SendPresence_FullMethodName       = "/wa.Message/SendPresence"
+	Message_SendChatPresence_FullMethodName   = "/wa.Message/SendChatPresence"
+	Message_DeleteMessage_FullMethodName      = "/wa.Message/DeleteMessage"
+	Message_ReactMessage_FullMethodName       = "/wa.Message/ReactMessage"
+	Message_EditMessage_FullMethodName        = "/wa.Message/EditMessage"
+	Message_MarkAsRead_FullMethodName         = "/wa.Message/MarkAsRead"
+	Message_StarMessage_FullMethodName        = "/wa.Message/StarMessage"
+	Message_UnstarMessage_FullMethodName      = "/wa.Message/UnstarMessage"
+	Message_ForwardMessage_FullMethodName     = "/wa.Message/ForwardMessage"
+	Message_MessageInfo_FullMethodName        = "/wa.Message/MessageInfo"
 )
 
 // MessageClient is the client API for Message service.
@@ -55,6 +56,9 @@ type MessageClient interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error)
+	// 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
+	// @x-platforms ["web","ios","android"]
+	GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponse, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error)
@@ -140,6 +144,15 @@ func NewMessageClient(cc grpc.ClientConnInterface) MessageClient {
 func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error) {
 	out := new(MessageIDResponse)
 	err := c.cc.Invoke(ctx, Message_GenerateMessageID_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *messageClient) GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponse, error) {
+	out := new(GenerateMessageIDsResponse)
+	err := c.cc.Invoke(ctx, Message_GenerateMessageIDs_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -369,6 +382,9 @@ type MessageServer interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error)
+	// 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
+	// @x-platforms ["web","ios","android"]
+	GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponse, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
 	CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error)
@@ -450,6 +466,9 @@ type UnimplementedMessageServer struct {
 
 func (UnimplementedMessageServer) GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GenerateMessageID not implemented")
+}
+func (UnimplementedMessageServer) GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GenerateMessageIDs not implemented")
 }
 func (UnimplementedMessageServer) CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CDNLink not implemented")
@@ -550,6 +569,24 @@ func _Message_GenerateMessageID_Handler(srv interface{}, ctx context.Context, de
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(MessageServer).GenerateMessageID(ctx, req.(*DeviceRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Message_GenerateMessageIDs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GenerateMessageIDsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MessageServer).GenerateMessageIDs(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Message_GenerateMessageIDs_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MessageServer).GenerateMessageIDs(ctx, req.(*GenerateMessageIDsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -996,6 +1033,10 @@ var Message_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GenerateMessageID",
 			Handler:    _Message_GenerateMessageID_Handler,
+		},
+		{
+			MethodName: "GenerateMessageIDs",
+			Handler:    _Message_GenerateMessageIDs_Handler,
 		},
 		{
 			MethodName: "CDNLink",

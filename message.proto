@@ -12,6 +12,9 @@ service Message {
   // 按设备平台生成一个消息 ID，无需在线，不会发送消息。
   // @x-platforms ["web","ios","android"]
   rpc GenerateMessageID(DeviceRequest) returns (MessageIDResponse);
+  // 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
+  // @x-platforms ["web","ios","android"]
+  rpc GenerateMessageIDs(GenerateMessageIDsRequest) returns (GenerateMessageIDsResponse);
   // 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
   // @x-platforms ["web","ios","android"]
   rpc CDNLink(CDNLinkRequest) returns (CDNLinkResponse);
@@ -544,4 +547,30 @@ message MessageReceipt {
   string status = 2;
   // 该状态首次发生的时间，Unix 秒。
   int64 timestamp = 3;
+}
+
+// 一台设备需要生成的消息 ID 数量。
+message MessageIDCount {
+  // 设备 UUID v4，重复设备的数量合并计算。
+  string device_id = 1;
+  // 生成数量，必须大于 0。
+  int32 count = 2;
+}
+
+// 批量生成消息 ID。
+message GenerateMessageIDsRequest {
+  // 至少提交一台设备及生成数量。
+  repeated MessageIDCount items = 1;
+}
+
+// 单台设备的生成结果。
+message MessageIDList {
+  // 按设备平台生成的消息 ID，设备不存在时为空数组。
+  repeated string message_ids = 1;
+}
+
+// 按设备返回批量生成的消息 ID。
+message GenerateMessageIDsResponse {
+  // 键为设备 ID，值为该设备的消息 ID 列表。
+  map<string, MessageIDList> results = 1;
 }
