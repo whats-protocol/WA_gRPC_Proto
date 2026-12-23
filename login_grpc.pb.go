@@ -38,7 +38,7 @@ type WALoginClient interface {
 	// 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
 	// @x-platforms ["ios","android"]
 	MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 获取当前登录二维码，扫码后通过账号状态确认登录结果。
+	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
 	// @x-platforms ["web","ios","android"]
 	LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponse, error)
 	// 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
@@ -172,7 +172,7 @@ type WALoginServer interface {
 	// 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
 	// @x-platforms ["ios","android"]
 	MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfo, error)
-	// 获取当前登录二维码，扫码后通过账号状态确认登录结果。
+	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
 	// @x-platforms ["web","ios","android"]
 	LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponse, error)
 	// 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。

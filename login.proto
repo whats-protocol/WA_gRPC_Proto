@@ -14,7 +14,7 @@ service WALogin {
   // @x-platforms ["ios","android"]
   rpc MigrateBusiness(MigrateBusinessRequest) returns (DeviceInfo);
 
-  // 获取当前登录二维码，扫码后通过账号状态确认登录结果。
+  // 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
   // @x-platforms ["web","ios","android"]
   rpc LoginQR(LoginQRRequest) returns (LoginQRResponse);
 
