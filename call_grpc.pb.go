@@ -21,14 +21,14 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Call_StartCall_FullMethodName          = "/whatsapp.Call/StartCall"
-	Call_AnswerCall_FullMethodName         = "/whatsapp.Call/AnswerCall"
-	Call_RejectCall_FullMethodName         = "/whatsapp.Call/RejectCall"
-	Call_EndCall_FullMethodName            = "/whatsapp.Call/EndCall"
-	Call_GetCurrentCall_FullMethodName     = "/whatsapp.Call/GetCurrentCall"
-	Call_PlayCallMedia_FullMethodName      = "/whatsapp.Call/PlayCallMedia"
-	Call_StopCallMedia_FullMethodName      = "/whatsapp.Call/StopCallMedia"
-	Call_SubscribeCallAudio_FullMethodName = "/whatsapp.Call/SubscribeCallAudio"
+	Call_StartCall_FullMethodName          = "/wa.Call/StartCall"
+	Call_AnswerCall_FullMethodName         = "/wa.Call/AnswerCall"
+	Call_RejectCall_FullMethodName         = "/wa.Call/RejectCall"
+	Call_EndCall_FullMethodName            = "/wa.Call/EndCall"
+	Call_GetCurrentCall_FullMethodName     = "/wa.Call/GetCurrentCall"
+	Call_PlayCallMedia_FullMethodName      = "/wa.Call/PlayCallMedia"
+	Call_StopCallMedia_FullMethodName      = "/wa.Call/StopCallMedia"
+	Call_SubscribeCallAudio_FullMethodName = "/wa.Call/SubscribeCallAudio"
 )
 
 // CallClient is the client API for Call service.
@@ -387,7 +387,7 @@ func (x *callSubscribeCallAudioServer) Send(m *CallAudioFrame) error {
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Call_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Call",
+	ServiceName: "wa.Call",
 	HandlerType: (*CallServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

@@ -2686,7 +2686,7 @@ var File_message_proto protoreflect.FileDescriptor
 
 const file_message_proto_rawDesc = "" +
 	"\n" +
-	"\rmessage.proto\x12\bwhatsapp\x1a\fcommon.proto\"2\n" +
+	"\rmessage.proto\x12\x02wa\x1a\fcommon.proto\"2\n" +
 	"\x11MessageIDResponse\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\"V\n" +
@@ -2694,36 +2694,36 @@ const file_message_proto_rawDesc = "" +
 	"\n" +
 	"message_id\x18\x01 \x01(\tR\tmessageId\x12\x16\n" +
 	"\x06sender\x18\x02 \x01(\tR\x06sender\x12\x12\n" +
-	"\x04text\x18\x03 \x01(\tR\x04text\"\xa8\x02\n" +
+	"\x04text\x18\x03 \x01(\tR\x04text\"\xa2\x02\n" +
 	"\x0fSendTextRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x12\n" +
 	"\x04text\x18\x03 \x01(\tR\x04text\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x04 \x01(\tR\tmessageId\x12\x1a\n" +
-	"\bmentions\x18\x05 \x03(\tR\bmentions\x12)\n" +
-	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\bmentions\x18\x05 \x03(\tR\bmentions\x12#\n" +
+	"\x05reply\x18\x06 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\a \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\b \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
-	"\t_duration\"\xcc\x02\n" +
+	"\t_duration\"\xc0\x02\n" +
 	"\x16SendInteractiveRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
-	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12/\n" +
-	"\x05cards\x18\x03 \x03(\v2\x19.whatsapp.InteractiveCardR\x05cards\x12\x1d\n" +
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12)\n" +
+	"\x05cards\x18\x03 \x03(\v2\x13.wa.InteractiveCardR\x05cards\x12\x1d\n" +
 	"\n" +
 	"message_id\x18\x04 \x01(\tR\tmessageId\x12\x1a\n" +
-	"\bmentions\x18\x05 \x03(\tR\bmentions\x12)\n" +
-	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"\bmentions\x18\x05 \x03(\tR\bmentions\x12#\n" +
+	"\x05reply\x18\x06 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\a \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\b \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
-	"\t_duration\"\x8f\x01\n" +
+	"\t_duration\"\x89\x01\n" +
 	"\x0fInteractiveCard\x12\x12\n" +
 	"\x04body\x18\x01 \x01(\tR\x04body\x12\x16\n" +
 	"\x06footer\x18\x02 \x01(\tR\x06footer\x12\x19\n" +
-	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x125\n" +
-	"\abuttons\x18\x04 \x03(\v2\x1b.whatsapp.InteractiveButtonR\abuttons\"\xac\x01\n" +
+	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12/\n" +
+	"\abuttons\x18\x04 \x03(\v2\x15.wa.InteractiveButtonR\abuttons\"\xac\x01\n" +
 	"\x11InteractiveButton\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12!\n" +
 	"\fdisplay_text\x18\x02 \x01(\tR\vdisplayText\x12\x10\n" +
@@ -2746,14 +2746,14 @@ const file_message_proto_rawDesc = "" +
 	"\x15DownloadMediaResponse\x12\x12\n" +
 	"\x04file\x18\x01 \x01(\fR\x04file\x12\x1b\n" +
 	"\tfile_name\x18\x02 \x01(\tR\bfileName\x12\x1a\n" +
-	"\bmimetype\x18\x03 \x01(\tR\bmimetype\"\xfb\x02\n" +
+	"\bmimetype\x18\x03 \x01(\tR\bmimetype\"\xf5\x02\n" +
 	"\x11SendVisualRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
 	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\x05 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01\x12\x18\n" +
 	"\acaption\x18\b \x01(\tR\acaption\x12\x1a\n" +
@@ -2763,40 +2763,40 @@ const file_message_proto_rawDesc = "" +
 	"\r_is_forwardedB\v\n" +
 	"\t_durationB\f\n" +
 	"\n" +
-	"_view_once\"\xb3\x02\n" +
+	"_view_once\"\xad\x02\n" +
 	"\x10SendAudioRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
 	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\x05 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01\x12\x15\n" +
 	"\x03ptt\x18\b \x01(\bH\x02R\x03ptt\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
 	"\t_durationB\x06\n" +
-	"\x04_ptt\"\xca\x02\n" +
+	"\x04_ptt\"\xc4\x02\n" +
 	"\x0fSendFileRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
 	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\x05 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01\x12\x1b\n" +
 	"\tfile_name\x18\b \x01(\tR\bfileName\x12\x18\n" +
 	"\acaption\x18\t \x01(\tR\acaptionB\x0f\n" +
 	"\r_is_forwardedB\v\n" +
-	"\t_duration\"\x94\x02\n" +
+	"\t_duration\"\x8e\x02\n" +
 	"\x10SendMediaRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
 	"\bcdn_link\x18\x03 \x01(\tR\acdnLink\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x04 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\x05 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x04 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\x05 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\x06 \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\a \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
@@ -2815,7 +2815,7 @@ const file_message_proto_rawDesc = "" +
 	"\ttimestamp\x18\x05 \x01(\x03R\ttimestamp\x12\x14\n" +
 	"\x05count\x18\x06 \x01(\x05R\x05countB\n" +
 	"\n" +
-	"\b_from_me\"\xc2\x02\n" +
+	"\b_from_me\"\xbc\x02\n" +
 	"\x0fSendLinkRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x12\n" +
@@ -2823,39 +2823,39 @@ const file_message_proto_rawDesc = "" +
 	"\acaption\x18\x04 \x01(\tR\acaption\x12\x1a\n" +
 	"\bmentions\x18\x05 \x03(\tR\bmentions\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x06 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\a \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x06 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\a \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\b \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\t \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
-	"\t_duration\"\xc3\x02\n" +
+	"\t_duration\"\xbd\x02\n" +
 	"\x12SendContactRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12!\n" +
 	"\fcontact_name\x18\x03 \x01(\tR\vcontactName\x12#\n" +
 	"\rcontact_phone\x18\x04 \x01(\tR\fcontactPhone\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x05 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x05 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\x06 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\a \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\b \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
-	"\t_duration\"\xdb\x02\n" +
+	"\t_duration\"\xd5\x02\n" +
 	"\x13SendLocationRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1f\n" +
 	"\blatitude\x18\x03 \x01(\x01H\x00R\blatitude\x88\x01\x01\x12!\n" +
 	"\tlongitude\x18\x04 \x01(\x01H\x01R\tlongitude\x88\x01\x01\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x05 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\x06 \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x05 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\x06 \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\a \x01(\bH\x02R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\b \x01(\rH\x03R\bduration\x88\x01\x01B\v\n" +
 	"\t_latitudeB\f\n" +
 	"\n" +
 	"_longitudeB\x0f\n" +
 	"\r_is_forwardedB\v\n" +
-	"\t_duration\"\xcd\x02\n" +
+	"\t_duration\"\xc7\x02\n" +
 	"\x0fSendPollRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1a\n" +
@@ -2864,8 +2864,8 @@ const file_message_proto_rawDesc = "" +
 	"\n" +
 	"max_answer\x18\x05 \x01(\rR\tmaxAnswer\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x06 \x01(\tR\tmessageId\x12)\n" +
-	"\x05reply\x18\a \x01(\v2\x13.whatsapp.TextReplyR\x05reply\x12&\n" +
+	"message_id\x18\x06 \x01(\tR\tmessageId\x12#\n" +
+	"\x05reply\x18\a \x01(\v2\r.wa.TextReplyR\x05reply\x12&\n" +
 	"\fis_forwarded\x18\b \x01(\bH\x00R\visForwarded\x88\x01\x01\x12\x1f\n" +
 	"\bduration\x18\t \x01(\rH\x01R\bduration\x88\x01\x01B\x0f\n" +
 	"\r_is_forwardedB\v\n" +
@@ -2938,43 +2938,43 @@ const file_message_proto_rawDesc = "" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x03 \x01(\tR\tmessageId\"\x83\x01\n" +
+	"message_id\x18\x03 \x01(\tR\tmessageId\"}\n" +
 	"\x13MessageInfoResponse\x12\x17\n" +
 	"\achat_id\x18\x01 \x01(\tR\x06chatId\x12\x1d\n" +
 	"\n" +
-	"message_id\x18\x02 \x01(\tR\tmessageId\x124\n" +
-	"\breceipts\x18\x03 \x03(\v2\x18.whatsapp.MessageReceiptR\breceipts\"^\n" +
+	"message_id\x18\x02 \x01(\tR\tmessageId\x12.\n" +
+	"\breceipts\x18\x03 \x03(\v2\x12.wa.MessageReceiptR\breceipts\"^\n" +
 	"\x0eMessageReceipt\x12\x16\n" +
 	"\x06sender\x18\x01 \x01(\tR\x06sender\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1c\n" +
-	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp2\x85\x0e\n" +
-	"\aMessage\x12I\n" +
-	"\x11GenerateMessageID\x12\x17.whatsapp.DeviceRequest\x1a\x1b.whatsapp.MessageIDResponse\x12>\n" +
-	"\aCDNLink\x12\x18.whatsapp.CDNLinkRequest\x1a\x19.whatsapp.CDNLinkResponse\x12P\n" +
-	"\rDownloadMedia\x12\x1e.whatsapp.DownloadMediaRequest\x1a\x1f.whatsapp.DownloadMediaResponse\x12;\n" +
-	"\x0eRequestHistory\x12\x18.whatsapp.HistoryRequest\x1a\x0f.whatsapp.Empty\x12D\n" +
-	"\bSendText\x12\x19.whatsapp.SendTextRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
-	"\bSendLink\x12\x19.whatsapp.SendLinkRequest\x1a\x1d.whatsapp.SendMessageResponse\x12J\n" +
-	"\vSendContact\x12\x1c.whatsapp.SendContactRequest\x1a\x1d.whatsapp.SendMessageResponse\x12L\n" +
-	"\fSendLocation\x12\x1d.whatsapp.SendLocationRequest\x1a\x1d.whatsapp.SendMessageResponse\x12G\n" +
-	"\tSendImage\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12G\n" +
-	"\tSendVideo\x12\x1b.whatsapp.SendVisualRequest\x1a\x1d.whatsapp.SendMessageResponse\x12F\n" +
-	"\tSendAudio\x12\x1a.whatsapp.SendAudioRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
-	"\bSendFile\x12\x19.whatsapp.SendFileRequest\x1a\x1d.whatsapp.SendMessageResponse\x12H\n" +
-	"\vSendSticker\x12\x1a.whatsapp.SendMediaRequest\x1a\x1d.whatsapp.SendMessageResponse\x12R\n" +
-	"\x0fSendInteractive\x12 .whatsapp.SendInteractiveRequest\x1a\x1d.whatsapp.SendMessageResponse\x12D\n" +
-	"\bSendPoll\x12\x19.whatsapp.SendPollRequest\x1a\x1d.whatsapp.SendMessageResponse\x12>\n" +
-	"\fSendPresence\x12\x1d.whatsapp.SendPresenceRequest\x1a\x0f.whatsapp.Empty\x12F\n" +
-	"\x10SendChatPresence\x12!.whatsapp.SendChatPresenceRequest\x1a\x0f.whatsapp.Empty\x12@\n" +
-	"\rDeleteMessage\x12\x1e.whatsapp.DeleteMessageRequest\x1a\x0f.whatsapp.Empty\x12L\n" +
-	"\fReactMessage\x12\x1d.whatsapp.ReactMessageRequest\x1a\x1d.whatsapp.SendMessageResponse\x12J\n" +
-	"\vEditMessage\x12\x1c.whatsapp.EditMessageRequest\x1a\x1d.whatsapp.SendMessageResponse\x12:\n" +
+	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp2\xd9\v\n" +
+	"\aMessage\x12=\n" +
+	"\x11GenerateMessageID\x12\x11.wa.DeviceRequest\x1a\x15.wa.MessageIDResponse\x122\n" +
+	"\aCDNLink\x12\x12.wa.CDNLinkRequest\x1a\x13.wa.CDNLinkResponse\x12D\n" +
+	"\rDownloadMedia\x12\x18.wa.DownloadMediaRequest\x1a\x19.wa.DownloadMediaResponse\x12/\n" +
+	"\x0eRequestHistory\x12\x12.wa.HistoryRequest\x1a\t.wa.Empty\x128\n" +
+	"\bSendText\x12\x13.wa.SendTextRequest\x1a\x17.wa.SendMessageResponse\x128\n" +
+	"\bSendLink\x12\x13.wa.SendLinkRequest\x1a\x17.wa.SendMessageResponse\x12>\n" +
+	"\vSendContact\x12\x16.wa.SendContactRequest\x1a\x17.wa.SendMessageResponse\x12@\n" +
+	"\fSendLocation\x12\x17.wa.SendLocationRequest\x1a\x17.wa.SendMessageResponse\x12;\n" +
+	"\tSendImage\x12\x15.wa.SendVisualRequest\x1a\x17.wa.SendMessageResponse\x12;\n" +
+	"\tSendVideo\x12\x15.wa.SendVisualRequest\x1a\x17.wa.SendMessageResponse\x12:\n" +
+	"\tSendAudio\x12\x14.wa.SendAudioRequest\x1a\x17.wa.SendMessageResponse\x128\n" +
+	"\bSendFile\x12\x13.wa.SendFileRequest\x1a\x17.wa.SendMessageResponse\x12<\n" +
+	"\vSendSticker\x12\x14.wa.SendMediaRequest\x1a\x17.wa.SendMessageResponse\x12F\n" +
+	"\x0fSendInteractive\x12\x1a.wa.SendInteractiveRequest\x1a\x17.wa.SendMessageResponse\x128\n" +
+	"\bSendPoll\x12\x13.wa.SendPollRequest\x1a\x17.wa.SendMessageResponse\x122\n" +
+	"\fSendPresence\x12\x17.wa.SendPresenceRequest\x1a\t.wa.Empty\x12:\n" +
+	"\x10SendChatPresence\x12\x1b.wa.SendChatPresenceRequest\x1a\t.wa.Empty\x124\n" +
+	"\rDeleteMessage\x12\x18.wa.DeleteMessageRequest\x1a\t.wa.Empty\x12@\n" +
+	"\fReactMessage\x12\x17.wa.ReactMessageRequest\x1a\x17.wa.SendMessageResponse\x12>\n" +
+	"\vEditMessage\x12\x16.wa.EditMessageRequest\x1a\x17.wa.SendMessageResponse\x12.\n" +
 	"\n" +
-	"MarkAsRead\x12\x1b.whatsapp.MarkAsReadRequest\x1a\x0f.whatsapp.Empty\x12:\n" +
-	"\vStarMessage\x12\x1a.whatsapp.MessageReference\x1a\x0f.whatsapp.Empty\x12<\n" +
-	"\rUnstarMessage\x12\x1a.whatsapp.MessageReference\x1a\x0f.whatsapp.Empty\x12P\n" +
-	"\x0eForwardMessage\x12\x1f.whatsapp.ForwardMessageRequest\x1a\x1d.whatsapp.SendMessageResponse\x12J\n" +
-	"\vMessageInfo\x12\x1c.whatsapp.MessageInfoRequest\x1a\x1d.whatsapp.MessageInfoResponseB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"MarkAsRead\x12\x15.wa.MarkAsReadRequest\x1a\t.wa.Empty\x12.\n" +
+	"\vStarMessage\x12\x14.wa.MessageReference\x1a\t.wa.Empty\x120\n" +
+	"\rUnstarMessage\x12\x14.wa.MessageReference\x1a\t.wa.Empty\x12D\n" +
+	"\x0eForwardMessage\x12\x19.wa.ForwardMessageRequest\x1a\x17.wa.SendMessageResponse\x12>\n" +
+	"\vMessageInfo\x12\x16.wa.MessageInfoRequest\x1a\x17.wa.MessageInfoResponseB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_message_proto_rawDescOnce sync.Once
@@ -2990,104 +2990,104 @@ func file_message_proto_rawDescGZIP() []byte {
 
 var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_message_proto_goTypes = []any{
-	(*MessageIDResponse)(nil),       // 0: whatsapp.MessageIDResponse
-	(*TextReply)(nil),               // 1: whatsapp.TextReply
-	(*SendTextRequest)(nil),         // 2: whatsapp.SendTextRequest
-	(*SendInteractiveRequest)(nil),  // 3: whatsapp.SendInteractiveRequest
-	(*InteractiveCard)(nil),         // 4: whatsapp.InteractiveCard
-	(*InteractiveButton)(nil),       // 5: whatsapp.InteractiveButton
-	(*CDNLinkRequest)(nil),          // 6: whatsapp.CDNLinkRequest
-	(*CDNLinkResponse)(nil),         // 7: whatsapp.CDNLinkResponse
-	(*DownloadMediaRequest)(nil),    // 8: whatsapp.DownloadMediaRequest
-	(*DownloadMediaResponse)(nil),   // 9: whatsapp.DownloadMediaResponse
-	(*SendVisualRequest)(nil),       // 10: whatsapp.SendVisualRequest
-	(*SendAudioRequest)(nil),        // 11: whatsapp.SendAudioRequest
-	(*SendFileRequest)(nil),         // 12: whatsapp.SendFileRequest
-	(*SendMediaRequest)(nil),        // 13: whatsapp.SendMediaRequest
-	(*SendMessageResponse)(nil),     // 14: whatsapp.SendMessageResponse
-	(*HistoryRequest)(nil),          // 15: whatsapp.HistoryRequest
-	(*SendLinkRequest)(nil),         // 16: whatsapp.SendLinkRequest
-	(*SendContactRequest)(nil),      // 17: whatsapp.SendContactRequest
-	(*SendLocationRequest)(nil),     // 18: whatsapp.SendLocationRequest
-	(*SendPollRequest)(nil),         // 19: whatsapp.SendPollRequest
-	(*SendPresenceRequest)(nil),     // 20: whatsapp.SendPresenceRequest
-	(*SendChatPresenceRequest)(nil), // 21: whatsapp.SendChatPresenceRequest
-	(*DeleteMessageRequest)(nil),    // 22: whatsapp.DeleteMessageRequest
-	(*ReactMessageRequest)(nil),     // 23: whatsapp.ReactMessageRequest
-	(*EditMessageRequest)(nil),      // 24: whatsapp.EditMessageRequest
-	(*MarkAsReadRequest)(nil),       // 25: whatsapp.MarkAsReadRequest
-	(*MessageReference)(nil),        // 26: whatsapp.MessageReference
-	(*ForwardMessageRequest)(nil),   // 27: whatsapp.ForwardMessageRequest
-	(*MessageInfoRequest)(nil),      // 28: whatsapp.MessageInfoRequest
-	(*MessageInfoResponse)(nil),     // 29: whatsapp.MessageInfoResponse
-	(*MessageReceipt)(nil),          // 30: whatsapp.MessageReceipt
-	(*DeviceRequest)(nil),           // 31: whatsapp.DeviceRequest
-	(*Empty)(nil),                   // 32: whatsapp.Empty
+	(*MessageIDResponse)(nil),       // 0: wa.MessageIDResponse
+	(*TextReply)(nil),               // 1: wa.TextReply
+	(*SendTextRequest)(nil),         // 2: wa.SendTextRequest
+	(*SendInteractiveRequest)(nil),  // 3: wa.SendInteractiveRequest
+	(*InteractiveCard)(nil),         // 4: wa.InteractiveCard
+	(*InteractiveButton)(nil),       // 5: wa.InteractiveButton
+	(*CDNLinkRequest)(nil),          // 6: wa.CDNLinkRequest
+	(*CDNLinkResponse)(nil),         // 7: wa.CDNLinkResponse
+	(*DownloadMediaRequest)(nil),    // 8: wa.DownloadMediaRequest
+	(*DownloadMediaResponse)(nil),   // 9: wa.DownloadMediaResponse
+	(*SendVisualRequest)(nil),       // 10: wa.SendVisualRequest
+	(*SendAudioRequest)(nil),        // 11: wa.SendAudioRequest
+	(*SendFileRequest)(nil),         // 12: wa.SendFileRequest
+	(*SendMediaRequest)(nil),        // 13: wa.SendMediaRequest
+	(*SendMessageResponse)(nil),     // 14: wa.SendMessageResponse
+	(*HistoryRequest)(nil),          // 15: wa.HistoryRequest
+	(*SendLinkRequest)(nil),         // 16: wa.SendLinkRequest
+	(*SendContactRequest)(nil),      // 17: wa.SendContactRequest
+	(*SendLocationRequest)(nil),     // 18: wa.SendLocationRequest
+	(*SendPollRequest)(nil),         // 19: wa.SendPollRequest
+	(*SendPresenceRequest)(nil),     // 20: wa.SendPresenceRequest
+	(*SendChatPresenceRequest)(nil), // 21: wa.SendChatPresenceRequest
+	(*DeleteMessageRequest)(nil),    // 22: wa.DeleteMessageRequest
+	(*ReactMessageRequest)(nil),     // 23: wa.ReactMessageRequest
+	(*EditMessageRequest)(nil),      // 24: wa.EditMessageRequest
+	(*MarkAsReadRequest)(nil),       // 25: wa.MarkAsReadRequest
+	(*MessageReference)(nil),        // 26: wa.MessageReference
+	(*ForwardMessageRequest)(nil),   // 27: wa.ForwardMessageRequest
+	(*MessageInfoRequest)(nil),      // 28: wa.MessageInfoRequest
+	(*MessageInfoResponse)(nil),     // 29: wa.MessageInfoResponse
+	(*MessageReceipt)(nil),          // 30: wa.MessageReceipt
+	(*DeviceRequest)(nil),           // 31: wa.DeviceRequest
+	(*Empty)(nil),                   // 32: wa.Empty
 }
 var file_message_proto_depIdxs = []int32{
-	1,  // 0: whatsapp.SendTextRequest.reply:type_name -> whatsapp.TextReply
-	4,  // 1: whatsapp.SendInteractiveRequest.cards:type_name -> whatsapp.InteractiveCard
-	1,  // 2: whatsapp.SendInteractiveRequest.reply:type_name -> whatsapp.TextReply
-	5,  // 3: whatsapp.InteractiveCard.buttons:type_name -> whatsapp.InteractiveButton
-	1,  // 4: whatsapp.SendVisualRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 5: whatsapp.SendAudioRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 6: whatsapp.SendFileRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 7: whatsapp.SendMediaRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 8: whatsapp.SendLinkRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 9: whatsapp.SendContactRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 10: whatsapp.SendLocationRequest.reply:type_name -> whatsapp.TextReply
-	1,  // 11: whatsapp.SendPollRequest.reply:type_name -> whatsapp.TextReply
-	30, // 12: whatsapp.MessageInfoResponse.receipts:type_name -> whatsapp.MessageReceipt
-	31, // 13: whatsapp.Message.GenerateMessageID:input_type -> whatsapp.DeviceRequest
-	6,  // 14: whatsapp.Message.CDNLink:input_type -> whatsapp.CDNLinkRequest
-	8,  // 15: whatsapp.Message.DownloadMedia:input_type -> whatsapp.DownloadMediaRequest
-	15, // 16: whatsapp.Message.RequestHistory:input_type -> whatsapp.HistoryRequest
-	2,  // 17: whatsapp.Message.SendText:input_type -> whatsapp.SendTextRequest
-	16, // 18: whatsapp.Message.SendLink:input_type -> whatsapp.SendLinkRequest
-	17, // 19: whatsapp.Message.SendContact:input_type -> whatsapp.SendContactRequest
-	18, // 20: whatsapp.Message.SendLocation:input_type -> whatsapp.SendLocationRequest
-	10, // 21: whatsapp.Message.SendImage:input_type -> whatsapp.SendVisualRequest
-	10, // 22: whatsapp.Message.SendVideo:input_type -> whatsapp.SendVisualRequest
-	11, // 23: whatsapp.Message.SendAudio:input_type -> whatsapp.SendAudioRequest
-	12, // 24: whatsapp.Message.SendFile:input_type -> whatsapp.SendFileRequest
-	13, // 25: whatsapp.Message.SendSticker:input_type -> whatsapp.SendMediaRequest
-	3,  // 26: whatsapp.Message.SendInteractive:input_type -> whatsapp.SendInteractiveRequest
-	19, // 27: whatsapp.Message.SendPoll:input_type -> whatsapp.SendPollRequest
-	20, // 28: whatsapp.Message.SendPresence:input_type -> whatsapp.SendPresenceRequest
-	21, // 29: whatsapp.Message.SendChatPresence:input_type -> whatsapp.SendChatPresenceRequest
-	22, // 30: whatsapp.Message.DeleteMessage:input_type -> whatsapp.DeleteMessageRequest
-	23, // 31: whatsapp.Message.ReactMessage:input_type -> whatsapp.ReactMessageRequest
-	24, // 32: whatsapp.Message.EditMessage:input_type -> whatsapp.EditMessageRequest
-	25, // 33: whatsapp.Message.MarkAsRead:input_type -> whatsapp.MarkAsReadRequest
-	26, // 34: whatsapp.Message.StarMessage:input_type -> whatsapp.MessageReference
-	26, // 35: whatsapp.Message.UnstarMessage:input_type -> whatsapp.MessageReference
-	27, // 36: whatsapp.Message.ForwardMessage:input_type -> whatsapp.ForwardMessageRequest
-	28, // 37: whatsapp.Message.MessageInfo:input_type -> whatsapp.MessageInfoRequest
-	0,  // 38: whatsapp.Message.GenerateMessageID:output_type -> whatsapp.MessageIDResponse
-	7,  // 39: whatsapp.Message.CDNLink:output_type -> whatsapp.CDNLinkResponse
-	9,  // 40: whatsapp.Message.DownloadMedia:output_type -> whatsapp.DownloadMediaResponse
-	32, // 41: whatsapp.Message.RequestHistory:output_type -> whatsapp.Empty
-	14, // 42: whatsapp.Message.SendText:output_type -> whatsapp.SendMessageResponse
-	14, // 43: whatsapp.Message.SendLink:output_type -> whatsapp.SendMessageResponse
-	14, // 44: whatsapp.Message.SendContact:output_type -> whatsapp.SendMessageResponse
-	14, // 45: whatsapp.Message.SendLocation:output_type -> whatsapp.SendMessageResponse
-	14, // 46: whatsapp.Message.SendImage:output_type -> whatsapp.SendMessageResponse
-	14, // 47: whatsapp.Message.SendVideo:output_type -> whatsapp.SendMessageResponse
-	14, // 48: whatsapp.Message.SendAudio:output_type -> whatsapp.SendMessageResponse
-	14, // 49: whatsapp.Message.SendFile:output_type -> whatsapp.SendMessageResponse
-	14, // 50: whatsapp.Message.SendSticker:output_type -> whatsapp.SendMessageResponse
-	14, // 51: whatsapp.Message.SendInteractive:output_type -> whatsapp.SendMessageResponse
-	14, // 52: whatsapp.Message.SendPoll:output_type -> whatsapp.SendMessageResponse
-	32, // 53: whatsapp.Message.SendPresence:output_type -> whatsapp.Empty
-	32, // 54: whatsapp.Message.SendChatPresence:output_type -> whatsapp.Empty
-	32, // 55: whatsapp.Message.DeleteMessage:output_type -> whatsapp.Empty
-	14, // 56: whatsapp.Message.ReactMessage:output_type -> whatsapp.SendMessageResponse
-	14, // 57: whatsapp.Message.EditMessage:output_type -> whatsapp.SendMessageResponse
-	32, // 58: whatsapp.Message.MarkAsRead:output_type -> whatsapp.Empty
-	32, // 59: whatsapp.Message.StarMessage:output_type -> whatsapp.Empty
-	32, // 60: whatsapp.Message.UnstarMessage:output_type -> whatsapp.Empty
-	14, // 61: whatsapp.Message.ForwardMessage:output_type -> whatsapp.SendMessageResponse
-	29, // 62: whatsapp.Message.MessageInfo:output_type -> whatsapp.MessageInfoResponse
+	1,  // 0: wa.SendTextRequest.reply:type_name -> wa.TextReply
+	4,  // 1: wa.SendInteractiveRequest.cards:type_name -> wa.InteractiveCard
+	1,  // 2: wa.SendInteractiveRequest.reply:type_name -> wa.TextReply
+	5,  // 3: wa.InteractiveCard.buttons:type_name -> wa.InteractiveButton
+	1,  // 4: wa.SendVisualRequest.reply:type_name -> wa.TextReply
+	1,  // 5: wa.SendAudioRequest.reply:type_name -> wa.TextReply
+	1,  // 6: wa.SendFileRequest.reply:type_name -> wa.TextReply
+	1,  // 7: wa.SendMediaRequest.reply:type_name -> wa.TextReply
+	1,  // 8: wa.SendLinkRequest.reply:type_name -> wa.TextReply
+	1,  // 9: wa.SendContactRequest.reply:type_name -> wa.TextReply
+	1,  // 10: wa.SendLocationRequest.reply:type_name -> wa.TextReply
+	1,  // 11: wa.SendPollRequest.reply:type_name -> wa.TextReply
+	30, // 12: wa.MessageInfoResponse.receipts:type_name -> wa.MessageReceipt
+	31, // 13: wa.Message.GenerateMessageID:input_type -> wa.DeviceRequest
+	6,  // 14: wa.Message.CDNLink:input_type -> wa.CDNLinkRequest
+	8,  // 15: wa.Message.DownloadMedia:input_type -> wa.DownloadMediaRequest
+	15, // 16: wa.Message.RequestHistory:input_type -> wa.HistoryRequest
+	2,  // 17: wa.Message.SendText:input_type -> wa.SendTextRequest
+	16, // 18: wa.Message.SendLink:input_type -> wa.SendLinkRequest
+	17, // 19: wa.Message.SendContact:input_type -> wa.SendContactRequest
+	18, // 20: wa.Message.SendLocation:input_type -> wa.SendLocationRequest
+	10, // 21: wa.Message.SendImage:input_type -> wa.SendVisualRequest
+	10, // 22: wa.Message.SendVideo:input_type -> wa.SendVisualRequest
+	11, // 23: wa.Message.SendAudio:input_type -> wa.SendAudioRequest
+	12, // 24: wa.Message.SendFile:input_type -> wa.SendFileRequest
+	13, // 25: wa.Message.SendSticker:input_type -> wa.SendMediaRequest
+	3,  // 26: wa.Message.SendInteractive:input_type -> wa.SendInteractiveRequest
+	19, // 27: wa.Message.SendPoll:input_type -> wa.SendPollRequest
+	20, // 28: wa.Message.SendPresence:input_type -> wa.SendPresenceRequest
+	21, // 29: wa.Message.SendChatPresence:input_type -> wa.SendChatPresenceRequest
+	22, // 30: wa.Message.DeleteMessage:input_type -> wa.DeleteMessageRequest
+	23, // 31: wa.Message.ReactMessage:input_type -> wa.ReactMessageRequest
+	24, // 32: wa.Message.EditMessage:input_type -> wa.EditMessageRequest
+	25, // 33: wa.Message.MarkAsRead:input_type -> wa.MarkAsReadRequest
+	26, // 34: wa.Message.StarMessage:input_type -> wa.MessageReference
+	26, // 35: wa.Message.UnstarMessage:input_type -> wa.MessageReference
+	27, // 36: wa.Message.ForwardMessage:input_type -> wa.ForwardMessageRequest
+	28, // 37: wa.Message.MessageInfo:input_type -> wa.MessageInfoRequest
+	0,  // 38: wa.Message.GenerateMessageID:output_type -> wa.MessageIDResponse
+	7,  // 39: wa.Message.CDNLink:output_type -> wa.CDNLinkResponse
+	9,  // 40: wa.Message.DownloadMedia:output_type -> wa.DownloadMediaResponse
+	32, // 41: wa.Message.RequestHistory:output_type -> wa.Empty
+	14, // 42: wa.Message.SendText:output_type -> wa.SendMessageResponse
+	14, // 43: wa.Message.SendLink:output_type -> wa.SendMessageResponse
+	14, // 44: wa.Message.SendContact:output_type -> wa.SendMessageResponse
+	14, // 45: wa.Message.SendLocation:output_type -> wa.SendMessageResponse
+	14, // 46: wa.Message.SendImage:output_type -> wa.SendMessageResponse
+	14, // 47: wa.Message.SendVideo:output_type -> wa.SendMessageResponse
+	14, // 48: wa.Message.SendAudio:output_type -> wa.SendMessageResponse
+	14, // 49: wa.Message.SendFile:output_type -> wa.SendMessageResponse
+	14, // 50: wa.Message.SendSticker:output_type -> wa.SendMessageResponse
+	14, // 51: wa.Message.SendInteractive:output_type -> wa.SendMessageResponse
+	14, // 52: wa.Message.SendPoll:output_type -> wa.SendMessageResponse
+	32, // 53: wa.Message.SendPresence:output_type -> wa.Empty
+	32, // 54: wa.Message.SendChatPresence:output_type -> wa.Empty
+	32, // 55: wa.Message.DeleteMessage:output_type -> wa.Empty
+	14, // 56: wa.Message.ReactMessage:output_type -> wa.SendMessageResponse
+	14, // 57: wa.Message.EditMessage:output_type -> wa.SendMessageResponse
+	32, // 58: wa.Message.MarkAsRead:output_type -> wa.Empty
+	32, // 59: wa.Message.StarMessage:output_type -> wa.Empty
+	32, // 60: wa.Message.UnstarMessage:output_type -> wa.Empty
+	14, // 61: wa.Message.ForwardMessage:output_type -> wa.SendMessageResponse
+	29, // 62: wa.Message.MessageInfo:output_type -> wa.MessageInfoResponse
 	38, // [38:63] is the sub-list for method output_type
 	13, // [13:38] is the sub-list for method input_type
 	13, // [13:13] is the sub-list for extension type_name

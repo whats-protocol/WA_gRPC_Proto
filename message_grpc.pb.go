@@ -21,31 +21,31 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Message_GenerateMessageID_FullMethodName = "/whatsapp.Message/GenerateMessageID"
-	Message_CDNLink_FullMethodName           = "/whatsapp.Message/CDNLink"
-	Message_DownloadMedia_FullMethodName     = "/whatsapp.Message/DownloadMedia"
-	Message_RequestHistory_FullMethodName    = "/whatsapp.Message/RequestHistory"
-	Message_SendText_FullMethodName          = "/whatsapp.Message/SendText"
-	Message_SendLink_FullMethodName          = "/whatsapp.Message/SendLink"
-	Message_SendContact_FullMethodName       = "/whatsapp.Message/SendContact"
-	Message_SendLocation_FullMethodName      = "/whatsapp.Message/SendLocation"
-	Message_SendImage_FullMethodName         = "/whatsapp.Message/SendImage"
-	Message_SendVideo_FullMethodName         = "/whatsapp.Message/SendVideo"
-	Message_SendAudio_FullMethodName         = "/whatsapp.Message/SendAudio"
-	Message_SendFile_FullMethodName          = "/whatsapp.Message/SendFile"
-	Message_SendSticker_FullMethodName       = "/whatsapp.Message/SendSticker"
-	Message_SendInteractive_FullMethodName   = "/whatsapp.Message/SendInteractive"
-	Message_SendPoll_FullMethodName          = "/whatsapp.Message/SendPoll"
-	Message_SendPresence_FullMethodName      = "/whatsapp.Message/SendPresence"
-	Message_SendChatPresence_FullMethodName  = "/whatsapp.Message/SendChatPresence"
-	Message_DeleteMessage_FullMethodName     = "/whatsapp.Message/DeleteMessage"
-	Message_ReactMessage_FullMethodName      = "/whatsapp.Message/ReactMessage"
-	Message_EditMessage_FullMethodName       = "/whatsapp.Message/EditMessage"
-	Message_MarkAsRead_FullMethodName        = "/whatsapp.Message/MarkAsRead"
-	Message_StarMessage_FullMethodName       = "/whatsapp.Message/StarMessage"
-	Message_UnstarMessage_FullMethodName     = "/whatsapp.Message/UnstarMessage"
-	Message_ForwardMessage_FullMethodName    = "/whatsapp.Message/ForwardMessage"
-	Message_MessageInfo_FullMethodName       = "/whatsapp.Message/MessageInfo"
+	Message_GenerateMessageID_FullMethodName = "/wa.Message/GenerateMessageID"
+	Message_CDNLink_FullMethodName           = "/wa.Message/CDNLink"
+	Message_DownloadMedia_FullMethodName     = "/wa.Message/DownloadMedia"
+	Message_RequestHistory_FullMethodName    = "/wa.Message/RequestHistory"
+	Message_SendText_FullMethodName          = "/wa.Message/SendText"
+	Message_SendLink_FullMethodName          = "/wa.Message/SendLink"
+	Message_SendContact_FullMethodName       = "/wa.Message/SendContact"
+	Message_SendLocation_FullMethodName      = "/wa.Message/SendLocation"
+	Message_SendImage_FullMethodName         = "/wa.Message/SendImage"
+	Message_SendVideo_FullMethodName         = "/wa.Message/SendVideo"
+	Message_SendAudio_FullMethodName         = "/wa.Message/SendAudio"
+	Message_SendFile_FullMethodName          = "/wa.Message/SendFile"
+	Message_SendSticker_FullMethodName       = "/wa.Message/SendSticker"
+	Message_SendInteractive_FullMethodName   = "/wa.Message/SendInteractive"
+	Message_SendPoll_FullMethodName          = "/wa.Message/SendPoll"
+	Message_SendPresence_FullMethodName      = "/wa.Message/SendPresence"
+	Message_SendChatPresence_FullMethodName  = "/wa.Message/SendChatPresence"
+	Message_DeleteMessage_FullMethodName     = "/wa.Message/DeleteMessage"
+	Message_ReactMessage_FullMethodName      = "/wa.Message/ReactMessage"
+	Message_EditMessage_FullMethodName       = "/wa.Message/EditMessage"
+	Message_MarkAsRead_FullMethodName        = "/wa.Message/MarkAsRead"
+	Message_StarMessage_FullMethodName       = "/wa.Message/StarMessage"
+	Message_UnstarMessage_FullMethodName     = "/wa.Message/UnstarMessage"
+	Message_ForwardMessage_FullMethodName    = "/wa.Message/ForwardMessage"
+	Message_MessageInfo_FullMethodName       = "/wa.Message/MessageInfo"
 )
 
 // MessageClient is the client API for Message service.
@@ -990,7 +990,7 @@ func _Message_MessageInfo_Handler(srv interface{}, ctx context.Context, dec func
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Message_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Message",
+	ServiceName: "wa.Message",
 	HandlerType: (*MessageServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

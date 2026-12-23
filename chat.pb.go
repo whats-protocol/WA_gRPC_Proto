@@ -494,14 +494,14 @@ var File_chat_proto protoreflect.FileDescriptor
 const file_chat_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"chat.proto\x12\bwhatsapp\x1a\fcommon.proto\"Z\n" +
+	"chat.proto\x12\x02wa\x1a\fcommon.proto\"Z\n" +
 	"\x10ListChatsRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1d\n" +
 	"\arefresh\x18\x02 \x01(\bH\x00R\arefresh\x88\x01\x01B\n" +
 	"\n" +
-	"\b_refresh\"4\n" +
-	"\bChatList\x12(\n" +
-	"\x05chats\x18\x01 \x03(\v2\x12.whatsapp.ChatInfoR\x05chats\"\x8f\x02\n" +
+	"\b_refresh\".\n" +
+	"\bChatList\x12\"\n" +
+	"\x05chats\x18\x01 \x03(\v2\f.wa.ChatInfoR\x05chats\"\x8f\x02\n" +
 	"\bChatInfo\x12\x17\n" +
 	"\achat_id\x18\x01 \x01(\tR\x06chatId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x15\n" +
@@ -531,13 +531,13 @@ const file_chat_proto_rawDesc = "" +
 	"\t_archived\"H\n" +
 	"\x10ClearChatRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
-	"\achat_id\x18\x02 \x01(\tR\x06chatId2\xbe\x02\n" +
-	"\x04Chat\x12;\n" +
-	"\tListChats\x12\x1a.whatsapp.ListChatsRequest\x1a\x12.whatsapp.ChatList\x124\n" +
-	"\aPinChat\x12\x18.whatsapp.PinChatRequest\x1a\x0f.whatsapp.Empty\x12K\n" +
-	"\x14SetDisappearingTimer\x12\".whatsapp.DisappearingTimerRequest\x1a\x0f.whatsapp.Empty\x12<\n" +
-	"\vArchiveChat\x12\x1c.whatsapp.ArchiveChatRequest\x1a\x0f.whatsapp.Empty\x128\n" +
-	"\tClearChat\x12\x1a.whatsapp.ClearChatRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\achat_id\x18\x02 \x01(\tR\x06chatId2\x82\x02\n" +
+	"\x04Chat\x12/\n" +
+	"\tListChats\x12\x14.wa.ListChatsRequest\x1a\f.wa.ChatList\x12(\n" +
+	"\aPinChat\x12\x12.wa.PinChatRequest\x1a\t.wa.Empty\x12?\n" +
+	"\x14SetDisappearingTimer\x12\x1c.wa.DisappearingTimerRequest\x1a\t.wa.Empty\x120\n" +
+	"\vArchiveChat\x12\x16.wa.ArchiveChatRequest\x1a\t.wa.Empty\x12,\n" +
+	"\tClearChat\x12\x14.wa.ClearChatRequest\x1a\t.wa.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_chat_proto_rawDescOnce sync.Once
@@ -553,27 +553,27 @@ func file_chat_proto_rawDescGZIP() []byte {
 
 var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_chat_proto_goTypes = []any{
-	(*ListChatsRequest)(nil),         // 0: whatsapp.ListChatsRequest
-	(*ChatList)(nil),                 // 1: whatsapp.ChatList
-	(*ChatInfo)(nil),                 // 2: whatsapp.ChatInfo
-	(*PinChatRequest)(nil),           // 3: whatsapp.PinChatRequest
-	(*DisappearingTimerRequest)(nil), // 4: whatsapp.DisappearingTimerRequest
-	(*ArchiveChatRequest)(nil),       // 5: whatsapp.ArchiveChatRequest
-	(*ClearChatRequest)(nil),         // 6: whatsapp.ClearChatRequest
-	(*Empty)(nil),                    // 7: whatsapp.Empty
+	(*ListChatsRequest)(nil),         // 0: wa.ListChatsRequest
+	(*ChatList)(nil),                 // 1: wa.ChatList
+	(*ChatInfo)(nil),                 // 2: wa.ChatInfo
+	(*PinChatRequest)(nil),           // 3: wa.PinChatRequest
+	(*DisappearingTimerRequest)(nil), // 4: wa.DisappearingTimerRequest
+	(*ArchiveChatRequest)(nil),       // 5: wa.ArchiveChatRequest
+	(*ClearChatRequest)(nil),         // 6: wa.ClearChatRequest
+	(*Empty)(nil),                    // 7: wa.Empty
 }
 var file_chat_proto_depIdxs = []int32{
-	2, // 0: whatsapp.ChatList.chats:type_name -> whatsapp.ChatInfo
-	0, // 1: whatsapp.Chat.ListChats:input_type -> whatsapp.ListChatsRequest
-	3, // 2: whatsapp.Chat.PinChat:input_type -> whatsapp.PinChatRequest
-	4, // 3: whatsapp.Chat.SetDisappearingTimer:input_type -> whatsapp.DisappearingTimerRequest
-	5, // 4: whatsapp.Chat.ArchiveChat:input_type -> whatsapp.ArchiveChatRequest
-	6, // 5: whatsapp.Chat.ClearChat:input_type -> whatsapp.ClearChatRequest
-	1, // 6: whatsapp.Chat.ListChats:output_type -> whatsapp.ChatList
-	7, // 7: whatsapp.Chat.PinChat:output_type -> whatsapp.Empty
-	7, // 8: whatsapp.Chat.SetDisappearingTimer:output_type -> whatsapp.Empty
-	7, // 9: whatsapp.Chat.ArchiveChat:output_type -> whatsapp.Empty
-	7, // 10: whatsapp.Chat.ClearChat:output_type -> whatsapp.Empty
+	2, // 0: wa.ChatList.chats:type_name -> wa.ChatInfo
+	0, // 1: wa.Chat.ListChats:input_type -> wa.ListChatsRequest
+	3, // 2: wa.Chat.PinChat:input_type -> wa.PinChatRequest
+	4, // 3: wa.Chat.SetDisappearingTimer:input_type -> wa.DisappearingTimerRequest
+	5, // 4: wa.Chat.ArchiveChat:input_type -> wa.ArchiveChatRequest
+	6, // 5: wa.Chat.ClearChat:input_type -> wa.ClearChatRequest
+	1, // 6: wa.Chat.ListChats:output_type -> wa.ChatList
+	7, // 7: wa.Chat.PinChat:output_type -> wa.Empty
+	7, // 8: wa.Chat.SetDisappearingTimer:output_type -> wa.Empty
+	7, // 9: wa.Chat.ArchiveChat:output_type -> wa.Empty
+	7, // 10: wa.Chat.ClearChat:output_type -> wa.Empty
 	6, // [6:11] is the sub-list for method output_type
 	1, // [1:6] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

@@ -392,7 +392,7 @@ var File_device_proto protoreflect.FileDescriptor
 
 const file_device_proto_rawDesc = "" +
 	"\n" +
-	"\fdevice.proto\x12\bwhatsapp\x1a\fcommon.proto\"\x8c\x01\n" +
+	"\fdevice.proto\x12\x02wa\x1a\fcommon.proto\"\x8c\x01\n" +
 	"\x13CreateDeviceRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1b\n" +
 	"\tproxy_url\x18\x02 \x01(\tR\bproxyUrl\x12\x1a\n" +
@@ -415,10 +415,10 @@ const file_device_proto_rawDesc = "" +
 	" \x01(\bR\aisAgent\x12&\n" +
 	"\freceive_only\x18\v \x01(\bH\x01R\vreceiveOnly\x88\x01\x01B\x0e\n" +
 	"\f_is_businessB\x0f\n" +
-	"\r_receive_only\"<\n" +
+	"\r_receive_only\"6\n" +
 	"\n" +
-	"DeviceList\x12.\n" +
-	"\adevices\x18\x01 \x03(\v2\x14.whatsapp.DeviceInfoR\adevices\"<\n" +
+	"DeviceList\x12(\n" +
+	"\adevices\x18\x01 \x03(\v2\x0e.wa.DeviceInfoR\adevices\"<\n" +
 	"\fDeviceCounts\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\rR\x05total\x12\x16\n" +
 	"\x06online\x18\x02 \x01(\rR\x06online\"^\n" +
@@ -426,16 +426,16 @@ const file_device_proto_rawDesc = "" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12 \n" +
 	"\tproxy_url\x18\x02 \x01(\tH\x00R\bproxyUrl\x88\x01\x01B\f\n" +
 	"\n" +
-	"_proxy_url2\x83\x03\n" +
-	"\x06Device\x12=\n" +
-	"\x06Create\x12\x1d.whatsapp.CreateDeviceRequest\x1a\x14.whatsapp.DeviceInfo\x124\n" +
-	"\x03Get\x12\x17.whatsapp.DeviceRequest\x1a\x14.whatsapp.DeviceInfo\x12-\n" +
-	"\x04List\x12\x0f.whatsapp.Empty\x1a\x14.whatsapp.DeviceList\x121\n" +
-	"\x06Counts\x12\x0f.whatsapp.Empty\x1a\x16.whatsapp.DeviceCounts\x126\n" +
-	"\bSetProxy\x12\x19.whatsapp.SetProxyRequest\x1a\x0f.whatsapp.Empty\x126\n" +
+	"_proxy_url2\xaf\x02\n" +
+	"\x06Device\x121\n" +
+	"\x06Create\x12\x17.wa.CreateDeviceRequest\x1a\x0e.wa.DeviceInfo\x12(\n" +
+	"\x03Get\x12\x11.wa.DeviceRequest\x1a\x0e.wa.DeviceInfo\x12!\n" +
+	"\x04List\x12\t.wa.Empty\x1a\x0e.wa.DeviceList\x12%\n" +
+	"\x06Counts\x12\t.wa.Empty\x1a\x10.wa.DeviceCounts\x12*\n" +
+	"\bSetProxy\x12\x13.wa.SetProxyRequest\x1a\t.wa.Empty\x12*\n" +
 	"\n" +
-	"Disconnect\x12\x17.whatsapp.DeviceRequest\x1a\x0f.whatsapp.Empty\x122\n" +
-	"\x06Delete\x12\x17.whatsapp.DeviceRequest\x1a\x0f.whatsapp.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"Disconnect\x12\x11.wa.DeviceRequest\x1a\t.wa.Empty\x12&\n" +
+	"\x06Delete\x12\x11.wa.DeviceRequest\x1a\t.wa.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_device_proto_rawDescOnce sync.Once
@@ -451,30 +451,30 @@ func file_device_proto_rawDescGZIP() []byte {
 
 var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_device_proto_goTypes = []any{
-	(*CreateDeviceRequest)(nil), // 0: whatsapp.CreateDeviceRequest
-	(*DeviceInfo)(nil),          // 1: whatsapp.DeviceInfo
-	(*DeviceList)(nil),          // 2: whatsapp.DeviceList
-	(*DeviceCounts)(nil),        // 3: whatsapp.DeviceCounts
-	(*SetProxyRequest)(nil),     // 4: whatsapp.SetProxyRequest
-	(*DeviceRequest)(nil),       // 5: whatsapp.DeviceRequest
-	(*Empty)(nil),               // 6: whatsapp.Empty
+	(*CreateDeviceRequest)(nil), // 0: wa.CreateDeviceRequest
+	(*DeviceInfo)(nil),          // 1: wa.DeviceInfo
+	(*DeviceList)(nil),          // 2: wa.DeviceList
+	(*DeviceCounts)(nil),        // 3: wa.DeviceCounts
+	(*SetProxyRequest)(nil),     // 4: wa.SetProxyRequest
+	(*DeviceRequest)(nil),       // 5: wa.DeviceRequest
+	(*Empty)(nil),               // 6: wa.Empty
 }
 var file_device_proto_depIdxs = []int32{
-	1, // 0: whatsapp.DeviceList.devices:type_name -> whatsapp.DeviceInfo
-	0, // 1: whatsapp.Device.Create:input_type -> whatsapp.CreateDeviceRequest
-	5, // 2: whatsapp.Device.Get:input_type -> whatsapp.DeviceRequest
-	6, // 3: whatsapp.Device.List:input_type -> whatsapp.Empty
-	6, // 4: whatsapp.Device.Counts:input_type -> whatsapp.Empty
-	4, // 5: whatsapp.Device.SetProxy:input_type -> whatsapp.SetProxyRequest
-	5, // 6: whatsapp.Device.Disconnect:input_type -> whatsapp.DeviceRequest
-	5, // 7: whatsapp.Device.Delete:input_type -> whatsapp.DeviceRequest
-	1, // 8: whatsapp.Device.Create:output_type -> whatsapp.DeviceInfo
-	1, // 9: whatsapp.Device.Get:output_type -> whatsapp.DeviceInfo
-	2, // 10: whatsapp.Device.List:output_type -> whatsapp.DeviceList
-	3, // 11: whatsapp.Device.Counts:output_type -> whatsapp.DeviceCounts
-	6, // 12: whatsapp.Device.SetProxy:output_type -> whatsapp.Empty
-	6, // 13: whatsapp.Device.Disconnect:output_type -> whatsapp.Empty
-	6, // 14: whatsapp.Device.Delete:output_type -> whatsapp.Empty
+	1, // 0: wa.DeviceList.devices:type_name -> wa.DeviceInfo
+	0, // 1: wa.Device.Create:input_type -> wa.CreateDeviceRequest
+	5, // 2: wa.Device.Get:input_type -> wa.DeviceRequest
+	6, // 3: wa.Device.List:input_type -> wa.Empty
+	6, // 4: wa.Device.Counts:input_type -> wa.Empty
+	4, // 5: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
+	5, // 6: wa.Device.Disconnect:input_type -> wa.DeviceRequest
+	5, // 7: wa.Device.Delete:input_type -> wa.DeviceRequest
+	1, // 8: wa.Device.Create:output_type -> wa.DeviceInfo
+	1, // 9: wa.Device.Get:output_type -> wa.DeviceInfo
+	2, // 10: wa.Device.List:output_type -> wa.DeviceList
+	3, // 11: wa.Device.Counts:output_type -> wa.DeviceCounts
+	6, // 12: wa.Device.SetProxy:output_type -> wa.Empty
+	6, // 13: wa.Device.Disconnect:output_type -> wa.Empty
+	6, // 14: wa.Device.Delete:output_type -> wa.Empty
 	8, // [8:15] is the sub-list for method output_type
 	1, // [1:8] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

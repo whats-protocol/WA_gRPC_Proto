@@ -1,7 +1,7 @@
 // 频道管理。
 syntax = "proto3";
 
-package whatsapp;
+package wa;
 
 import "common.proto";
 

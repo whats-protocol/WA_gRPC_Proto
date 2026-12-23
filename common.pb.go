@@ -293,7 +293,7 @@ var File_common_proto protoreflect.FileDescriptor
 
 const file_common_proto_rawDesc = "" +
 	"\n" +
-	"\fcommon.proto\x12\bwhatsapp\",\n" +
+	"\fcommon.proto\x12\x02wa\",\n" +
 	"\rDeviceRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\"\a\n" +
 	"\x05Empty\"c\n" +
@@ -330,11 +330,11 @@ func file_common_proto_rawDescGZIP() []byte {
 
 var file_common_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_common_proto_goTypes = []any{
-	(*DeviceRequest)(nil), // 0: whatsapp.DeviceRequest
-	(*Empty)(nil),         // 1: whatsapp.Empty
-	(*WAError)(nil),       // 2: whatsapp.WAError
-	(*AvatarRequest)(nil), // 3: whatsapp.AvatarRequest
-	(*Avatar)(nil),        // 4: whatsapp.Avatar
+	(*DeviceRequest)(nil), // 0: wa.DeviceRequest
+	(*Empty)(nil),         // 1: wa.Empty
+	(*WAError)(nil),       // 2: wa.WAError
+	(*AvatarRequest)(nil), // 3: wa.AvatarRequest
+	(*Avatar)(nil),        // 4: wa.Avatar
 }
 var file_common_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type

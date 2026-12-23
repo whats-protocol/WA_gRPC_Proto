@@ -21,12 +21,12 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Contact_BlockContact_FullMethodName = "/whatsapp.Contact/BlockContact"
-	Contact_AddContact_FullMethodName   = "/whatsapp.Contact/AddContact"
-	Contact_SyncContacts_FullMethodName = "/whatsapp.Contact/SyncContacts"
-	Contact_SyncQR_FullMethodName       = "/whatsapp.Contact/SyncQR"
-	Contact_Sync_FullMethodName         = "/whatsapp.Contact/Sync"
-	Contact_GetProfileQR_FullMethodName = "/whatsapp.Contact/GetProfileQR"
+	Contact_BlockContact_FullMethodName = "/wa.Contact/BlockContact"
+	Contact_AddContact_FullMethodName   = "/wa.Contact/AddContact"
+	Contact_SyncContacts_FullMethodName = "/wa.Contact/SyncContacts"
+	Contact_SyncQR_FullMethodName       = "/wa.Contact/SyncQR"
+	Contact_Sync_FullMethodName         = "/wa.Contact/Sync"
+	Contact_GetProfileQR_FullMethodName = "/wa.Contact/GetProfileQR"
 )
 
 // ContactClient is the client API for Contact service.
@@ -287,7 +287,7 @@ func _Contact_GetProfileQR_Handler(srv interface{}, ctx context.Context, dec fun
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Contact_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Contact",
+	ServiceName: "wa.Contact",
 	HandlerType: (*ContactServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

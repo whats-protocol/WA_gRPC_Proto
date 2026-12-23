@@ -21,13 +21,13 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Device_Create_FullMethodName     = "/whatsapp.Device/Create"
-	Device_Get_FullMethodName        = "/whatsapp.Device/Get"
-	Device_List_FullMethodName       = "/whatsapp.Device/List"
-	Device_Counts_FullMethodName     = "/whatsapp.Device/Counts"
-	Device_SetProxy_FullMethodName   = "/whatsapp.Device/SetProxy"
-	Device_Disconnect_FullMethodName = "/whatsapp.Device/Disconnect"
-	Device_Delete_FullMethodName     = "/whatsapp.Device/Delete"
+	Device_Create_FullMethodName     = "/wa.Device/Create"
+	Device_Get_FullMethodName        = "/wa.Device/Get"
+	Device_List_FullMethodName       = "/wa.Device/List"
+	Device_Counts_FullMethodName     = "/wa.Device/Counts"
+	Device_SetProxy_FullMethodName   = "/wa.Device/SetProxy"
+	Device_Disconnect_FullMethodName = "/wa.Device/Disconnect"
+	Device_Delete_FullMethodName     = "/wa.Device/Delete"
 )
 
 // DeviceClient is the client API for Device service.
@@ -324,7 +324,7 @@ func _Device_Delete_Handler(srv interface{}, ctx context.Context, dec func(inter
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Device_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Device",
+	ServiceName: "wa.Device",
 	HandlerType: (*DeviceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

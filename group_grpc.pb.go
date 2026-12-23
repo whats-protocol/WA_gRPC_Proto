@@ -21,32 +21,32 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Group_ListGroups_FullMethodName               = "/whatsapp.Group/ListGroups"
-	Group_ListCommunities_FullMethodName          = "/whatsapp.Group/ListCommunities"
-	Group_GetCommunityAvatar_FullMethodName       = "/whatsapp.Group/GetCommunityAvatar"
-	Group_CreateGroup_FullMethodName              = "/whatsapp.Group/CreateGroup"
-	Group_GetGroupInfo_FullMethodName             = "/whatsapp.Group/GetGroupInfo"
-	Group_GetGroupAccessStatus_FullMethodName     = "/whatsapp.Group/GetGroupAccessStatus"
-	Group_LeaveGroup_FullMethodName               = "/whatsapp.Group/LeaveGroup"
-	Group_ListGroupParticipants_FullMethodName    = "/whatsapp.Group/ListGroupParticipants"
-	Group_AddGroupParticipants_FullMethodName     = "/whatsapp.Group/AddGroupParticipants"
-	Group_RemoveGroupParticipants_FullMethodName  = "/whatsapp.Group/RemoveGroupParticipants"
-	Group_PromoteGroupParticipants_FullMethodName = "/whatsapp.Group/PromoteGroupParticipants"
-	Group_DemoteGroupParticipants_FullMethodName  = "/whatsapp.Group/DemoteGroupParticipants"
-	Group_JoinGroupWithLink_FullMethodName        = "/whatsapp.Group/JoinGroupWithLink"
-	Group_GetGroupInfoFromLink_FullMethodName     = "/whatsapp.Group/GetGroupInfoFromLink"
-	Group_GetGroupInviteLink_FullMethodName       = "/whatsapp.Group/GetGroupInviteLink"
-	Group_ListGroupJoinRequests_FullMethodName    = "/whatsapp.Group/ListGroupJoinRequests"
-	Group_ApproveGroupJoinRequests_FullMethodName = "/whatsapp.Group/ApproveGroupJoinRequests"
-	Group_RejectGroupJoinRequests_FullMethodName  = "/whatsapp.Group/RejectGroupJoinRequests"
-	Group_SetGroupAvatar_FullMethodName           = "/whatsapp.Group/SetGroupAvatar"
-	Group_SetGroupName_FullMethodName             = "/whatsapp.Group/SetGroupName"
-	Group_SetGroupDescription_FullMethodName      = "/whatsapp.Group/SetGroupDescription"
-	Group_SetGroupLocked_FullMethodName           = "/whatsapp.Group/SetGroupLocked"
-	Group_SetGroupAnnounce_FullMethodName         = "/whatsapp.Group/SetGroupAnnounce"
-	Group_SetGroupJoinApproval_FullMethodName     = "/whatsapp.Group/SetGroupJoinApproval"
-	Group_SetGroupMemberAddMode_FullMethodName    = "/whatsapp.Group/SetGroupMemberAddMode"
-	Group_SetGroupLinkMode_FullMethodName         = "/whatsapp.Group/SetGroupLinkMode"
+	Group_ListGroups_FullMethodName               = "/wa.Group/ListGroups"
+	Group_ListCommunities_FullMethodName          = "/wa.Group/ListCommunities"
+	Group_GetCommunityAvatar_FullMethodName       = "/wa.Group/GetCommunityAvatar"
+	Group_CreateGroup_FullMethodName              = "/wa.Group/CreateGroup"
+	Group_GetGroupInfo_FullMethodName             = "/wa.Group/GetGroupInfo"
+	Group_GetGroupAccessStatus_FullMethodName     = "/wa.Group/GetGroupAccessStatus"
+	Group_LeaveGroup_FullMethodName               = "/wa.Group/LeaveGroup"
+	Group_ListGroupParticipants_FullMethodName    = "/wa.Group/ListGroupParticipants"
+	Group_AddGroupParticipants_FullMethodName     = "/wa.Group/AddGroupParticipants"
+	Group_RemoveGroupParticipants_FullMethodName  = "/wa.Group/RemoveGroupParticipants"
+	Group_PromoteGroupParticipants_FullMethodName = "/wa.Group/PromoteGroupParticipants"
+	Group_DemoteGroupParticipants_FullMethodName  = "/wa.Group/DemoteGroupParticipants"
+	Group_JoinGroupWithLink_FullMethodName        = "/wa.Group/JoinGroupWithLink"
+	Group_GetGroupInfoFromLink_FullMethodName     = "/wa.Group/GetGroupInfoFromLink"
+	Group_GetGroupInviteLink_FullMethodName       = "/wa.Group/GetGroupInviteLink"
+	Group_ListGroupJoinRequests_FullMethodName    = "/wa.Group/ListGroupJoinRequests"
+	Group_ApproveGroupJoinRequests_FullMethodName = "/wa.Group/ApproveGroupJoinRequests"
+	Group_RejectGroupJoinRequests_FullMethodName  = "/wa.Group/RejectGroupJoinRequests"
+	Group_SetGroupAvatar_FullMethodName           = "/wa.Group/SetGroupAvatar"
+	Group_SetGroupName_FullMethodName             = "/wa.Group/SetGroupName"
+	Group_SetGroupDescription_FullMethodName      = "/wa.Group/SetGroupDescription"
+	Group_SetGroupLocked_FullMethodName           = "/wa.Group/SetGroupLocked"
+	Group_SetGroupAnnounce_FullMethodName         = "/wa.Group/SetGroupAnnounce"
+	Group_SetGroupJoinApproval_FullMethodName     = "/wa.Group/SetGroupJoinApproval"
+	Group_SetGroupMemberAddMode_FullMethodName    = "/wa.Group/SetGroupMemberAddMode"
+	Group_SetGroupLinkMode_FullMethodName         = "/wa.Group/SetGroupLinkMode"
 )
 
 // GroupClient is the client API for Group service.
@@ -1027,7 +1027,7 @@ func _Group_SetGroupLinkMode_Handler(srv interface{}, ctx context.Context, dec f
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Group_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Group",
+	ServiceName: "wa.Group",
 	HandlerType: (*GroupServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

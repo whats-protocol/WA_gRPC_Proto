@@ -209,14 +209,14 @@ var File_risk_proto protoreflect.FileDescriptor
 const file_risk_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"risk.proto\x12\bwhatsapp\x1a\fcommon.proto\"\xa6\x01\n" +
+	"risk.proto\x12\x02wa\x1a\fcommon.proto\"\xa6\x01\n" +
 	"\x12AccountRestriction\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12)\n" +
 	"\x10enforcement_type\x18\x02 \x01(\tR\x0fenforcementType\x127\n" +
 	"\x15time_enforcement_ends\x18\x03 \x01(\x03H\x00R\x13timeEnforcementEnds\x88\x01\x01B\x18\n" +
-	"\x16_time_enforcement_ends\"W\n" +
-	"\x13AccountRestrictions\x12@\n" +
-	"\frestrictions\x18\x01 \x03(\v2\x1c.whatsapp.AccountRestrictionR\frestrictions\"\xce\x01\n" +
+	"\x16_time_enforcement_ends\"Q\n" +
+	"\x13AccountRestrictions\x12:\n" +
+	"\frestrictions\x18\x01 \x03(\v2\x16.wa.AccountRestrictionR\frestrictions\"\xce\x01\n" +
 	"\n" +
 	"RiskStatus\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12)\n" +
@@ -225,10 +225,10 @@ const file_risk_proto_rawDesc = "" +
 	"\tis_active\x18\x04 \x01(\bH\x01R\bisActive\x88\x01\x01B\x18\n" +
 	"\x16_time_enforcement_endsB\f\n" +
 	"\n" +
-	"_is_active2\x8d\x01\n" +
-	"\x04Risk\x12I\n" +
-	"\x0fGetRestrictions\x12\x17.whatsapp.DeviceRequest\x1a\x1d.whatsapp.AccountRestrictions\x12:\n" +
-	"\tGetStatus\x12\x17.whatsapp.DeviceRequest\x1a\x14.whatsapp.RiskStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"_is_active2u\n" +
+	"\x04Risk\x12=\n" +
+	"\x0fGetRestrictions\x12\x11.wa.DeviceRequest\x1a\x17.wa.AccountRestrictions\x12.\n" +
+	"\tGetStatus\x12\x11.wa.DeviceRequest\x1a\x0e.wa.RiskStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_risk_proto_rawDescOnce sync.Once
@@ -244,17 +244,17 @@ func file_risk_proto_rawDescGZIP() []byte {
 
 var file_risk_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_risk_proto_goTypes = []any{
-	(*AccountRestriction)(nil),  // 0: whatsapp.AccountRestriction
-	(*AccountRestrictions)(nil), // 1: whatsapp.AccountRestrictions
-	(*RiskStatus)(nil),          // 2: whatsapp.RiskStatus
-	(*DeviceRequest)(nil),       // 3: whatsapp.DeviceRequest
+	(*AccountRestriction)(nil),  // 0: wa.AccountRestriction
+	(*AccountRestrictions)(nil), // 1: wa.AccountRestrictions
+	(*RiskStatus)(nil),          // 2: wa.RiskStatus
+	(*DeviceRequest)(nil),       // 3: wa.DeviceRequest
 }
 var file_risk_proto_depIdxs = []int32{
-	0, // 0: whatsapp.AccountRestrictions.restrictions:type_name -> whatsapp.AccountRestriction
-	3, // 1: whatsapp.Risk.GetRestrictions:input_type -> whatsapp.DeviceRequest
-	3, // 2: whatsapp.Risk.GetStatus:input_type -> whatsapp.DeviceRequest
-	1, // 3: whatsapp.Risk.GetRestrictions:output_type -> whatsapp.AccountRestrictions
-	2, // 4: whatsapp.Risk.GetStatus:output_type -> whatsapp.RiskStatus
+	0, // 0: wa.AccountRestrictions.restrictions:type_name -> wa.AccountRestriction
+	3, // 1: wa.Risk.GetRestrictions:input_type -> wa.DeviceRequest
+	3, // 2: wa.Risk.GetStatus:input_type -> wa.DeviceRequest
+	1, // 3: wa.Risk.GetRestrictions:output_type -> wa.AccountRestrictions
+	2, // 4: wa.Risk.GetStatus:output_type -> wa.RiskStatus
 	3, // [3:5] is the sub-list for method output_type
 	1, // [1:3] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name

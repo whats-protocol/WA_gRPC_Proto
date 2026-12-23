@@ -21,11 +21,11 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Channel_ListChannels_FullMethodName       = "/whatsapp.Channel/ListChannels"
-	Channel_JoinChannel_FullMethodName        = "/whatsapp.Channel/JoinChannel"
-	Channel_LeaveChannel_FullMethodName       = "/whatsapp.Channel/LeaveChannel"
-	Channel_GetChannelInfo_FullMethodName     = "/whatsapp.Channel/GetChannelInfo"
-	Channel_GetChannelMessages_FullMethodName = "/whatsapp.Channel/GetChannelMessages"
+	Channel_ListChannels_FullMethodName       = "/wa.Channel/ListChannels"
+	Channel_JoinChannel_FullMethodName        = "/wa.Channel/JoinChannel"
+	Channel_LeaveChannel_FullMethodName       = "/wa.Channel/LeaveChannel"
+	Channel_GetChannelInfo_FullMethodName     = "/wa.Channel/GetChannelInfo"
+	Channel_GetChannelMessages_FullMethodName = "/wa.Channel/GetChannelMessages"
 )
 
 // ChannelClient is the client API for Channel service.
@@ -250,7 +250,7 @@ func _Channel_GetChannelMessages_Handler(srv interface{}, ctx context.Context, d
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Channel_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Channel",
+	ServiceName: "wa.Channel",
 	HandlerType: (*ChannelServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

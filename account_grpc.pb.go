@@ -19,20 +19,20 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	WAAccount_Export5_FullMethodName            = "/whatsapp.WAAccount/Export5"
-	WAAccount_Export6_FullMethodName            = "/whatsapp.WAAccount/Export6"
-	WAAccount_ExportJSON_FullMethodName         = "/whatsapp.WAAccount/ExportJSON"
-	WAAccount_Status_FullMethodName             = "/whatsapp.WAAccount/Status"
-	WAAccount_StatusBatch_FullMethodName        = "/whatsapp.WAAccount/StatusBatch"
-	WAAccount_GetProfile_FullMethodName         = "/whatsapp.WAAccount/GetProfile"
-	WAAccount_GetAgent_FullMethodName           = "/whatsapp.WAAccount/GetAgent"
-	WAAccount_SetAgent_FullMethodName           = "/whatsapp.WAAccount/SetAgent"
-	WAAccount_GetUserInfo_FullMethodName        = "/whatsapp.WAAccount/GetUserInfo"
-	WAAccount_GetBusinessProfile_FullMethodName = "/whatsapp.WAAccount/GetBusinessProfile"
-	WAAccount_GetAvatar_FullMethodName          = "/whatsapp.WAAccount/GetAvatar"
-	WAAccount_SetAvatar_FullMethodName          = "/whatsapp.WAAccount/SetAvatar"
-	WAAccount_SetPushName_FullMethodName        = "/whatsapp.WAAccount/SetPushName"
-	WAAccount_GetPrivacy_FullMethodName         = "/whatsapp.WAAccount/GetPrivacy"
+	WAAccount_Export5_FullMethodName            = "/wa.WAAccount/Export5"
+	WAAccount_Export6_FullMethodName            = "/wa.WAAccount/Export6"
+	WAAccount_ExportJSON_FullMethodName         = "/wa.WAAccount/ExportJSON"
+	WAAccount_Status_FullMethodName             = "/wa.WAAccount/Status"
+	WAAccount_StatusBatch_FullMethodName        = "/wa.WAAccount/StatusBatch"
+	WAAccount_GetProfile_FullMethodName         = "/wa.WAAccount/GetProfile"
+	WAAccount_GetAgent_FullMethodName           = "/wa.WAAccount/GetAgent"
+	WAAccount_SetAgent_FullMethodName           = "/wa.WAAccount/SetAgent"
+	WAAccount_GetUserInfo_FullMethodName        = "/wa.WAAccount/GetUserInfo"
+	WAAccount_GetBusinessProfile_FullMethodName = "/wa.WAAccount/GetBusinessProfile"
+	WAAccount_GetAvatar_FullMethodName          = "/wa.WAAccount/GetAvatar"
+	WAAccount_SetAvatar_FullMethodName          = "/wa.WAAccount/SetAvatar"
+	WAAccount_SetPushName_FullMethodName        = "/wa.WAAccount/SetPushName"
+	WAAccount_GetPrivacy_FullMethodName         = "/wa.WAAccount/GetPrivacy"
 )
 
 // WAAccountClient is the client API for WAAccount service.
@@ -581,7 +581,7 @@ func _WAAccount_GetPrivacy_Handler(srv interface{}, ctx context.Context, dec fun
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var WAAccount_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.WAAccount",
+	ServiceName: "wa.WAAccount",
 	HandlerType: (*WAAccountServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

@@ -457,7 +457,7 @@ var File_call_proto protoreflect.FileDescriptor
 const file_call_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"call.proto\x12\bwhatsapp\x1a\fcommon.proto\"\xa0\x01\n" +
+	"call.proto\x12\x02wa\x1a\fcommon.proto\"\xa0\x01\n" +
 	"\x10StartCallRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
 	"\achat_id\x18\x02 \x01(\tR\x06chatId\x12\x19\n" +
@@ -491,18 +491,18 @@ const file_call_proto_rawDesc = "" +
 	"\x14playback_position_ms\x18\b \x01(\x03R\x12playbackPositionMs\x120\n" +
 	"\x14playback_duration_ms\x18\t \x01(\x03R\x12playbackDurationMs\"\"\n" +
 	"\x0eCallAudioFrame\x12\x10\n" +
-	"\x03pcm\x18\x01 \x01(\fR\x03pcm2\xed\x03\n" +
-	"\x04Call\x12=\n" +
-	"\tStartCall\x12\x1a.whatsapp.StartCallRequest\x1a\x14.whatsapp.CallResult\x12>\n" +
+	"\x03pcm\x18\x01 \x01(\fR\x03pcm2\x8d\x03\n" +
+	"\x04Call\x121\n" +
+	"\tStartCall\x12\x14.wa.StartCallRequest\x1a\x0e.wa.CallResult\x122\n" +
 	"\n" +
-	"AnswerCall\x12\x1a.whatsapp.CallMediaRequest\x1a\x14.whatsapp.CallResult\x124\n" +
+	"AnswerCall\x12\x14.wa.CallMediaRequest\x1a\x0e.wa.CallResult\x12(\n" +
 	"\n" +
-	"RejectCall\x12\x15.whatsapp.CallRequest\x1a\x0f.whatsapp.Empty\x121\n" +
-	"\aEndCall\x12\x15.whatsapp.CallRequest\x1a\x0f.whatsapp.Empty\x12=\n" +
-	"\x0eGetCurrentCall\x12\x17.whatsapp.DeviceRequest\x1a\x12.whatsapp.CallInfo\x12<\n" +
-	"\rPlayCallMedia\x12\x1a.whatsapp.CallMediaRequest\x1a\x0f.whatsapp.Empty\x127\n" +
-	"\rStopCallMedia\x12\x15.whatsapp.CallRequest\x1a\x0f.whatsapp.Empty\x12G\n" +
-	"\x12SubscribeCallAudio\x12\x15.whatsapp.CallRequest\x1a\x18.whatsapp.CallAudioFrame0\x01B,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"RejectCall\x12\x0f.wa.CallRequest\x1a\t.wa.Empty\x12%\n" +
+	"\aEndCall\x12\x0f.wa.CallRequest\x1a\t.wa.Empty\x121\n" +
+	"\x0eGetCurrentCall\x12\x11.wa.DeviceRequest\x1a\f.wa.CallInfo\x120\n" +
+	"\rPlayCallMedia\x12\x14.wa.CallMediaRequest\x1a\t.wa.Empty\x12+\n" +
+	"\rStopCallMedia\x12\x0f.wa.CallRequest\x1a\t.wa.Empty\x12;\n" +
+	"\x12SubscribeCallAudio\x12\x0f.wa.CallRequest\x1a\x12.wa.CallAudioFrame0\x01B,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_call_proto_rawDescOnce sync.Once
@@ -518,32 +518,32 @@ func file_call_proto_rawDescGZIP() []byte {
 
 var file_call_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_call_proto_goTypes = []any{
-	(*StartCallRequest)(nil), // 0: whatsapp.StartCallRequest
-	(*CallRequest)(nil),      // 1: whatsapp.CallRequest
-	(*CallMediaRequest)(nil), // 2: whatsapp.CallMediaRequest
-	(*CallResult)(nil),       // 3: whatsapp.CallResult
-	(*CallInfo)(nil),         // 4: whatsapp.CallInfo
-	(*CallAudioFrame)(nil),   // 5: whatsapp.CallAudioFrame
-	(*DeviceRequest)(nil),    // 6: whatsapp.DeviceRequest
-	(*Empty)(nil),            // 7: whatsapp.Empty
+	(*StartCallRequest)(nil), // 0: wa.StartCallRequest
+	(*CallRequest)(nil),      // 1: wa.CallRequest
+	(*CallMediaRequest)(nil), // 2: wa.CallMediaRequest
+	(*CallResult)(nil),       // 3: wa.CallResult
+	(*CallInfo)(nil),         // 4: wa.CallInfo
+	(*CallAudioFrame)(nil),   // 5: wa.CallAudioFrame
+	(*DeviceRequest)(nil),    // 6: wa.DeviceRequest
+	(*Empty)(nil),            // 7: wa.Empty
 }
 var file_call_proto_depIdxs = []int32{
-	0, // 0: whatsapp.Call.StartCall:input_type -> whatsapp.StartCallRequest
-	2, // 1: whatsapp.Call.AnswerCall:input_type -> whatsapp.CallMediaRequest
-	1, // 2: whatsapp.Call.RejectCall:input_type -> whatsapp.CallRequest
-	1, // 3: whatsapp.Call.EndCall:input_type -> whatsapp.CallRequest
-	6, // 4: whatsapp.Call.GetCurrentCall:input_type -> whatsapp.DeviceRequest
-	2, // 5: whatsapp.Call.PlayCallMedia:input_type -> whatsapp.CallMediaRequest
-	1, // 6: whatsapp.Call.StopCallMedia:input_type -> whatsapp.CallRequest
-	1, // 7: whatsapp.Call.SubscribeCallAudio:input_type -> whatsapp.CallRequest
-	3, // 8: whatsapp.Call.StartCall:output_type -> whatsapp.CallResult
-	3, // 9: whatsapp.Call.AnswerCall:output_type -> whatsapp.CallResult
-	7, // 10: whatsapp.Call.RejectCall:output_type -> whatsapp.Empty
-	7, // 11: whatsapp.Call.EndCall:output_type -> whatsapp.Empty
-	4, // 12: whatsapp.Call.GetCurrentCall:output_type -> whatsapp.CallInfo
-	7, // 13: whatsapp.Call.PlayCallMedia:output_type -> whatsapp.Empty
-	7, // 14: whatsapp.Call.StopCallMedia:output_type -> whatsapp.Empty
-	5, // 15: whatsapp.Call.SubscribeCallAudio:output_type -> whatsapp.CallAudioFrame
+	0, // 0: wa.Call.StartCall:input_type -> wa.StartCallRequest
+	2, // 1: wa.Call.AnswerCall:input_type -> wa.CallMediaRequest
+	1, // 2: wa.Call.RejectCall:input_type -> wa.CallRequest
+	1, // 3: wa.Call.EndCall:input_type -> wa.CallRequest
+	6, // 4: wa.Call.GetCurrentCall:input_type -> wa.DeviceRequest
+	2, // 5: wa.Call.PlayCallMedia:input_type -> wa.CallMediaRequest
+	1, // 6: wa.Call.StopCallMedia:input_type -> wa.CallRequest
+	1, // 7: wa.Call.SubscribeCallAudio:input_type -> wa.CallRequest
+	3, // 8: wa.Call.StartCall:output_type -> wa.CallResult
+	3, // 9: wa.Call.AnswerCall:output_type -> wa.CallResult
+	7, // 10: wa.Call.RejectCall:output_type -> wa.Empty
+	7, // 11: wa.Call.EndCall:output_type -> wa.Empty
+	4, // 12: wa.Call.GetCurrentCall:output_type -> wa.CallInfo
+	7, // 13: wa.Call.PlayCallMedia:output_type -> wa.Empty
+	7, // 14: wa.Call.StopCallMedia:output_type -> wa.Empty
+	5, // 15: wa.Call.SubscribeCallAudio:output_type -> wa.CallAudioFrame
 	8, // [8:16] is the sub-list for method output_type
 	0, // [0:8] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

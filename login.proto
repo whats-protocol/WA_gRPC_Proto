@@ -1,6 +1,6 @@
 syntax = "proto3";
 
-package whatsapp;
+package wa;
 
 import "account.proto";
 import "common.proto";

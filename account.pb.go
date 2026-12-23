@@ -1450,7 +1450,7 @@ var File_account_proto protoreflect.FileDescriptor
 
 const file_account_proto_rawDesc = "" +
 	"\n" +
-	"\raccount.proto\x12\bwhatsapp\x1a\fcommon.proto\"H\n" +
+	"\raccount.proto\x12\x02wa\x1a\fcommon.proto\"H\n" +
 	"\x11ExportJSONRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x16\n" +
 	"\x06format\x18\x02 \x01(\tR\x06format\"2\n" +
@@ -1461,7 +1461,7 @@ const file_account_proto_rawDesc = "" +
 	"\n" +
 	"JSONExport\x12\x1f\n" +
 	"\vdevice_json\x18\x01 \x01(\tR\n" +
-	"deviceJson\"\xf6\x02\n" +
+	"deviceJson\"\xf0\x02\n" +
 	"\x0eAccountProfile\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x10\n" +
 	"\x03lid\x18\x02 \x01(\tR\x03lid\x12\x14\n" +
@@ -1470,19 +1470,19 @@ const file_account_proto_rawDesc = "" +
 	"\x06avatar\x18\x05 \x01(\tR\x06avatar\x12\x14\n" +
 	"\x05about\x18\x06 \x01(\tR\x05about\x12\x1f\n" +
 	"\vis_business\x18\a \x01(\bR\n" +
-	"isBusiness\x12D\n" +
-	"\x10business_profile\x18\b \x01(\v2\x19.whatsapp.BusinessProfileR\x0fbusinessProfile\x12\x1a\n" +
+	"isBusiness\x12>\n" +
+	"\x10business_profile\x18\b \x01(\v2\x13.wa.BusinessProfileR\x0fbusinessProfile\x12\x1a\n" +
 	"\busername\x18\t \x01(\tR\busername\x12\x1d\n" +
 	"\n" +
 	"picture_id\x18\n" +
 	" \x01(\tR\tpictureId\x12#\n" +
 	"\rverified_name\x18\v \x01(\tR\fverifiedName\x12\x18\n" +
-	"\adevices\x18\f \x03(\tR\adevices\"\x90\x01\n" +
+	"\adevices\x18\f \x03(\tR\adevices\"\x8a\x01\n" +
 	"\x15BusinessProfileResult\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x1f\n" +
 	"\vis_business\x18\x02 \x01(\bR\n" +
-	"isBusiness\x12D\n" +
-	"\x10business_profile\x18\x03 \x01(\v2\x19.whatsapp.BusinessProfileR\x0fbusinessProfile\"\x99\x05\n" +
+	"isBusiness\x12>\n" +
+	"\x10business_profile\x18\x03 \x01(\v2\x13.wa.BusinessProfileR\x0fbusinessProfile\"\x8d\x05\n" +
 	"\x0fBusinessProfile\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x18\n" +
 	"\aaddress\x18\x02 \x01(\tR\aaddress\x12\x14\n" +
@@ -1490,10 +1490,10 @@ const file_account_proto_rawDesc = "" +
 	"\n" +
 	"categories\x18\x04 \x03(\tR\n" +
 	"categories\x12!\n" +
-	"\fcategory_ids\x18\x05 \x03(\tR\vcategoryIds\x12V\n" +
-	"\x0fprofile_options\x18\x06 \x03(\v2-.whatsapp.BusinessProfile.ProfileOptionsEntryR\x0eprofileOptions\x126\n" +
-	"\x17business_hours_timezone\x18\a \x01(\tR\x15businessHoursTimezone\x12=\n" +
-	"\x0ebusiness_hours\x18\b \x03(\v2\x16.whatsapp.BusinessHourR\rbusinessHours\x12 \n" +
+	"\fcategory_ids\x18\x05 \x03(\tR\vcategoryIds\x12P\n" +
+	"\x0fprofile_options\x18\x06 \x03(\v2'.wa.BusinessProfile.ProfileOptionsEntryR\x0eprofileOptions\x126\n" +
+	"\x17business_hours_timezone\x18\a \x01(\tR\x15businessHoursTimezone\x127\n" +
+	"\x0ebusiness_hours\x18\b \x03(\v2\x10.wa.BusinessHourR\rbusinessHours\x12 \n" +
 	"\vdescription\x18\t \x01(\tR\vdescription\x12\x1a\n" +
 	"\bwebsites\x18\n" +
 	" \x03(\tR\bwebsites\x12#\n" +
@@ -1523,9 +1523,9 @@ const file_account_proto_rawDesc = "" +
 	"device_ids\x18\x01 \x03(\tR\tdeviceIds\x12\x1d\n" +
 	"\aisAgent\x18\x02 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
 	"\n" +
-	"\b_isAgent\"?\n" +
-	"\fAgentResults\x12/\n" +
-	"\aresults\x18\x01 \x03(\v2\x15.whatsapp.AgentResultR\aresults\"\x83\x01\n" +
+	"\b_isAgent\"9\n" +
+	"\fAgentResults\x12)\n" +
+	"\aresults\x18\x01 \x03(\v2\x0f.wa.AgentResultR\aresults\"\x83\x01\n" +
 	"\vAgentResult\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
@@ -1555,17 +1555,17 @@ const file_account_proto_rawDesc = "" +
 	"\adevices\x18\t \x03(\tR\adevices\"-\n" +
 	"\fAvatarResult\x12\x1d\n" +
 	"\n" +
-	"picture_id\x18\x01 \x01(\tR\tpictureId\"\x93\x01\n" +
-	"\x0fPrivacySettings\x12C\n" +
-	"\bsettings\x18\x01 \x03(\v2'.whatsapp.PrivacySettings.SettingsEntryR\bsettings\x1a;\n" +
+	"picture_id\x18\x01 \x01(\tR\tpictureId\"\x8d\x01\n" +
+	"\x0fPrivacySettings\x12=\n" +
+	"\bsettings\x18\x01 \x03(\v2!.wa.PrivacySettings.SettingsEntryR\bsettings\x1a;\n" +
 	"\rSettingsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"3\n" +
 	"\x12StatusBatchRequest\x12\x1d\n" +
 	"\n" +
-	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"N\n" +
-	"\x13StatusBatchResponse\x127\n" +
-	"\aresults\x18\x01 \x03(\v2\x1d.whatsapp.AccountStatusResultR\aresults\"\x8b\x02\n" +
+	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"H\n" +
+	"\x13StatusBatchResponse\x121\n" +
+	"\aresults\x18\x01 \x03(\v2\x17.wa.AccountStatusResultR\aresults\"\x8b\x02\n" +
 	"\x13AccountStatusResult\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
@@ -1576,25 +1576,26 @@ const file_account_proto_rawDesc = "" +
 	"\a_statusB\f\n" +
 	"\n" +
 	"_is_activeB\x18\n" +
-	"\x16_time_enforcement_ends2\x99\a\n" +
-	"\tWAAccount\x12>\n" +
-	"\aExport5\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12>\n" +
-	"\aExport6\x12\x17.whatsapp.DeviceRequest\x1a\x1a.whatsapp.CredentialExport\x12?\n" +
+	"\x16_time_enforcement_ends2\xf1\x05\n" +
+	"\tWAAccount\x122\n" +
+	"\aExport5\x12\x11.wa.DeviceRequest\x1a\x14.wa.CredentialExport\x122\n" +
+	"\aExport6\x12\x11.wa.DeviceRequest\x1a\x14.wa.CredentialExport\x123\n" +
 	"\n" +
-	"ExportJSON\x12\x1b.whatsapp.ExportJSONRequest\x1a\x14.whatsapp.JSONExport\x12:\n" +
-	"\x06Status\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatus\x12J\n" +
-	"\vStatusBatch\x12\x1c.whatsapp.StatusBatchRequest\x1a\x1d.whatsapp.StatusBatchResponse\x12?\n" +
+	"ExportJSON\x12\x15.wa.ExportJSONRequest\x1a\x0e.wa.JSONExport\x12.\n" +
+	"\x06Status\x12\x11.wa.DeviceRequest\x1a\x11.wa.AccountStatus\x12>\n" +
+	"\vStatusBatch\x12\x16.wa.StatusBatchRequest\x1a\x17.wa.StatusBatchResponse\x123\n" +
 	"\n" +
-	"GetProfile\x12\x17.whatsapp.DeviceRequest\x1a\x18.whatsapp.AccountProfile\x12=\n" +
-	"\bGetAgent\x12\x19.whatsapp.GetAgentRequest\x1a\x16.whatsapp.AgentResults\x12=\n" +
-	"\bSetAgent\x12\x19.whatsapp.SetAgentRequest\x1a\x16.whatsapp.AgentResults\x12<\n" +
-	"\vGetUserInfo\x12\x19.whatsapp.UserInfoRequest\x1a\x12.whatsapp.UserInfo\x12P\n" +
-	"\x12GetBusinessProfile\x12\x19.whatsapp.UserInfoRequest\x1a\x1f.whatsapp.BusinessProfileResult\x126\n" +
-	"\tGetAvatar\x12\x17.whatsapp.AvatarRequest\x1a\x10.whatsapp.Avatar\x12?\n" +
-	"\tSetAvatar\x12\x1a.whatsapp.SetAvatarRequest\x1a\x16.whatsapp.AvatarResult\x129\n" +
-	"\vSetPushName\x12\x19.whatsapp.PushNameRequest\x1a\x0f.whatsapp.Empty\x12@\n" +
+	"GetProfile\x12\x11.wa.DeviceRequest\x1a\x12.wa.AccountProfile\x121\n" +
+	"\bGetAgent\x12\x13.wa.GetAgentRequest\x1a\x10.wa.AgentResults\x121\n" +
+	"\bSetAgent\x12\x13.wa.SetAgentRequest\x1a\x10.wa.AgentResults\x120\n" +
+	"\vGetUserInfo\x12\x13.wa.UserInfoRequest\x1a\f.wa.UserInfo\x12D\n" +
+	"\x12GetBusinessProfile\x12\x13.wa.UserInfoRequest\x1a\x19.wa.BusinessProfileResult\x12*\n" +
+	"\tGetAvatar\x12\x11.wa.AvatarRequest\x1a\n" +
+	".wa.Avatar\x123\n" +
+	"\tSetAvatar\x12\x14.wa.SetAvatarRequest\x1a\x10.wa.AvatarResult\x12-\n" +
+	"\vSetPushName\x12\x13.wa.PushNameRequest\x1a\t.wa.Empty\x124\n" +
 	"\n" +
-	"GetPrivacy\x12\x17.whatsapp.DeviceRequest\x1a\x19.whatsapp.PrivacySettingsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"GetPrivacy\x12\x11.wa.DeviceRequest\x1a\x13.wa.PrivacySettingsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_account_proto_rawDescOnce sync.Once
@@ -1610,70 +1611,70 @@ func file_account_proto_rawDescGZIP() []byte {
 
 var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_account_proto_goTypes = []any{
-	(*ExportJSONRequest)(nil),     // 0: whatsapp.ExportJSONRequest
-	(*CredentialExport)(nil),      // 1: whatsapp.CredentialExport
-	(*JSONExport)(nil),            // 2: whatsapp.JSONExport
-	(*AccountProfile)(nil),        // 3: whatsapp.AccountProfile
-	(*BusinessProfileResult)(nil), // 4: whatsapp.BusinessProfileResult
-	(*BusinessProfile)(nil),       // 5: whatsapp.BusinessProfile
-	(*BusinessHour)(nil),          // 6: whatsapp.BusinessHour
-	(*AccountStatus)(nil),         // 7: whatsapp.AccountStatus
-	(*GetAgentRequest)(nil),       // 8: whatsapp.GetAgentRequest
-	(*SetAgentRequest)(nil),       // 9: whatsapp.SetAgentRequest
-	(*AgentResults)(nil),          // 10: whatsapp.AgentResults
-	(*AgentResult)(nil),           // 11: whatsapp.AgentResult
-	(*UserInfoRequest)(nil),       // 12: whatsapp.UserInfoRequest
-	(*SetAvatarRequest)(nil),      // 13: whatsapp.SetAvatarRequest
-	(*PushNameRequest)(nil),       // 14: whatsapp.PushNameRequest
-	(*UserInfo)(nil),              // 15: whatsapp.UserInfo
-	(*AvatarResult)(nil),          // 16: whatsapp.AvatarResult
-	(*PrivacySettings)(nil),       // 17: whatsapp.PrivacySettings
-	(*StatusBatchRequest)(nil),    // 18: whatsapp.StatusBatchRequest
-	(*StatusBatchResponse)(nil),   // 19: whatsapp.StatusBatchResponse
-	(*AccountStatusResult)(nil),   // 20: whatsapp.AccountStatusResult
-	nil,                           // 21: whatsapp.BusinessProfile.ProfileOptionsEntry
-	nil,                           // 22: whatsapp.PrivacySettings.SettingsEntry
-	(*DeviceRequest)(nil),         // 23: whatsapp.DeviceRequest
-	(*AvatarRequest)(nil),         // 24: whatsapp.AvatarRequest
-	(*Avatar)(nil),                // 25: whatsapp.Avatar
-	(*Empty)(nil),                 // 26: whatsapp.Empty
+	(*ExportJSONRequest)(nil),     // 0: wa.ExportJSONRequest
+	(*CredentialExport)(nil),      // 1: wa.CredentialExport
+	(*JSONExport)(nil),            // 2: wa.JSONExport
+	(*AccountProfile)(nil),        // 3: wa.AccountProfile
+	(*BusinessProfileResult)(nil), // 4: wa.BusinessProfileResult
+	(*BusinessProfile)(nil),       // 5: wa.BusinessProfile
+	(*BusinessHour)(nil),          // 6: wa.BusinessHour
+	(*AccountStatus)(nil),         // 7: wa.AccountStatus
+	(*GetAgentRequest)(nil),       // 8: wa.GetAgentRequest
+	(*SetAgentRequest)(nil),       // 9: wa.SetAgentRequest
+	(*AgentResults)(nil),          // 10: wa.AgentResults
+	(*AgentResult)(nil),           // 11: wa.AgentResult
+	(*UserInfoRequest)(nil),       // 12: wa.UserInfoRequest
+	(*SetAvatarRequest)(nil),      // 13: wa.SetAvatarRequest
+	(*PushNameRequest)(nil),       // 14: wa.PushNameRequest
+	(*UserInfo)(nil),              // 15: wa.UserInfo
+	(*AvatarResult)(nil),          // 16: wa.AvatarResult
+	(*PrivacySettings)(nil),       // 17: wa.PrivacySettings
+	(*StatusBatchRequest)(nil),    // 18: wa.StatusBatchRequest
+	(*StatusBatchResponse)(nil),   // 19: wa.StatusBatchResponse
+	(*AccountStatusResult)(nil),   // 20: wa.AccountStatusResult
+	nil,                           // 21: wa.BusinessProfile.ProfileOptionsEntry
+	nil,                           // 22: wa.PrivacySettings.SettingsEntry
+	(*DeviceRequest)(nil),         // 23: wa.DeviceRequest
+	(*AvatarRequest)(nil),         // 24: wa.AvatarRequest
+	(*Avatar)(nil),                // 25: wa.Avatar
+	(*Empty)(nil),                 // 26: wa.Empty
 }
 var file_account_proto_depIdxs = []int32{
-	5,  // 0: whatsapp.AccountProfile.business_profile:type_name -> whatsapp.BusinessProfile
-	5,  // 1: whatsapp.BusinessProfileResult.business_profile:type_name -> whatsapp.BusinessProfile
-	21, // 2: whatsapp.BusinessProfile.profile_options:type_name -> whatsapp.BusinessProfile.ProfileOptionsEntry
-	6,  // 3: whatsapp.BusinessProfile.business_hours:type_name -> whatsapp.BusinessHour
-	11, // 4: whatsapp.AgentResults.results:type_name -> whatsapp.AgentResult
-	22, // 5: whatsapp.PrivacySettings.settings:type_name -> whatsapp.PrivacySettings.SettingsEntry
-	20, // 6: whatsapp.StatusBatchResponse.results:type_name -> whatsapp.AccountStatusResult
-	23, // 7: whatsapp.WAAccount.Export5:input_type -> whatsapp.DeviceRequest
-	23, // 8: whatsapp.WAAccount.Export6:input_type -> whatsapp.DeviceRequest
-	0,  // 9: whatsapp.WAAccount.ExportJSON:input_type -> whatsapp.ExportJSONRequest
-	23, // 10: whatsapp.WAAccount.Status:input_type -> whatsapp.DeviceRequest
-	18, // 11: whatsapp.WAAccount.StatusBatch:input_type -> whatsapp.StatusBatchRequest
-	23, // 12: whatsapp.WAAccount.GetProfile:input_type -> whatsapp.DeviceRequest
-	8,  // 13: whatsapp.WAAccount.GetAgent:input_type -> whatsapp.GetAgentRequest
-	9,  // 14: whatsapp.WAAccount.SetAgent:input_type -> whatsapp.SetAgentRequest
-	12, // 15: whatsapp.WAAccount.GetUserInfo:input_type -> whatsapp.UserInfoRequest
-	12, // 16: whatsapp.WAAccount.GetBusinessProfile:input_type -> whatsapp.UserInfoRequest
-	24, // 17: whatsapp.WAAccount.GetAvatar:input_type -> whatsapp.AvatarRequest
-	13, // 18: whatsapp.WAAccount.SetAvatar:input_type -> whatsapp.SetAvatarRequest
-	14, // 19: whatsapp.WAAccount.SetPushName:input_type -> whatsapp.PushNameRequest
-	23, // 20: whatsapp.WAAccount.GetPrivacy:input_type -> whatsapp.DeviceRequest
-	1,  // 21: whatsapp.WAAccount.Export5:output_type -> whatsapp.CredentialExport
-	1,  // 22: whatsapp.WAAccount.Export6:output_type -> whatsapp.CredentialExport
-	2,  // 23: whatsapp.WAAccount.ExportJSON:output_type -> whatsapp.JSONExport
-	7,  // 24: whatsapp.WAAccount.Status:output_type -> whatsapp.AccountStatus
-	19, // 25: whatsapp.WAAccount.StatusBatch:output_type -> whatsapp.StatusBatchResponse
-	3,  // 26: whatsapp.WAAccount.GetProfile:output_type -> whatsapp.AccountProfile
-	10, // 27: whatsapp.WAAccount.GetAgent:output_type -> whatsapp.AgentResults
-	10, // 28: whatsapp.WAAccount.SetAgent:output_type -> whatsapp.AgentResults
-	15, // 29: whatsapp.WAAccount.GetUserInfo:output_type -> whatsapp.UserInfo
-	4,  // 30: whatsapp.WAAccount.GetBusinessProfile:output_type -> whatsapp.BusinessProfileResult
-	25, // 31: whatsapp.WAAccount.GetAvatar:output_type -> whatsapp.Avatar
-	16, // 32: whatsapp.WAAccount.SetAvatar:output_type -> whatsapp.AvatarResult
-	26, // 33: whatsapp.WAAccount.SetPushName:output_type -> whatsapp.Empty
-	17, // 34: whatsapp.WAAccount.GetPrivacy:output_type -> whatsapp.PrivacySettings
+	5,  // 0: wa.AccountProfile.business_profile:type_name -> wa.BusinessProfile
+	5,  // 1: wa.BusinessProfileResult.business_profile:type_name -> wa.BusinessProfile
+	21, // 2: wa.BusinessProfile.profile_options:type_name -> wa.BusinessProfile.ProfileOptionsEntry
+	6,  // 3: wa.BusinessProfile.business_hours:type_name -> wa.BusinessHour
+	11, // 4: wa.AgentResults.results:type_name -> wa.AgentResult
+	22, // 5: wa.PrivacySettings.settings:type_name -> wa.PrivacySettings.SettingsEntry
+	20, // 6: wa.StatusBatchResponse.results:type_name -> wa.AccountStatusResult
+	23, // 7: wa.WAAccount.Export5:input_type -> wa.DeviceRequest
+	23, // 8: wa.WAAccount.Export6:input_type -> wa.DeviceRequest
+	0,  // 9: wa.WAAccount.ExportJSON:input_type -> wa.ExportJSONRequest
+	23, // 10: wa.WAAccount.Status:input_type -> wa.DeviceRequest
+	18, // 11: wa.WAAccount.StatusBatch:input_type -> wa.StatusBatchRequest
+	23, // 12: wa.WAAccount.GetProfile:input_type -> wa.DeviceRequest
+	8,  // 13: wa.WAAccount.GetAgent:input_type -> wa.GetAgentRequest
+	9,  // 14: wa.WAAccount.SetAgent:input_type -> wa.SetAgentRequest
+	12, // 15: wa.WAAccount.GetUserInfo:input_type -> wa.UserInfoRequest
+	12, // 16: wa.WAAccount.GetBusinessProfile:input_type -> wa.UserInfoRequest
+	24, // 17: wa.WAAccount.GetAvatar:input_type -> wa.AvatarRequest
+	13, // 18: wa.WAAccount.SetAvatar:input_type -> wa.SetAvatarRequest
+	14, // 19: wa.WAAccount.SetPushName:input_type -> wa.PushNameRequest
+	23, // 20: wa.WAAccount.GetPrivacy:input_type -> wa.DeviceRequest
+	1,  // 21: wa.WAAccount.Export5:output_type -> wa.CredentialExport
+	1,  // 22: wa.WAAccount.Export6:output_type -> wa.CredentialExport
+	2,  // 23: wa.WAAccount.ExportJSON:output_type -> wa.JSONExport
+	7,  // 24: wa.WAAccount.Status:output_type -> wa.AccountStatus
+	19, // 25: wa.WAAccount.StatusBatch:output_type -> wa.StatusBatchResponse
+	3,  // 26: wa.WAAccount.GetProfile:output_type -> wa.AccountProfile
+	10, // 27: wa.WAAccount.GetAgent:output_type -> wa.AgentResults
+	10, // 28: wa.WAAccount.SetAgent:output_type -> wa.AgentResults
+	15, // 29: wa.WAAccount.GetUserInfo:output_type -> wa.UserInfo
+	4,  // 30: wa.WAAccount.GetBusinessProfile:output_type -> wa.BusinessProfileResult
+	25, // 31: wa.WAAccount.GetAvatar:output_type -> wa.Avatar
+	16, // 32: wa.WAAccount.SetAvatar:output_type -> wa.AvatarResult
+	26, // 33: wa.WAAccount.SetPushName:output_type -> wa.Empty
+	17, // 34: wa.WAAccount.GetPrivacy:output_type -> wa.PrivacySettings
 	21, // [21:35] is the sub-list for method output_type
 	7,  // [7:21] is the sub-list for method input_type
 	7,  // [7:7] is the sub-list for extension type_name

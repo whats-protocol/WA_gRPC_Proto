@@ -1,7 +1,7 @@
 // 设备管理和客户端运行状态。
 syntax = "proto3";
 
-package whatsapp;
+package wa;
 
 import "common.proto";
 

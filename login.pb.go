@@ -820,7 +820,7 @@ var File_login_proto protoreflect.FileDescriptor
 
 const file_login_proto_rawDesc = "" +
 	"\n" +
-	"\vlogin.proto\x12\bwhatsapp\x1a\raccount.proto\x1a\fcommon.proto\x1a\fdevice.proto\"Q\n" +
+	"\vlogin.proto\x12\x02wa\x1a\raccount.proto\x1a\fcommon.proto\x1a\fdevice.proto\"Q\n" +
 	"\x16MigrateBusinessRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1a\n" +
 	"\bplatform\x18\x02 \x01(\tR\bplatform\"X\n" +
@@ -896,23 +896,23 @@ const file_login_proto_rawDesc = "" +
 	"\f_is_business\"K\n" +
 	"\x10CompanionRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1a\n" +
-	"\bplatform\x18\x02 \x01(\tR\bplatform\"b\n" +
-	"\x11CompanionResponse\x12,\n" +
-	"\x06device\x18\x01 \x01(\v2\x14.whatsapp.DeviceInfoR\x06device\x12\x1f\n" +
+	"\bplatform\x18\x02 \x01(\tR\bplatform\"\\\n" +
+	"\x11CompanionResponse\x12&\n" +
+	"\x06device\x18\x01 \x01(\v2\x0e.wa.DeviceInfoR\x06device\x12\x1f\n" +
 	"\vdevice_json\x18\x02 \x01(\tR\n" +
-	"deviceJson2\xa6\x05\n" +
-	"\aWALogin\x12I\n" +
-	"\x0fMigrateBusiness\x12 .whatsapp.MigrateBusinessRequest\x1a\x14.whatsapp.DeviceInfo\x12>\n" +
-	"\aLoginQR\x12\x18.whatsapp.LoginQRRequest\x1a\x19.whatsapp.LoginQRResponse\x12D\n" +
-	"\tLoginCode\x12\x1a.whatsapp.LoginCodeRequest\x1a\x1b.whatsapp.LoginCodeResponse\x127\n" +
-	"\x06Login5\x12\x17.whatsapp.Login5Request\x1a\x14.whatsapp.DeviceInfo\x127\n" +
-	"\x06Login6\x12\x17.whatsapp.Login6Request\x1a\x14.whatsapp.DeviceInfo\x12=\n" +
-	"\tLoginJSON\x12\x1a.whatsapp.LoginJSONRequest\x1a\x14.whatsapp.DeviceInfo\x12F\n" +
+	"deviceJson2\xae\x04\n" +
+	"\aWALogin\x12=\n" +
+	"\x0fMigrateBusiness\x12\x1a.wa.MigrateBusinessRequest\x1a\x0e.wa.DeviceInfo\x122\n" +
+	"\aLoginQR\x12\x12.wa.LoginQRRequest\x1a\x13.wa.LoginQRResponse\x128\n" +
+	"\tLoginCode\x12\x14.wa.LoginCodeRequest\x1a\x15.wa.LoginCodeResponse\x12+\n" +
+	"\x06Login5\x12\x11.wa.Login5Request\x1a\x0e.wa.DeviceInfo\x12+\n" +
+	"\x06Login6\x12\x11.wa.Login6Request\x1a\x0e.wa.DeviceInfo\x121\n" +
+	"\tLoginJSON\x12\x14.wa.LoginJSONRequest\x1a\x0e.wa.DeviceInfo\x12:\n" +
 	"\n" +
-	"Companion6\x12\x1b.whatsapp.Companion6Request\x1a\x1b.whatsapp.CompanionResponse\x12L\n" +
-	"\rCompanionJSON\x12\x1e.whatsapp.CompanionJSONRequest\x1a\x1b.whatsapp.CompanionResponse\x12D\n" +
-	"\tCompanion\x12\x1a.whatsapp.CompanionRequest\x1a\x1b.whatsapp.CompanionResponse\x12=\n" +
-	"\tReconnect\x12\x17.whatsapp.DeviceRequest\x1a\x17.whatsapp.AccountStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"Companion6\x12\x15.wa.Companion6Request\x1a\x15.wa.CompanionResponse\x12@\n" +
+	"\rCompanionJSON\x12\x18.wa.CompanionJSONRequest\x1a\x15.wa.CompanionResponse\x128\n" +
+	"\tCompanion\x12\x14.wa.CompanionRequest\x1a\x15.wa.CompanionResponse\x121\n" +
+	"\tReconnect\x12\x11.wa.DeviceRequest\x1a\x11.wa.AccountStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_login_proto_rawDescOnce sync.Once
@@ -928,44 +928,44 @@ func file_login_proto_rawDescGZIP() []byte {
 
 var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_login_proto_goTypes = []any{
-	(*MigrateBusinessRequest)(nil), // 0: whatsapp.MigrateBusinessRequest
-	(*LoginQRRequest)(nil),         // 1: whatsapp.LoginQRRequest
-	(*LoginQRResponse)(nil),        // 2: whatsapp.LoginQRResponse
-	(*LoginCodeRequest)(nil),       // 3: whatsapp.LoginCodeRequest
-	(*LoginCodeResponse)(nil),      // 4: whatsapp.LoginCodeResponse
-	(*Login5Request)(nil),          // 5: whatsapp.Login5Request
-	(*Login6Request)(nil),          // 6: whatsapp.Login6Request
-	(*LoginJSONRequest)(nil),       // 7: whatsapp.LoginJSONRequest
-	(*Companion6Request)(nil),      // 8: whatsapp.Companion6Request
-	(*CompanionJSONRequest)(nil),   // 9: whatsapp.CompanionJSONRequest
-	(*CompanionRequest)(nil),       // 10: whatsapp.CompanionRequest
-	(*CompanionResponse)(nil),      // 11: whatsapp.CompanionResponse
-	(*DeviceInfo)(nil),             // 12: whatsapp.DeviceInfo
-	(*DeviceRequest)(nil),          // 13: whatsapp.DeviceRequest
-	(*AccountStatus)(nil),          // 14: whatsapp.AccountStatus
+	(*MigrateBusinessRequest)(nil), // 0: wa.MigrateBusinessRequest
+	(*LoginQRRequest)(nil),         // 1: wa.LoginQRRequest
+	(*LoginQRResponse)(nil),        // 2: wa.LoginQRResponse
+	(*LoginCodeRequest)(nil),       // 3: wa.LoginCodeRequest
+	(*LoginCodeResponse)(nil),      // 4: wa.LoginCodeResponse
+	(*Login5Request)(nil),          // 5: wa.Login5Request
+	(*Login6Request)(nil),          // 6: wa.Login6Request
+	(*LoginJSONRequest)(nil),       // 7: wa.LoginJSONRequest
+	(*Companion6Request)(nil),      // 8: wa.Companion6Request
+	(*CompanionJSONRequest)(nil),   // 9: wa.CompanionJSONRequest
+	(*CompanionRequest)(nil),       // 10: wa.CompanionRequest
+	(*CompanionResponse)(nil),      // 11: wa.CompanionResponse
+	(*DeviceInfo)(nil),             // 12: wa.DeviceInfo
+	(*DeviceRequest)(nil),          // 13: wa.DeviceRequest
+	(*AccountStatus)(nil),          // 14: wa.AccountStatus
 }
 var file_login_proto_depIdxs = []int32{
-	12, // 0: whatsapp.CompanionResponse.device:type_name -> whatsapp.DeviceInfo
-	0,  // 1: whatsapp.WALogin.MigrateBusiness:input_type -> whatsapp.MigrateBusinessRequest
-	1,  // 2: whatsapp.WALogin.LoginQR:input_type -> whatsapp.LoginQRRequest
-	3,  // 3: whatsapp.WALogin.LoginCode:input_type -> whatsapp.LoginCodeRequest
-	5,  // 4: whatsapp.WALogin.Login5:input_type -> whatsapp.Login5Request
-	6,  // 5: whatsapp.WALogin.Login6:input_type -> whatsapp.Login6Request
-	7,  // 6: whatsapp.WALogin.LoginJSON:input_type -> whatsapp.LoginJSONRequest
-	8,  // 7: whatsapp.WALogin.Companion6:input_type -> whatsapp.Companion6Request
-	9,  // 8: whatsapp.WALogin.CompanionJSON:input_type -> whatsapp.CompanionJSONRequest
-	10, // 9: whatsapp.WALogin.Companion:input_type -> whatsapp.CompanionRequest
-	13, // 10: whatsapp.WALogin.Reconnect:input_type -> whatsapp.DeviceRequest
-	12, // 11: whatsapp.WALogin.MigrateBusiness:output_type -> whatsapp.DeviceInfo
-	2,  // 12: whatsapp.WALogin.LoginQR:output_type -> whatsapp.LoginQRResponse
-	4,  // 13: whatsapp.WALogin.LoginCode:output_type -> whatsapp.LoginCodeResponse
-	12, // 14: whatsapp.WALogin.Login5:output_type -> whatsapp.DeviceInfo
-	12, // 15: whatsapp.WALogin.Login6:output_type -> whatsapp.DeviceInfo
-	12, // 16: whatsapp.WALogin.LoginJSON:output_type -> whatsapp.DeviceInfo
-	11, // 17: whatsapp.WALogin.Companion6:output_type -> whatsapp.CompanionResponse
-	11, // 18: whatsapp.WALogin.CompanionJSON:output_type -> whatsapp.CompanionResponse
-	11, // 19: whatsapp.WALogin.Companion:output_type -> whatsapp.CompanionResponse
-	14, // 20: whatsapp.WALogin.Reconnect:output_type -> whatsapp.AccountStatus
+	12, // 0: wa.CompanionResponse.device:type_name -> wa.DeviceInfo
+	0,  // 1: wa.WALogin.MigrateBusiness:input_type -> wa.MigrateBusinessRequest
+	1,  // 2: wa.WALogin.LoginQR:input_type -> wa.LoginQRRequest
+	3,  // 3: wa.WALogin.LoginCode:input_type -> wa.LoginCodeRequest
+	5,  // 4: wa.WALogin.Login5:input_type -> wa.Login5Request
+	6,  // 5: wa.WALogin.Login6:input_type -> wa.Login6Request
+	7,  // 6: wa.WALogin.LoginJSON:input_type -> wa.LoginJSONRequest
+	8,  // 7: wa.WALogin.Companion6:input_type -> wa.Companion6Request
+	9,  // 8: wa.WALogin.CompanionJSON:input_type -> wa.CompanionJSONRequest
+	10, // 9: wa.WALogin.Companion:input_type -> wa.CompanionRequest
+	13, // 10: wa.WALogin.Reconnect:input_type -> wa.DeviceRequest
+	12, // 11: wa.WALogin.MigrateBusiness:output_type -> wa.DeviceInfo
+	2,  // 12: wa.WALogin.LoginQR:output_type -> wa.LoginQRResponse
+	4,  // 13: wa.WALogin.LoginCode:output_type -> wa.LoginCodeResponse
+	12, // 14: wa.WALogin.Login5:output_type -> wa.DeviceInfo
+	12, // 15: wa.WALogin.Login6:output_type -> wa.DeviceInfo
+	12, // 16: wa.WALogin.LoginJSON:output_type -> wa.DeviceInfo
+	11, // 17: wa.WALogin.Companion6:output_type -> wa.CompanionResponse
+	11, // 18: wa.WALogin.CompanionJSON:output_type -> wa.CompanionResponse
+	11, // 19: wa.WALogin.Companion:output_type -> wa.CompanionResponse
+	14, // 20: wa.WALogin.Reconnect:output_type -> wa.AccountStatus
 	11, // [11:21] is the sub-list for method output_type
 	1,  // [1:11] is the sub-list for method input_type
 	1,  // [1:1] is the sub-list for extension type_name

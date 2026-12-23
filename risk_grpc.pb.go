@@ -19,8 +19,8 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	Risk_GetRestrictions_FullMethodName = "/whatsapp.Risk/GetRestrictions"
-	Risk_GetStatus_FullMethodName       = "/whatsapp.Risk/GetStatus"
+	Risk_GetRestrictions_FullMethodName = "/wa.Risk/GetRestrictions"
+	Risk_GetStatus_FullMethodName       = "/wa.Risk/GetStatus"
 )
 
 // RiskClient is the client API for Risk service.
@@ -137,7 +137,7 @@ func _Risk_GetStatus_Handler(srv interface{}, ctx context.Context, dec func(inte
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Risk_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.Risk",
+	ServiceName: "wa.Risk",
 	HandlerType: (*RiskServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

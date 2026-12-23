@@ -1,6 +1,6 @@
 // 个人资料查询与更新。
 syntax = "proto3";
 
-package whatsapp;
+package wa;
 
 option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";

@@ -19,16 +19,16 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	WALogin_MigrateBusiness_FullMethodName = "/whatsapp.WALogin/MigrateBusiness"
-	WALogin_LoginQR_FullMethodName         = "/whatsapp.WALogin/LoginQR"
-	WALogin_LoginCode_FullMethodName       = "/whatsapp.WALogin/LoginCode"
-	WALogin_Login5_FullMethodName          = "/whatsapp.WALogin/Login5"
-	WALogin_Login6_FullMethodName          = "/whatsapp.WALogin/Login6"
-	WALogin_LoginJSON_FullMethodName       = "/whatsapp.WALogin/LoginJSON"
-	WALogin_Companion6_FullMethodName      = "/whatsapp.WALogin/Companion6"
-	WALogin_CompanionJSON_FullMethodName   = "/whatsapp.WALogin/CompanionJSON"
-	WALogin_Companion_FullMethodName       = "/whatsapp.WALogin/Companion"
-	WALogin_Reconnect_FullMethodName       = "/whatsapp.WALogin/Reconnect"
+	WALogin_MigrateBusiness_FullMethodName = "/wa.WALogin/MigrateBusiness"
+	WALogin_LoginQR_FullMethodName         = "/wa.WALogin/LoginQR"
+	WALogin_LoginCode_FullMethodName       = "/wa.WALogin/LoginCode"
+	WALogin_Login5_FullMethodName          = "/wa.WALogin/Login5"
+	WALogin_Login6_FullMethodName          = "/wa.WALogin/Login6"
+	WALogin_LoginJSON_FullMethodName       = "/wa.WALogin/LoginJSON"
+	WALogin_Companion6_FullMethodName      = "/wa.WALogin/Companion6"
+	WALogin_CompanionJSON_FullMethodName   = "/wa.WALogin/CompanionJSON"
+	WALogin_Companion_FullMethodName       = "/wa.WALogin/Companion"
+	WALogin_Reconnect_FullMethodName       = "/wa.WALogin/Reconnect"
 )
 
 // WALoginClient is the client API for WALogin service.
@@ -433,7 +433,7 @@ func _WALogin_Reconnect_Handler(srv interface{}, ctx context.Context, dec func(i
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var WALogin_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "whatsapp.WALogin",
+	ServiceName: "wa.WALogin",
 	HandlerType: (*WALoginServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

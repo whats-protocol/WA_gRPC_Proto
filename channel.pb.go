@@ -720,7 +720,7 @@ var File_channel_proto protoreflect.FileDescriptor
 
 const file_channel_proto_rawDesc = "" +
 	"\n" +
-	"\rchannel.proto\x12\bwhatsapp\x1a\fcommon.proto\"S\n" +
+	"\rchannel.proto\x12\x02wa\x1a\fcommon.proto\"S\n" +
 	"\x0eChannelRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x12\n" +
@@ -751,9 +751,9 @@ const file_channel_proto_rawDesc = "" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05count\x18\x03 \x01(\x05R\x05count\x12\x16\n" +
 	"\x06before\x18\x04 \x01(\x03R\x06before\x12\x12\n" +
-	"\x04link\x18\x05 \x01(\tR\x04link\"G\n" +
-	"\x0fChannelMessages\x124\n" +
-	"\bmessages\x18\x01 \x03(\v2\x18.whatsapp.ChannelMessageR\bmessages\"\xbc\x03\n" +
+	"\x04link\x18\x05 \x01(\tR\x04link\"A\n" +
+	"\x0fChannelMessages\x12.\n" +
+	"\bmessages\x18\x01 \x03(\v2\x12.wa.ChannelMessageR\bmessages\"\xb6\x03\n" +
 	"\x0eChannelMessage\x12\x1b\n" +
 	"\tserver_id\x18\x01 \x01(\x03R\bserverId\x12\x1d\n" +
 	"\n" +
@@ -764,28 +764,28 @@ const file_channel_proto_rawDesc = "" +
 	"\bcdn_link\x18\x06 \x01(\tR\acdnLink\x12$\n" +
 	"\vviews_count\x18\a \x01(\x03H\x00R\n" +
 	"viewsCount\x88\x01\x01\x12*\n" +
-	"\x0eforwards_count\x18\b \x01(\x03H\x01R\rforwardsCount\x88\x01\x01\x12U\n" +
-	"\x0freaction_counts\x18\t \x03(\v2,.whatsapp.ChannelMessage.ReactionCountsEntryR\x0ereactionCounts\x1aA\n" +
+	"\x0eforwards_count\x18\b \x01(\x03H\x01R\rforwardsCount\x88\x01\x01\x12O\n" +
+	"\x0freaction_counts\x18\t \x03(\v2&.wa.ChannelMessage.ReactionCountsEntryR\x0ereactionCounts\x1aA\n" +
 	"\x13ReactionCountsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x03R\x05value:\x028\x01B\x0e\n" +
 	"\f_views_countB\x11\n" +
-	"\x0f_forwards_count\"@\n" +
-	"\vChannelList\x121\n" +
-	"\bchannels\x18\x01 \x03(\v2\x15.whatsapp.ChannelInfoR\bchannels\"\xa4\x01\n" +
+	"\x0f_forwards_count\":\n" +
+	"\vChannelList\x12+\n" +
+	"\bchannels\x18\x01 \x03(\v2\x0f.wa.ChannelInfoR\bchannels\"\xa4\x01\n" +
 	"\vChannelInfo\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12.\n" +
 	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01\x12\x16\n" +
 	"\x06avatar\x18\x04 \x01(\tR\x06avatar\x12\x12\n" +
 	"\x04link\x18\x05 \x01(\tR\x04linkB\x13\n" +
-	"\x11_subscriber_count2\xdf\x02\n" +
-	"\aChannel\x12>\n" +
-	"\fListChannels\x12\x17.whatsapp.DeviceRequest\x1a\x15.whatsapp.ChannelList\x12<\n" +
-	"\vJoinChannel\x12\x1c.whatsapp.JoinChannelRequest\x1a\x0f.whatsapp.Empty\x129\n" +
-	"\fLeaveChannel\x12\x18.whatsapp.ChannelRequest\x1a\x0f.whatsapp.Empty\x12H\n" +
-	"\x0eGetChannelInfo\x12\x1c.whatsapp.ChannelLinkRequest\x1a\x18.whatsapp.ChannelDetails\x12Q\n" +
-	"\x12GetChannelMessages\x12 .whatsapp.ChannelMessagesRequest\x1a\x19.whatsapp.ChannelMessagesB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x11_subscriber_count2\xa3\x02\n" +
+	"\aChannel\x122\n" +
+	"\fListChannels\x12\x11.wa.DeviceRequest\x1a\x0f.wa.ChannelList\x120\n" +
+	"\vJoinChannel\x12\x16.wa.JoinChannelRequest\x1a\t.wa.Empty\x12-\n" +
+	"\fLeaveChannel\x12\x12.wa.ChannelRequest\x1a\t.wa.Empty\x12<\n" +
+	"\x0eGetChannelInfo\x12\x16.wa.ChannelLinkRequest\x1a\x12.wa.ChannelDetails\x12E\n" +
+	"\x12GetChannelMessages\x12\x1a.wa.ChannelMessagesRequest\x1a\x13.wa.ChannelMessagesB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_channel_proto_rawDescOnce sync.Once
@@ -801,33 +801,33 @@ func file_channel_proto_rawDescGZIP() []byte {
 
 var file_channel_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_channel_proto_goTypes = []any{
-	(*ChannelRequest)(nil),         // 0: whatsapp.ChannelRequest
-	(*JoinChannelRequest)(nil),     // 1: whatsapp.JoinChannelRequest
-	(*ChannelLinkRequest)(nil),     // 2: whatsapp.ChannelLinkRequest
-	(*ChannelDetails)(nil),         // 3: whatsapp.ChannelDetails
-	(*ChannelMessagesRequest)(nil), // 4: whatsapp.ChannelMessagesRequest
-	(*ChannelMessages)(nil),        // 5: whatsapp.ChannelMessages
-	(*ChannelMessage)(nil),         // 6: whatsapp.ChannelMessage
-	(*ChannelList)(nil),            // 7: whatsapp.ChannelList
-	(*ChannelInfo)(nil),            // 8: whatsapp.ChannelInfo
-	nil,                            // 9: whatsapp.ChannelMessage.ReactionCountsEntry
-	(*DeviceRequest)(nil),          // 10: whatsapp.DeviceRequest
-	(*Empty)(nil),                  // 11: whatsapp.Empty
+	(*ChannelRequest)(nil),         // 0: wa.ChannelRequest
+	(*JoinChannelRequest)(nil),     // 1: wa.JoinChannelRequest
+	(*ChannelLinkRequest)(nil),     // 2: wa.ChannelLinkRequest
+	(*ChannelDetails)(nil),         // 3: wa.ChannelDetails
+	(*ChannelMessagesRequest)(nil), // 4: wa.ChannelMessagesRequest
+	(*ChannelMessages)(nil),        // 5: wa.ChannelMessages
+	(*ChannelMessage)(nil),         // 6: wa.ChannelMessage
+	(*ChannelList)(nil),            // 7: wa.ChannelList
+	(*ChannelInfo)(nil),            // 8: wa.ChannelInfo
+	nil,                            // 9: wa.ChannelMessage.ReactionCountsEntry
+	(*DeviceRequest)(nil),          // 10: wa.DeviceRequest
+	(*Empty)(nil),                  // 11: wa.Empty
 }
 var file_channel_proto_depIdxs = []int32{
-	6,  // 0: whatsapp.ChannelMessages.messages:type_name -> whatsapp.ChannelMessage
-	9,  // 1: whatsapp.ChannelMessage.reaction_counts:type_name -> whatsapp.ChannelMessage.ReactionCountsEntry
-	8,  // 2: whatsapp.ChannelList.channels:type_name -> whatsapp.ChannelInfo
-	10, // 3: whatsapp.Channel.ListChannels:input_type -> whatsapp.DeviceRequest
-	1,  // 4: whatsapp.Channel.JoinChannel:input_type -> whatsapp.JoinChannelRequest
-	0,  // 5: whatsapp.Channel.LeaveChannel:input_type -> whatsapp.ChannelRequest
-	2,  // 6: whatsapp.Channel.GetChannelInfo:input_type -> whatsapp.ChannelLinkRequest
-	4,  // 7: whatsapp.Channel.GetChannelMessages:input_type -> whatsapp.ChannelMessagesRequest
-	7,  // 8: whatsapp.Channel.ListChannels:output_type -> whatsapp.ChannelList
-	11, // 9: whatsapp.Channel.JoinChannel:output_type -> whatsapp.Empty
-	11, // 10: whatsapp.Channel.LeaveChannel:output_type -> whatsapp.Empty
-	3,  // 11: whatsapp.Channel.GetChannelInfo:output_type -> whatsapp.ChannelDetails
-	5,  // 12: whatsapp.Channel.GetChannelMessages:output_type -> whatsapp.ChannelMessages
+	6,  // 0: wa.ChannelMessages.messages:type_name -> wa.ChannelMessage
+	9,  // 1: wa.ChannelMessage.reaction_counts:type_name -> wa.ChannelMessage.ReactionCountsEntry
+	8,  // 2: wa.ChannelList.channels:type_name -> wa.ChannelInfo
+	10, // 3: wa.Channel.ListChannels:input_type -> wa.DeviceRequest
+	1,  // 4: wa.Channel.JoinChannel:input_type -> wa.JoinChannelRequest
+	0,  // 5: wa.Channel.LeaveChannel:input_type -> wa.ChannelRequest
+	2,  // 6: wa.Channel.GetChannelInfo:input_type -> wa.ChannelLinkRequest
+	4,  // 7: wa.Channel.GetChannelMessages:input_type -> wa.ChannelMessagesRequest
+	7,  // 8: wa.Channel.ListChannels:output_type -> wa.ChannelList
+	11, // 9: wa.Channel.JoinChannel:output_type -> wa.Empty
+	11, // 10: wa.Channel.LeaveChannel:output_type -> wa.Empty
+	3,  // 11: wa.Channel.GetChannelInfo:output_type -> wa.ChannelDetails
+	5,  // 12: wa.Channel.GetChannelMessages:output_type -> wa.ChannelMessages
 	8,  // [8:13] is the sub-list for method output_type
 	3,  // [3:8] is the sub-list for method input_type
 	3,  // [3:3] is the sub-list for extension type_name
