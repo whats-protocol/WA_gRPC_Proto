@@ -81,7 +81,7 @@ message LoginCodeRequest {
   string phone = 1;
   // 留空随机生成；自定义为 8 位数字或字母，不含 0、I、O、U，可带空格和短横线。
   string preset_code = 2;
-  // 代理地址，留空直连。
+  // 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 3;
   // true 客服坐席，false 普通账号，未传默认 false。
   optional bool isAgent = 4;
@@ -101,7 +101,7 @@ message Login5Request {
   string credential = 1;
   // true 客服坐席，false 普通账号，未传默认 false。
   optional bool isAgent = 2;
-  // 代理地址，留空直连。
+  // 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 3;
 }
 
@@ -113,7 +113,7 @@ message Login6Request {
   string credential = 2;
   // true 商业版，false 个人版，未传默认 false。
   optional bool is_business = 3;
-  // 代理地址，留空直连。
+  // 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 4;
   // true 客服坐席，false 普通账号，未传默认 false。
   optional bool isAgent = 5;
@@ -127,7 +127,7 @@ message LoginJSONRequest {
   string device_json = 2;
   // 移动端 true 商业版，false 个人版；未传沿用资料，资料未指定时为个人版。
   optional bool is_business = 3;
-  // 首次连接即使用的代理地址，留空直连。
+  // 首次连接即使用的代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 4;
   // true 客服坐席，false 普通账号，未传默认 false。
   optional bool isAgent = 5;
@@ -143,7 +143,7 @@ message Companion6Request {
   string platform = 3;
   // 主设备 true 商业版，false 个人版，未传默认 false；移动协作端继承。
   optional bool is_business = 4;
-  // 主设备及新协作设备共用的代理，留空直连。
+  // 主设备及新协作设备共用的代理，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 5;
 }
 
@@ -157,7 +157,7 @@ message CompanionJSONRequest {
   string platform = 3;
   // 主设备 true 商业版，false 个人版；未传沿用 JSON，移动协作端继承。
   optional bool is_business = 4;
-  // 主设备及新协作设备共用的代理，留空直连。
+  // 主设备及新协作设备共用的代理，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 5;
 }
 

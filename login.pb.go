@@ -193,7 +193,7 @@ type LoginCodeRequest struct {
 	Phone string `protobuf:"bytes,1,opt,name=phone,proto3" json:"phone,omitempty"`
 	// 留空随机生成；自定义为 8 位数字或字母，不含 0、I、O、U，可带空格和短横线。
 	PresetCode string `protobuf:"bytes,2,opt,name=preset_code,json=presetCode,proto3" json:"preset_code,omitempty"`
-	// 代理地址，留空直连。
+	// 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl string `protobuf:"bytes,3,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	// true 客服坐席，false 普通账号，未传默认 false。
 	IsAgent       *bool `protobuf:"varint,4,opt,name=isAgent,proto3,oneof" json:"isAgent,omitempty"`
@@ -321,7 +321,7 @@ type Login5Request struct {
 	Credential string `protobuf:"bytes,1,opt,name=credential,proto3" json:"credential,omitempty"`
 	// true 客服坐席，false 普通账号，未传默认 false。
 	IsAgent *bool `protobuf:"varint,2,opt,name=isAgent,proto3,oneof" json:"isAgent,omitempty"`
-	// 代理地址，留空直连。
+	// 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl      string `protobuf:"bytes,3,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -387,7 +387,7 @@ type Login6Request struct {
 	Credential string `protobuf:"bytes,2,opt,name=credential,proto3" json:"credential,omitempty"`
 	// true 商业版，false 个人版，未传默认 false。
 	IsBusiness *bool `protobuf:"varint,3,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
-	// 代理地址，留空直连。
+	// 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl string `protobuf:"bytes,4,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	// true 客服坐席，false 普通账号，未传默认 false。
 	IsAgent       *bool `protobuf:"varint,5,opt,name=isAgent,proto3,oneof" json:"isAgent,omitempty"`
@@ -469,7 +469,7 @@ type LoginJSONRequest struct {
 	DeviceJson string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
 	// 移动端 true 商业版，false 个人版；未传沿用资料，资料未指定时为个人版。
 	IsBusiness *bool `protobuf:"varint,3,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
-	// 首次连接即使用的代理地址，留空直连。
+	// 首次连接即使用的代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl string `protobuf:"bytes,4,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	// true 客服坐席，false 普通账号，未传默认 false。
 	IsAgent       *bool `protobuf:"varint,5,opt,name=isAgent,proto3,oneof" json:"isAgent,omitempty"`
@@ -553,7 +553,7 @@ type Companion6Request struct {
 	Platform string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
 	// 主设备 true 商业版，false 个人版，未传默认 false；移动协作端继承。
 	IsBusiness *bool `protobuf:"varint,4,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
-	// 主设备及新协作设备共用的代理，留空直连。
+	// 主设备及新协作设备共用的代理，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl      string `protobuf:"bytes,5,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -635,7 +635,7 @@ type CompanionJSONRequest struct {
 	Platform string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
 	// 主设备 true 商业版，false 个人版；未传沿用 JSON，移动协作端继承。
 	IsBusiness *bool `protobuf:"varint,4,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
-	// 主设备及新协作设备共用的代理，留空直连。
+	// 主设备及新协作设备共用的代理，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl      string `protobuf:"bytes,5,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

@@ -25,7 +25,7 @@ message RegistrationCodeRequest {
   string phone = 2;
   // false 个人版（默认），暂不支持 true 商业版。
   optional bool is_business = 3;
-  // 设备代理地址，留空直连。
+  // 设备代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 4;
   // true 客服坐席，false 普通账号，未传默认 false。
   optional bool isAgent = 5;

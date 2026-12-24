@@ -42,7 +42,7 @@ service Device {
 message CreateDeviceRequest {
   // 设备 UUID v4，留空、无效或已占用时自动分配新 ID。
   string device_id = 1;
-  // 代理地址，留空直连。
+  // 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 2;
   // 必填，设备平台 ios、web 或 android。
   string platform = 3;
@@ -94,6 +94,6 @@ message DeviceCounts {
 message SetProxyRequest {
   // 设备 UUID v4。
   string device_id = 1;
-  // 必填，支持 socks5、socks5h、http、https，传空字符串直连。
+  // 必填，支持 socks5（兼容 sock5）、socks5h、http、https，省略协议默认 socks5，传空字符串直连。
   optional string proxy_url = 2;
 }

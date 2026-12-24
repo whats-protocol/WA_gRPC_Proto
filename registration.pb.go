@@ -30,7 +30,7 @@ type RegistrationCodeRequest struct {
 	Phone string `protobuf:"bytes,2,opt,name=phone,proto3" json:"phone,omitempty"`
 	// false 个人版（默认），暂不支持 true 商业版。
 	IsBusiness *bool `protobuf:"varint,3,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
-	// 设备代理地址，留空直连。
+	// 设备代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl string `protobuf:"bytes,4,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	// true 客服坐席，false 普通账号，未传默认 false。
 	IsAgent       *bool `protobuf:"varint,5,opt,name=isAgent,proto3,oneof" json:"isAgent,omitempty"`

@@ -28,7 +28,7 @@ type CreateDeviceRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4，留空、无效或已占用时自动分配新 ID。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 代理地址，留空直连。
+	// 代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl string `protobuf:"bytes,2,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
 	// 必填，设备平台 ios、web 或 android。
 	Platform string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
@@ -338,7 +338,7 @@ type SetProxyRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 必填，支持 socks5、socks5h、http、https，传空字符串直连。
+	// 必填，支持 socks5（兼容 sock5）、socks5h、http、https，省略协议默认 socks5，传空字符串直连。
 	ProxyUrl      *string `protobuf:"bytes,2,opt,name=proxy_url,json=proxyUrl,proto3,oneof" json:"proxy_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
