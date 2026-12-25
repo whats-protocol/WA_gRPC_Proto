@@ -1,5 +1,6 @@
 // 跨服务共用的设备标识和基础类型。
-// 代理连接或认证失败返回 Unavailable，details 中的 google.rpc.ErrorInfo.reason 为 PROXY_ERROR。
+// 代理连接或认证失败、注册请求网络传输失败均返回 Unavailable。
+// details 中的 google.rpc.ErrorInfo.reason 分别为 PROXY_ERROR、NETWORK_ERROR。
 syntax = "proto3";
 
 package wa;
