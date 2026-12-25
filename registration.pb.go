@@ -21,14 +21,14 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// 新号注册申请。
+// 短信注册申请。
 type RegistrationCodeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 必填，仅支持 ios。
 	Platform string `protobuf:"bytes,1,opt,name=platform,proto3" json:"platform,omitempty"`
-	// 必填，未注册的国际手机号，含国家区号，可带前导 +。
+	// 必填，含国家区号，可带前导 +。
 	Phone string `protobuf:"bytes,2,opt,name=phone,proto3" json:"phone,omitempty"`
-	// false 个人版（默认），暂不支持 true 商业版。
+	// false 个人版（默认），true 商业版。
 	IsBusiness *bool `protobuf:"varint,3,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
 	// 设备代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
 	ProxyUrl string `protobuf:"bytes,4,opt,name=proxy_url,json=proxyUrl,proto3" json:"proxy_url,omitempty"`
@@ -108,7 +108,7 @@ type RegistrationCodeResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 本次申请的设备 UUID v4，提交注册时使用。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 服务端选择的验证码方式，sms 表示短信。
+	// 验证方式，成功时为 sms（短信）。
 	Method string `protobuf:"bytes,2,opt,name=method,proto3" json:"method,omitempty"`
 	// 服务端返回的验证码位数。
 	Length int32 `protobuf:"varint,3,opt,name=length,proto3" json:"length,omitempty"`

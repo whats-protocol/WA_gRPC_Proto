@@ -27,10 +27,10 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RegistrationClient interface {
-	// 为未注册的 iOS 个人版手机号创建设备并申请短信验证码；沙盒不发送真实短信。
+	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。
 	// @x-platforms ["ios"]
 	RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponse, error)
-	// 提交短信验证码完成注册并登录；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
+	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
 	// @x-platforms ["ios"]
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
 }
@@ -65,10 +65,10 @@ func (c *registrationClient) Register(ctx context.Context, in *RegisterRequest, 
 // All implementations must embed UnimplementedRegistrationServer
 // for forward compatibility
 type RegistrationServer interface {
-	// 为未注册的 iOS 个人版手机号创建设备并申请短信验证码；沙盒不发送真实短信。
+	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。
 	// @x-platforms ["ios"]
 	RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponse, error)
-	// 提交短信验证码完成注册并登录；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
+	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
 	// @x-platforms ["ios"]
 	Register(context.Context, *RegisterRequest) (*DeviceInfo, error)
 	mustEmbedUnimplementedRegistrationServer()

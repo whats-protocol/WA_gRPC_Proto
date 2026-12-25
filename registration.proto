@@ -8,22 +8,22 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 账号注册
 service Registration {
-  // 为未注册的 iOS 个人版手机号创建设备并申请短信验证码；沙盒不发送真实短信。
+  // iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。
   // @x-platforms ["ios"]
   rpc RequestRegistrationCode(RegistrationCodeRequest) returns (RegistrationCodeResponse);
 
-  // 提交短信验证码完成注册并登录；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
+  // 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
   // @x-platforms ["ios"]
   rpc Register(RegisterRequest) returns (DeviceInfo);
 }
 
-// 新号注册申请。
+// 短信注册申请。
 message RegistrationCodeRequest {
   // 必填，仅支持 ios。
   string platform = 1;
-  // 必填，未注册的国际手机号，含国家区号，可带前导 +。
+  // 必填，含国家区号，可带前导 +。
   string phone = 2;
-  // false 个人版（默认），暂不支持 true 商业版。
+  // false 个人版（默认），true 商业版。
   optional bool is_business = 3;
   // 设备代理地址，支持标准 URL 或主机:端口:用户名:密码等格式，省略协议默认 socks5，留空直连。
   string proxy_url = 4;
@@ -35,7 +35,7 @@ message RegistrationCodeRequest {
 message RegistrationCodeResponse {
   // 本次申请的设备 UUID v4，提交注册时使用。
   string device_id = 1;
-  // 服务端选择的验证码方式，sms 表示短信。
+  // 验证方式，成功时为 sms（短信）。
   string method = 2;
   // 服务端返回的验证码位数。
   int32 length = 3;

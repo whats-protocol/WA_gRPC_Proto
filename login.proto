@@ -10,7 +10,7 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // WA登录
 service WALogin {
-  // 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
+  // 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 details 返回 DeviceInfo。
   // @x-platforms ["ios","android"]
   rpc MigrateBusiness(MigrateBusinessRequest) returns (DeviceInfo);
 
@@ -26,7 +26,7 @@ service WALogin {
   // @x-platforms ["web"]
   rpc Login5(Login5Request) returns (DeviceInfo);
 
-  // 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+  // 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
   // @x-platforms ["ios","android"]
   rpc Login6(Login6Request) returns (DeviceInfo);
 

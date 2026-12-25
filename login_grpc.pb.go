@@ -35,7 +35,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type WALoginClient interface {
-	// 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
+	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 details 返回 DeviceInfo。
 	// @x-platforms ["ios","android"]
 	MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
 	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
@@ -47,7 +47,7 @@ type WALoginClient interface {
 	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["web"]
 	Login5(ctx context.Context, in *Login5Request, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	// 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["ios","android"]
 	Login6(ctx context.Context, in *Login6Request, opts ...grpc.CallOption) (*DeviceInfo, error)
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
@@ -169,7 +169,7 @@ func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts .
 // All implementations must embed UnimplementedWALoginServer
 // for forward compatibility
 type WALoginServer interface {
-	// 将未开启两步验证的移动主账号真实转换为商业号，保持设备 ID 不变，需要验证码时失败且不继续处理；成功后通过断线重连上线。
+	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 details 返回 DeviceInfo。
 	// @x-platforms ["ios","android"]
 	MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfo, error)
 	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
@@ -181,7 +181,7 @@ type WALoginServer interface {
 	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["web"]
 	Login5(context.Context, *Login5Request) (*DeviceInfo, error)
-	// 使用六段凭证登录指定移动平台，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	// 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
 	// @x-platforms ["ios","android"]
 	Login6(context.Context, *Login6Request) (*DeviceInfo, error)
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
