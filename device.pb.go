@@ -333,6 +333,205 @@ func (x *DeviceCounts) GetOnline() uint32 {
 	return 0
 }
 
+// 当前协议节点的运行快照。
+type AppInfoResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 固定的 10 位协议节点 ID，与 etcd 实例 ID 一致。
+	ProtocolId string `protobuf:"bytes,1,opt,name=protocol_id,json=protocolId,proto3" json:"protocol_id,omitempty"`
+	// 公网出口 IP，沙盒或未获取到时为空。
+	PublicIp string `protobuf:"bytes,2,opt,name=public_ip,json=publicIp,proto3" json:"public_ip,omitempty"`
+	// HTTP 监听端口，0 表示关闭。
+	HttpPort uint32 `protobuf:"varint,3,opt,name=http_port,json=httpPort,proto3" json:"http_port,omitempty"`
+	// gRPC 监听端口，0 表示关闭。
+	GrpcPort uint32 `protobuf:"varint,4,opt,name=grpc_port,json=grpcPort,proto3" json:"grpc_port,omitempty"`
+	// 采样时间，Unix 毫秒。
+	Ts int64 `protobuf:"varint,5,opt,name=ts,proto3" json:"ts,omitempty"`
+	// 当前进程运行时长，秒。
+	UptimeSec int64 `protobuf:"varint,6,opt,name=uptime_sec,json=uptimeSec,proto3" json:"uptime_sec,omitempty"`
+	// 当前 Go 协程数。
+	Goroutines uint32 `protobuf:"varint,7,opt,name=goroutines,proto3" json:"goroutines,omitempty"`
+	// 当前管理的设备总数，含离线设备。
+	SessionsTotal uint32 `protobuf:"varint,8,opt,name=sessions_total,json=sessionsTotal,proto3" json:"sessions_total,omitempty"`
+	// 当前在线设备数。
+	SessionsOnline uint32 `protobuf:"varint,9,opt,name=sessions_online,json=sessionsOnline,proto3" json:"sessions_online,omitempty"`
+	// 主机 CPU 使用率，百分比。
+	CpuPercent float64 `protobuf:"fixed64,10,opt,name=cpu_percent,json=cpuPercent,proto3" json:"cpu_percent,omitempty"`
+	// 进程 CPU 使用率，单核满载为 100%。
+	ProcCpuPercent float64 `protobuf:"fixed64,11,opt,name=proc_cpu_percent,json=procCpuPercent,proto3" json:"proc_cpu_percent,omitempty"`
+	// 主机已用内存，MiB。
+	MemUsedMb uint64 `protobuf:"varint,12,opt,name=mem_used_mb,json=memUsedMb,proto3" json:"mem_used_mb,omitempty"`
+	// 主机总内存，MiB。
+	MemTotalMb uint64 `protobuf:"varint,13,opt,name=mem_total_mb,json=memTotalMb,proto3" json:"mem_total_mb,omitempty"`
+	// 主机内存使用率，百分比。
+	MemPercent float64 `protobuf:"fixed64,14,opt,name=mem_percent,json=memPercent,proto3" json:"mem_percent,omitempty"`
+	// 进程常驻内存，MiB。
+	ProcMemMb uint64 `protobuf:"varint,15,opt,name=proc_mem_mb,json=procMemMb,proto3" json:"proc_mem_mb,omitempty"`
+	// 根分区已用空间，GiB。
+	DiskUsedGb uint64 `protobuf:"varint,16,opt,name=disk_used_gb,json=diskUsedGb,proto3" json:"disk_used_gb,omitempty"`
+	// 根分区总空间，GiB。
+	DiskTotalGb uint64 `protobuf:"varint,17,opt,name=disk_total_gb,json=diskTotalGb,proto3" json:"disk_total_gb,omitempty"`
+	// 根分区使用率，百分比。
+	DiskPercent   float64 `protobuf:"fixed64,18,opt,name=disk_percent,json=diskPercent,proto3" json:"disk_percent,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppInfoResponse) Reset() {
+	*x = AppInfoResponse{}
+	mi := &file_device_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppInfoResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppInfoResponse) ProtoMessage() {}
+
+func (x *AppInfoResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppInfoResponse.ProtoReflect.Descriptor instead.
+func (*AppInfoResponse) Descriptor() ([]byte, []int) {
+	return file_device_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AppInfoResponse) GetProtocolId() string {
+	if x != nil {
+		return x.ProtocolId
+	}
+	return ""
+}
+
+func (x *AppInfoResponse) GetPublicIp() string {
+	if x != nil {
+		return x.PublicIp
+	}
+	return ""
+}
+
+func (x *AppInfoResponse) GetHttpPort() uint32 {
+	if x != nil {
+		return x.HttpPort
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetGrpcPort() uint32 {
+	if x != nil {
+		return x.GrpcPort
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetTs() int64 {
+	if x != nil {
+		return x.Ts
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetUptimeSec() int64 {
+	if x != nil {
+		return x.UptimeSec
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetGoroutines() uint32 {
+	if x != nil {
+		return x.Goroutines
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetSessionsTotal() uint32 {
+	if x != nil {
+		return x.SessionsTotal
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetSessionsOnline() uint32 {
+	if x != nil {
+		return x.SessionsOnline
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetCpuPercent() float64 {
+	if x != nil {
+		return x.CpuPercent
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetProcCpuPercent() float64 {
+	if x != nil {
+		return x.ProcCpuPercent
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetMemUsedMb() uint64 {
+	if x != nil {
+		return x.MemUsedMb
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetMemTotalMb() uint64 {
+	if x != nil {
+		return x.MemTotalMb
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetMemPercent() float64 {
+	if x != nil {
+		return x.MemPercent
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetProcMemMb() uint64 {
+	if x != nil {
+		return x.ProcMemMb
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetDiskUsedGb() uint64 {
+	if x != nil {
+		return x.DiskUsedGb
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetDiskTotalGb() uint64 {
+	if x != nil {
+		return x.DiskTotalGb
+	}
+	return 0
+}
+
+func (x *AppInfoResponse) GetDiskPercent() float64 {
+	if x != nil {
+		return x.DiskPercent
+	}
+	return 0
+}
+
 // 修改设备后续连接的代理。
 type SetProxyRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -346,7 +545,7 @@ type SetProxyRequest struct {
 
 func (x *SetProxyRequest) Reset() {
 	*x = SetProxyRequest{}
-	mi := &file_device_proto_msgTypes[4]
+	mi := &file_device_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -358,7 +557,7 @@ func (x *SetProxyRequest) String() string {
 func (*SetProxyRequest) ProtoMessage() {}
 
 func (x *SetProxyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_proto_msgTypes[4]
+	mi := &file_device_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -371,7 +570,7 @@ func (x *SetProxyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProxyRequest.ProtoReflect.Descriptor instead.
 func (*SetProxyRequest) Descriptor() ([]byte, []int) {
-	return file_device_proto_rawDescGZIP(), []int{4}
+	return file_device_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *SetProxyRequest) GetDeviceId() string {
@@ -421,17 +620,46 @@ const file_device_proto_rawDesc = "" +
 	"\adevices\x18\x01 \x03(\v2\x0e.wa.DeviceInfoR\adevices\"<\n" +
 	"\fDeviceCounts\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\rR\x05total\x12\x16\n" +
-	"\x06online\x18\x02 \x01(\rR\x06online\"^\n" +
+	"\x06online\x18\x02 \x01(\rR\x06online\"\xdf\x04\n" +
+	"\x0fAppInfoResponse\x12\x1f\n" +
+	"\vprotocol_id\x18\x01 \x01(\tR\n" +
+	"protocolId\x12\x1b\n" +
+	"\tpublic_ip\x18\x02 \x01(\tR\bpublicIp\x12\x1b\n" +
+	"\thttp_port\x18\x03 \x01(\rR\bhttpPort\x12\x1b\n" +
+	"\tgrpc_port\x18\x04 \x01(\rR\bgrpcPort\x12\x0e\n" +
+	"\x02ts\x18\x05 \x01(\x03R\x02ts\x12\x1d\n" +
+	"\n" +
+	"uptime_sec\x18\x06 \x01(\x03R\tuptimeSec\x12\x1e\n" +
+	"\n" +
+	"goroutines\x18\a \x01(\rR\n" +
+	"goroutines\x12%\n" +
+	"\x0esessions_total\x18\b \x01(\rR\rsessionsTotal\x12'\n" +
+	"\x0fsessions_online\x18\t \x01(\rR\x0esessionsOnline\x12\x1f\n" +
+	"\vcpu_percent\x18\n" +
+	" \x01(\x01R\n" +
+	"cpuPercent\x12(\n" +
+	"\x10proc_cpu_percent\x18\v \x01(\x01R\x0eprocCpuPercent\x12\x1e\n" +
+	"\vmem_used_mb\x18\f \x01(\x04R\tmemUsedMb\x12 \n" +
+	"\fmem_total_mb\x18\r \x01(\x04R\n" +
+	"memTotalMb\x12\x1f\n" +
+	"\vmem_percent\x18\x0e \x01(\x01R\n" +
+	"memPercent\x12\x1e\n" +
+	"\vproc_mem_mb\x18\x0f \x01(\x04R\tprocMemMb\x12 \n" +
+	"\fdisk_used_gb\x18\x10 \x01(\x04R\n" +
+	"diskUsedGb\x12\"\n" +
+	"\rdisk_total_gb\x18\x11 \x01(\x04R\vdiskTotalGb\x12!\n" +
+	"\fdisk_percent\x18\x12 \x01(\x01R\vdiskPercent\"^\n" +
 	"\x0fSetProxyRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12 \n" +
 	"\tproxy_url\x18\x02 \x01(\tH\x00R\bproxyUrl\x88\x01\x01B\f\n" +
 	"\n" +
-	"_proxy_url2\xaf\x02\n" +
+	"_proxy_url2\xda\x02\n" +
 	"\x06Device\x121\n" +
 	"\x06Create\x12\x17.wa.CreateDeviceRequest\x1a\x0e.wa.DeviceInfo\x12(\n" +
 	"\x03Get\x12\x11.wa.DeviceRequest\x1a\x0e.wa.DeviceInfo\x12!\n" +
 	"\x04List\x12\t.wa.Empty\x1a\x0e.wa.DeviceList\x12%\n" +
-	"\x06Counts\x12\t.wa.Empty\x1a\x10.wa.DeviceCounts\x12*\n" +
+	"\x06Counts\x12\t.wa.Empty\x1a\x10.wa.DeviceCounts\x12)\n" +
+	"\aAppInfo\x12\t.wa.Empty\x1a\x13.wa.AppInfoResponse\x12*\n" +
 	"\bSetProxy\x12\x13.wa.SetProxyRequest\x1a\t.wa.Empty\x12*\n" +
 	"\n" +
 	"Disconnect\x12\x11.wa.DeviceRequest\x1a\t.wa.Empty\x12&\n" +
@@ -449,34 +677,37 @@ func file_device_proto_rawDescGZIP() []byte {
 	return file_device_proto_rawDescData
 }
 
-var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
+var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_device_proto_goTypes = []any{
 	(*CreateDeviceRequest)(nil), // 0: wa.CreateDeviceRequest
 	(*DeviceInfo)(nil),          // 1: wa.DeviceInfo
 	(*DeviceList)(nil),          // 2: wa.DeviceList
 	(*DeviceCounts)(nil),        // 3: wa.DeviceCounts
-	(*SetProxyRequest)(nil),     // 4: wa.SetProxyRequest
-	(*DeviceRequest)(nil),       // 5: wa.DeviceRequest
-	(*Empty)(nil),               // 6: wa.Empty
+	(*AppInfoResponse)(nil),     // 4: wa.AppInfoResponse
+	(*SetProxyRequest)(nil),     // 5: wa.SetProxyRequest
+	(*DeviceRequest)(nil),       // 6: wa.DeviceRequest
+	(*Empty)(nil),               // 7: wa.Empty
 }
 var file_device_proto_depIdxs = []int32{
 	1, // 0: wa.DeviceList.devices:type_name -> wa.DeviceInfo
 	0, // 1: wa.Device.Create:input_type -> wa.CreateDeviceRequest
-	5, // 2: wa.Device.Get:input_type -> wa.DeviceRequest
-	6, // 3: wa.Device.List:input_type -> wa.Empty
-	6, // 4: wa.Device.Counts:input_type -> wa.Empty
-	4, // 5: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
-	5, // 6: wa.Device.Disconnect:input_type -> wa.DeviceRequest
-	5, // 7: wa.Device.Delete:input_type -> wa.DeviceRequest
-	1, // 8: wa.Device.Create:output_type -> wa.DeviceInfo
-	1, // 9: wa.Device.Get:output_type -> wa.DeviceInfo
-	2, // 10: wa.Device.List:output_type -> wa.DeviceList
-	3, // 11: wa.Device.Counts:output_type -> wa.DeviceCounts
-	6, // 12: wa.Device.SetProxy:output_type -> wa.Empty
-	6, // 13: wa.Device.Disconnect:output_type -> wa.Empty
-	6, // 14: wa.Device.Delete:output_type -> wa.Empty
-	8, // [8:15] is the sub-list for method output_type
-	1, // [1:8] is the sub-list for method input_type
+	6, // 2: wa.Device.Get:input_type -> wa.DeviceRequest
+	7, // 3: wa.Device.List:input_type -> wa.Empty
+	7, // 4: wa.Device.Counts:input_type -> wa.Empty
+	7, // 5: wa.Device.AppInfo:input_type -> wa.Empty
+	5, // 6: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
+	6, // 7: wa.Device.Disconnect:input_type -> wa.DeviceRequest
+	6, // 8: wa.Device.Delete:input_type -> wa.DeviceRequest
+	1, // 9: wa.Device.Create:output_type -> wa.DeviceInfo
+	1, // 10: wa.Device.Get:output_type -> wa.DeviceInfo
+	2, // 11: wa.Device.List:output_type -> wa.DeviceList
+	3, // 12: wa.Device.Counts:output_type -> wa.DeviceCounts
+	4, // 13: wa.Device.AppInfo:output_type -> wa.AppInfoResponse
+	7, // 14: wa.Device.SetProxy:output_type -> wa.Empty
+	7, // 15: wa.Device.Disconnect:output_type -> wa.Empty
+	7, // 16: wa.Device.Delete:output_type -> wa.Empty
+	9, // [9:17] is the sub-list for method output_type
+	1, // [1:9] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -489,14 +720,14 @@ func file_device_proto_init() {
 	}
 	file_common_proto_init()
 	file_device_proto_msgTypes[1].OneofWrappers = []any{}
-	file_device_proto_msgTypes[4].OneofWrappers = []any{}
+	file_device_proto_msgTypes[5].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_device_proto_rawDesc), len(file_device_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   5,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -25,6 +25,10 @@ service Device {
   // @x-platforms ["web","ios","android"]
   rpc Counts(Empty) returns (DeviceCounts);
 
+  // 查询当前协议节点的身份、监听端口、设备统计和资源使用情况。
+  // @x-platforms ["web","ios","android"]
+  rpc AppInfo(Empty) returns (AppInfoResponse);
+
   // 修改设备代理，下次连接生效。
   // @x-platforms ["web","ios","android"]
   rpc SetProxy(SetProxyRequest) returns (Empty);
@@ -88,6 +92,46 @@ message DeviceCounts {
   uint32 total = 1;
   // 在线设备数。
   uint32 online = 2;
+}
+
+// 当前协议节点的运行快照。
+message AppInfoResponse {
+  // 固定的 10 位协议节点 ID，与 etcd 实例 ID 一致。
+  string protocol_id = 1;
+  // 公网出口 IP，沙盒或未获取到时为空。
+  string public_ip = 2;
+  // HTTP 监听端口，0 表示关闭。
+  uint32 http_port = 3;
+  // gRPC 监听端口，0 表示关闭。
+  uint32 grpc_port = 4;
+  // 采样时间，Unix 毫秒。
+  int64 ts = 5;
+  // 当前进程运行时长，秒。
+  int64 uptime_sec = 6;
+  // 当前 Go 协程数。
+  uint32 goroutines = 7;
+  // 当前管理的设备总数，含离线设备。
+  uint32 sessions_total = 8;
+  // 当前在线设备数。
+  uint32 sessions_online = 9;
+  // 主机 CPU 使用率，百分比。
+  double cpu_percent = 10;
+  // 进程 CPU 使用率，单核满载为 100%。
+  double proc_cpu_percent = 11;
+  // 主机已用内存，MiB。
+  uint64 mem_used_mb = 12;
+  // 主机总内存，MiB。
+  uint64 mem_total_mb = 13;
+  // 主机内存使用率，百分比。
+  double mem_percent = 14;
+  // 进程常驻内存，MiB。
+  uint64 proc_mem_mb = 15;
+  // 根分区已用空间，GiB。
+  uint64 disk_used_gb = 16;
+  // 根分区总空间，GiB。
+  uint64 disk_total_gb = 17;
+  // 根分区使用率，百分比。
+  double disk_percent = 18;
 }
 
 // 修改设备后续连接的代理。

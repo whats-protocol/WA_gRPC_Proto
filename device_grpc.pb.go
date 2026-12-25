@@ -25,6 +25,7 @@ const (
 	Device_Get_FullMethodName        = "/wa.Device/Get"
 	Device_List_FullMethodName       = "/wa.Device/List"
 	Device_Counts_FullMethodName     = "/wa.Device/Counts"
+	Device_AppInfo_FullMethodName    = "/wa.Device/AppInfo"
 	Device_SetProxy_FullMethodName   = "/wa.Device/SetProxy"
 	Device_Disconnect_FullMethodName = "/wa.Device/Disconnect"
 	Device_Delete_FullMethodName     = "/wa.Device/Delete"
@@ -46,6 +47,9 @@ type DeviceClient interface {
 	// 获取设备总数和在线数。
 	// @x-platforms ["web","ios","android"]
 	Counts(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceCounts, error)
+	// 查询当前协议节点的身份、监听端口、设备统计和资源使用情况。
+	// @x-platforms ["web","ios","android"]
+	AppInfo(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AppInfoResponse, error)
 	// 修改设备代理，下次连接生效。
 	// @x-platforms ["web","ios","android"]
 	SetProxy(ctx context.Context, in *SetProxyRequest, opts ...grpc.CallOption) (*Empty, error)
@@ -101,6 +105,15 @@ func (c *deviceClient) Counts(ctx context.Context, in *Empty, opts ...grpc.CallO
 	return out, nil
 }
 
+func (c *deviceClient) AppInfo(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AppInfoResponse, error) {
+	out := new(AppInfoResponse)
+	err := c.cc.Invoke(ctx, Device_AppInfo_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *deviceClient) SetProxy(ctx context.Context, in *SetProxyRequest, opts ...grpc.CallOption) (*Empty, error) {
 	out := new(Empty)
 	err := c.cc.Invoke(ctx, Device_SetProxy_FullMethodName, in, out, opts...)
@@ -144,6 +157,9 @@ type DeviceServer interface {
 	// 获取设备总数和在线数。
 	// @x-platforms ["web","ios","android"]
 	Counts(context.Context, *Empty) (*DeviceCounts, error)
+	// 查询当前协议节点的身份、监听端口、设备统计和资源使用情况。
+	// @x-platforms ["web","ios","android"]
+	AppInfo(context.Context, *Empty) (*AppInfoResponse, error)
 	// 修改设备代理，下次连接生效。
 	// @x-platforms ["web","ios","android"]
 	SetProxy(context.Context, *SetProxyRequest) (*Empty, error)
@@ -171,6 +187,9 @@ func (UnimplementedDeviceServer) List(context.Context, *Empty) (*DeviceList, err
 }
 func (UnimplementedDeviceServer) Counts(context.Context, *Empty) (*DeviceCounts, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Counts not implemented")
+}
+func (UnimplementedDeviceServer) AppInfo(context.Context, *Empty) (*AppInfoResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AppInfo not implemented")
 }
 func (UnimplementedDeviceServer) SetProxy(context.Context, *SetProxyRequest) (*Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetProxy not implemented")
@@ -266,6 +285,24 @@ func _Device_Counts_Handler(srv interface{}, ctx context.Context, dec func(inter
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Device_AppInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(DeviceServer).AppInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Device_AppInfo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(DeviceServer).AppInfo(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Device_SetProxy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SetProxyRequest)
 	if err := dec(in); err != nil {
@@ -342,6 +379,10 @@ var Device_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Counts",
 			Handler:    _Device_Counts_Handler,
+		},
+		{
+			MethodName: "AppInfo",
+			Handler:    _Device_AppInfo_Handler,
 		},
 		{
 			MethodName: "SetProxy",
