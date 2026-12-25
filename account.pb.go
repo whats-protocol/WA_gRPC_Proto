@@ -26,7 +26,7 @@ type ExportJSONRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// json、json2 仅 Web；json3、json4 仅 iOS；json6、json7 仅 Android；json5、all-params 三端共用。未传或不匹配时用 all-params。
+	// json（Baileys）、json2（Web 原生）、json3（iOS 原生）、json4（Rich）、json5（Adduser）、json6（Android 全参）、json7（Android 个人全参）、all-params（统一全参）。仅在格式为空或未知时使用 all-params。
 	Format        string `protobuf:"bytes,2,opt,name=format,proto3" json:"format,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache

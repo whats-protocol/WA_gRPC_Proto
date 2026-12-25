@@ -45,7 +45,7 @@ type WAAccountClient interface {
 	// 离线导出 iOS、Android 六段凭证。
 	// @x-platforms ["ios","android"]
 	Export6(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExport, error)
-	// 按格式导出已有凭证，缺字段省略，未指定或不匹配的格式使用统一全参。
+	// 三端均可按所选格式导出 JSON 凭证，缺失字段省略。
 	// @x-platforms ["web","ios","android"]
 	ExportJSON(ctx context.Context, in *ExportJSONRequest, opts ...grpc.CallOption) (*JSONExport, error)
 	// 获取账号当前状态。
@@ -227,7 +227,7 @@ type WAAccountServer interface {
 	// 离线导出 iOS、Android 六段凭证。
 	// @x-platforms ["ios","android"]
 	Export6(context.Context, *DeviceRequest) (*CredentialExport, error)
-	// 按格式导出已有凭证，缺字段省略，未指定或不匹配的格式使用统一全参。
+	// 三端均可按所选格式导出 JSON 凭证，缺失字段省略。
 	// @x-platforms ["web","ios","android"]
 	ExportJSON(context.Context, *ExportJSONRequest) (*JSONExport, error)
 	// 获取账号当前状态。

@@ -16,7 +16,7 @@ service WAAccount {
   // @x-platforms ["ios","android"]
   rpc Export6(DeviceRequest) returns (CredentialExport);
 
-  // 按格式导出已有凭证，缺字段省略，未指定或不匹配的格式使用统一全参。
+  // 三端均可按所选格式导出 JSON 凭证，缺失字段省略。
   // @x-platforms ["web","ios","android"]
   rpc ExportJSON(ExportJSONRequest) returns (JSONExport);
 
@@ -69,7 +69,7 @@ service WAAccount {
 message ExportJSONRequest {
   // 设备 UUID v4。
   string device_id = 1;
-  // json、json2 仅 Web；json3、json4 仅 iOS；json6、json7 仅 Android；json5、all-params 三端共用。未传或不匹配时用 all-params。
+  // json（Baileys）、json2（Web 原生）、json3（iOS 原生）、json4（Rich）、json5（Adduser）、json6（Android 全参）、json7（Android 个人全参）、all-params（统一全参）。仅在格式为空或未知时使用 all-params。
   string format = 2;
 }
 
