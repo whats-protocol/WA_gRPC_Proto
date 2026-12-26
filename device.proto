@@ -17,9 +17,9 @@ service Device {
   // @x-platforms ["web","ios","android"]
   rpc Get(DeviceRequest) returns (DeviceInfo);
 
-  // 获取当前服务器的设备列表。
+  // 按请求顺序返回本机存在的设备，未指定设备 ID 时返回全部设备。
   // @x-platforms ["web","ios","android"]
-  rpc List(Empty) returns (DeviceList);
+  rpc List(DeviceListRequest) returns (DeviceList);
 
   // 获取设备总数和在线数。
   // @x-platforms ["web","ios","android"]
@@ -78,6 +78,12 @@ message DeviceInfo {
   bool isAgent = 10;
   // 仅凭证登录返回，true 表示导入资料缺少完整 ADV 身份，false 表示完整，不控制消息发送。
   optional bool receive_only = 11;
+}
+
+// 查询本机设备的参数。
+message DeviceListRequest {
+  // 设备 UUID v4 列表，省略或传空数组时查询全部设备。
+  repeated string device_ids = 1;
 }
 
 // 当前服务器的设备列表。

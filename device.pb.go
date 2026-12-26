@@ -232,6 +232,52 @@ func (x *DeviceInfo) GetReceiveOnly() bool {
 	return false
 }
 
+// 查询本机设备的参数。
+type DeviceListRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 设备 UUID v4 列表，省略或传空数组时查询全部设备。
+	DeviceIds     []string `protobuf:"bytes,1,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceListRequest) Reset() {
+	*x = DeviceListRequest{}
+	mi := &file_device_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceListRequest) ProtoMessage() {}
+
+func (x *DeviceListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceListRequest.ProtoReflect.Descriptor instead.
+func (*DeviceListRequest) Descriptor() ([]byte, []int) {
+	return file_device_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *DeviceListRequest) GetDeviceIds() []string {
+	if x != nil {
+		return x.DeviceIds
+	}
+	return nil
+}
+
 // 当前服务器的设备列表。
 type DeviceList struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -243,7 +289,7 @@ type DeviceList struct {
 
 func (x *DeviceList) Reset() {
 	*x = DeviceList{}
-	mi := &file_device_proto_msgTypes[2]
+	mi := &file_device_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -255,7 +301,7 @@ func (x *DeviceList) String() string {
 func (*DeviceList) ProtoMessage() {}
 
 func (x *DeviceList) ProtoReflect() protoreflect.Message {
-	mi := &file_device_proto_msgTypes[2]
+	mi := &file_device_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -268,7 +314,7 @@ func (x *DeviceList) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceList.ProtoReflect.Descriptor instead.
 func (*DeviceList) Descriptor() ([]byte, []int) {
-	return file_device_proto_rawDescGZIP(), []int{2}
+	return file_device_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *DeviceList) GetDevices() []*DeviceInfo {
@@ -291,7 +337,7 @@ type DeviceCounts struct {
 
 func (x *DeviceCounts) Reset() {
 	*x = DeviceCounts{}
-	mi := &file_device_proto_msgTypes[3]
+	mi := &file_device_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -303,7 +349,7 @@ func (x *DeviceCounts) String() string {
 func (*DeviceCounts) ProtoMessage() {}
 
 func (x *DeviceCounts) ProtoReflect() protoreflect.Message {
-	mi := &file_device_proto_msgTypes[3]
+	mi := &file_device_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -316,7 +362,7 @@ func (x *DeviceCounts) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceCounts.ProtoReflect.Descriptor instead.
 func (*DeviceCounts) Descriptor() ([]byte, []int) {
-	return file_device_proto_rawDescGZIP(), []int{3}
+	return file_device_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *DeviceCounts) GetTotal() uint32 {
@@ -378,7 +424,7 @@ type AppInfoResponse struct {
 
 func (x *AppInfoResponse) Reset() {
 	*x = AppInfoResponse{}
-	mi := &file_device_proto_msgTypes[4]
+	mi := &file_device_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -390,7 +436,7 @@ func (x *AppInfoResponse) String() string {
 func (*AppInfoResponse) ProtoMessage() {}
 
 func (x *AppInfoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_proto_msgTypes[4]
+	mi := &file_device_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -403,7 +449,7 @@ func (x *AppInfoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AppInfoResponse.ProtoReflect.Descriptor instead.
 func (*AppInfoResponse) Descriptor() ([]byte, []int) {
-	return file_device_proto_rawDescGZIP(), []int{4}
+	return file_device_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AppInfoResponse) GetProtocolId() string {
@@ -545,7 +591,7 @@ type SetProxyRequest struct {
 
 func (x *SetProxyRequest) Reset() {
 	*x = SetProxyRequest{}
-	mi := &file_device_proto_msgTypes[5]
+	mi := &file_device_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -557,7 +603,7 @@ func (x *SetProxyRequest) String() string {
 func (*SetProxyRequest) ProtoMessage() {}
 
 func (x *SetProxyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_proto_msgTypes[5]
+	mi := &file_device_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -570,7 +616,7 @@ func (x *SetProxyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetProxyRequest.ProtoReflect.Descriptor instead.
 func (*SetProxyRequest) Descriptor() ([]byte, []int) {
-	return file_device_proto_rawDescGZIP(), []int{5}
+	return file_device_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *SetProxyRequest) GetDeviceId() string {
@@ -614,7 +660,10 @@ const file_device_proto_rawDesc = "" +
 	" \x01(\bR\aisAgent\x12&\n" +
 	"\freceive_only\x18\v \x01(\bH\x01R\vreceiveOnly\x88\x01\x01B\x0e\n" +
 	"\f_is_businessB\x0f\n" +
-	"\r_receive_only\"6\n" +
+	"\r_receive_only\"2\n" +
+	"\x11DeviceListRequest\x12\x1d\n" +
+	"\n" +
+	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"6\n" +
 	"\n" +
 	"DeviceList\x12(\n" +
 	"\adevices\x18\x01 \x03(\v2\x0e.wa.DeviceInfoR\adevices\"<\n" +
@@ -653,11 +702,11 @@ const file_device_proto_rawDesc = "" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12 \n" +
 	"\tproxy_url\x18\x02 \x01(\tH\x00R\bproxyUrl\x88\x01\x01B\f\n" +
 	"\n" +
-	"_proxy_url2\xda\x02\n" +
+	"_proxy_url2\xe6\x02\n" +
 	"\x06Device\x121\n" +
 	"\x06Create\x12\x17.wa.CreateDeviceRequest\x1a\x0e.wa.DeviceInfo\x12(\n" +
-	"\x03Get\x12\x11.wa.DeviceRequest\x1a\x0e.wa.DeviceInfo\x12!\n" +
-	"\x04List\x12\t.wa.Empty\x1a\x0e.wa.DeviceList\x12%\n" +
+	"\x03Get\x12\x11.wa.DeviceRequest\x1a\x0e.wa.DeviceInfo\x12-\n" +
+	"\x04List\x12\x15.wa.DeviceListRequest\x1a\x0e.wa.DeviceList\x12%\n" +
 	"\x06Counts\x12\t.wa.Empty\x1a\x10.wa.DeviceCounts\x12)\n" +
 	"\aAppInfo\x12\t.wa.Empty\x1a\x13.wa.AppInfoResponse\x12*\n" +
 	"\bSetProxy\x12\x13.wa.SetProxyRequest\x1a\t.wa.Empty\x12*\n" +
@@ -677,35 +726,36 @@ func file_device_proto_rawDescGZIP() []byte {
 	return file_device_proto_rawDescData
 }
 
-var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_device_proto_goTypes = []any{
 	(*CreateDeviceRequest)(nil), // 0: wa.CreateDeviceRequest
 	(*DeviceInfo)(nil),          // 1: wa.DeviceInfo
-	(*DeviceList)(nil),          // 2: wa.DeviceList
-	(*DeviceCounts)(nil),        // 3: wa.DeviceCounts
-	(*AppInfoResponse)(nil),     // 4: wa.AppInfoResponse
-	(*SetProxyRequest)(nil),     // 5: wa.SetProxyRequest
-	(*DeviceRequest)(nil),       // 6: wa.DeviceRequest
-	(*Empty)(nil),               // 7: wa.Empty
+	(*DeviceListRequest)(nil),   // 2: wa.DeviceListRequest
+	(*DeviceList)(nil),          // 3: wa.DeviceList
+	(*DeviceCounts)(nil),        // 4: wa.DeviceCounts
+	(*AppInfoResponse)(nil),     // 5: wa.AppInfoResponse
+	(*SetProxyRequest)(nil),     // 6: wa.SetProxyRequest
+	(*DeviceRequest)(nil),       // 7: wa.DeviceRequest
+	(*Empty)(nil),               // 8: wa.Empty
 }
 var file_device_proto_depIdxs = []int32{
 	1, // 0: wa.DeviceList.devices:type_name -> wa.DeviceInfo
 	0, // 1: wa.Device.Create:input_type -> wa.CreateDeviceRequest
-	6, // 2: wa.Device.Get:input_type -> wa.DeviceRequest
-	7, // 3: wa.Device.List:input_type -> wa.Empty
-	7, // 4: wa.Device.Counts:input_type -> wa.Empty
-	7, // 5: wa.Device.AppInfo:input_type -> wa.Empty
-	5, // 6: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
-	6, // 7: wa.Device.Disconnect:input_type -> wa.DeviceRequest
-	6, // 8: wa.Device.Delete:input_type -> wa.DeviceRequest
+	7, // 2: wa.Device.Get:input_type -> wa.DeviceRequest
+	2, // 3: wa.Device.List:input_type -> wa.DeviceListRequest
+	8, // 4: wa.Device.Counts:input_type -> wa.Empty
+	8, // 5: wa.Device.AppInfo:input_type -> wa.Empty
+	6, // 6: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
+	7, // 7: wa.Device.Disconnect:input_type -> wa.DeviceRequest
+	7, // 8: wa.Device.Delete:input_type -> wa.DeviceRequest
 	1, // 9: wa.Device.Create:output_type -> wa.DeviceInfo
 	1, // 10: wa.Device.Get:output_type -> wa.DeviceInfo
-	2, // 11: wa.Device.List:output_type -> wa.DeviceList
-	3, // 12: wa.Device.Counts:output_type -> wa.DeviceCounts
-	4, // 13: wa.Device.AppInfo:output_type -> wa.AppInfoResponse
-	7, // 14: wa.Device.SetProxy:output_type -> wa.Empty
-	7, // 15: wa.Device.Disconnect:output_type -> wa.Empty
-	7, // 16: wa.Device.Delete:output_type -> wa.Empty
+	3, // 11: wa.Device.List:output_type -> wa.DeviceList
+	4, // 12: wa.Device.Counts:output_type -> wa.DeviceCounts
+	5, // 13: wa.Device.AppInfo:output_type -> wa.AppInfoResponse
+	8, // 14: wa.Device.SetProxy:output_type -> wa.Empty
+	8, // 15: wa.Device.Disconnect:output_type -> wa.Empty
+	8, // 16: wa.Device.Delete:output_type -> wa.Empty
 	9, // [9:17] is the sub-list for method output_type
 	1, // [1:9] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -720,14 +770,14 @@ func file_device_proto_init() {
 	}
 	file_common_proto_init()
 	file_device_proto_msgTypes[1].OneofWrappers = []any{}
-	file_device_proto_msgTypes[5].OneofWrappers = []any{}
+	file_device_proto_msgTypes[6].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_device_proto_rawDesc), len(file_device_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

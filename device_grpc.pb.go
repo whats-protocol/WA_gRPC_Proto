@@ -41,9 +41,9 @@ type DeviceClient interface {
 	// 获取指定设备的信息。
 	// @x-platforms ["web","ios","android"]
 	Get(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 获取当前服务器的设备列表。
+	// 按请求顺序返回本机存在的设备，未指定设备 ID 时返回全部设备。
 	// @x-platforms ["web","ios","android"]
-	List(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceList, error)
+	List(ctx context.Context, in *DeviceListRequest, opts ...grpc.CallOption) (*DeviceList, error)
 	// 获取设备总数和在线数。
 	// @x-platforms ["web","ios","android"]
 	Counts(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceCounts, error)
@@ -87,7 +87,7 @@ func (c *deviceClient) Get(ctx context.Context, in *DeviceRequest, opts ...grpc.
 	return out, nil
 }
 
-func (c *deviceClient) List(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceList, error) {
+func (c *deviceClient) List(ctx context.Context, in *DeviceListRequest, opts ...grpc.CallOption) (*DeviceList, error) {
 	out := new(DeviceList)
 	err := c.cc.Invoke(ctx, Device_List_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -151,9 +151,9 @@ type DeviceServer interface {
 	// 获取指定设备的信息。
 	// @x-platforms ["web","ios","android"]
 	Get(context.Context, *DeviceRequest) (*DeviceInfo, error)
-	// 获取当前服务器的设备列表。
+	// 按请求顺序返回本机存在的设备，未指定设备 ID 时返回全部设备。
 	// @x-platforms ["web","ios","android"]
-	List(context.Context, *Empty) (*DeviceList, error)
+	List(context.Context, *DeviceListRequest) (*DeviceList, error)
 	// 获取设备总数和在线数。
 	// @x-platforms ["web","ios","android"]
 	Counts(context.Context, *Empty) (*DeviceCounts, error)
@@ -182,7 +182,7 @@ func (UnimplementedDeviceServer) Create(context.Context, *CreateDeviceRequest) (
 func (UnimplementedDeviceServer) Get(context.Context, *DeviceRequest) (*DeviceInfo, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
-func (UnimplementedDeviceServer) List(context.Context, *Empty) (*DeviceList, error) {
+func (UnimplementedDeviceServer) List(context.Context, *DeviceListRequest) (*DeviceList, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
 }
 func (UnimplementedDeviceServer) Counts(context.Context, *Empty) (*DeviceCounts, error) {
@@ -250,7 +250,7 @@ func _Device_Get_Handler(srv interface{}, ctx context.Context, dec func(interfac
 }
 
 func _Device_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(Empty)
+	in := new(DeviceListRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -262,7 +262,7 @@ func _Device_List_Handler(srv interface{}, ctx context.Context, dec func(interfa
 		FullMethod: Device_List_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(DeviceServer).List(ctx, req.(*Empty))
+		return srv.(DeviceServer).List(ctx, req.(*DeviceListRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
