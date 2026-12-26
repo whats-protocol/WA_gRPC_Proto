@@ -27,7 +27,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RegistrationClient interface {
-	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。
+	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 Internal 和 WAError，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
 	// @x-platforms ["ios"]
 	RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponse, error)
 	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
@@ -65,7 +65,7 @@ func (c *registrationClient) Register(ctx context.Context, in *RegisterRequest, 
 // All implementations must embed UnimplementedRegistrationServer
 // for forward compatibility
 type RegistrationServer interface {
-	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。
+	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 Internal 和 WAError，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
 	// @x-platforms ["ios"]
 	RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponse, error)
 	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。

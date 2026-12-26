@@ -8,7 +8,7 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 账号注册
 service Registration {
-  // iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。
+  // iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 Internal 和 WAError，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
   // @x-platforms ["ios"]
   rpc RequestRegistrationCode(RegistrationCodeRequest) returns (RegistrationCodeResponse);
 
