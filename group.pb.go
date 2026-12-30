@@ -409,10 +409,14 @@ func (x *CreateGroupRequest) GetDuration() uint32 {
 // 创建成功的群组。
 type GroupCreated struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 新群 JID。
+	// 已创建的群 JID，成员失败时也保留。
 	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
-	// 仅包含 WA 明确拒绝的初始成员，不代表完整群成员列表。
-	Participants  []*GroupParticipantResult `protobuf:"bytes,2,rep,name=participants,proto3" json:"participants,omitempty"`
+	// 原始初始成员数。
+	Total int32 `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	// 已确认成功的初始成员数。
+	Success int32 `protobuf:"varint,3,opt,name=success,proto3" json:"success,omitempty"`
+	// 初始成员按输入顺序的明细，不是完整群成员列表。
+	Items         []*GroupParticipantResult `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -454,9 +458,23 @@ func (x *GroupCreated) GetJid() string {
 	return ""
 }
 
-func (x *GroupCreated) GetParticipants() []*GroupParticipantResult {
+func (x *GroupCreated) GetTotal() int32 {
 	if x != nil {
-		return x.Participants
+		return x.Total
+	}
+	return 0
+}
+
+func (x *GroupCreated) GetSuccess() int32 {
+	if x != nil {
+		return x.Success
+	}
+	return 0
+}
+
+func (x *GroupCreated) GetItems() []*GroupParticipantResult {
+	if x != nil {
+		return x.Items
 	}
 	return nil
 }
@@ -838,8 +856,12 @@ func (x *GroupParticipantsRequest) GetParticipants() []string {
 // WA 对本次成员操作的逐项回复。
 type GroupParticipantResults struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 各成员的操作结果，按 WA 回复顺序排列。
-	Participants  []*GroupParticipantResult `protobuf:"bytes,1,rep,name=participants,proto3" json:"participants,omitempty"`
+	// 原始输入项数。
+	Total int32 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	// 已确认成功的项数。
+	Success int32 `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
+	// 按输入顺序返回，保留重复项和未执行项。
+	Items         []*GroupParticipantResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -874,15 +896,29 @@ func (*GroupParticipantResults) Descriptor() ([]byte, []int) {
 	return file_group_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *GroupParticipantResults) GetParticipants() []*GroupParticipantResult {
+func (x *GroupParticipantResults) GetTotal() int32 {
 	if x != nil {
-		return x.Participants
+		return x.Total
+	}
+	return 0
+}
+
+func (x *GroupParticipantResults) GetSuccess() int32 {
+	if x != nil {
+		return x.Success
+	}
+	return 0
+}
+
+func (x *GroupParticipantResults) GetItems() []*GroupParticipantResult {
+	if x != nil {
+		return x.Items
 	}
 	return nil
 }
 
 // 单名成员的处理结果。
-type GroupParticipantResult struct {
+type GroupParticipantDetail struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 成员 JID。
 	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
@@ -890,8 +926,8 @@ type GroupParticipantResult struct {
 	Phone string `protobuf:"bytes,2,opt,name=phone,proto3" json:"phone,omitempty"`
 	// 成员 LID 地址，未知时为空。
 	Lid string `protobuf:"bytes,3,opt,name=lid,proto3" json:"lid,omitempty"`
-	// WA 原始错误码，0 表示成功。
-	Code int32 `protobuf:"varint,4,opt,name=code,proto3" json:"code,omitempty"`
+	// WA 原始码，仅用于诊断，成败以本项 code 为准。
+	ProtocolCode int32 `protobuf:"varint,4,opt,name=protocol_code,json=protocolCode,proto3" json:"protocol_code,omitempty"`
 	// 直接添加受限时 WA 签发的个人邀请码。
 	AddRequestCode string `protobuf:"bytes,5,opt,name=add_request_code,json=addRequestCode,proto3" json:"add_request_code,omitempty"`
 	// 个人邀请码失效时间，Unix 秒，0 表示未签发。
@@ -899,25 +935,27 @@ type GroupParticipantResult struct {
 	// 入群审批子错误码，0 表示未返回。
 	ApprovalError int32 `protobuf:"varint,7,opt,name=approval_error,json=approvalError,proto3" json:"approval_error,omitempty"`
 	// WA 原始失败原因，未提供时省略。
-	WaReason      *string `protobuf:"bytes,8,opt,name=wa_reason,json=waReason,proto3,oneof" json:"wa_reason,omitempty"`
+	WaReason *string `protobuf:"bytes,8,opt,name=wa_reason,json=waReason,proto3,oneof" json:"wa_reason,omitempty"`
+	// true 原本已在群内，不计新增；false 按本项 code 判断。
+	AlreadyMember bool `protobuf:"varint,9,opt,name=already_member,json=alreadyMember,proto3" json:"already_member,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *GroupParticipantResult) Reset() {
-	*x = GroupParticipantResult{}
+func (x *GroupParticipantDetail) Reset() {
+	*x = GroupParticipantDetail{}
 	mi := &file_group_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *GroupParticipantResult) String() string {
+func (x *GroupParticipantDetail) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GroupParticipantResult) ProtoMessage() {}
+func (*GroupParticipantDetail) ProtoMessage() {}
 
-func (x *GroupParticipantResult) ProtoReflect() protoreflect.Message {
+func (x *GroupParticipantDetail) ProtoReflect() protoreflect.Message {
 	mi := &file_group_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -929,65 +967,72 @@ func (x *GroupParticipantResult) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GroupParticipantResult.ProtoReflect.Descriptor instead.
-func (*GroupParticipantResult) Descriptor() ([]byte, []int) {
+// Deprecated: Use GroupParticipantDetail.ProtoReflect.Descriptor instead.
+func (*GroupParticipantDetail) Descriptor() ([]byte, []int) {
 	return file_group_proto_rawDescGZIP(), []int{12}
 }
 
-func (x *GroupParticipantResult) GetJid() string {
+func (x *GroupParticipantDetail) GetJid() string {
 	if x != nil {
 		return x.Jid
 	}
 	return ""
 }
 
-func (x *GroupParticipantResult) GetPhone() string {
+func (x *GroupParticipantDetail) GetPhone() string {
 	if x != nil {
 		return x.Phone
 	}
 	return ""
 }
 
-func (x *GroupParticipantResult) GetLid() string {
+func (x *GroupParticipantDetail) GetLid() string {
 	if x != nil {
 		return x.Lid
 	}
 	return ""
 }
 
-func (x *GroupParticipantResult) GetCode() int32 {
+func (x *GroupParticipantDetail) GetProtocolCode() int32 {
 	if x != nil {
-		return x.Code
+		return x.ProtocolCode
 	}
 	return 0
 }
 
-func (x *GroupParticipantResult) GetAddRequestCode() string {
+func (x *GroupParticipantDetail) GetAddRequestCode() string {
 	if x != nil {
 		return x.AddRequestCode
 	}
 	return ""
 }
 
-func (x *GroupParticipantResult) GetAddRequestExpiration() int64 {
+func (x *GroupParticipantDetail) GetAddRequestExpiration() int64 {
 	if x != nil {
 		return x.AddRequestExpiration
 	}
 	return 0
 }
 
-func (x *GroupParticipantResult) GetApprovalError() int32 {
+func (x *GroupParticipantDetail) GetApprovalError() int32 {
 	if x != nil {
 		return x.ApprovalError
 	}
 	return 0
 }
 
-func (x *GroupParticipantResult) GetWaReason() string {
+func (x *GroupParticipantDetail) GetWaReason() string {
 	if x != nil && x.WaReason != nil {
 		return *x.WaReason
 	}
 	return ""
+}
+
+func (x *GroupParticipantDetail) GetAlreadyMember() bool {
+	if x != nil {
+		return x.AlreadyMember
+	}
+	return false
 }
 
 // 通过分享链接查询或加入群组。
@@ -1158,12 +1203,14 @@ func (x *GroupInviteLink) GetLink() string {
 // 通过链接入群的处理结果。
 type GroupJoinResult struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 目标群 JID。
+	// 目标群 JID，已在群内且 WA 未返回地址时为空。
 	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
 	// true 仅提交申请，尚未入群，false 已成功入群。
 	MembershipApprovalRequest bool `protobuf:"varint,2,opt,name=membership_approval_request,json=membershipApprovalRequest,proto3" json:"membership_approval_request,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
+	// true 原本已在群内，false 新入群或待审批。
+	AlreadyMember bool `protobuf:"varint,3,opt,name=already_member,json=alreadyMember,proto3" json:"already_member,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GroupJoinResult) Reset() {
@@ -1206,6 +1253,13 @@ func (x *GroupJoinResult) GetJid() string {
 func (x *GroupJoinResult) GetMembershipApprovalRequest() bool {
 	if x != nil {
 		return x.MembershipApprovalRequest
+	}
+	return false
+}
+
+func (x *GroupJoinResult) GetAlreadyMember() bool {
+	if x != nil {
+		return x.AlreadyMember
 	}
 	return false
 }
@@ -1862,11 +1916,11 @@ func (x *GroupLinkModeRequest) GetAllMembersCanInvite() bool {
 // CommunityListReply 统一返回大类码、细分码和强类型业务结果。
 type CommunityListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *CommunityList `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -1935,11 +1989,11 @@ func (x *CommunityListReply) GetResults() *CommunityList {
 // GroupAccessStatusReply 统一返回大类码、细分码和强类型业务结果。
 type GroupAccessStatusReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupAccessStatus `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2008,11 +2062,11 @@ func (x *GroupAccessStatusReply) GetResults() *GroupAccessStatus {
 // GroupCreatedReply 统一返回大类码、细分码和强类型业务结果。
 type GroupCreatedReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupCreated `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2081,11 +2135,11 @@ func (x *GroupCreatedReply) GetResults() *GroupCreated {
 // GroupDetailsReply 统一返回大类码、细分码和强类型业务结果。
 type GroupDetailsReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupDetails `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2154,11 +2208,11 @@ func (x *GroupDetailsReply) GetResults() *GroupDetails {
 // GroupInviteLinkReply 统一返回大类码、细分码和强类型业务结果。
 type GroupInviteLinkReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupInviteLink `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2227,11 +2281,11 @@ func (x *GroupInviteLinkReply) GetResults() *GroupInviteLink {
 // GroupJoinRequestsReply 统一返回大类码、细分码和强类型业务结果。
 type GroupJoinRequestsReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupJoinRequests `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2300,11 +2354,11 @@ func (x *GroupJoinRequestsReply) GetResults() *GroupJoinRequests {
 // GroupJoinResultReply 统一返回大类码、细分码和强类型业务结果。
 type GroupJoinResultReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupJoinResult `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2373,11 +2427,11 @@ func (x *GroupJoinResultReply) GetResults() *GroupJoinResult {
 // GroupListReply 统一返回大类码、细分码和强类型业务结果。
 type GroupListReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupList `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2446,11 +2500,11 @@ func (x *GroupListReply) GetResults() *GroupList {
 // GroupParticipantResultsReply 统一返回大类码、细分码和强类型业务结果。
 type GroupParticipantResultsReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupParticipantResults `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2519,11 +2573,11 @@ func (x *GroupParticipantResultsReply) GetResults() *GroupParticipantResults {
 // GroupParticipantsReply 统一返回大类码、细分码和强类型业务结果。
 type GroupParticipantsReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *GroupParticipants `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
@@ -2589,6 +2643,97 @@ func (x *GroupParticipantsReply) GetResults() *GroupParticipants {
 	return nil
 }
 
+// 单名成员的统一处理结果。
+type GroupParticipantResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 原始输入标识。
+	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 200 成功、400 明确失败、502 未确认、500 内部异常。
+	Code int32 `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果说明，不用于程序分类。
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定业务细分码。
+	WaCode string `protobuf:"bytes,4,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// true 已开始处理；false 未执行，按 NOT_ATTEMPTED 处理，不代表设备异常。
+	Attempted bool `protobuf:"varint,5,opt,name=attempted,proto3" json:"attempted,omitempty"`
+	// 本项实际数据或已发生的结果，未提供为空。
+	Results       *GroupParticipantDetail `protobuf:"bytes,6,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GroupParticipantResult) Reset() {
+	*x = GroupParticipantResult{}
+	mi := &file_group_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupParticipantResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupParticipantResult) ProtoMessage() {}
+
+func (x *GroupParticipantResult) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupParticipantResult.ProtoReflect.Descriptor instead.
+func (*GroupParticipantResult) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *GroupParticipantResult) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupParticipantResult) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *GroupParticipantResult) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *GroupParticipantResult) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *GroupParticipantResult) GetAttempted() bool {
+	if x != nil {
+		return x.Attempted
+	}
+	return false
+}
+
+func (x *GroupParticipantResult) GetResults() *GroupParticipantDetail {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_group_proto protoreflect.FileDescriptor
 
 const file_group_proto_rawDesc = "" +
@@ -2622,10 +2767,12 @@ const file_group_proto_rawDesc = "" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\"\n" +
 	"\fparticipants\x18\x03 \x03(\tR\fparticipants\x12\x1a\n" +
-	"\bduration\x18\x04 \x01(\rR\bduration\"`\n" +
+	"\bduration\x18\x04 \x01(\rR\bduration\"\x82\x01\n" +
 	"\fGroupCreated\x12\x10\n" +
-	"\x03jid\x18\x01 \x01(\tR\x03jid\x12>\n" +
-	"\fparticipants\x18\x02 \x03(\v2\x1a.wa.GroupParticipantResultR\fparticipants\"\x9b\x02\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x05R\x05total\x12\x18\n" +
+	"\asuccess\x18\x03 \x01(\x05R\asuccess\x120\n" +
+	"\x05items\x18\x04 \x03(\v2\x1a.wa.GroupParticipantResultR\x05items\"\x9b\x02\n" +
 	"\fGroupDetails\x12#\n" +
 	"\x05group\x18\x01 \x01(\v2\r.wa.GroupInfoR\x05group\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1b\n" +
@@ -2651,18 +2798,21 @@ const file_group_proto_rawDesc = "" +
 	"\x18GroupParticipantsRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\"\n" +
-	"\fparticipants\x18\x03 \x03(\tR\fparticipants\"Y\n" +
-	"\x17GroupParticipantResults\x12>\n" +
-	"\fparticipants\x18\x01 \x03(\v2\x1a.wa.GroupParticipantResultR\fparticipants\"\x9d\x02\n" +
-	"\x16GroupParticipantResult\x12\x10\n" +
+	"\fparticipants\x18\x03 \x03(\tR\fparticipants\"{\n" +
+	"\x17GroupParticipantResults\x12\x14\n" +
+	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x18\n" +
+	"\asuccess\x18\x02 \x01(\x05R\asuccess\x120\n" +
+	"\x05items\x18\x03 \x03(\v2\x1a.wa.GroupParticipantResultR\x05items\"\xd5\x02\n" +
+	"\x16GroupParticipantDetail\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05phone\x18\x02 \x01(\tR\x05phone\x12\x10\n" +
-	"\x03lid\x18\x03 \x01(\tR\x03lid\x12\x12\n" +
-	"\x04code\x18\x04 \x01(\x05R\x04code\x12(\n" +
+	"\x03lid\x18\x03 \x01(\tR\x03lid\x12#\n" +
+	"\rprotocol_code\x18\x04 \x01(\x05R\fprotocolCode\x12(\n" +
 	"\x10add_request_code\x18\x05 \x01(\tR\x0eaddRequestCode\x124\n" +
 	"\x16add_request_expiration\x18\x06 \x01(\x03R\x14addRequestExpiration\x12%\n" +
 	"\x0eapproval_error\x18\a \x01(\x05R\rapprovalError\x12 \n" +
-	"\twa_reason\x18\b \x01(\tH\x00R\bwaReason\x88\x01\x01B\f\n" +
+	"\twa_reason\x18\b \x01(\tH\x00R\bwaReason\x88\x01\x01\x12%\n" +
+	"\x0ealready_member\x18\t \x01(\bR\ralreadyMemberB\f\n" +
 	"\n" +
 	"_wa_reason\"C\n" +
 	"\x10GroupLinkRequest\x12\x1b\n" +
@@ -2674,10 +2824,11 @@ const file_group_proto_rawDesc = "" +
 	"\x05reset\x18\x03 \x01(\bH\x00R\x05reset\x88\x01\x01B\b\n" +
 	"\x06_reset\"%\n" +
 	"\x0fGroupInviteLink\x12\x12\n" +
-	"\x04link\x18\x01 \x01(\tR\x04link\"c\n" +
+	"\x04link\x18\x01 \x01(\tR\x04link\"\x8a\x01\n" +
 	"\x0fGroupJoinResult\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12>\n" +
-	"\x1bmembership_approval_request\x18\x02 \x01(\bR\x19membershipApprovalRequest\"E\n" +
+	"\x1bmembership_approval_request\x18\x02 \x01(\bR\x19membershipApprovalRequest\x12%\n" +
+	"\x0ealready_member\x18\x03 \x01(\bR\ralreadyMember\"E\n" +
 	"\x11GroupJoinRequests\x120\n" +
 	"\brequests\x18\x01 \x03(\v2\x14.wa.GroupJoinRequestR\brequests\"\xbe\x01\n" +
 	"\x10GroupJoinRequest\x12\x10\n" +
@@ -2776,7 +2927,14 @@ const file_group_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
 	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12/\n" +
-	"\aresults\x18\x04 \x01(\v2\x15.wa.GroupParticipantsR\aresults2\xa1\x0e\n" +
+	"\aresults\x18\x04 \x01(\v2\x15.wa.GroupParticipantsR\aresults\"\xc5\x01\n" +
+	"\x16GroupParticipantResult\x12\x10\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x04 \x01(\tR\x06waCode\x12\x1c\n" +
+	"\tattempted\x18\x05 \x01(\bR\tattempted\x124\n" +
+	"\aresults\x18\x06 \x01(\v2\x1a.wa.GroupParticipantDetailR\aresults2\xa1\x0e\n" +
 	"\x05Group\x123\n" +
 	"\n" +
 	"ListGroups\x12\x11.wa.DeviceRequest\x1a\x12.wa.GroupListReply\x12<\n" +
@@ -2819,7 +2977,7 @@ func file_group_proto_rawDescGZIP() []byte {
 	return file_group_proto_rawDescData
 }
 
-var file_group_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_group_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
 var file_group_proto_goTypes = []any{
 	(*GroupList)(nil),                    // 0: wa.GroupList
 	(*CommunityList)(nil),                // 1: wa.CommunityList
@@ -2833,7 +2991,7 @@ var file_group_proto_goTypes = []any{
 	(*GroupParticipants)(nil),            // 9: wa.GroupParticipants
 	(*GroupParticipantsRequest)(nil),     // 10: wa.GroupParticipantsRequest
 	(*GroupParticipantResults)(nil),      // 11: wa.GroupParticipantResults
-	(*GroupParticipantResult)(nil),       // 12: wa.GroupParticipantResult
+	(*GroupParticipantDetail)(nil),       // 12: wa.GroupParticipantDetail
 	(*GroupLinkRequest)(nil),             // 13: wa.GroupLinkRequest
 	(*GroupInviteRequest)(nil),           // 14: wa.GroupInviteRequest
 	(*GroupInviteLink)(nil),              // 15: wa.GroupInviteLink
@@ -2858,20 +3016,21 @@ var file_group_proto_goTypes = []any{
 	(*GroupListReply)(nil),               // 34: wa.GroupListReply
 	(*GroupParticipantResultsReply)(nil), // 35: wa.GroupParticipantResultsReply
 	(*GroupParticipantsReply)(nil),       // 36: wa.GroupParticipantsReply
-	(*DeviceRequest)(nil),                // 37: wa.DeviceRequest
-	(*AvatarRequest)(nil),                // 38: wa.AvatarRequest
-	(*AvatarReply)(nil),                  // 39: wa.AvatarReply
-	(*EmptyReply)(nil),                   // 40: wa.EmptyReply
-	(*AvatarResultReply)(nil),            // 41: wa.AvatarResultReply
+	(*GroupParticipantResult)(nil),       // 37: wa.GroupParticipantResult
+	(*DeviceRequest)(nil),                // 38: wa.DeviceRequest
+	(*AvatarRequest)(nil),                // 39: wa.AvatarRequest
+	(*AvatarReply)(nil),                  // 40: wa.AvatarReply
+	(*EmptyReply)(nil),                   // 41: wa.EmptyReply
+	(*AvatarResultReply)(nil),            // 42: wa.AvatarResultReply
 }
 var file_group_proto_depIdxs = []int32{
 	2,  // 0: wa.GroupList.groups:type_name -> wa.GroupInfo
 	2,  // 1: wa.CommunityList.communities:type_name -> wa.GroupInfo
-	12, // 2: wa.GroupCreated.participants:type_name -> wa.GroupParticipantResult
+	37, // 2: wa.GroupCreated.items:type_name -> wa.GroupParticipantResult
 	2,  // 3: wa.GroupDetails.group:type_name -> wa.GroupInfo
 	8,  // 4: wa.GroupDetails.participants:type_name -> wa.GroupParticipant
 	8,  // 5: wa.GroupParticipants.participants:type_name -> wa.GroupParticipant
-	12, // 6: wa.GroupParticipantResults.participants:type_name -> wa.GroupParticipantResult
+	37, // 6: wa.GroupParticipantResults.items:type_name -> wa.GroupParticipantResult
 	18, // 7: wa.GroupJoinRequests.requests:type_name -> wa.GroupJoinRequest
 	1,  // 8: wa.CommunityListReply.results:type_name -> wa.CommunityList
 	7,  // 9: wa.GroupAccessStatusReply.results:type_name -> wa.GroupAccessStatus
@@ -2883,63 +3042,64 @@ var file_group_proto_depIdxs = []int32{
 	0,  // 15: wa.GroupListReply.results:type_name -> wa.GroupList
 	11, // 16: wa.GroupParticipantResultsReply.results:type_name -> wa.GroupParticipantResults
 	9,  // 17: wa.GroupParticipantsReply.results:type_name -> wa.GroupParticipants
-	37, // 18: wa.Group.ListGroups:input_type -> wa.DeviceRequest
-	37, // 19: wa.Group.ListCommunities:input_type -> wa.DeviceRequest
-	38, // 20: wa.Group.GetCommunityAvatar:input_type -> wa.AvatarRequest
-	4,  // 21: wa.Group.CreateGroup:input_type -> wa.CreateGroupRequest
-	3,  // 22: wa.Group.GetGroupInfo:input_type -> wa.GroupRequest
-	3,  // 23: wa.Group.GetGroupAccessStatus:input_type -> wa.GroupRequest
-	3,  // 24: wa.Group.LeaveGroup:input_type -> wa.GroupRequest
-	3,  // 25: wa.Group.ListGroupParticipants:input_type -> wa.GroupRequest
-	10, // 26: wa.Group.AddGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	10, // 27: wa.Group.RemoveGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	10, // 28: wa.Group.PromoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	10, // 29: wa.Group.DemoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	13, // 30: wa.Group.JoinGroupWithLink:input_type -> wa.GroupLinkRequest
-	13, // 31: wa.Group.GetGroupInfoFromLink:input_type -> wa.GroupLinkRequest
-	14, // 32: wa.Group.GetGroupInviteLink:input_type -> wa.GroupInviteRequest
-	3,  // 33: wa.Group.ListGroupJoinRequests:input_type -> wa.GroupRequest
-	10, // 34: wa.Group.ApproveGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
-	10, // 35: wa.Group.RejectGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
-	19, // 36: wa.Group.SetGroupAvatar:input_type -> wa.GroupAvatarRequest
-	20, // 37: wa.Group.SetGroupName:input_type -> wa.GroupNameRequest
-	21, // 38: wa.Group.SetGroupDescription:input_type -> wa.GroupDescriptionRequest
-	22, // 39: wa.Group.SetGroupLocked:input_type -> wa.GroupLockedRequest
-	23, // 40: wa.Group.SetGroupAnnounce:input_type -> wa.GroupAnnounceRequest
-	24, // 41: wa.Group.SetGroupJoinApproval:input_type -> wa.GroupJoinApprovalRequest
-	25, // 42: wa.Group.SetGroupMemberAddMode:input_type -> wa.GroupMemberAddModeRequest
-	26, // 43: wa.Group.SetGroupLinkMode:input_type -> wa.GroupLinkModeRequest
-	34, // 44: wa.Group.ListGroups:output_type -> wa.GroupListReply
-	27, // 45: wa.Group.ListCommunities:output_type -> wa.CommunityListReply
-	39, // 46: wa.Group.GetCommunityAvatar:output_type -> wa.AvatarReply
-	29, // 47: wa.Group.CreateGroup:output_type -> wa.GroupCreatedReply
-	30, // 48: wa.Group.GetGroupInfo:output_type -> wa.GroupDetailsReply
-	28, // 49: wa.Group.GetGroupAccessStatus:output_type -> wa.GroupAccessStatusReply
-	40, // 50: wa.Group.LeaveGroup:output_type -> wa.EmptyReply
-	36, // 51: wa.Group.ListGroupParticipants:output_type -> wa.GroupParticipantsReply
-	35, // 52: wa.Group.AddGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	35, // 53: wa.Group.RemoveGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	35, // 54: wa.Group.PromoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	35, // 55: wa.Group.DemoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	33, // 56: wa.Group.JoinGroupWithLink:output_type -> wa.GroupJoinResultReply
-	30, // 57: wa.Group.GetGroupInfoFromLink:output_type -> wa.GroupDetailsReply
-	31, // 58: wa.Group.GetGroupInviteLink:output_type -> wa.GroupInviteLinkReply
-	32, // 59: wa.Group.ListGroupJoinRequests:output_type -> wa.GroupJoinRequestsReply
-	35, // 60: wa.Group.ApproveGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
-	35, // 61: wa.Group.RejectGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
-	41, // 62: wa.Group.SetGroupAvatar:output_type -> wa.AvatarResultReply
-	40, // 63: wa.Group.SetGroupName:output_type -> wa.EmptyReply
-	40, // 64: wa.Group.SetGroupDescription:output_type -> wa.EmptyReply
-	40, // 65: wa.Group.SetGroupLocked:output_type -> wa.EmptyReply
-	40, // 66: wa.Group.SetGroupAnnounce:output_type -> wa.EmptyReply
-	40, // 67: wa.Group.SetGroupJoinApproval:output_type -> wa.EmptyReply
-	40, // 68: wa.Group.SetGroupMemberAddMode:output_type -> wa.EmptyReply
-	40, // 69: wa.Group.SetGroupLinkMode:output_type -> wa.EmptyReply
-	44, // [44:70] is the sub-list for method output_type
-	18, // [18:44] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	12, // 18: wa.GroupParticipantResult.results:type_name -> wa.GroupParticipantDetail
+	38, // 19: wa.Group.ListGroups:input_type -> wa.DeviceRequest
+	38, // 20: wa.Group.ListCommunities:input_type -> wa.DeviceRequest
+	39, // 21: wa.Group.GetCommunityAvatar:input_type -> wa.AvatarRequest
+	4,  // 22: wa.Group.CreateGroup:input_type -> wa.CreateGroupRequest
+	3,  // 23: wa.Group.GetGroupInfo:input_type -> wa.GroupRequest
+	3,  // 24: wa.Group.GetGroupAccessStatus:input_type -> wa.GroupRequest
+	3,  // 25: wa.Group.LeaveGroup:input_type -> wa.GroupRequest
+	3,  // 26: wa.Group.ListGroupParticipants:input_type -> wa.GroupRequest
+	10, // 27: wa.Group.AddGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	10, // 28: wa.Group.RemoveGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	10, // 29: wa.Group.PromoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	10, // 30: wa.Group.DemoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	13, // 31: wa.Group.JoinGroupWithLink:input_type -> wa.GroupLinkRequest
+	13, // 32: wa.Group.GetGroupInfoFromLink:input_type -> wa.GroupLinkRequest
+	14, // 33: wa.Group.GetGroupInviteLink:input_type -> wa.GroupInviteRequest
+	3,  // 34: wa.Group.ListGroupJoinRequests:input_type -> wa.GroupRequest
+	10, // 35: wa.Group.ApproveGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
+	10, // 36: wa.Group.RejectGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
+	19, // 37: wa.Group.SetGroupAvatar:input_type -> wa.GroupAvatarRequest
+	20, // 38: wa.Group.SetGroupName:input_type -> wa.GroupNameRequest
+	21, // 39: wa.Group.SetGroupDescription:input_type -> wa.GroupDescriptionRequest
+	22, // 40: wa.Group.SetGroupLocked:input_type -> wa.GroupLockedRequest
+	23, // 41: wa.Group.SetGroupAnnounce:input_type -> wa.GroupAnnounceRequest
+	24, // 42: wa.Group.SetGroupJoinApproval:input_type -> wa.GroupJoinApprovalRequest
+	25, // 43: wa.Group.SetGroupMemberAddMode:input_type -> wa.GroupMemberAddModeRequest
+	26, // 44: wa.Group.SetGroupLinkMode:input_type -> wa.GroupLinkModeRequest
+	34, // 45: wa.Group.ListGroups:output_type -> wa.GroupListReply
+	27, // 46: wa.Group.ListCommunities:output_type -> wa.CommunityListReply
+	40, // 47: wa.Group.GetCommunityAvatar:output_type -> wa.AvatarReply
+	29, // 48: wa.Group.CreateGroup:output_type -> wa.GroupCreatedReply
+	30, // 49: wa.Group.GetGroupInfo:output_type -> wa.GroupDetailsReply
+	28, // 50: wa.Group.GetGroupAccessStatus:output_type -> wa.GroupAccessStatusReply
+	41, // 51: wa.Group.LeaveGroup:output_type -> wa.EmptyReply
+	36, // 52: wa.Group.ListGroupParticipants:output_type -> wa.GroupParticipantsReply
+	35, // 53: wa.Group.AddGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	35, // 54: wa.Group.RemoveGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	35, // 55: wa.Group.PromoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	35, // 56: wa.Group.DemoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	33, // 57: wa.Group.JoinGroupWithLink:output_type -> wa.GroupJoinResultReply
+	30, // 58: wa.Group.GetGroupInfoFromLink:output_type -> wa.GroupDetailsReply
+	31, // 59: wa.Group.GetGroupInviteLink:output_type -> wa.GroupInviteLinkReply
+	32, // 60: wa.Group.ListGroupJoinRequests:output_type -> wa.GroupJoinRequestsReply
+	35, // 61: wa.Group.ApproveGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
+	35, // 62: wa.Group.RejectGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
+	42, // 63: wa.Group.SetGroupAvatar:output_type -> wa.AvatarResultReply
+	41, // 64: wa.Group.SetGroupName:output_type -> wa.EmptyReply
+	41, // 65: wa.Group.SetGroupDescription:output_type -> wa.EmptyReply
+	41, // 66: wa.Group.SetGroupLocked:output_type -> wa.EmptyReply
+	41, // 67: wa.Group.SetGroupAnnounce:output_type -> wa.EmptyReply
+	41, // 68: wa.Group.SetGroupJoinApproval:output_type -> wa.EmptyReply
+	41, // 69: wa.Group.SetGroupMemberAddMode:output_type -> wa.EmptyReply
+	41, // 70: wa.Group.SetGroupLinkMode:output_type -> wa.EmptyReply
+	45, // [45:71] is the sub-list for method output_type
+	19, // [19:45] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_group_proto_init() }
@@ -2964,7 +3124,7 @@ func file_group_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_group_proto_rawDesc), len(file_group_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   37,
+			NumMessages:   38,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -62,7 +62,7 @@ type GroupClient interface {
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
 	GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*AvatarReply, error)
-	// 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
+	// 取得群 JID 即建群成功，items 按输入顺序列出全部初始成员结果，不代表完整群名单。
 	// @x-platforms ["web","ios","android"]
 	CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreatedReply, error)
 	// 按群 JID 查询群资料、权限和成员。
@@ -77,7 +77,7 @@ type GroupClient interface {
 	// 查询指定群组成员的地址和角色。
 	// @x-platforms ["web","ios","android"]
 	ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipantsReply, error)
-	// 添加指定成员并逐个返回结果。
+	// 按 items 逐项返回加人结果，成员 results.already_member 为 true 时原本已在群内，不计新增。
 	// @x-platforms ["web","ios","android"]
 	AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 移除指定成员并逐个返回结果。
@@ -89,7 +89,7 @@ type GroupClient interface {
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
-	// 通过链接入群，需审批时只提交申请。
+	// 通过链接入群，原本已在群内时返回成功并标记 already_member，待审批不算入群。
 	// @x-platforms ["web","ios","android"]
 	JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResultReply, error)
 	// 预览邀请链接对应的群资料，不加入群组。
@@ -388,7 +388,7 @@ type GroupServer interface {
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
 	GetCommunityAvatar(context.Context, *AvatarRequest) (*AvatarReply, error)
-	// 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
+	// 取得群 JID 即建群成功，items 按输入顺序列出全部初始成员结果，不代表完整群名单。
 	// @x-platforms ["web","ios","android"]
 	CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreatedReply, error)
 	// 按群 JID 查询群资料、权限和成员。
@@ -403,7 +403,7 @@ type GroupServer interface {
 	// 查询指定群组成员的地址和角色。
 	// @x-platforms ["web","ios","android"]
 	ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipantsReply, error)
-	// 添加指定成员并逐个返回结果。
+	// 按 items 逐项返回加人结果，成员 results.already_member 为 true 时原本已在群内，不计新增。
 	// @x-platforms ["web","ios","android"]
 	AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 移除指定成员并逐个返回结果。
@@ -415,7 +415,7 @@ type GroupServer interface {
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
-	// 通过链接入群，需审批时只提交申请。
+	// 通过链接入群，原本已在群内时返回成功并标记 already_member，待审批不算入群。
 	// @x-platforms ["web","ios","android"]
 	JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResultReply, error)
 	// 预览邀请链接对应的群资料，不加入群组。

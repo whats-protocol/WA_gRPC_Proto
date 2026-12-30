@@ -22,7 +22,7 @@ service Group {
   // @x-platforms ["web","ios","android"]
   rpc GetCommunityAvatar(AvatarRequest) returns (AvatarReply);
 
-  // 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
+  // 取得群 JID 即建群成功，items 按输入顺序列出全部初始成员结果，不代表完整群名单。
   // @x-platforms ["web","ios","android"]
   rpc CreateGroup(CreateGroupRequest) returns (GroupCreatedReply);
 
@@ -42,7 +42,7 @@ service Group {
   // @x-platforms ["web","ios","android"]
   rpc ListGroupParticipants(GroupRequest) returns (GroupParticipantsReply);
 
-  // 添加指定成员并逐个返回结果。
+  // 按 items 逐项返回加人结果，成员 results.already_member 为 true 时原本已在群内，不计新增。
   // @x-platforms ["web","ios","android"]
   rpc AddGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
@@ -58,7 +58,7 @@ service Group {
   // @x-platforms ["web","ios","android"]
   rpc DemoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
-  // 通过链接入群，需审批时只提交申请。
+  // 通过链接入群，原本已在群内时返回成功并标记 already_member，待审批不算入群。
   // @x-platforms ["web","ios","android"]
   rpc JoinGroupWithLink(GroupLinkRequest) returns (GroupJoinResultReply);
 
@@ -181,10 +181,14 @@ message CreateGroupRequest {
 
 // 创建成功的群组。
 message GroupCreated {
-  // 新群 JID。
+  // 已创建的群 JID，成员失败时也保留。
   string jid = 1;
-  // 仅包含 WA 明确拒绝的初始成员，不代表完整群成员列表。
-  repeated GroupParticipantResult participants = 2;
+  // 原始初始成员数。
+  int32 total = 2;
+  // 已确认成功的初始成员数。
+  int32 success = 3;
+  // 初始成员按输入顺序的明细，不是完整群成员列表。
+  repeated GroupParticipantResult items = 4;
 }
 
 // 指定群组的详细资料。
@@ -251,20 +255,24 @@ message GroupParticipantsRequest {
 
 // WA 对本次成员操作的逐项回复。
 message GroupParticipantResults {
-  // 各成员的操作结果，按 WA 回复顺序排列。
-  repeated GroupParticipantResult participants = 1;
+  // 原始输入项数。
+  int32 total = 1;
+  // 已确认成功的项数。
+  int32 success = 2;
+  // 按输入顺序返回，保留重复项和未执行项。
+  repeated GroupParticipantResult items = 3;
 }
 
 // 单名成员的处理结果。
-message GroupParticipantResult {
+message GroupParticipantDetail {
   // 成员 JID。
   string jid = 1;
   // 含国家码的号码，未知时为空。
   string phone = 2;
   // 成员 LID 地址，未知时为空。
   string lid = 3;
-  // WA 原始错误码，0 表示成功。
-  int32 code = 4;
+  // WA 原始码，仅用于诊断，成败以本项 code 为准。
+  int32 protocol_code = 4;
   // 直接添加受限时 WA 签发的个人邀请码。
   string add_request_code = 5;
   // 个人邀请码失效时间，Unix 秒，0 表示未签发。
@@ -273,6 +281,8 @@ message GroupParticipantResult {
   int32 approval_error = 7;
   // WA 原始失败原因，未提供时省略。
   optional string wa_reason = 8;
+  // true 原本已在群内，不计新增；false 按本项 code 判断。
+  bool already_member = 9;
 }
 
 // 通过分享链接查询或加入群组。
@@ -301,10 +311,12 @@ message GroupInviteLink {
 
 // 通过链接入群的处理结果。
 message GroupJoinResult {
-  // 目标群 JID。
+  // 目标群 JID，已在群内且 WA 未返回地址时为空。
   string jid = 1;
   // true 仅提交申请，尚未入群，false 已成功入群。
   bool membership_approval_request = 2;
+  // true 原本已在群内，false 新入群或待审批。
+  bool already_member = 3;
 }
 
 // 等待审批的入群申请。
@@ -411,11 +423,11 @@ message GroupLinkModeRequest {
 
 // CommunityListReply 统一返回大类码、细分码和强类型业务结果。
 message CommunityListReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   CommunityList results = 4;
@@ -423,11 +435,11 @@ message CommunityListReply {
 
 // GroupAccessStatusReply 统一返回大类码、细分码和强类型业务结果。
 message GroupAccessStatusReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupAccessStatus results = 4;
@@ -435,11 +447,11 @@ message GroupAccessStatusReply {
 
 // GroupCreatedReply 统一返回大类码、细分码和强类型业务结果。
 message GroupCreatedReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupCreated results = 4;
@@ -447,11 +459,11 @@ message GroupCreatedReply {
 
 // GroupDetailsReply 统一返回大类码、细分码和强类型业务结果。
 message GroupDetailsReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupDetails results = 4;
@@ -459,11 +471,11 @@ message GroupDetailsReply {
 
 // GroupInviteLinkReply 统一返回大类码、细分码和强类型业务结果。
 message GroupInviteLinkReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupInviteLink results = 4;
@@ -471,11 +483,11 @@ message GroupInviteLinkReply {
 
 // GroupJoinRequestsReply 统一返回大类码、细分码和强类型业务结果。
 message GroupJoinRequestsReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupJoinRequests results = 4;
@@ -483,11 +495,11 @@ message GroupJoinRequestsReply {
 
 // GroupJoinResultReply 统一返回大类码、细分码和强类型业务结果。
 message GroupJoinResultReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupJoinResult results = 4;
@@ -495,11 +507,11 @@ message GroupJoinResultReply {
 
 // GroupListReply 统一返回大类码、细分码和强类型业务结果。
 message GroupListReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupList results = 4;
@@ -507,11 +519,11 @@ message GroupListReply {
 
 // GroupParticipantResultsReply 统一返回大类码、细分码和强类型业务结果。
 message GroupParticipantResultsReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupParticipantResults results = 4;
@@ -519,12 +531,28 @@ message GroupParticipantResultsReply {
 
 // GroupParticipantsReply 统一返回大类码、细分码和强类型业务结果。
 message GroupParticipantsReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupParticipants results = 4;
+}
+
+// 单名成员的统一处理结果。
+message GroupParticipantResult {
+  // 原始输入标识。
+  string jid = 1;
+  // 200 成功、400 明确失败、502 未确认、500 内部异常。
+  int32 code = 2;
+  // 实际结果说明，不用于程序分类。
+  string message = 3;
+  // 固定业务细分码。
+  string wa_code = 4;
+  // true 已开始处理；false 未执行，按 NOT_ATTEMPTED 处理，不代表设备异常。
+  bool attempted = 5;
+  // 本项实际数据或已发生的结果，未提供为空。
+  GroupParticipantDetail results = 6;
 }

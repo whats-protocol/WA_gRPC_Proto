@@ -35,7 +35,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type WALoginClient interface {
-	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 results 返回已保存的 DeviceInfo。
+	// 将未开启两步验证的移动个人主账号转换为商业号并保留设备 ID，需要验证码时停止；转换完成后自动登录，登录失败仍返回 200，详情见 results.login_error，登录成功后后台补齐商业资料。
 	// @x-platforms ["ios","android"]
 	MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
@@ -169,7 +169,7 @@ func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts .
 // All implementations must embed UnimplementedWALoginServer
 // for forward compatibility
 type WALoginServer interface {
-	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 results 返回已保存的 DeviceInfo。
+	// 将未开启两步验证的移动个人主账号转换为商业号并保留设备 ID，需要验证码时停止；转换完成后自动登录，登录失败仍返回 200，详情见 results.login_error，登录成功后后台补齐商业资料。
 	// @x-platforms ["ios","android"]
 	MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfoReply, error)
 	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。

@@ -30,7 +30,7 @@ type RegistrationClient interface {
 	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 400/VERIFICATION_REQUIRED，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
 	// @x-platforms ["ios"]
 	RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponseReply, error)
-	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；明确拒绝返回 400/WA_ERROR，保留实际错误说明，首次登录失败在 results 返回已保存的 DeviceInfo。
+	// 提交验证码完成注册，首次登录失败仍返回 200，详情见 results.login_error，商业号登录成功后后台补齐缺失的企业资料。
 	// @x-platforms ["ios"]
 	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 }
@@ -68,7 +68,7 @@ type RegistrationServer interface {
 	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 400/VERIFICATION_REQUIRED，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
 	// @x-platforms ["ios"]
 	RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponseReply, error)
-	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；明确拒绝返回 400/WA_ERROR，保留实际错误说明，首次登录失败在 results 返回已保存的 DeviceInfo。
+	// 提交验证码完成注册，首次登录失败仍返回 200，详情见 results.login_error，商业号登录成功后后台补齐缺失的企业资料。
 	// @x-platforms ["ios"]
 	Register(context.Context, *RegisterRequest) (*DeviceInfoReply, error)
 	mustEmbedUnimplementedRegistrationServer()

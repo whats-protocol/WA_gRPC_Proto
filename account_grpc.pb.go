@@ -51,13 +51,13 @@ type WAAccountClient interface {
 	// 获取账号当前状态。
 	// @x-platforms ["web","ios","android"]
 	Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatusReply, error)
-	// 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
+	// 按设备顺序查询账号状态和主动联系限制，不触发重连，单台失败只在明细返回。
 	// @x-platforms ["web","ios","android"]
 	StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponseReply, error)
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
 	GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfileReply, error)
-	// 按设备列表顺序返回各账号的客服开关或失败原因。
+	// 按设备顺序查询客服开关，单台失败只在明细返回。
 	// @x-platforms ["web","ios","android"]
 	GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResultsReply, error)
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
@@ -233,13 +233,13 @@ type WAAccountServer interface {
 	// 获取账号当前状态。
 	// @x-platforms ["web","ios","android"]
 	Status(context.Context, *DeviceRequest) (*AccountStatusReply, error)
-	// 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
+	// 按设备顺序查询账号状态和主动联系限制，不触发重连，单台失败只在明细返回。
 	// @x-platforms ["web","ios","android"]
 	StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponseReply, error)
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
 	GetProfile(context.Context, *DeviceRequest) (*AccountProfileReply, error)
-	// 按设备列表顺序返回各账号的客服开关或失败原因。
+	// 按设备顺序查询客服开关，单台失败只在明细返回。
 	// @x-platforms ["web","ios","android"]
 	GetAgent(context.Context, *GetAgentRequest) (*AgentResultsReply, error)
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。

@@ -10,7 +10,7 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // WA登录
 service WALogin {
-  // 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 results 返回已保存的 DeviceInfo。
+  // 将未开启两步验证的移动个人主账号转换为商业号并保留设备 ID，需要验证码时停止；转换完成后自动登录，登录失败仍返回 200，详情见 results.login_error，登录成功后后台补齐商业资料。
   // @x-platforms ["ios","android"]
   rpc MigrateBusiness(MigrateBusinessRequest) returns (DeviceInfoReply);
 
@@ -181,11 +181,11 @@ message CompanionResponse {
 
 // CompanionResponseReply 统一返回大类码、细分码和强类型业务结果。
 message CompanionResponseReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   CompanionResponse results = 4;
@@ -193,11 +193,11 @@ message CompanionResponseReply {
 
 // LoginCodeResponseReply 统一返回大类码、细分码和强类型业务结果。
 message LoginCodeResponseReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   LoginCodeResponse results = 4;
@@ -205,11 +205,11 @@ message LoginCodeResponseReply {
 
 // LoginQRResponseReply 统一返回大类码、细分码和强类型业务结果。
 message LoginQRResponseReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   LoginQRResponse results = 4;

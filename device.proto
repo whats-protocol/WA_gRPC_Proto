@@ -78,6 +78,18 @@ message DeviceInfo {
   bool isAgent = 10;
   // 仅凭证登录返回，true 表示导入资料缺少完整 ADV 身份，false 表示完整，不控制消息发送。
   optional bool receive_only = 11;
+  // 仅注册或转商业号成功后首次登录失败时返回。
+  LoginError login_error = 12;
+}
+
+// 已保存设备的首次登录失败，不改变注册或转换结果。
+message LoginError {
+  // 400 明确失败，502 结果未确认，500 内部异常。
+  int32 code = 1;
+  // 登录错误说明，不用于程序分类。
+  string message = 2;
+  // 与外层相同的固定细分码。
+  string wa_code = 3;
 }
 
 // 查询本机设备的参数。
@@ -150,11 +162,11 @@ message SetProxyRequest {
 
 // AppInfoResponseReply 统一返回大类码、细分码和强类型业务结果。
 message AppInfoResponseReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   AppInfoResponse results = 4;
@@ -162,11 +174,11 @@ message AppInfoResponseReply {
 
 // DeviceCountsReply 统一返回大类码、细分码和强类型业务结果。
 message DeviceCountsReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   DeviceCounts results = 4;
@@ -174,11 +186,11 @@ message DeviceCountsReply {
 
 // DeviceInfoReply 统一返回大类码、细分码和强类型业务结果。
 message DeviceInfoReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   DeviceInfo results = 4;
@@ -186,11 +198,11 @@ message DeviceInfoReply {
 
 // DeviceListReply 统一返回大类码、细分码和强类型业务结果。
 message DeviceListReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   DeviceList results = 4;

@@ -148,11 +148,11 @@ message ChannelInfo {
 
 // ChannelDetailsReply 统一返回大类码、细分码和强类型业务结果。
 message ChannelDetailsReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   ChannelDetails results = 4;
@@ -160,11 +160,11 @@ message ChannelDetailsReply {
 
 // ChannelListReply 统一返回大类码、细分码和强类型业务结果。
 message ChannelListReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   ChannelList results = 4;
@@ -172,11 +172,11 @@ message ChannelListReply {
 
 // ChannelMessagesReply 统一返回大类码、细分码和强类型业务结果。
 message ChannelMessagesReply {
-  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  // 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
   int32 code = 1;
   // 实际结果或错误说明，不用于程序分类。
   string message = 2;
-  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  // 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   ChannelMessages results = 4;

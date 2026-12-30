@@ -234,11 +234,11 @@ func (x *RegisterRequest) GetCode() string {
 // RegistrationCodeResponseReply 统一返回大类码、细分码和强类型业务结果。
 type RegistrationCodeResponseReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	// 200 确认成功，400 明确失败，502 请求发出后结果未确认，500 内部异常。
 	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
 	// 实际结果或错误说明，不用于程序分类。
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
 	// 业务结果或失败详情，未提供时为空。
 	Results       *RegistrationCodeResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
