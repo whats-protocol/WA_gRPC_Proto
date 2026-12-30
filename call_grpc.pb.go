@@ -148,7 +148,7 @@ func (c *callClient) SubscribeCallAudio(ctx context.Context, in *CallRequest, op
 }
 
 type Call_SubscribeCallAudioClient interface {
-	Recv() (*CallAudioFrameReply, error)
+	Recv() (*CallAudioFrame, error)
 	grpc.ClientStream
 }
 
@@ -156,8 +156,8 @@ type callSubscribeCallAudioClient struct {
 	grpc.ClientStream
 }
 
-func (x *callSubscribeCallAudioClient) Recv() (*CallAudioFrameReply, error) {
-	m := new(CallAudioFrameReply)
+func (x *callSubscribeCallAudioClient) Recv() (*CallAudioFrame, error) {
+	m := new(CallAudioFrame)
 	if err := x.ClientStream.RecvMsg(m); err != nil {
 		return nil, err
 	}
@@ -371,7 +371,7 @@ func _Call_SubscribeCallAudio_Handler(srv interface{}, stream grpc.ServerStream)
 }
 
 type Call_SubscribeCallAudioServer interface {
-	Send(*CallAudioFrameReply) error
+	Send(*CallAudioFrame) error
 	grpc.ServerStream
 }
 
@@ -379,7 +379,7 @@ type callSubscribeCallAudioServer struct {
 	grpc.ServerStream
 }
 
-func (x *callSubscribeCallAudioServer) Send(m *CallAudioFrameReply) error {
+func (x *callSubscribeCallAudioServer) Send(m *CallAudioFrame) error {
 	return x.ServerStream.SendMsg(m)
 }
 

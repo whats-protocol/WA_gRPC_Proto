@@ -181,14 +181,10 @@ message CreateGroupRequest {
 
 // 创建成功的群组。
 message GroupCreated {
-  // 已创建的群 JID，成员失败时也保留。
+  // 新群 JID。
   string jid = 1;
-  // 原始初始成员数。
-  int32 total = 2;
-  // 已确认成功的初始成员数。
-  int32 success = 3;
-  // 初始成员按输入顺序的明细，不是完整群成员列表。
-  repeated GroupParticipantResult items = 4;
+  // 仅包含 WA 明确拒绝的初始成员，不代表完整群成员列表。
+  repeated GroupParticipantResult participants = 2;
 }
 
 // 指定群组的详细资料。
@@ -255,16 +251,12 @@ message GroupParticipantsRequest {
 
 // WA 对本次成员操作的逐项回复。
 message GroupParticipantResults {
-  // 原始输入项数。
-  int32 total = 1;
-  // 已确认成功的项数。
-  int32 success = 2;
-  // 按输入顺序返回，保留重复项和未执行项。
-  repeated GroupParticipantResult items = 3;
+  // 各成员的操作结果，按 WA 回复顺序排列。
+  repeated GroupParticipantResult participants = 1;
 }
 
 // 单名成员的处理结果。
-message GroupParticipantDetail {
+message GroupParticipantResult {
   // 成员 JID。
   string jid = 1;
   // 含国家码的号码，未知时为空。
@@ -272,7 +264,7 @@ message GroupParticipantDetail {
   // 成员 LID 地址，未知时为空。
   string lid = 3;
   // WA 原始错误码，0 表示成功。
-  int32 protocol_code = 4;
+  int32 code = 4;
   // 直接添加受限时 WA 签发的个人邀请码。
   string add_request_code = 5;
   // 个人邀请码失效时间，Unix 秒，0 表示未签发。
@@ -535,20 +527,4 @@ message GroupParticipantsReply {
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   GroupParticipants results = 4;
-}
-
-// 单名成员的统一处理结果。
-message GroupParticipantResult {
-  // 原始输入标识。
-  string jid = 1;
-  // 200 成功、400 明确失败、502 未确认、500 内部异常。
-  int32 code = 2;
-  // 实际结果说明，不用于程序分类。
-  string message = 3;
-  // 固定的 16 个细分码之一。
-  string wa_code = 4;
-  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
-  bool attempted = 5;
-  // 本项实际数据或已发生的结果，未提供为空。
-  GroupParticipantDetail results = 6;
 }

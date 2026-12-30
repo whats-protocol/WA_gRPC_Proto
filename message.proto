@@ -12,7 +12,7 @@ service Message {
   // 按设备平台生成一个消息 ID，无需在线，不会发送消息。
   // @x-platforms ["web","ios","android"]
   rpc GenerateMessageID(DeviceRequest) returns (MessageIDResponseReply);
-  // 按设备离线生成消息 ID，重复设备逐项返回，设备不存在或参数错误按项返回。
+  // 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
   // @x-platforms ["web","ios","android"]
   rpc GenerateMessageIDs(GenerateMessageIDsRequest) returns (GenerateMessageIDsResponseReply);
   // 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
@@ -567,18 +567,14 @@ message GenerateMessageIDsRequest {
 
 // 单台设备的生成结果。
 message MessageIDList {
-  // 按设备平台生成的消息 ID，数量与本项 count 一致。
+  // 按设备平台生成的消息 ID，设备不存在时为空数组。
   repeated string message_ids = 1;
 }
 
 // 按设备返回批量生成的消息 ID。
 message GenerateMessageIDsResponse {
-  // 原始输入项数。
-  int32 total = 1;
-  // 已确认成功的项数。
-  int32 success = 2;
-  // 按输入顺序返回，保留重复项和未执行项。
-  repeated MessageIDsResult items = 3;
+  // 键为设备 ID，值为该设备的消息 ID 列表。
+  map<string, MessageIDList> results = 1;
 }
 
 // CDNLinkResponseReply 统一返回大类码、细分码和强类型业务结果。
@@ -651,20 +647,4 @@ message SendMessageResponseReply {
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   SendMessageResponse results = 4;
-}
-
-// 单个输入设备的消息 ID 生成结果。
-message MessageIDsResult {
-  // 原始输入标识。
-  string device_id = 1;
-  // 200 成功、400 明确失败、502 未确认、500 内部异常。
-  int32 code = 2;
-  // 实际结果说明，不用于程序分类。
-  string message = 3;
-  // 固定的 16 个细分码之一。
-  string wa_code = 4;
-  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
-  bool attempted = 5;
-  // 本项实际数据或已发生的结果，未提供为空。
-  MessageIDList results = 6;
 }

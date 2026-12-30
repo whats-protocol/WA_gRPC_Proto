@@ -761,13 +761,15 @@ func (x *CompanionRequest) GetPlatform() string {
 	return ""
 }
 
-// 协作设备已经认证上线，返回完整参数后仍维持连接。
+// 协作登录成功返回设备和完整参数，失败仅保留已有的账号状态。
 type CompanionResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 已完成正式认证的新协作设备。
 	Device *DeviceInfo `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
 	// all-params 格式完整参数 JSON 文本，可供 JSON 登录使用。
-	DeviceJson    string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
+	DeviceJson string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
+	// 仅登录失败且已有状态时返回；offline 离线，online 已上线，conflict 被顶，banned 封禁；成功时省略。
+	Status        *string `protobuf:"bytes,3,opt,name=status,proto3,oneof" json:"status,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -812,6 +814,13 @@ func (x *CompanionResponse) GetDevice() *DeviceInfo {
 func (x *CompanionResponse) GetDeviceJson() string {
 	if x != nil {
 		return x.DeviceJson
+	}
+	return ""
+}
+
+func (x *CompanionResponse) GetStatus() string {
+	if x != nil && x.Status != nil {
+		return *x.Status
 	}
 	return ""
 }
@@ -1115,11 +1124,13 @@ const file_login_proto_rawDesc = "" +
 	"\f_is_business\"K\n" +
 	"\x10CompanionRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1a\n" +
-	"\bplatform\x18\x02 \x01(\tR\bplatform\"\\\n" +
+	"\bplatform\x18\x02 \x01(\tR\bplatform\"\x84\x01\n" +
 	"\x11CompanionResponse\x12&\n" +
 	"\x06device\x18\x01 \x01(\v2\x0e.wa.DeviceInfoR\x06device\x12\x1f\n" +
 	"\vdevice_json\x18\x02 \x01(\tR\n" +
-	"deviceJson\"\x90\x01\n" +
+	"deviceJson\x12\x1b\n" +
+	"\x06status\x18\x03 \x01(\tH\x00R\x06status\x88\x01\x01B\t\n" +
+	"\a_status\"\x90\x01\n" +
 	"\x16CompanionResponseReply\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
@@ -1229,6 +1240,7 @@ func file_login_proto_init() {
 	file_login_proto_msgTypes[7].OneofWrappers = []any{}
 	file_login_proto_msgTypes[8].OneofWrappers = []any{}
 	file_login_proto_msgTypes[9].OneofWrappers = []any{}
+	file_login_proto_msgTypes[11].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

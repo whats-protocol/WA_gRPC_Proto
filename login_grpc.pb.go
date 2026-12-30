@@ -53,13 +53,13 @@ type WALoginClient interface {
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
-	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数；失败且已有状态时返回 results.status。
 	// @x-platforms ["ios","android"]
 	Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponseReply, error)
-	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数；失败且已有状态时返回 results.status。
 	// @x-platforms ["ios","android"]
 	CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponseReply, error)
-	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
+	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接；失败且已有状态时返回 results.status。
 	// @x-platforms ["ios","android"]
 	Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponseReply, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
@@ -187,13 +187,13 @@ type WALoginServer interface {
 	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["ios","android","web"]
 	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfoReply, error)
-	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数；失败且已有状态时返回 results.status。
 	// @x-platforms ["ios","android"]
 	Companion6(context.Context, *Companion6Request) (*CompanionResponseReply, error)
-	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数；失败且已有状态时返回 results.status。
 	// @x-platforms ["ios","android"]
 	CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponseReply, error)
-	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
+	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接；失败且已有状态时返回 results.status。
 	// @x-platforms ["ios","android"]
 	Companion(context.Context, *CompanionRequest) (*CompanionResponseReply, error)
 	// 恢复已配对账号的连接，等待本次登录结果。

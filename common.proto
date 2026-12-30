@@ -1,6 +1,6 @@
 // 跨服务共用的设备标识和基础类型。
-// HTTP 和 gRPC 共用 code/message/wa_code/results；业务失败正常返回 Reply。
-// 只有真正的 RPC 传输失败才由 gRPC status 表达，不能伪造未收到的业务回执。
+// 一元调用只统一外层 code、message、wa_code，results 保留原业务消息。
+// 音频流保持原始 PCM 帧，错误通过 gRPC status 和 ErrorInfo 返回。
 syntax = "proto3";
 
 package wa;
@@ -15,6 +15,14 @@ message DeviceRequest {
 
 // 无请求参数或无返回数据。
 message Empty {}
+
+// WA 协议失败时附在 gRPC 状态的 details 中，多条错误只返回第一条。
+message WAError {
+  // WA 原始错误码，未提供时省略。
+  optional string wa_code = 1;
+  // WA 原始失败原因，未提供时省略。
+  optional string wa_reason = 2;
+}
 
 // 查询用户或社群头像。
 message AvatarRequest {

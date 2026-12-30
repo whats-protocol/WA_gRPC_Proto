@@ -191,28 +191,20 @@ message SetAgentRequest {
 
 // 客服坐席批量处理结果。
 message AgentResults {
-  // 原始输入项数。
-  int32 total = 1;
-  // 已确认成功的项数。
-  int32 success = 2;
-  // 按输入顺序返回，保留重复项和未执行项。
-  repeated AgentResult items = 3;
+  // 与 device_ids 顺序一一对应，单台失败不影响其他设备。
+  repeated AgentResult results = 1;
 }
 
 // 单台设备的客服坐席查询或设置结果。
 message AgentResult {
-  // 原始输入标识。
+  // 请求中的设备 ID。
   string device_id = 1;
-  // 200 成功、400 明确失败、502 未确认、500 内部异常。
-  int32 code = 2;
-  // 实际结果说明，不用于程序分类。
+  // SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
+  string code = 2;
+  // 成功说明或该设备的失败原因。
   string message = 3;
-  // 固定的 16 个细分码之一。
-  string wa_code = 4;
-  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
-  bool attempted = 5;
-  // 本项实际数据或已发生的结果，未提供为空。
-  AgentData results = 6;
+  // 仅查询成功时返回，true 客服坐席，false 普通账号。
+  optional bool isAgent = 4;
 }
 
 // 查询指定用户资料。
@@ -281,28 +273,24 @@ message StatusBatchRequest {
 
 // 批量账号状态查询结果。
 message StatusBatchResponse {
-  // 原始输入项数。
-  int32 total = 1;
-  // 已确认成功的项数。
-  int32 success = 2;
-  // 按输入顺序返回，保留重复项和未执行项。
-  repeated AccountStatusResult items = 3;
+  // 与 device_ids 顺序一一对应，单台失败不影响其他设备。
+  repeated AccountStatusResult results = 1;
 }
 
 // 单台设备的账号状态和最近确认的主动联系限制。
 message AccountStatusResult {
-  // 原始输入标识。
+  // 请求中的设备 ID。
   string device_id = 1;
-  // 200 成功、400 明确失败、502 未确认、500 内部异常。
-  int32 code = 2;
-  // 实际结果说明，不用于程序分类。
+  // SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
+  string code = 2;
+  // 成功说明或该设备的失败原因。
   string message = 3;
-  // 固定的 16 个细分码之一。
-  string wa_code = 4;
-  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
-  bool attempted = 5;
-  // 本项实际数据或已发生的结果，未提供为空。
-  AccountStatusData results = 6;
+  // 查询成功时返回，offline 离线，online 在线，conflict 被顶，banned 封禁。
+  optional string status = 4;
+  // true 受限，false 未受限，尚未获取时省略。
+  optional bool is_active = 5;
+  // 解除时间，Unix 秒，未提供时省略。
+  optional int64 time_enforcement_ends = 6;
 }
 
 // AccountProfileReply 统一返回大类码、细分码和强类型业务结果。
@@ -423,20 +411,4 @@ message UserInfoReply {
   string wa_code = 3;
   // 业务结果或失败详情，未提供时为空。
   UserInfo results = 4;
-}
-
-// 成功查询的客服开关。
-message AgentData {
-  // true 客服坐席，false 普通账号。
-  bool isAgent = 1;
-}
-
-// 成功查询的账号状态和已知限制。
-message AccountStatusData {
-  // offline 离线、online 在线、conflict 被顶、banned 封禁。
-  string status = 1;
-  // true 受限，false 未受限，未知时省略。
-  optional bool is_active = 2;
-  // 解除时间，Unix 秒，未知时省略。
-  optional int64 time_enforcement_ends = 3;
 }

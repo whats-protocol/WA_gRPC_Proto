@@ -309,10 +309,8 @@ type CallInfo struct {
 	PlaybackPositionMs int64 `protobuf:"varint,8,opt,name=playback_position_ms,json=playbackPositionMs,proto3" json:"playback_position_ms,omitempty"`
 	// 文件时长，毫秒。
 	PlaybackDurationMs int64 `protobuf:"varint,9,opt,name=playback_duration_ms,json=playbackDurationMs,proto3" json:"playback_duration_ms,omitempty"`
-	// 通话结束的原始原因，未提供时省略。
-	Reason        *string `protobuf:"bytes,11,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *CallInfo) Reset() {
@@ -408,20 +406,11 @@ func (x *CallInfo) GetPlaybackDurationMs() int64 {
 	return 0
 }
 
-func (x *CallInfo) GetReason() string {
-	if x != nil && x.Reason != nil {
-		return *x.Reason
-	}
-	return ""
-}
-
 // 对方单声道音频，不含本机播放内容。
 type CallAudioFrame struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 32 kHz 有符号 16 位小端 PCM，无文件头。
-	Pcm []byte `protobuf:"bytes,1,opt,name=pcm,proto3" json:"pcm,omitempty"`
-	// true 为唯一的结束帧，false 为音频数据帧。
-	Done          bool `protobuf:"varint,2,opt,name=done,proto3" json:"done,omitempty"`
+	Pcm           []byte `protobuf:"bytes,1,opt,name=pcm,proto3" json:"pcm,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -463,86 +452,6 @@ func (x *CallAudioFrame) GetPcm() []byte {
 	return nil
 }
 
-func (x *CallAudioFrame) GetDone() bool {
-	if x != nil {
-		return x.Done
-	}
-	return false
-}
-
-// CallAudioFrameReply 统一返回大类码、细分码和强类型业务结果。
-type CallAudioFrameReply struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
-	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
-	// 实际结果或错误说明，不用于程序分类。
-	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
-	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
-	// 业务结果或失败详情，未提供时为空。
-	Results       *CallAudioFrame `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *CallAudioFrameReply) Reset() {
-	*x = CallAudioFrameReply{}
-	mi := &file_call_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *CallAudioFrameReply) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*CallAudioFrameReply) ProtoMessage() {}
-
-func (x *CallAudioFrameReply) ProtoReflect() protoreflect.Message {
-	mi := &file_call_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use CallAudioFrameReply.ProtoReflect.Descriptor instead.
-func (*CallAudioFrameReply) Descriptor() ([]byte, []int) {
-	return file_call_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *CallAudioFrameReply) GetCode() int32 {
-	if x != nil {
-		return x.Code
-	}
-	return 0
-}
-
-func (x *CallAudioFrameReply) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-func (x *CallAudioFrameReply) GetWaCode() string {
-	if x != nil {
-		return x.WaCode
-	}
-	return ""
-}
-
-func (x *CallAudioFrameReply) GetResults() *CallAudioFrame {
-	if x != nil {
-		return x.Results
-	}
-	return nil
-}
-
 // CallInfoReply 统一返回大类码、细分码和强类型业务结果。
 type CallInfoReply struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -560,7 +469,7 @@ type CallInfoReply struct {
 
 func (x *CallInfoReply) Reset() {
 	*x = CallInfoReply{}
-	mi := &file_call_proto_msgTypes[7]
+	mi := &file_call_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -572,7 +481,7 @@ func (x *CallInfoReply) String() string {
 func (*CallInfoReply) ProtoMessage() {}
 
 func (x *CallInfoReply) ProtoReflect() protoreflect.Message {
-	mi := &file_call_proto_msgTypes[7]
+	mi := &file_call_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -585,7 +494,7 @@ func (x *CallInfoReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallInfoReply.ProtoReflect.Descriptor instead.
 func (*CallInfoReply) Descriptor() ([]byte, []int) {
-	return file_call_proto_rawDescGZIP(), []int{7}
+	return file_call_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CallInfoReply) GetCode() int32 {
@@ -633,7 +542,7 @@ type CallResultReply struct {
 
 func (x *CallResultReply) Reset() {
 	*x = CallResultReply{}
-	mi := &file_call_proto_msgTypes[8]
+	mi := &file_call_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -645,7 +554,7 @@ func (x *CallResultReply) String() string {
 func (*CallResultReply) ProtoMessage() {}
 
 func (x *CallResultReply) ProtoReflect() protoreflect.Message {
-	mi := &file_call_proto_msgTypes[8]
+	mi := &file_call_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -658,7 +567,7 @@ func (x *CallResultReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CallResultReply.ProtoReflect.Descriptor instead.
 func (*CallResultReply) Descriptor() ([]byte, []int) {
-	return file_call_proto_rawDescGZIP(), []int{8}
+	return file_call_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CallResultReply) GetCode() int32 {
@@ -715,7 +624,7 @@ const file_call_proto_rawDesc = "" +
 	"\n" +
 	"CallResult\x12\x17\n" +
 	"\acall_id\x18\x01 \x01(\tR\x06callId\x12\x14\n" +
-	"\x05state\x18\x02 \x01(\tR\x05state\"\xcd\x02\n" +
+	"\x05state\x18\x02 \x01(\tR\x05state\"\xa5\x02\n" +
 	"\bCallInfo\x12\x14\n" +
 	"\x05state\x18\x01 \x01(\tR\x05state\x12\x17\n" +
 	"\acall_id\x18\x02 \x01(\tR\x06callId\x12\x17\n" +
@@ -726,17 +635,9 @@ const file_call_proto_rawDesc = "" +
 	"durationMs\x12\x18\n" +
 	"\aplaying\x18\a \x01(\bR\aplaying\x120\n" +
 	"\x14playback_position_ms\x18\b \x01(\x03R\x12playbackPositionMs\x120\n" +
-	"\x14playback_duration_ms\x18\t \x01(\x03R\x12playbackDurationMs\x12\x1b\n" +
-	"\x06reason\x18\v \x01(\tH\x00R\x06reason\x88\x01\x01B\t\n" +
-	"\a_reason\"6\n" +
+	"\x14playback_duration_ms\x18\t \x01(\x03R\x12playbackDurationMs\"\"\n" +
 	"\x0eCallAudioFrame\x12\x10\n" +
-	"\x03pcm\x18\x01 \x01(\fR\x03pcm\x12\x12\n" +
-	"\x04done\x18\x02 \x01(\bR\x04done\"\x8a\x01\n" +
-	"\x13CallAudioFrameReply\x12\x12\n" +
-	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
-	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12,\n" +
-	"\aresults\x18\x04 \x01(\v2\x12.wa.CallAudioFrameR\aresults\"~\n" +
+	"\x03pcm\x18\x01 \x01(\fR\x03pcm\"~\n" +
 	"\rCallInfoReply\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
@@ -746,7 +647,7 @@ const file_call_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
 	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12(\n" +
-	"\aresults\x18\x04 \x01(\v2\x0e.wa.CallResultR\aresults2\xb5\x03\n" +
+	"\aresults\x18\x04 \x01(\v2\x0e.wa.CallResultR\aresults2\xb0\x03\n" +
 	"\x04Call\x126\n" +
 	"\tStartCall\x12\x14.wa.StartCallRequest\x1a\x13.wa.CallResultReply\x127\n" +
 	"\n" +
@@ -756,8 +657,8 @@ const file_call_proto_rawDesc = "" +
 	"\aEndCall\x12\x0f.wa.CallRequest\x1a\x0e.wa.EmptyReply\x126\n" +
 	"\x0eGetCurrentCall\x12\x11.wa.DeviceRequest\x1a\x11.wa.CallInfoReply\x125\n" +
 	"\rPlayCallMedia\x12\x14.wa.CallMediaRequest\x1a\x0e.wa.EmptyReply\x120\n" +
-	"\rStopCallMedia\x12\x0f.wa.CallRequest\x1a\x0e.wa.EmptyReply\x12@\n" +
-	"\x12SubscribeCallAudio\x12\x0f.wa.CallRequest\x1a\x17.wa.CallAudioFrameReply0\x01B,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\rStopCallMedia\x12\x0f.wa.CallRequest\x1a\x0e.wa.EmptyReply\x12;\n" +
+	"\x12SubscribeCallAudio\x12\x0f.wa.CallRequest\x1a\x12.wa.CallAudioFrame0\x01B,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_call_proto_rawDescOnce sync.Once
@@ -771,45 +672,43 @@ func file_call_proto_rawDescGZIP() []byte {
 	return file_call_proto_rawDescData
 }
 
-var file_call_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_call_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_call_proto_goTypes = []any{
-	(*StartCallRequest)(nil),    // 0: wa.StartCallRequest
-	(*CallRequest)(nil),         // 1: wa.CallRequest
-	(*CallMediaRequest)(nil),    // 2: wa.CallMediaRequest
-	(*CallResult)(nil),          // 3: wa.CallResult
-	(*CallInfo)(nil),            // 4: wa.CallInfo
-	(*CallAudioFrame)(nil),      // 5: wa.CallAudioFrame
-	(*CallAudioFrameReply)(nil), // 6: wa.CallAudioFrameReply
-	(*CallInfoReply)(nil),       // 7: wa.CallInfoReply
-	(*CallResultReply)(nil),     // 8: wa.CallResultReply
-	(*DeviceRequest)(nil),       // 9: wa.DeviceRequest
-	(*EmptyReply)(nil),          // 10: wa.EmptyReply
+	(*StartCallRequest)(nil), // 0: wa.StartCallRequest
+	(*CallRequest)(nil),      // 1: wa.CallRequest
+	(*CallMediaRequest)(nil), // 2: wa.CallMediaRequest
+	(*CallResult)(nil),       // 3: wa.CallResult
+	(*CallInfo)(nil),         // 4: wa.CallInfo
+	(*CallAudioFrame)(nil),   // 5: wa.CallAudioFrame
+	(*CallInfoReply)(nil),    // 6: wa.CallInfoReply
+	(*CallResultReply)(nil),  // 7: wa.CallResultReply
+	(*DeviceRequest)(nil),    // 8: wa.DeviceRequest
+	(*EmptyReply)(nil),       // 9: wa.EmptyReply
 }
 var file_call_proto_depIdxs = []int32{
-	5,  // 0: wa.CallAudioFrameReply.results:type_name -> wa.CallAudioFrame
-	4,  // 1: wa.CallInfoReply.results:type_name -> wa.CallInfo
-	3,  // 2: wa.CallResultReply.results:type_name -> wa.CallResult
-	0,  // 3: wa.Call.StartCall:input_type -> wa.StartCallRequest
-	2,  // 4: wa.Call.AnswerCall:input_type -> wa.CallMediaRequest
-	1,  // 5: wa.Call.RejectCall:input_type -> wa.CallRequest
-	1,  // 6: wa.Call.EndCall:input_type -> wa.CallRequest
-	9,  // 7: wa.Call.GetCurrentCall:input_type -> wa.DeviceRequest
-	2,  // 8: wa.Call.PlayCallMedia:input_type -> wa.CallMediaRequest
-	1,  // 9: wa.Call.StopCallMedia:input_type -> wa.CallRequest
-	1,  // 10: wa.Call.SubscribeCallAudio:input_type -> wa.CallRequest
-	8,  // 11: wa.Call.StartCall:output_type -> wa.CallResultReply
-	8,  // 12: wa.Call.AnswerCall:output_type -> wa.CallResultReply
-	10, // 13: wa.Call.RejectCall:output_type -> wa.EmptyReply
-	10, // 14: wa.Call.EndCall:output_type -> wa.EmptyReply
-	7,  // 15: wa.Call.GetCurrentCall:output_type -> wa.CallInfoReply
-	10, // 16: wa.Call.PlayCallMedia:output_type -> wa.EmptyReply
-	10, // 17: wa.Call.StopCallMedia:output_type -> wa.EmptyReply
-	6,  // 18: wa.Call.SubscribeCallAudio:output_type -> wa.CallAudioFrameReply
-	11, // [11:19] is the sub-list for method output_type
-	3,  // [3:11] is the sub-list for method input_type
-	3,  // [3:3] is the sub-list for extension type_name
-	3,  // [3:3] is the sub-list for extension extendee
-	0,  // [0:3] is the sub-list for field type_name
+	4,  // 0: wa.CallInfoReply.results:type_name -> wa.CallInfo
+	3,  // 1: wa.CallResultReply.results:type_name -> wa.CallResult
+	0,  // 2: wa.Call.StartCall:input_type -> wa.StartCallRequest
+	2,  // 3: wa.Call.AnswerCall:input_type -> wa.CallMediaRequest
+	1,  // 4: wa.Call.RejectCall:input_type -> wa.CallRequest
+	1,  // 5: wa.Call.EndCall:input_type -> wa.CallRequest
+	8,  // 6: wa.Call.GetCurrentCall:input_type -> wa.DeviceRequest
+	2,  // 7: wa.Call.PlayCallMedia:input_type -> wa.CallMediaRequest
+	1,  // 8: wa.Call.StopCallMedia:input_type -> wa.CallRequest
+	1,  // 9: wa.Call.SubscribeCallAudio:input_type -> wa.CallRequest
+	7,  // 10: wa.Call.StartCall:output_type -> wa.CallResultReply
+	7,  // 11: wa.Call.AnswerCall:output_type -> wa.CallResultReply
+	9,  // 12: wa.Call.RejectCall:output_type -> wa.EmptyReply
+	9,  // 13: wa.Call.EndCall:output_type -> wa.EmptyReply
+	6,  // 14: wa.Call.GetCurrentCall:output_type -> wa.CallInfoReply
+	9,  // 15: wa.Call.PlayCallMedia:output_type -> wa.EmptyReply
+	9,  // 16: wa.Call.StopCallMedia:output_type -> wa.EmptyReply
+	5,  // 17: wa.Call.SubscribeCallAudio:output_type -> wa.CallAudioFrame
+	10, // [10:18] is the sub-list for method output_type
+	2,  // [2:10] is the sub-list for method input_type
+	2,  // [2:2] is the sub-list for extension type_name
+	2,  // [2:2] is the sub-list for extension extendee
+	0,  // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_call_proto_init() }
@@ -819,14 +718,13 @@ func file_call_proto_init() {
 	}
 	file_common_proto_init()
 	file_call_proto_msgTypes[0].OneofWrappers = []any{}
-	file_call_proto_msgTypes[4].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_call_proto_rawDesc), len(file_call_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -2795,7 +2795,7 @@ func (x *GenerateMessageIDsRequest) GetItems() []*MessageIDCount {
 // 单台设备的生成结果。
 type MessageIDList struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 按设备平台生成的消息 ID，数量与本项 count 一致。
+	// 按设备平台生成的消息 ID，设备不存在时为空数组。
 	MessageIds    []string `protobuf:"bytes,1,rep,name=message_ids,json=messageIds,proto3" json:"message_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2841,12 +2841,8 @@ func (x *MessageIDList) GetMessageIds() []string {
 // 按设备返回批量生成的消息 ID。
 type GenerateMessageIDsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 原始输入项数。
-	Total int32 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	// 已确认成功的项数。
-	Success int32 `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
-	// 按输入顺序返回，保留重复项和未执行项。
-	Items         []*MessageIDsResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
+	// 键为设备 ID，值为该设备的消息 ID 列表。
+	Results       map[string]*MessageIDList `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2881,23 +2877,9 @@ func (*GenerateMessageIDsResponse) Descriptor() ([]byte, []int) {
 	return file_message_proto_rawDescGZIP(), []int{34}
 }
 
-func (x *GenerateMessageIDsResponse) GetTotal() int32 {
+func (x *GenerateMessageIDsResponse) GetResults() map[string]*MessageIDList {
 	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *GenerateMessageIDsResponse) GetSuccess() int32 {
-	if x != nil {
-		return x.Success
-	}
-	return 0
-}
-
-func (x *GenerateMessageIDsResponse) GetItems() []*MessageIDsResult {
-	if x != nil {
-		return x.Items
+		return x.Results
 	}
 	return nil
 }
@@ -3340,97 +3322,6 @@ func (x *SendMessageResponseReply) GetResults() *SendMessageResponse {
 	return nil
 }
 
-// 单个输入设备的消息 ID 生成结果。
-type MessageIDsResult struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// 原始输入标识。
-	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 200 成功、400 明确失败、502 未确认、500 内部异常。
-	Code int32 `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
-	// 实际结果说明，不用于程序分类。
-	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
-	// 固定的 16 个细分码之一。
-	WaCode string `protobuf:"bytes,4,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
-	// true 已开始本项处理，不代表 WA 已执行；false 未开始。
-	Attempted bool `protobuf:"varint,5,opt,name=attempted,proto3" json:"attempted,omitempty"`
-	// 本项实际数据或已发生的结果，未提供为空。
-	Results       *MessageIDList `protobuf:"bytes,6,opt,name=results,proto3" json:"results,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MessageIDsResult) Reset() {
-	*x = MessageIDsResult{}
-	mi := &file_message_proto_msgTypes[41]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MessageIDsResult) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MessageIDsResult) ProtoMessage() {}
-
-func (x *MessageIDsResult) ProtoReflect() protoreflect.Message {
-	mi := &file_message_proto_msgTypes[41]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MessageIDsResult.ProtoReflect.Descriptor instead.
-func (*MessageIDsResult) Descriptor() ([]byte, []int) {
-	return file_message_proto_rawDescGZIP(), []int{41}
-}
-
-func (x *MessageIDsResult) GetDeviceId() string {
-	if x != nil {
-		return x.DeviceId
-	}
-	return ""
-}
-
-func (x *MessageIDsResult) GetCode() int32 {
-	if x != nil {
-		return x.Code
-	}
-	return 0
-}
-
-func (x *MessageIDsResult) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
-func (x *MessageIDsResult) GetWaCode() string {
-	if x != nil {
-		return x.WaCode
-	}
-	return ""
-}
-
-func (x *MessageIDsResult) GetAttempted() bool {
-	if x != nil {
-		return x.Attempted
-	}
-	return false
-}
-
-func (x *MessageIDsResult) GetResults() *MessageIDList {
-	if x != nil {
-		return x.Results
-	}
-	return nil
-}
-
 var File_message_proto protoreflect.FileDescriptor
 
 const file_message_proto_rawDesc = "" +
@@ -3705,11 +3596,12 @@ const file_message_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v2\x12.wa.MessageIDCountR\x05items\"0\n" +
 	"\rMessageIDList\x12\x1f\n" +
 	"\vmessage_ids\x18\x01 \x03(\tR\n" +
-	"messageIds\"x\n" +
-	"\x1aGenerateMessageIDsResponse\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x18\n" +
-	"\asuccess\x18\x02 \x01(\x05R\asuccess\x12*\n" +
-	"\x05items\x18\x03 \x03(\v2\x14.wa.MessageIDsResultR\x05items\"\x8c\x01\n" +
+	"messageIds\"\xb2\x01\n" +
+	"\x1aGenerateMessageIDsResponse\x12E\n" +
+	"\aresults\x18\x01 \x03(\v2+.wa.GenerateMessageIDsResponse.ResultsEntryR\aresults\x1aM\n" +
+	"\fResultsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12'\n" +
+	"\x05value\x18\x02 \x01(\v2\x11.wa.MessageIDListR\x05value:\x028\x01\"\x8c\x01\n" +
 	"\x14CDNLinkResponseReply\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
@@ -3739,14 +3631,7 @@ const file_message_proto_rawDesc = "" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
 	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
 	"\awa_code\x18\x03 \x01(\tR\x06waCode\x121\n" +
-	"\aresults\x18\x04 \x01(\v2\x17.wa.SendMessageResponseR\aresults\"\xc1\x01\n" +
-	"\x10MessageIDsResult\x12\x1b\n" +
-	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\x05R\x04code\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage\x12\x17\n" +
-	"\awa_code\x18\x04 \x01(\tR\x06waCode\x12\x1c\n" +
-	"\tattempted\x18\x05 \x01(\bR\tattempted\x12+\n" +
-	"\aresults\x18\x06 \x01(\v2\x11.wa.MessageIDListR\aresults2\xb0\r\n" +
+	"\aresults\x18\x04 \x01(\v2\x17.wa.SendMessageResponseR\aresults2\xb0\r\n" +
 	"\aMessage\x12B\n" +
 	"\x11GenerateMessageID\x12\x11.wa.DeviceRequest\x1a\x1a.wa.MessageIDResponseReply\x12X\n" +
 	"\x12GenerateMessageIDs\x12\x1d.wa.GenerateMessageIDsRequest\x1a#.wa.GenerateMessageIDsResponseReply\x127\n" +
@@ -3831,7 +3716,7 @@ var file_message_proto_goTypes = []any{
 	(*MessageIDResponseReply)(nil),          // 38: wa.MessageIDResponseReply
 	(*MessageInfoResponseReply)(nil),        // 39: wa.MessageInfoResponseReply
 	(*SendMessageResponseReply)(nil),        // 40: wa.SendMessageResponseReply
-	(*MessageIDsResult)(nil),                // 41: wa.MessageIDsResult
+	nil,                                     // 41: wa.GenerateMessageIDsResponse.ResultsEntry
 	(*DeviceRequest)(nil),                   // 42: wa.DeviceRequest
 	(*EmptyReply)(nil),                      // 43: wa.EmptyReply
 }
@@ -3850,14 +3735,14 @@ var file_message_proto_depIdxs = []int32{
 	1,  // 11: wa.SendPollRequest.reply:type_name -> wa.TextReply
 	30, // 12: wa.MessageInfoResponse.receipts:type_name -> wa.MessageReceipt
 	31, // 13: wa.GenerateMessageIDsRequest.items:type_name -> wa.MessageIDCount
-	41, // 14: wa.GenerateMessageIDsResponse.items:type_name -> wa.MessageIDsResult
+	41, // 14: wa.GenerateMessageIDsResponse.results:type_name -> wa.GenerateMessageIDsResponse.ResultsEntry
 	7,  // 15: wa.CDNLinkResponseReply.results:type_name -> wa.CDNLinkResponse
 	9,  // 16: wa.DownloadMediaResponseReply.results:type_name -> wa.DownloadMediaResponse
 	34, // 17: wa.GenerateMessageIDsResponseReply.results:type_name -> wa.GenerateMessageIDsResponse
 	0,  // 18: wa.MessageIDResponseReply.results:type_name -> wa.MessageIDResponse
 	29, // 19: wa.MessageInfoResponseReply.results:type_name -> wa.MessageInfoResponse
 	14, // 20: wa.SendMessageResponseReply.results:type_name -> wa.SendMessageResponse
-	33, // 21: wa.MessageIDsResult.results:type_name -> wa.MessageIDList
+	33, // 21: wa.GenerateMessageIDsResponse.ResultsEntry.value:type_name -> wa.MessageIDList
 	42, // 22: wa.Message.GenerateMessageID:input_type -> wa.DeviceRequest
 	32, // 23: wa.Message.GenerateMessageIDs:input_type -> wa.GenerateMessageIDsRequest
 	6,  // 24: wa.Message.CDNLink:input_type -> wa.CDNLinkRequest

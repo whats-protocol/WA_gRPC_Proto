@@ -56,7 +56,7 @@ type MessageClient interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponseReply, error)
-	// 按设备离线生成消息 ID，重复设备逐项返回，设备不存在或参数错误按项返回。
+	// 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponseReply, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
@@ -382,7 +382,7 @@ type MessageServer interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponseReply, error)
-	// 按设备离线生成消息 ID，重复设备逐项返回，设备不存在或参数错误按项返回。
+	// 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
 	// @x-platforms ["web","ios","android"]
 	GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponseReply, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。

@@ -34,15 +34,15 @@ service WALogin {
   // @x-platforms ["ios","android","web"]
   rpc LoginJSON(LoginJSONRequest) returns (DeviceInfoReply);
 
-  // 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+  // 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数；失败且已有状态时返回 results.status。
   // @x-platforms ["ios","android"]
   rpc Companion6(Companion6Request) returns (CompanionResponseReply);
 
-  // 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
+  // 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数；失败且已有状态时返回 results.status。
   // @x-platforms ["ios","android"]
   rpc CompanionJSON(CompanionJSONRequest) returns (CompanionResponseReply);
 
-  // 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
+  // 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接；失败且已有状态时返回 results.status。
   // @x-platforms ["ios","android"]
   rpc Companion(CompanionRequest) returns (CompanionResponseReply);
 
@@ -169,12 +169,14 @@ message CompanionRequest {
   string platform = 2;
 }
 
-// 协作设备已经认证上线，返回完整参数后仍维持连接。
+// 协作登录成功返回设备和完整参数，失败仅保留已有的账号状态。
 message CompanionResponse {
   // 已完成正式认证的新协作设备。
   DeviceInfo device = 1;
   // all-params 格式完整参数 JSON 文本，可供 JSON 登录使用。
   string device_json = 2;
+  // 仅登录失败且已有状态时返回；offline 离线，online 已上线，conflict 被顶，banned 封禁；成功时省略。
+  optional string status = 3;
 }
 
 // CompanionResponseReply 统一返回大类码、细分码和强类型业务结果。

@@ -94,12 +94,14 @@ message ContactInput {
 
 // 通讯录同步结果。
 message SyncContactsResponse {
-  // 原始输入项数。
+  // 提交的联系人总数。
   int32 total = 1;
-  // 已确认成功的项数。
+  // 同步成功的联系人数量。
   int32 success = 2;
-  // 按输入顺序返回，保留重复项和未执行项。
-  repeated ContactResult items = 3;
+  // 成功联系人的号码及地址。
+  repeated SyncedContact contacts = 3;
+  // 失败的号码及原因。
+  repeated ContactFailure failed = 4;
 }
 
 // 同步单个联系人。
@@ -122,20 +124,16 @@ message SyncedContact {
   string lid = 4;
 }
 
-// 联系人逐项同步结果。
-message ContactResult {
-  // 原始输入标识。
+// 单个联系人同步失败的原因。
+message ContactFailure {
+  // 提交的手机号码。
   string phone = 1;
-  // 200 成功、400 明确失败、502 未确认、500 内部异常。
-  int32 code = 2;
-  // 实际结果说明，不用于程序分类。
-  string message = 3;
-  // 固定的 16 个细分码之一。
-  string wa_code = 4;
-  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
-  bool attempted = 5;
-  // 本项实际数据或已发生的结果，未提供为空。
-  SyncedContact results = 6;
+  // 本条联系人未同步成功的原因。
+  string reason = 2;
+  // WA 原始错误码，未提供时省略。
+  optional string wa_code = 3;
+  // WA 原始失败原因，未提供时省略。
+  optional string wa_reason = 4;
 }
 
 // 设备已同步的联系人列表。
