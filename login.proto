@@ -123,7 +123,7 @@ message Login6Request {
 message LoginJSONRequest {
   // 本机平台 ios、android 或 web；未传沿用 JSON 的本机平台。
   string platform = 1;
-  // 账号资料和凭证的 JSON 文本，不是嵌套对象；不预校验账号有效性。
+  // 账号资料和凭证的 JSON 文本，不是嵌套对象；同时导入其中的 App State 同步密钥，不预校验账号有效性。
   string device_json = 2;
   // 移动端 true 商业版，false 个人版；未传沿用资料，资料未指定时为个人版。
   optional bool is_business = 3;
@@ -151,7 +151,7 @@ message Companion6Request {
 message CompanionJSONRequest {
   // 主设备平台 ios 或 android；未传沿用 JSON 本机平台。
   string primary_platform = 1;
-  // 主设备账号资料和凭证的 JSON 文本，不是嵌套对象。
+  // 主设备账号资料和凭证的 JSON 文本，不是嵌套对象；App State 同步密钥只导入临时主设备。
   string device_json = 2;
   // 新协作设备平台 web、ios 或 android。
   string platform = 3;

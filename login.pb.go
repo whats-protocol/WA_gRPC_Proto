@@ -465,7 +465,7 @@ type LoginJSONRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 本机平台 ios、android 或 web；未传沿用 JSON 的本机平台。
 	Platform string `protobuf:"bytes,1,opt,name=platform,proto3" json:"platform,omitempty"`
-	// 账号资料和凭证的 JSON 文本，不是嵌套对象；不预校验账号有效性。
+	// 账号资料和凭证的 JSON 文本，不是嵌套对象；同时导入其中的 App State 同步密钥，不预校验账号有效性。
 	DeviceJson string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
 	// 移动端 true 商业版，false 个人版；未传沿用资料，资料未指定时为个人版。
 	IsBusiness *bool `protobuf:"varint,3,opt,name=is_business,json=isBusiness,proto3,oneof" json:"is_business,omitempty"`
@@ -629,7 +629,7 @@ type CompanionJSONRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 主设备平台 ios 或 android；未传沿用 JSON 本机平台。
 	PrimaryPlatform string `protobuf:"bytes,1,opt,name=primary_platform,json=primaryPlatform,proto3" json:"primary_platform,omitempty"`
-	// 主设备账号资料和凭证的 JSON 文本，不是嵌套对象。
+	// 主设备账号资料和凭证的 JSON 文本，不是嵌套对象；App State 同步密钥只导入临时主设备。
 	DeviceJson string `protobuf:"bytes,2,opt,name=device_json,json=deviceJson,proto3" json:"device_json,omitempty"`
 	// 新协作设备平台 web、ios 或 android。
 	Platform string `protobuf:"bytes,3,opt,name=platform,proto3" json:"platform,omitempty"`
