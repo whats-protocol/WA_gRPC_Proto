@@ -204,6 +204,152 @@ func (x *RiskStatus) GetIsActive() bool {
 	return false
 }
 
+// AccountRestrictionsReply 统一返回大类码、细分码和强类型业务结果。
+type AccountRestrictionsReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AccountRestrictions `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountRestrictionsReply) Reset() {
+	*x = AccountRestrictionsReply{}
+	mi := &file_risk_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountRestrictionsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountRestrictionsReply) ProtoMessage() {}
+
+func (x *AccountRestrictionsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_risk_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountRestrictionsReply.ProtoReflect.Descriptor instead.
+func (*AccountRestrictionsReply) Descriptor() ([]byte, []int) {
+	return file_risk_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AccountRestrictionsReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AccountRestrictionsReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AccountRestrictionsReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AccountRestrictionsReply) GetResults() *AccountRestrictions {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// RiskStatusReply 统一返回大类码、细分码和强类型业务结果。
+type RiskStatusReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *RiskStatus `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RiskStatusReply) Reset() {
+	*x = RiskStatusReply{}
+	mi := &file_risk_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RiskStatusReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RiskStatusReply) ProtoMessage() {}
+
+func (x *RiskStatusReply) ProtoReflect() protoreflect.Message {
+	mi := &file_risk_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RiskStatusReply.ProtoReflect.Descriptor instead.
+func (*RiskStatusReply) Descriptor() ([]byte, []int) {
+	return file_risk_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *RiskStatusReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *RiskStatusReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *RiskStatusReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *RiskStatusReply) GetResults() *RiskStatus {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_risk_proto protoreflect.FileDescriptor
 
 const file_risk_proto_rawDesc = "" +
@@ -225,10 +371,20 @@ const file_risk_proto_rawDesc = "" +
 	"\tis_active\x18\x04 \x01(\bH\x01R\bisActive\x88\x01\x01B\x18\n" +
 	"\x16_time_enforcement_endsB\f\n" +
 	"\n" +
-	"_is_active2u\n" +
-	"\x04Risk\x12=\n" +
-	"\x0fGetRestrictions\x12\x11.wa.DeviceRequest\x1a\x17.wa.AccountRestrictions\x12.\n" +
-	"\tGetStatus\x12\x11.wa.DeviceRequest\x1a\x0e.wa.RiskStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"_is_active\"\x94\x01\n" +
+	"\x18AccountRestrictionsReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x121\n" +
+	"\aresults\x18\x04 \x01(\v2\x17.wa.AccountRestrictionsR\aresults\"\x82\x01\n" +
+	"\x0fRiskStatusReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12(\n" +
+	"\aresults\x18\x04 \x01(\v2\x0e.wa.RiskStatusR\aresults2\x7f\n" +
+	"\x04Risk\x12B\n" +
+	"\x0fGetRestrictions\x12\x11.wa.DeviceRequest\x1a\x1c.wa.AccountRestrictionsReply\x123\n" +
+	"\tGetStatus\x12\x11.wa.DeviceRequest\x1a\x13.wa.RiskStatusReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_risk_proto_rawDescOnce sync.Once
@@ -242,24 +398,28 @@ func file_risk_proto_rawDescGZIP() []byte {
 	return file_risk_proto_rawDescData
 }
 
-var file_risk_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_risk_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_risk_proto_goTypes = []any{
-	(*AccountRestriction)(nil),  // 0: wa.AccountRestriction
-	(*AccountRestrictions)(nil), // 1: wa.AccountRestrictions
-	(*RiskStatus)(nil),          // 2: wa.RiskStatus
-	(*DeviceRequest)(nil),       // 3: wa.DeviceRequest
+	(*AccountRestriction)(nil),       // 0: wa.AccountRestriction
+	(*AccountRestrictions)(nil),      // 1: wa.AccountRestrictions
+	(*RiskStatus)(nil),               // 2: wa.RiskStatus
+	(*AccountRestrictionsReply)(nil), // 3: wa.AccountRestrictionsReply
+	(*RiskStatusReply)(nil),          // 4: wa.RiskStatusReply
+	(*DeviceRequest)(nil),            // 5: wa.DeviceRequest
 }
 var file_risk_proto_depIdxs = []int32{
 	0, // 0: wa.AccountRestrictions.restrictions:type_name -> wa.AccountRestriction
-	3, // 1: wa.Risk.GetRestrictions:input_type -> wa.DeviceRequest
-	3, // 2: wa.Risk.GetStatus:input_type -> wa.DeviceRequest
-	1, // 3: wa.Risk.GetRestrictions:output_type -> wa.AccountRestrictions
-	2, // 4: wa.Risk.GetStatus:output_type -> wa.RiskStatus
-	3, // [3:5] is the sub-list for method output_type
-	1, // [1:3] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1, // 1: wa.AccountRestrictionsReply.results:type_name -> wa.AccountRestrictions
+	2, // 2: wa.RiskStatusReply.results:type_name -> wa.RiskStatus
+	5, // 3: wa.Risk.GetRestrictions:input_type -> wa.DeviceRequest
+	5, // 4: wa.Risk.GetStatus:input_type -> wa.DeviceRequest
+	3, // 5: wa.Risk.GetRestrictions:output_type -> wa.AccountRestrictionsReply
+	4, // 6: wa.Risk.GetStatus:output_type -> wa.RiskStatusReply
+	5, // [5:7] is the sub-list for method output_type
+	3, // [3:5] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_risk_proto_init() }
@@ -276,7 +436,7 @@ func file_risk_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_risk_proto_rawDesc), len(file_risk_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

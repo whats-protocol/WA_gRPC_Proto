@@ -34,19 +34,19 @@ const (
 type ChatClient interface {
 	// 默认读取本机已同步的聊天，协作设备可请求主设备补齐。
 	// @x-platforms ["web","ios","android"]
-	ListChats(ctx context.Context, in *ListChatsRequest, opts ...grpc.CallOption) (*ChatList, error)
+	ListChats(ctx context.Context, in *ListChatsRequest, opts ...grpc.CallOption) (*ChatListReply, error)
 	// 同步本账号的聊天置顶状态。
 	// @x-platforms ["web","ios","android"]
-	PinChat(ctx context.Context, in *PinChatRequest, opts ...grpc.CallOption) (*Empty, error)
+	PinChat(ctx context.Context, in *PinChatRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 设置或关闭单聊、群聊的默认消息消失时间。
 	// @x-platforms ["web","ios","android"]
-	SetDisappearingTimer(ctx context.Context, in *DisappearingTimerRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetDisappearingTimer(ctx context.Context, in *DisappearingTimerRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 同步本账号的归档状态，归档时同时取消置顶。
 	// @x-platforms ["web","ios","android"]
-	ArchiveChat(ctx context.Context, in *ArchiveChatRequest, opts ...grpc.CallOption) (*Empty, error)
+	ArchiveChat(ctx context.Context, in *ArchiveChatRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 清空本账号各设备截至最新已同步消息的聊天记录，保留会话，不撤回对方消息。
 	// @x-platforms ["web","ios","android"]
-	ClearChat(ctx context.Context, in *ClearChatRequest, opts ...grpc.CallOption) (*Empty, error)
+	ClearChat(ctx context.Context, in *ClearChatRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 }
 
 type chatClient struct {
@@ -57,8 +57,8 @@ func NewChatClient(cc grpc.ClientConnInterface) ChatClient {
 	return &chatClient{cc}
 }
 
-func (c *chatClient) ListChats(ctx context.Context, in *ListChatsRequest, opts ...grpc.CallOption) (*ChatList, error) {
-	out := new(ChatList)
+func (c *chatClient) ListChats(ctx context.Context, in *ListChatsRequest, opts ...grpc.CallOption) (*ChatListReply, error) {
+	out := new(ChatListReply)
 	err := c.cc.Invoke(ctx, Chat_ListChats_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -66,8 +66,8 @@ func (c *chatClient) ListChats(ctx context.Context, in *ListChatsRequest, opts .
 	return out, nil
 }
 
-func (c *chatClient) PinChat(ctx context.Context, in *PinChatRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *chatClient) PinChat(ctx context.Context, in *PinChatRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Chat_PinChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -75,8 +75,8 @@ func (c *chatClient) PinChat(ctx context.Context, in *PinChatRequest, opts ...gr
 	return out, nil
 }
 
-func (c *chatClient) SetDisappearingTimer(ctx context.Context, in *DisappearingTimerRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *chatClient) SetDisappearingTimer(ctx context.Context, in *DisappearingTimerRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Chat_SetDisappearingTimer_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -84,8 +84,8 @@ func (c *chatClient) SetDisappearingTimer(ctx context.Context, in *DisappearingT
 	return out, nil
 }
 
-func (c *chatClient) ArchiveChat(ctx context.Context, in *ArchiveChatRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *chatClient) ArchiveChat(ctx context.Context, in *ArchiveChatRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Chat_ArchiveChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -93,8 +93,8 @@ func (c *chatClient) ArchiveChat(ctx context.Context, in *ArchiveChatRequest, op
 	return out, nil
 }
 
-func (c *chatClient) ClearChat(ctx context.Context, in *ClearChatRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *chatClient) ClearChat(ctx context.Context, in *ClearChatRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Chat_ClearChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -108,19 +108,19 @@ func (c *chatClient) ClearChat(ctx context.Context, in *ClearChatRequest, opts .
 type ChatServer interface {
 	// 默认读取本机已同步的聊天，协作设备可请求主设备补齐。
 	// @x-platforms ["web","ios","android"]
-	ListChats(context.Context, *ListChatsRequest) (*ChatList, error)
+	ListChats(context.Context, *ListChatsRequest) (*ChatListReply, error)
 	// 同步本账号的聊天置顶状态。
 	// @x-platforms ["web","ios","android"]
-	PinChat(context.Context, *PinChatRequest) (*Empty, error)
+	PinChat(context.Context, *PinChatRequest) (*EmptyReply, error)
 	// 设置或关闭单聊、群聊的默认消息消失时间。
 	// @x-platforms ["web","ios","android"]
-	SetDisappearingTimer(context.Context, *DisappearingTimerRequest) (*Empty, error)
+	SetDisappearingTimer(context.Context, *DisappearingTimerRequest) (*EmptyReply, error)
 	// 同步本账号的归档状态，归档时同时取消置顶。
 	// @x-platforms ["web","ios","android"]
-	ArchiveChat(context.Context, *ArchiveChatRequest) (*Empty, error)
+	ArchiveChat(context.Context, *ArchiveChatRequest) (*EmptyReply, error)
 	// 清空本账号各设备截至最新已同步消息的聊天记录，保留会话，不撤回对方消息。
 	// @x-platforms ["web","ios","android"]
-	ClearChat(context.Context, *ClearChatRequest) (*Empty, error)
+	ClearChat(context.Context, *ClearChatRequest) (*EmptyReply, error)
 	mustEmbedUnimplementedChatServer()
 }
 
@@ -128,19 +128,19 @@ type ChatServer interface {
 type UnimplementedChatServer struct {
 }
 
-func (UnimplementedChatServer) ListChats(context.Context, *ListChatsRequest) (*ChatList, error) {
+func (UnimplementedChatServer) ListChats(context.Context, *ListChatsRequest) (*ChatListReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListChats not implemented")
 }
-func (UnimplementedChatServer) PinChat(context.Context, *PinChatRequest) (*Empty, error) {
+func (UnimplementedChatServer) PinChat(context.Context, *PinChatRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PinChat not implemented")
 }
-func (UnimplementedChatServer) SetDisappearingTimer(context.Context, *DisappearingTimerRequest) (*Empty, error) {
+func (UnimplementedChatServer) SetDisappearingTimer(context.Context, *DisappearingTimerRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetDisappearingTimer not implemented")
 }
-func (UnimplementedChatServer) ArchiveChat(context.Context, *ArchiveChatRequest) (*Empty, error) {
+func (UnimplementedChatServer) ArchiveChat(context.Context, *ArchiveChatRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ArchiveChat not implemented")
 }
-func (UnimplementedChatServer) ClearChat(context.Context, *ClearChatRequest) (*Empty, error) {
+func (UnimplementedChatServer) ClearChat(context.Context, *ClearChatRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ClearChat not implemented")
 }
 func (UnimplementedChatServer) mustEmbedUnimplementedChatServer() {}

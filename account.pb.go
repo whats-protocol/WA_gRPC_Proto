@@ -772,8 +772,12 @@ func (x *SetAgentRequest) GetIsAgent() bool {
 // 客服坐席批量处理结果。
 type AgentResults struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 与 device_ids 顺序一一对应，单台失败不影响其他设备。
-	Results       []*AgentResult `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	// 原始输入项数。
+	Total int32 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	// 已确认成功的项数。
+	Success int32 `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
+	// 按输入顺序返回，保留重复项和未执行项。
+	Items         []*AgentResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -808,9 +812,23 @@ func (*AgentResults) Descriptor() ([]byte, []int) {
 	return file_account_proto_rawDescGZIP(), []int{10}
 }
 
-func (x *AgentResults) GetResults() []*AgentResult {
+func (x *AgentResults) GetTotal() int32 {
 	if x != nil {
-		return x.Results
+		return x.Total
+	}
+	return 0
+}
+
+func (x *AgentResults) GetSuccess() int32 {
+	if x != nil {
+		return x.Success
+	}
+	return 0
+}
+
+func (x *AgentResults) GetItems() []*AgentResult {
+	if x != nil {
+		return x.Items
 	}
 	return nil
 }
@@ -818,14 +836,18 @@ func (x *AgentResults) GetResults() []*AgentResult {
 // 单台设备的客服坐席查询或设置结果。
 type AgentResult struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 请求中的设备 ID。
+	// 原始输入标识。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
-	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	// 成功说明或该设备的失败原因。
+	// 200 成功、400 明确失败、502 未确认、500 内部异常。
+	Code int32 `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果说明，不用于程序分类。
 	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
-	// 仅查询成功时返回，true 客服坐席，false 普通账号。
-	IsAgent       *bool `protobuf:"varint,4,opt,name=isAgent,proto3,oneof" json:"isAgent,omitempty"`
+	// 固定的 16 个细分码之一。
+	WaCode string `protobuf:"bytes,4,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// true 已开始本项处理，不代表 WA 已执行；false 未开始。
+	Attempted bool `protobuf:"varint,5,opt,name=attempted,proto3" json:"attempted,omitempty"`
+	// 本项实际数据或已发生的结果，未提供为空。
+	Results       *AgentData `protobuf:"bytes,6,opt,name=results,proto3" json:"results,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -867,11 +889,11 @@ func (x *AgentResult) GetDeviceId() string {
 	return ""
 }
 
-func (x *AgentResult) GetCode() string {
+func (x *AgentResult) GetCode() int32 {
 	if x != nil {
 		return x.Code
 	}
-	return ""
+	return 0
 }
 
 func (x *AgentResult) GetMessage() string {
@@ -881,11 +903,25 @@ func (x *AgentResult) GetMessage() string {
 	return ""
 }
 
-func (x *AgentResult) GetIsAgent() bool {
-	if x != nil && x.IsAgent != nil {
-		return *x.IsAgent
+func (x *AgentResult) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AgentResult) GetAttempted() bool {
+	if x != nil {
+		return x.Attempted
 	}
 	return false
+}
+
+func (x *AgentResult) GetResults() *AgentData {
+	if x != nil {
+		return x.Results
+	}
+	return nil
 }
 
 // 查询指定用户资料。
@@ -1312,8 +1348,12 @@ func (x *StatusBatchRequest) GetDeviceIds() []string {
 // 批量账号状态查询结果。
 type StatusBatchResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 与 device_ids 顺序一一对应，单台失败不影响其他设备。
-	Results       []*AccountStatusResult `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"`
+	// 原始输入项数。
+	Total int32 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	// 已确认成功的项数。
+	Success int32 `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
+	// 按输入顺序返回，保留重复项和未执行项。
+	Items         []*AccountStatusResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1348,9 +1388,23 @@ func (*StatusBatchResponse) Descriptor() ([]byte, []int) {
 	return file_account_proto_rawDescGZIP(), []int{19}
 }
 
-func (x *StatusBatchResponse) GetResults() []*AccountStatusResult {
+func (x *StatusBatchResponse) GetTotal() int32 {
 	if x != nil {
-		return x.Results
+		return x.Total
+	}
+	return 0
+}
+
+func (x *StatusBatchResponse) GetSuccess() int32 {
+	if x != nil {
+		return x.Success
+	}
+	return 0
+}
+
+func (x *StatusBatchResponse) GetItems() []*AccountStatusResult {
+	if x != nil {
+		return x.Items
 	}
 	return nil
 }
@@ -1358,20 +1412,20 @@ func (x *StatusBatchResponse) GetResults() []*AccountStatusResult {
 // 单台设备的账号状态和最近确认的主动联系限制。
 type AccountStatusResult struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 请求中的设备 ID。
+	// 原始输入标识。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// SUCCESS 成功，INVALID_ARGUMENT 参数错误，NOT_FOUND 设备不存在，INTERNAL 内部错误。
-	Code string `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
-	// 成功说明或该设备的失败原因。
+	// 200 成功、400 明确失败、502 未确认、500 内部异常。
+	Code int32 `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果说明，不用于程序分类。
 	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
-	// 查询成功时返回，offline 离线，online 在线，conflict 被顶，banned 封禁。
-	Status *string `protobuf:"bytes,4,opt,name=status,proto3,oneof" json:"status,omitempty"`
-	// true 受限，false 未受限，尚未获取时省略。
-	IsActive *bool `protobuf:"varint,5,opt,name=is_active,json=isActive,proto3,oneof" json:"is_active,omitempty"`
-	// 解除时间，Unix 秒，未提供时省略。
-	TimeEnforcementEnds *int64 `protobuf:"varint,6,opt,name=time_enforcement_ends,json=timeEnforcementEnds,proto3,oneof" json:"time_enforcement_ends,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// 固定的 16 个细分码之一。
+	WaCode string `protobuf:"bytes,4,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// true 已开始本项处理，不代表 WA 已执行；false 未开始。
+	Attempted bool `protobuf:"varint,5,opt,name=attempted,proto3" json:"attempted,omitempty"`
+	// 本项实际数据或已发生的结果，未提供为空。
+	Results       *AccountStatusData `protobuf:"bytes,6,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AccountStatusResult) Reset() {
@@ -1411,11 +1465,11 @@ func (x *AccountStatusResult) GetDeviceId() string {
 	return ""
 }
 
-func (x *AccountStatusResult) GetCode() string {
+func (x *AccountStatusResult) GetCode() int32 {
 	if x != nil {
 		return x.Code
 	}
-	return ""
+	return 0
 }
 
 func (x *AccountStatusResult) GetMessage() string {
@@ -1425,21 +1479,861 @@ func (x *AccountStatusResult) GetMessage() string {
 	return ""
 }
 
-func (x *AccountStatusResult) GetStatus() string {
-	if x != nil && x.Status != nil {
-		return *x.Status
+func (x *AccountStatusResult) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
 	}
 	return ""
 }
 
-func (x *AccountStatusResult) GetIsActive() bool {
+func (x *AccountStatusResult) GetAttempted() bool {
+	if x != nil {
+		return x.Attempted
+	}
+	return false
+}
+
+func (x *AccountStatusResult) GetResults() *AccountStatusData {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// AccountProfileReply 统一返回大类码、细分码和强类型业务结果。
+type AccountProfileReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AccountProfile `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountProfileReply) Reset() {
+	*x = AccountProfileReply{}
+	mi := &file_account_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountProfileReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountProfileReply) ProtoMessage() {}
+
+func (x *AccountProfileReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountProfileReply.ProtoReflect.Descriptor instead.
+func (*AccountProfileReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *AccountProfileReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AccountProfileReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AccountProfileReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AccountProfileReply) GetResults() *AccountProfile {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// AccountStatusReply 统一返回大类码、细分码和强类型业务结果。
+type AccountStatusReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AccountStatus `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AccountStatusReply) Reset() {
+	*x = AccountStatusReply{}
+	mi := &file_account_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountStatusReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountStatusReply) ProtoMessage() {}
+
+func (x *AccountStatusReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountStatusReply.ProtoReflect.Descriptor instead.
+func (*AccountStatusReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *AccountStatusReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AccountStatusReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AccountStatusReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AccountStatusReply) GetResults() *AccountStatus {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// AgentResultsReply 统一返回大类码、细分码和强类型业务结果。
+type AgentResultsReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AgentResults `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentResultsReply) Reset() {
+	*x = AgentResultsReply{}
+	mi := &file_account_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentResultsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentResultsReply) ProtoMessage() {}
+
+func (x *AgentResultsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentResultsReply.ProtoReflect.Descriptor instead.
+func (*AgentResultsReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *AgentResultsReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AgentResultsReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AgentResultsReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AgentResultsReply) GetResults() *AgentResults {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// AvatarResultReply 统一返回大类码、细分码和强类型业务结果。
+type AvatarResultReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AvatarResult `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AvatarResultReply) Reset() {
+	*x = AvatarResultReply{}
+	mi := &file_account_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AvatarResultReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AvatarResultReply) ProtoMessage() {}
+
+func (x *AvatarResultReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AvatarResultReply.ProtoReflect.Descriptor instead.
+func (*AvatarResultReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *AvatarResultReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AvatarResultReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AvatarResultReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AvatarResultReply) GetResults() *AvatarResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// BusinessProfileResultReply 统一返回大类码、细分码和强类型业务结果。
+type BusinessProfileResultReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *BusinessProfileResult `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BusinessProfileResultReply) Reset() {
+	*x = BusinessProfileResultReply{}
+	mi := &file_account_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BusinessProfileResultReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BusinessProfileResultReply) ProtoMessage() {}
+
+func (x *BusinessProfileResultReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BusinessProfileResultReply.ProtoReflect.Descriptor instead.
+func (*BusinessProfileResultReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *BusinessProfileResultReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *BusinessProfileResultReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *BusinessProfileResultReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *BusinessProfileResultReply) GetResults() *BusinessProfileResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// CredentialExportReply 统一返回大类码、细分码和强类型业务结果。
+type CredentialExportReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *CredentialExport `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CredentialExportReply) Reset() {
+	*x = CredentialExportReply{}
+	mi := &file_account_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CredentialExportReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CredentialExportReply) ProtoMessage() {}
+
+func (x *CredentialExportReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CredentialExportReply.ProtoReflect.Descriptor instead.
+func (*CredentialExportReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *CredentialExportReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *CredentialExportReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CredentialExportReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *CredentialExportReply) GetResults() *CredentialExport {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// JSONExportReply 统一返回大类码、细分码和强类型业务结果。
+type JSONExportReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *JSONExport `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *JSONExportReply) Reset() {
+	*x = JSONExportReply{}
+	mi := &file_account_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *JSONExportReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*JSONExportReply) ProtoMessage() {}
+
+func (x *JSONExportReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use JSONExportReply.ProtoReflect.Descriptor instead.
+func (*JSONExportReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *JSONExportReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *JSONExportReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *JSONExportReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *JSONExportReply) GetResults() *JSONExport {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// PrivacySettingsReply 统一返回大类码、细分码和强类型业务结果。
+type PrivacySettingsReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *PrivacySettings `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PrivacySettingsReply) Reset() {
+	*x = PrivacySettingsReply{}
+	mi := &file_account_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PrivacySettingsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PrivacySettingsReply) ProtoMessage() {}
+
+func (x *PrivacySettingsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PrivacySettingsReply.ProtoReflect.Descriptor instead.
+func (*PrivacySettingsReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *PrivacySettingsReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *PrivacySettingsReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *PrivacySettingsReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *PrivacySettingsReply) GetResults() *PrivacySettings {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// StatusBatchResponseReply 统一返回大类码、细分码和强类型业务结果。
+type StatusBatchResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *StatusBatchResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StatusBatchResponseReply) Reset() {
+	*x = StatusBatchResponseReply{}
+	mi := &file_account_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StatusBatchResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StatusBatchResponseReply) ProtoMessage() {}
+
+func (x *StatusBatchResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StatusBatchResponseReply.ProtoReflect.Descriptor instead.
+func (*StatusBatchResponseReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *StatusBatchResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *StatusBatchResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *StatusBatchResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *StatusBatchResponseReply) GetResults() *StatusBatchResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// UserInfoReply 统一返回大类码、细分码和强类型业务结果。
+type UserInfoReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *UserInfo `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserInfoReply) Reset() {
+	*x = UserInfoReply{}
+	mi := &file_account_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserInfoReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserInfoReply) ProtoMessage() {}
+
+func (x *UserInfoReply) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserInfoReply.ProtoReflect.Descriptor instead.
+func (*UserInfoReply) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *UserInfoReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *UserInfoReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *UserInfoReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *UserInfoReply) GetResults() *UserInfo {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// 成功查询的客服开关。
+type AgentData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// true 客服坐席，false 普通账号。
+	IsAgent       bool `protobuf:"varint,1,opt,name=isAgent,proto3" json:"isAgent,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AgentData) Reset() {
+	*x = AgentData{}
+	mi := &file_account_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AgentData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AgentData) ProtoMessage() {}
+
+func (x *AgentData) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AgentData.ProtoReflect.Descriptor instead.
+func (*AgentData) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *AgentData) GetIsAgent() bool {
+	if x != nil {
+		return x.IsAgent
+	}
+	return false
+}
+
+// 成功查询的账号状态和已知限制。
+type AccountStatusData struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// offline 离线、online 在线、conflict 被顶、banned 封禁。
+	Status string `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
+	// true 受限，false 未受限，未知时省略。
+	IsActive *bool `protobuf:"varint,2,opt,name=is_active,json=isActive,proto3,oneof" json:"is_active,omitempty"`
+	// 解除时间，Unix 秒，未知时省略。
+	TimeEnforcementEnds *int64 `protobuf:"varint,3,opt,name=time_enforcement_ends,json=timeEnforcementEnds,proto3,oneof" json:"time_enforcement_ends,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *AccountStatusData) Reset() {
+	*x = AccountStatusData{}
+	mi := &file_account_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AccountStatusData) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AccountStatusData) ProtoMessage() {}
+
+func (x *AccountStatusData) ProtoReflect() protoreflect.Message {
+	mi := &file_account_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AccountStatusData.ProtoReflect.Descriptor instead.
+func (*AccountStatusData) Descriptor() ([]byte, []int) {
+	return file_account_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *AccountStatusData) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AccountStatusData) GetIsActive() bool {
 	if x != nil && x.IsActive != nil {
 		return *x.IsActive
 	}
 	return false
 }
 
-func (x *AccountStatusResult) GetTimeEnforcementEnds() int64 {
+func (x *AccountStatusData) GetTimeEnforcementEnds() int64 {
 	if x != nil && x.TimeEnforcementEnds != nil {
 		return *x.TimeEnforcementEnds
 	}
@@ -1523,16 +2417,18 @@ const file_account_proto_rawDesc = "" +
 	"device_ids\x18\x01 \x03(\tR\tdeviceIds\x12\x1d\n" +
 	"\aisAgent\x18\x02 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
 	"\n" +
-	"\b_isAgent\"9\n" +
-	"\fAgentResults\x12)\n" +
-	"\aresults\x18\x01 \x03(\v2\x0f.wa.AgentResultR\aresults\"\x83\x01\n" +
+	"\b_isAgent\"e\n" +
+	"\fAgentResults\x12\x14\n" +
+	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x18\n" +
+	"\asuccess\x18\x02 \x01(\x05R\asuccess\x12%\n" +
+	"\x05items\x18\x03 \x03(\v2\x0f.wa.AgentResultR\x05items\"\xb8\x01\n" +
 	"\vAgentResult\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage\x12\x1d\n" +
-	"\aisAgent\x18\x04 \x01(\bH\x00R\aisAgent\x88\x01\x01B\n" +
-	"\n" +
-	"\b_isAgent\"@\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x04 \x01(\tR\x06waCode\x12\x1c\n" +
+	"\tattempted\x18\x05 \x01(\bR\tattempted\x12'\n" +
+	"\aresults\x18\x06 \x01(\v2\r.wa.AgentDataR\aresults\"@\n" +
 	"\x0fUserInfoRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\"J\n" +
@@ -1563,39 +2459,95 @@ const file_account_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"3\n" +
 	"\x12StatusBatchRequest\x12\x1d\n" +
 	"\n" +
-	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"H\n" +
-	"\x13StatusBatchResponse\x121\n" +
-	"\aresults\x18\x01 \x03(\v2\x17.wa.AccountStatusResultR\aresults\"\x8b\x02\n" +
+	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"t\n" +
+	"\x13StatusBatchResponse\x12\x14\n" +
+	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x18\n" +
+	"\asuccess\x18\x02 \x01(\x05R\asuccess\x12-\n" +
+	"\x05items\x18\x03 \x03(\v2\x17.wa.AccountStatusResultR\x05items\"\xc8\x01\n" +
 	"\x13AccountStatusResult\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code\x12\x18\n" +
-	"\amessage\x18\x03 \x01(\tR\amessage\x12\x1b\n" +
-	"\x06status\x18\x04 \x01(\tH\x00R\x06status\x88\x01\x01\x12 \n" +
-	"\tis_active\x18\x05 \x01(\bH\x01R\bisActive\x88\x01\x01\x127\n" +
-	"\x15time_enforcement_ends\x18\x06 \x01(\x03H\x02R\x13timeEnforcementEnds\x88\x01\x01B\t\n" +
-	"\a_statusB\f\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x04 \x01(\tR\x06waCode\x12\x1c\n" +
+	"\tattempted\x18\x05 \x01(\bR\tattempted\x12/\n" +
+	"\aresults\x18\x06 \x01(\v2\x15.wa.AccountStatusDataR\aresults\"\x8a\x01\n" +
+	"\x13AccountProfileReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12,\n" +
+	"\aresults\x18\x04 \x01(\v2\x12.wa.AccountProfileR\aresults\"\x88\x01\n" +
+	"\x12AccountStatusReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12+\n" +
+	"\aresults\x18\x04 \x01(\v2\x11.wa.AccountStatusR\aresults\"\x86\x01\n" +
+	"\x11AgentResultsReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12*\n" +
+	"\aresults\x18\x04 \x01(\v2\x10.wa.AgentResultsR\aresults\"\x86\x01\n" +
+	"\x11AvatarResultReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12*\n" +
+	"\aresults\x18\x04 \x01(\v2\x10.wa.AvatarResultR\aresults\"\x98\x01\n" +
+	"\x1aBusinessProfileResultReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x123\n" +
+	"\aresults\x18\x04 \x01(\v2\x19.wa.BusinessProfileResultR\aresults\"\x8e\x01\n" +
+	"\x15CredentialExportReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12.\n" +
+	"\aresults\x18\x04 \x01(\v2\x14.wa.CredentialExportR\aresults\"\x82\x01\n" +
+	"\x0fJSONExportReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12(\n" +
+	"\aresults\x18\x04 \x01(\v2\x0e.wa.JSONExportR\aresults\"\x8c\x01\n" +
+	"\x14PrivacySettingsReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12-\n" +
+	"\aresults\x18\x04 \x01(\v2\x13.wa.PrivacySettingsR\aresults\"\x94\x01\n" +
+	"\x18StatusBatchResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x121\n" +
+	"\aresults\x18\x04 \x01(\v2\x17.wa.StatusBatchResponseR\aresults\"~\n" +
+	"\rUserInfoReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12&\n" +
+	"\aresults\x18\x04 \x01(\v2\f.wa.UserInfoR\aresults\"%\n" +
+	"\tAgentData\x12\x18\n" +
+	"\aisAgent\x18\x01 \x01(\bR\aisAgent\"\xae\x01\n" +
+	"\x11AccountStatusData\x12\x16\n" +
+	"\x06status\x18\x01 \x01(\tR\x06status\x12 \n" +
+	"\tis_active\x18\x02 \x01(\bH\x00R\bisActive\x88\x01\x01\x127\n" +
+	"\x15time_enforcement_ends\x18\x03 \x01(\x03H\x01R\x13timeEnforcementEnds\x88\x01\x01B\f\n" +
 	"\n" +
 	"_is_activeB\x18\n" +
-	"\x16_time_enforcement_ends2\xf1\x05\n" +
-	"\tWAAccount\x122\n" +
-	"\aExport5\x12\x11.wa.DeviceRequest\x1a\x14.wa.CredentialExport\x122\n" +
-	"\aExport6\x12\x11.wa.DeviceRequest\x1a\x14.wa.CredentialExport\x123\n" +
+	"\x16_time_enforcement_ends2\xb7\x06\n" +
+	"\tWAAccount\x127\n" +
+	"\aExport5\x12\x11.wa.DeviceRequest\x1a\x19.wa.CredentialExportReply\x127\n" +
+	"\aExport6\x12\x11.wa.DeviceRequest\x1a\x19.wa.CredentialExportReply\x128\n" +
 	"\n" +
-	"ExportJSON\x12\x15.wa.ExportJSONRequest\x1a\x0e.wa.JSONExport\x12.\n" +
-	"\x06Status\x12\x11.wa.DeviceRequest\x1a\x11.wa.AccountStatus\x12>\n" +
-	"\vStatusBatch\x12\x16.wa.StatusBatchRequest\x1a\x17.wa.StatusBatchResponse\x123\n" +
+	"ExportJSON\x12\x15.wa.ExportJSONRequest\x1a\x13.wa.JSONExportReply\x123\n" +
+	"\x06Status\x12\x11.wa.DeviceRequest\x1a\x16.wa.AccountStatusReply\x12C\n" +
+	"\vStatusBatch\x12\x16.wa.StatusBatchRequest\x1a\x1c.wa.StatusBatchResponseReply\x128\n" +
 	"\n" +
-	"GetProfile\x12\x11.wa.DeviceRequest\x1a\x12.wa.AccountProfile\x121\n" +
-	"\bGetAgent\x12\x13.wa.GetAgentRequest\x1a\x10.wa.AgentResults\x121\n" +
-	"\bSetAgent\x12\x13.wa.SetAgentRequest\x1a\x10.wa.AgentResults\x120\n" +
-	"\vGetUserInfo\x12\x13.wa.UserInfoRequest\x1a\f.wa.UserInfo\x12D\n" +
-	"\x12GetBusinessProfile\x12\x13.wa.UserInfoRequest\x1a\x19.wa.BusinessProfileResult\x12*\n" +
-	"\tGetAvatar\x12\x11.wa.AvatarRequest\x1a\n" +
-	".wa.Avatar\x123\n" +
-	"\tSetAvatar\x12\x14.wa.SetAvatarRequest\x1a\x10.wa.AvatarResult\x12-\n" +
-	"\vSetPushName\x12\x13.wa.PushNameRequest\x1a\t.wa.Empty\x124\n" +
+	"GetProfile\x12\x11.wa.DeviceRequest\x1a\x17.wa.AccountProfileReply\x126\n" +
+	"\bGetAgent\x12\x13.wa.GetAgentRequest\x1a\x15.wa.AgentResultsReply\x126\n" +
+	"\bSetAgent\x12\x13.wa.SetAgentRequest\x1a\x15.wa.AgentResultsReply\x125\n" +
+	"\vGetUserInfo\x12\x13.wa.UserInfoRequest\x1a\x11.wa.UserInfoReply\x12I\n" +
+	"\x12GetBusinessProfile\x12\x13.wa.UserInfoRequest\x1a\x1e.wa.BusinessProfileResultReply\x12/\n" +
+	"\tGetAvatar\x12\x11.wa.AvatarRequest\x1a\x0f.wa.AvatarReply\x128\n" +
+	"\tSetAvatar\x12\x14.wa.SetAvatarRequest\x1a\x15.wa.AvatarResultReply\x122\n" +
+	"\vSetPushName\x12\x13.wa.PushNameRequest\x1a\x0e.wa.EmptyReply\x129\n" +
 	"\n" +
-	"GetPrivacy\x12\x11.wa.DeviceRequest\x1a\x13.wa.PrivacySettingsB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"GetPrivacy\x12\x11.wa.DeviceRequest\x1a\x18.wa.PrivacySettingsReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_account_proto_rawDescOnce sync.Once
@@ -1609,77 +2561,101 @@ func file_account_proto_rawDescGZIP() []byte {
 	return file_account_proto_rawDescData
 }
 
-var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_account_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_account_proto_goTypes = []any{
-	(*ExportJSONRequest)(nil),     // 0: wa.ExportJSONRequest
-	(*CredentialExport)(nil),      // 1: wa.CredentialExport
-	(*JSONExport)(nil),            // 2: wa.JSONExport
-	(*AccountProfile)(nil),        // 3: wa.AccountProfile
-	(*BusinessProfileResult)(nil), // 4: wa.BusinessProfileResult
-	(*BusinessProfile)(nil),       // 5: wa.BusinessProfile
-	(*BusinessHour)(nil),          // 6: wa.BusinessHour
-	(*AccountStatus)(nil),         // 7: wa.AccountStatus
-	(*GetAgentRequest)(nil),       // 8: wa.GetAgentRequest
-	(*SetAgentRequest)(nil),       // 9: wa.SetAgentRequest
-	(*AgentResults)(nil),          // 10: wa.AgentResults
-	(*AgentResult)(nil),           // 11: wa.AgentResult
-	(*UserInfoRequest)(nil),       // 12: wa.UserInfoRequest
-	(*SetAvatarRequest)(nil),      // 13: wa.SetAvatarRequest
-	(*PushNameRequest)(nil),       // 14: wa.PushNameRequest
-	(*UserInfo)(nil),              // 15: wa.UserInfo
-	(*AvatarResult)(nil),          // 16: wa.AvatarResult
-	(*PrivacySettings)(nil),       // 17: wa.PrivacySettings
-	(*StatusBatchRequest)(nil),    // 18: wa.StatusBatchRequest
-	(*StatusBatchResponse)(nil),   // 19: wa.StatusBatchResponse
-	(*AccountStatusResult)(nil),   // 20: wa.AccountStatusResult
-	nil,                           // 21: wa.BusinessProfile.ProfileOptionsEntry
-	nil,                           // 22: wa.PrivacySettings.SettingsEntry
-	(*DeviceRequest)(nil),         // 23: wa.DeviceRequest
-	(*AvatarRequest)(nil),         // 24: wa.AvatarRequest
-	(*Avatar)(nil),                // 25: wa.Avatar
-	(*Empty)(nil),                 // 26: wa.Empty
+	(*ExportJSONRequest)(nil),          // 0: wa.ExportJSONRequest
+	(*CredentialExport)(nil),           // 1: wa.CredentialExport
+	(*JSONExport)(nil),                 // 2: wa.JSONExport
+	(*AccountProfile)(nil),             // 3: wa.AccountProfile
+	(*BusinessProfileResult)(nil),      // 4: wa.BusinessProfileResult
+	(*BusinessProfile)(nil),            // 5: wa.BusinessProfile
+	(*BusinessHour)(nil),               // 6: wa.BusinessHour
+	(*AccountStatus)(nil),              // 7: wa.AccountStatus
+	(*GetAgentRequest)(nil),            // 8: wa.GetAgentRequest
+	(*SetAgentRequest)(nil),            // 9: wa.SetAgentRequest
+	(*AgentResults)(nil),               // 10: wa.AgentResults
+	(*AgentResult)(nil),                // 11: wa.AgentResult
+	(*UserInfoRequest)(nil),            // 12: wa.UserInfoRequest
+	(*SetAvatarRequest)(nil),           // 13: wa.SetAvatarRequest
+	(*PushNameRequest)(nil),            // 14: wa.PushNameRequest
+	(*UserInfo)(nil),                   // 15: wa.UserInfo
+	(*AvatarResult)(nil),               // 16: wa.AvatarResult
+	(*PrivacySettings)(nil),            // 17: wa.PrivacySettings
+	(*StatusBatchRequest)(nil),         // 18: wa.StatusBatchRequest
+	(*StatusBatchResponse)(nil),        // 19: wa.StatusBatchResponse
+	(*AccountStatusResult)(nil),        // 20: wa.AccountStatusResult
+	(*AccountProfileReply)(nil),        // 21: wa.AccountProfileReply
+	(*AccountStatusReply)(nil),         // 22: wa.AccountStatusReply
+	(*AgentResultsReply)(nil),          // 23: wa.AgentResultsReply
+	(*AvatarResultReply)(nil),          // 24: wa.AvatarResultReply
+	(*BusinessProfileResultReply)(nil), // 25: wa.BusinessProfileResultReply
+	(*CredentialExportReply)(nil),      // 26: wa.CredentialExportReply
+	(*JSONExportReply)(nil),            // 27: wa.JSONExportReply
+	(*PrivacySettingsReply)(nil),       // 28: wa.PrivacySettingsReply
+	(*StatusBatchResponseReply)(nil),   // 29: wa.StatusBatchResponseReply
+	(*UserInfoReply)(nil),              // 30: wa.UserInfoReply
+	(*AgentData)(nil),                  // 31: wa.AgentData
+	(*AccountStatusData)(nil),          // 32: wa.AccountStatusData
+	nil,                                // 33: wa.BusinessProfile.ProfileOptionsEntry
+	nil,                                // 34: wa.PrivacySettings.SettingsEntry
+	(*DeviceRequest)(nil),              // 35: wa.DeviceRequest
+	(*AvatarRequest)(nil),              // 36: wa.AvatarRequest
+	(*AvatarReply)(nil),                // 37: wa.AvatarReply
+	(*EmptyReply)(nil),                 // 38: wa.EmptyReply
 }
 var file_account_proto_depIdxs = []int32{
 	5,  // 0: wa.AccountProfile.business_profile:type_name -> wa.BusinessProfile
 	5,  // 1: wa.BusinessProfileResult.business_profile:type_name -> wa.BusinessProfile
-	21, // 2: wa.BusinessProfile.profile_options:type_name -> wa.BusinessProfile.ProfileOptionsEntry
+	33, // 2: wa.BusinessProfile.profile_options:type_name -> wa.BusinessProfile.ProfileOptionsEntry
 	6,  // 3: wa.BusinessProfile.business_hours:type_name -> wa.BusinessHour
-	11, // 4: wa.AgentResults.results:type_name -> wa.AgentResult
-	22, // 5: wa.PrivacySettings.settings:type_name -> wa.PrivacySettings.SettingsEntry
-	20, // 6: wa.StatusBatchResponse.results:type_name -> wa.AccountStatusResult
-	23, // 7: wa.WAAccount.Export5:input_type -> wa.DeviceRequest
-	23, // 8: wa.WAAccount.Export6:input_type -> wa.DeviceRequest
-	0,  // 9: wa.WAAccount.ExportJSON:input_type -> wa.ExportJSONRequest
-	23, // 10: wa.WAAccount.Status:input_type -> wa.DeviceRequest
-	18, // 11: wa.WAAccount.StatusBatch:input_type -> wa.StatusBatchRequest
-	23, // 12: wa.WAAccount.GetProfile:input_type -> wa.DeviceRequest
-	8,  // 13: wa.WAAccount.GetAgent:input_type -> wa.GetAgentRequest
-	9,  // 14: wa.WAAccount.SetAgent:input_type -> wa.SetAgentRequest
-	12, // 15: wa.WAAccount.GetUserInfo:input_type -> wa.UserInfoRequest
-	12, // 16: wa.WAAccount.GetBusinessProfile:input_type -> wa.UserInfoRequest
-	24, // 17: wa.WAAccount.GetAvatar:input_type -> wa.AvatarRequest
-	13, // 18: wa.WAAccount.SetAvatar:input_type -> wa.SetAvatarRequest
-	14, // 19: wa.WAAccount.SetPushName:input_type -> wa.PushNameRequest
-	23, // 20: wa.WAAccount.GetPrivacy:input_type -> wa.DeviceRequest
-	1,  // 21: wa.WAAccount.Export5:output_type -> wa.CredentialExport
-	1,  // 22: wa.WAAccount.Export6:output_type -> wa.CredentialExport
-	2,  // 23: wa.WAAccount.ExportJSON:output_type -> wa.JSONExport
-	7,  // 24: wa.WAAccount.Status:output_type -> wa.AccountStatus
-	19, // 25: wa.WAAccount.StatusBatch:output_type -> wa.StatusBatchResponse
-	3,  // 26: wa.WAAccount.GetProfile:output_type -> wa.AccountProfile
-	10, // 27: wa.WAAccount.GetAgent:output_type -> wa.AgentResults
-	10, // 28: wa.WAAccount.SetAgent:output_type -> wa.AgentResults
-	15, // 29: wa.WAAccount.GetUserInfo:output_type -> wa.UserInfo
-	4,  // 30: wa.WAAccount.GetBusinessProfile:output_type -> wa.BusinessProfileResult
-	25, // 31: wa.WAAccount.GetAvatar:output_type -> wa.Avatar
-	16, // 32: wa.WAAccount.SetAvatar:output_type -> wa.AvatarResult
-	26, // 33: wa.WAAccount.SetPushName:output_type -> wa.Empty
-	17, // 34: wa.WAAccount.GetPrivacy:output_type -> wa.PrivacySettings
-	21, // [21:35] is the sub-list for method output_type
-	7,  // [7:21] is the sub-list for method input_type
-	7,  // [7:7] is the sub-list for extension type_name
-	7,  // [7:7] is the sub-list for extension extendee
-	0,  // [0:7] is the sub-list for field type_name
+	11, // 4: wa.AgentResults.items:type_name -> wa.AgentResult
+	31, // 5: wa.AgentResult.results:type_name -> wa.AgentData
+	34, // 6: wa.PrivacySettings.settings:type_name -> wa.PrivacySettings.SettingsEntry
+	20, // 7: wa.StatusBatchResponse.items:type_name -> wa.AccountStatusResult
+	32, // 8: wa.AccountStatusResult.results:type_name -> wa.AccountStatusData
+	3,  // 9: wa.AccountProfileReply.results:type_name -> wa.AccountProfile
+	7,  // 10: wa.AccountStatusReply.results:type_name -> wa.AccountStatus
+	10, // 11: wa.AgentResultsReply.results:type_name -> wa.AgentResults
+	16, // 12: wa.AvatarResultReply.results:type_name -> wa.AvatarResult
+	4,  // 13: wa.BusinessProfileResultReply.results:type_name -> wa.BusinessProfileResult
+	1,  // 14: wa.CredentialExportReply.results:type_name -> wa.CredentialExport
+	2,  // 15: wa.JSONExportReply.results:type_name -> wa.JSONExport
+	17, // 16: wa.PrivacySettingsReply.results:type_name -> wa.PrivacySettings
+	19, // 17: wa.StatusBatchResponseReply.results:type_name -> wa.StatusBatchResponse
+	15, // 18: wa.UserInfoReply.results:type_name -> wa.UserInfo
+	35, // 19: wa.WAAccount.Export5:input_type -> wa.DeviceRequest
+	35, // 20: wa.WAAccount.Export6:input_type -> wa.DeviceRequest
+	0,  // 21: wa.WAAccount.ExportJSON:input_type -> wa.ExportJSONRequest
+	35, // 22: wa.WAAccount.Status:input_type -> wa.DeviceRequest
+	18, // 23: wa.WAAccount.StatusBatch:input_type -> wa.StatusBatchRequest
+	35, // 24: wa.WAAccount.GetProfile:input_type -> wa.DeviceRequest
+	8,  // 25: wa.WAAccount.GetAgent:input_type -> wa.GetAgentRequest
+	9,  // 26: wa.WAAccount.SetAgent:input_type -> wa.SetAgentRequest
+	12, // 27: wa.WAAccount.GetUserInfo:input_type -> wa.UserInfoRequest
+	12, // 28: wa.WAAccount.GetBusinessProfile:input_type -> wa.UserInfoRequest
+	36, // 29: wa.WAAccount.GetAvatar:input_type -> wa.AvatarRequest
+	13, // 30: wa.WAAccount.SetAvatar:input_type -> wa.SetAvatarRequest
+	14, // 31: wa.WAAccount.SetPushName:input_type -> wa.PushNameRequest
+	35, // 32: wa.WAAccount.GetPrivacy:input_type -> wa.DeviceRequest
+	26, // 33: wa.WAAccount.Export5:output_type -> wa.CredentialExportReply
+	26, // 34: wa.WAAccount.Export6:output_type -> wa.CredentialExportReply
+	27, // 35: wa.WAAccount.ExportJSON:output_type -> wa.JSONExportReply
+	22, // 36: wa.WAAccount.Status:output_type -> wa.AccountStatusReply
+	29, // 37: wa.WAAccount.StatusBatch:output_type -> wa.StatusBatchResponseReply
+	21, // 38: wa.WAAccount.GetProfile:output_type -> wa.AccountProfileReply
+	23, // 39: wa.WAAccount.GetAgent:output_type -> wa.AgentResultsReply
+	23, // 40: wa.WAAccount.SetAgent:output_type -> wa.AgentResultsReply
+	30, // 41: wa.WAAccount.GetUserInfo:output_type -> wa.UserInfoReply
+	25, // 42: wa.WAAccount.GetBusinessProfile:output_type -> wa.BusinessProfileResultReply
+	37, // 43: wa.WAAccount.GetAvatar:output_type -> wa.AvatarReply
+	24, // 44: wa.WAAccount.SetAvatar:output_type -> wa.AvatarResultReply
+	38, // 45: wa.WAAccount.SetPushName:output_type -> wa.EmptyReply
+	28, // 46: wa.WAAccount.GetPrivacy:output_type -> wa.PrivacySettingsReply
+	33, // [33:47] is the sub-list for method output_type
+	19, // [19:33] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_account_proto_init() }
@@ -1689,15 +2665,14 @@ func file_account_proto_init() {
 	}
 	file_common_proto_init()
 	file_account_proto_msgTypes[9].OneofWrappers = []any{}
-	file_account_proto_msgTypes[11].OneofWrappers = []any{}
-	file_account_proto_msgTypes[20].OneofWrappers = []any{}
+	file_account_proto_msgTypes[32].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_account_proto_rawDesc), len(file_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

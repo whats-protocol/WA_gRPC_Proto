@@ -382,14 +382,12 @@ func (x *ContactInput) GetFullName() string {
 // 通讯录同步结果。
 type SyncContactsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 提交的联系人总数。
+	// 原始输入项数。
 	Total int32 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	// 同步成功的联系人数量。
+	// 已确认成功的项数。
 	Success int32 `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
-	// 成功联系人的号码及地址。
-	Contacts []*SyncedContact `protobuf:"bytes,3,rep,name=contacts,proto3" json:"contacts,omitempty"`
-	// 失败的号码及原因。
-	Failed        []*ContactFailure `protobuf:"bytes,4,rep,name=failed,proto3" json:"failed,omitempty"`
+	// 按输入顺序返回，保留重复项和未执行项。
+	Items         []*ContactResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -438,16 +436,9 @@ func (x *SyncContactsResponse) GetSuccess() int32 {
 	return 0
 }
 
-func (x *SyncContactsResponse) GetContacts() []*SyncedContact {
+func (x *SyncContactsResponse) GetItems() []*ContactResult {
 	if x != nil {
-		return x.Contacts
-	}
-	return nil
-}
-
-func (x *SyncContactsResponse) GetFailed() []*ContactFailure {
-	if x != nil {
-		return x.Failed
+		return x.Items
 	}
 	return nil
 }
@@ -580,35 +571,39 @@ func (x *SyncedContact) GetLid() string {
 	return ""
 }
 
-// 单个联系人同步失败的原因。
-type ContactFailure struct {
+// 联系人逐项同步结果。
+type ContactResult struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 提交的手机号码。
+	// 原始输入标识。
 	Phone string `protobuf:"bytes,1,opt,name=phone,proto3" json:"phone,omitempty"`
-	// 本条联系人未同步成功的原因。
-	Reason string `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
-	// WA 原始错误码，未提供时省略。
-	WaCode *string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3,oneof" json:"wa_code,omitempty"`
-	// WA 原始失败原因，未提供时省略。
-	WaReason      *string `protobuf:"bytes,4,opt,name=wa_reason,json=waReason,proto3,oneof" json:"wa_reason,omitempty"`
+	// 200 成功、400 明确失败、502 未确认、500 内部异常。
+	Code int32 `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果说明，不用于程序分类。
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一。
+	WaCode string `protobuf:"bytes,4,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// true 已开始本项处理，不代表 WA 已执行；false 未开始。
+	Attempted bool `protobuf:"varint,5,opt,name=attempted,proto3" json:"attempted,omitempty"`
+	// 本项实际数据或已发生的结果，未提供为空。
+	Results       *SyncedContact `protobuf:"bytes,6,opt,name=results,proto3" json:"results,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *ContactFailure) Reset() {
-	*x = ContactFailure{}
+func (x *ContactResult) Reset() {
+	*x = ContactResult{}
 	mi := &file_contact_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *ContactFailure) String() string {
+func (x *ContactResult) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*ContactFailure) ProtoMessage() {}
+func (*ContactResult) ProtoMessage() {}
 
-func (x *ContactFailure) ProtoReflect() protoreflect.Message {
+func (x *ContactResult) ProtoReflect() protoreflect.Message {
 	mi := &file_contact_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -620,37 +615,51 @@ func (x *ContactFailure) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use ContactFailure.ProtoReflect.Descriptor instead.
-func (*ContactFailure) Descriptor() ([]byte, []int) {
+// Deprecated: Use ContactResult.ProtoReflect.Descriptor instead.
+func (*ContactResult) Descriptor() ([]byte, []int) {
 	return file_contact_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *ContactFailure) GetPhone() string {
+func (x *ContactResult) GetPhone() string {
 	if x != nil {
 		return x.Phone
 	}
 	return ""
 }
 
-func (x *ContactFailure) GetReason() string {
+func (x *ContactResult) GetCode() int32 {
 	if x != nil {
-		return x.Reason
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ContactResult) GetMessage() string {
+	if x != nil {
+		return x.Message
 	}
 	return ""
 }
 
-func (x *ContactFailure) GetWaCode() string {
-	if x != nil && x.WaCode != nil {
-		return *x.WaCode
+func (x *ContactResult) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
 	}
 	return ""
 }
 
-func (x *ContactFailure) GetWaReason() string {
-	if x != nil && x.WaReason != nil {
-		return *x.WaReason
+func (x *ContactResult) GetAttempted() bool {
+	if x != nil {
+		return x.Attempted
 	}
-	return ""
+	return false
+}
+
+func (x *ContactResult) GetResults() *SyncedContact {
+	if x != nil {
+		return x.Results
+	}
+	return nil
 }
 
 // 设备已同步的联系人列表。
@@ -854,6 +863,371 @@ func (x *ProfileQR) GetLink() string {
 	return ""
 }
 
+// AddedContactReply 统一返回大类码、细分码和强类型业务结果。
+type AddedContactReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AddedContact `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AddedContactReply) Reset() {
+	*x = AddedContactReply{}
+	mi := &file_contact_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AddedContactReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AddedContactReply) ProtoMessage() {}
+
+func (x *AddedContactReply) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AddedContactReply.ProtoReflect.Descriptor instead.
+func (*AddedContactReply) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *AddedContactReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AddedContactReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AddedContactReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AddedContactReply) GetResults() *AddedContact {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// ContactListReply 统一返回大类码、细分码和强类型业务结果。
+type ContactListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *ContactList `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ContactListReply) Reset() {
+	*x = ContactListReply{}
+	mi := &file_contact_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ContactListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContactListReply) ProtoMessage() {}
+
+func (x *ContactListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContactListReply.ProtoReflect.Descriptor instead.
+func (*ContactListReply) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ContactListReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ContactListReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ContactListReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *ContactListReply) GetResults() *ContactList {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// ProfileQRReply 统一返回大类码、细分码和强类型业务结果。
+type ProfileQRReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *ProfileQR `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ProfileQRReply) Reset() {
+	*x = ProfileQRReply{}
+	mi := &file_contact_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ProfileQRReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ProfileQRReply) ProtoMessage() {}
+
+func (x *ProfileQRReply) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ProfileQRReply.ProtoReflect.Descriptor instead.
+func (*ProfileQRReply) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ProfileQRReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ProfileQRReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ProfileQRReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *ProfileQRReply) GetResults() *ProfileQR {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// SyncContactsResponseReply 统一返回大类码、细分码和强类型业务结果。
+type SyncContactsResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *SyncContactsResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SyncContactsResponseReply) Reset() {
+	*x = SyncContactsResponseReply{}
+	mi := &file_contact_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SyncContactsResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SyncContactsResponseReply) ProtoMessage() {}
+
+func (x *SyncContactsResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SyncContactsResponseReply.ProtoReflect.Descriptor instead.
+func (*SyncContactsResponseReply) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *SyncContactsResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *SyncContactsResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *SyncContactsResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *SyncContactsResponseReply) GetResults() *SyncContactsResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// SyncedContactReply 统一返回大类码、细分码和强类型业务结果。
+type SyncedContactReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *SyncedContact `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SyncedContactReply) Reset() {
+	*x = SyncedContactReply{}
+	mi := &file_contact_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SyncedContactReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SyncedContactReply) ProtoMessage() {}
+
+func (x *SyncedContactReply) ProtoReflect() protoreflect.Message {
+	mi := &file_contact_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SyncedContactReply.ProtoReflect.Descriptor instead.
+func (*SyncedContactReply) Descriptor() ([]byte, []int) {
+	return file_contact_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SyncedContactReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *SyncedContactReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *SyncedContactReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *SyncedContactReply) GetResults() *SyncedContact {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_contact_proto protoreflect.FileDescriptor
 
 const file_contact_proto_rawDesc = "" +
@@ -886,12 +1260,11 @@ const file_contact_proto_rawDesc = "" +
 	"\n" +
 	"first_name\x18\x02 \x01(\tR\tfirstName\x12\x1b\n" +
 	"\tlast_name\x18\x03 \x01(\tR\blastName\x12\x1b\n" +
-	"\tfull_name\x18\x04 \x01(\tR\bfullName\"\xa1\x01\n" +
+	"\tfull_name\x18\x04 \x01(\tR\bfullName\"o\n" +
 	"\x14SyncContactsResponse\x12\x14\n" +
 	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x18\n" +
-	"\asuccess\x18\x02 \x01(\x05R\asuccess\x12-\n" +
-	"\bcontacts\x18\x03 \x03(\v2\x11.wa.SyncedContactR\bcontacts\x12*\n" +
-	"\x06failed\x18\x04 \x03(\v2\x12.wa.ContactFailureR\x06failed\"B\n" +
+	"\asuccess\x18\x02 \x01(\x05R\asuccess\x12'\n" +
+	"\x05items\x18\x03 \x03(\v2\x11.wa.ContactResultR\x05items\"B\n" +
 	"\rSyncQRRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x14\n" +
 	"\x05phone\x18\x02 \x01(\tR\x05phone\"`\n" +
@@ -899,16 +1272,14 @@ const file_contact_proto_rawDesc = "" +
 	"\x05phone\x18\x01 \x01(\tR\x05phone\x12\x10\n" +
 	"\x03jid\x18\x02 \x01(\tR\x03jid\x12\x15\n" +
 	"\x06pn_jid\x18\x03 \x01(\tR\x05pnJid\x12\x10\n" +
-	"\x03lid\x18\x04 \x01(\tR\x03lid\"\x98\x01\n" +
-	"\x0eContactFailure\x12\x14\n" +
-	"\x05phone\x18\x01 \x01(\tR\x05phone\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\x12\x1c\n" +
-	"\awa_code\x18\x03 \x01(\tH\x00R\x06waCode\x88\x01\x01\x12 \n" +
-	"\twa_reason\x18\x04 \x01(\tH\x01R\bwaReason\x88\x01\x01B\n" +
-	"\n" +
-	"\b_wa_codeB\f\n" +
-	"\n" +
-	"_wa_reason\":\n" +
+	"\x03lid\x18\x04 \x01(\tR\x03lid\"\xb7\x01\n" +
+	"\rContactResult\x12\x14\n" +
+	"\x05phone\x18\x01 \x01(\tR\x05phone\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x04 \x01(\tR\x06waCode\x12\x1c\n" +
+	"\tattempted\x18\x05 \x01(\bR\tattempted\x12+\n" +
+	"\aresults\x18\x06 \x01(\v2\x11.wa.SyncedContactR\aresults\":\n" +
 	"\vContactList\x12+\n" +
 	"\bcontacts\x18\x01 \x03(\v2\x0f.wa.ContactInfoR\bcontacts\"\xc5\x01\n" +
 	"\vContactInfo\x12\x10\n" +
@@ -922,15 +1293,40 @@ const file_contact_proto_rawDesc = "" +
 	"\rbusiness_name\x18\a \x01(\tR\fbusinessName\"3\n" +
 	"\tProfileQR\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
-	"\x04link\x18\x02 \x01(\tR\x04link2\xc5\x02\n" +
-	"\aContact\x122\n" +
-	"\fBlockContact\x12\x17.wa.BlockContactRequest\x1a\t.wa.Empty\x125\n" +
+	"\x04link\x18\x02 \x01(\tR\x04link\"\x86\x01\n" +
+	"\x11AddedContactReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12*\n" +
+	"\aresults\x18\x04 \x01(\v2\x10.wa.AddedContactR\aresults\"\x84\x01\n" +
+	"\x10ContactListReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12)\n" +
+	"\aresults\x18\x04 \x01(\v2\x0f.wa.ContactListR\aresults\"\x80\x01\n" +
+	"\x0eProfileQRReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12'\n" +
+	"\aresults\x18\x04 \x01(\v2\r.wa.ProfileQRR\aresults\"\x96\x01\n" +
+	"\x19SyncContactsResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x122\n" +
+	"\aresults\x18\x04 \x01(\v2\x18.wa.SyncContactsResponseR\aresults\"\x88\x01\n" +
+	"\x12SyncedContactReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12+\n" +
+	"\aresults\x18\x04 \x01(\v2\x11.wa.SyncedContactR\aresults2\xe3\x02\n" +
+	"\aContact\x127\n" +
+	"\fBlockContact\x12\x17.wa.BlockContactRequest\x1a\x0e.wa.EmptyReply\x12:\n" +
 	"\n" +
-	"AddContact\x12\x15.wa.AddContactRequest\x1a\x10.wa.AddedContact\x12A\n" +
-	"\fSyncContacts\x12\x17.wa.SyncContactsRequest\x1a\x18.wa.SyncContactsResponse\x12.\n" +
-	"\x06SyncQR\x12\x11.wa.SyncQRRequest\x1a\x11.wa.SyncedContact\x12*\n" +
-	"\x04Sync\x12\x11.wa.DeviceRequest\x1a\x0f.wa.ContactList\x120\n" +
-	"\fGetProfileQR\x12\x11.wa.DeviceRequest\x1a\r.wa.ProfileQRB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"AddContact\x12\x15.wa.AddContactRequest\x1a\x15.wa.AddedContactReply\x12F\n" +
+	"\fSyncContacts\x12\x17.wa.SyncContactsRequest\x1a\x1d.wa.SyncContactsResponseReply\x123\n" +
+	"\x06SyncQR\x12\x11.wa.SyncQRRequest\x1a\x16.wa.SyncedContactReply\x12/\n" +
+	"\x04Sync\x12\x11.wa.DeviceRequest\x1a\x14.wa.ContactListReply\x125\n" +
+	"\fGetProfileQR\x12\x11.wa.DeviceRequest\x1a\x12.wa.ProfileQRReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_contact_proto_rawDescOnce sync.Once
@@ -944,45 +1340,55 @@ func file_contact_proto_rawDescGZIP() []byte {
 	return file_contact_proto_rawDescData
 }
 
-var file_contact_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_contact_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_contact_proto_goTypes = []any{
-	(*BlockContactRequest)(nil),  // 0: wa.BlockContactRequest
-	(*AddContactRequest)(nil),    // 1: wa.AddContactRequest
-	(*AddedContact)(nil),         // 2: wa.AddedContact
-	(*SyncContactsRequest)(nil),  // 3: wa.SyncContactsRequest
-	(*ContactInput)(nil),         // 4: wa.ContactInput
-	(*SyncContactsResponse)(nil), // 5: wa.SyncContactsResponse
-	(*SyncQRRequest)(nil),        // 6: wa.SyncQRRequest
-	(*SyncedContact)(nil),        // 7: wa.SyncedContact
-	(*ContactFailure)(nil),       // 8: wa.ContactFailure
-	(*ContactList)(nil),          // 9: wa.ContactList
-	(*ContactInfo)(nil),          // 10: wa.ContactInfo
-	(*ProfileQR)(nil),            // 11: wa.ProfileQR
-	(*DeviceRequest)(nil),        // 12: wa.DeviceRequest
-	(*Empty)(nil),                // 13: wa.Empty
+	(*BlockContactRequest)(nil),       // 0: wa.BlockContactRequest
+	(*AddContactRequest)(nil),         // 1: wa.AddContactRequest
+	(*AddedContact)(nil),              // 2: wa.AddedContact
+	(*SyncContactsRequest)(nil),       // 3: wa.SyncContactsRequest
+	(*ContactInput)(nil),              // 4: wa.ContactInput
+	(*SyncContactsResponse)(nil),      // 5: wa.SyncContactsResponse
+	(*SyncQRRequest)(nil),             // 6: wa.SyncQRRequest
+	(*SyncedContact)(nil),             // 7: wa.SyncedContact
+	(*ContactResult)(nil),             // 8: wa.ContactResult
+	(*ContactList)(nil),               // 9: wa.ContactList
+	(*ContactInfo)(nil),               // 10: wa.ContactInfo
+	(*ProfileQR)(nil),                 // 11: wa.ProfileQR
+	(*AddedContactReply)(nil),         // 12: wa.AddedContactReply
+	(*ContactListReply)(nil),          // 13: wa.ContactListReply
+	(*ProfileQRReply)(nil),            // 14: wa.ProfileQRReply
+	(*SyncContactsResponseReply)(nil), // 15: wa.SyncContactsResponseReply
+	(*SyncedContactReply)(nil),        // 16: wa.SyncedContactReply
+	(*DeviceRequest)(nil),             // 17: wa.DeviceRequest
+	(*EmptyReply)(nil),                // 18: wa.EmptyReply
 }
 var file_contact_proto_depIdxs = []int32{
 	4,  // 0: wa.SyncContactsRequest.contacts:type_name -> wa.ContactInput
-	7,  // 1: wa.SyncContactsResponse.contacts:type_name -> wa.SyncedContact
-	8,  // 2: wa.SyncContactsResponse.failed:type_name -> wa.ContactFailure
+	8,  // 1: wa.SyncContactsResponse.items:type_name -> wa.ContactResult
+	7,  // 2: wa.ContactResult.results:type_name -> wa.SyncedContact
 	10, // 3: wa.ContactList.contacts:type_name -> wa.ContactInfo
-	0,  // 4: wa.Contact.BlockContact:input_type -> wa.BlockContactRequest
-	1,  // 5: wa.Contact.AddContact:input_type -> wa.AddContactRequest
-	3,  // 6: wa.Contact.SyncContacts:input_type -> wa.SyncContactsRequest
-	6,  // 7: wa.Contact.SyncQR:input_type -> wa.SyncQRRequest
-	12, // 8: wa.Contact.Sync:input_type -> wa.DeviceRequest
-	12, // 9: wa.Contact.GetProfileQR:input_type -> wa.DeviceRequest
-	13, // 10: wa.Contact.BlockContact:output_type -> wa.Empty
-	2,  // 11: wa.Contact.AddContact:output_type -> wa.AddedContact
-	5,  // 12: wa.Contact.SyncContacts:output_type -> wa.SyncContactsResponse
-	7,  // 13: wa.Contact.SyncQR:output_type -> wa.SyncedContact
-	9,  // 14: wa.Contact.Sync:output_type -> wa.ContactList
-	11, // 15: wa.Contact.GetProfileQR:output_type -> wa.ProfileQR
-	10, // [10:16] is the sub-list for method output_type
-	4,  // [4:10] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	2,  // 4: wa.AddedContactReply.results:type_name -> wa.AddedContact
+	9,  // 5: wa.ContactListReply.results:type_name -> wa.ContactList
+	11, // 6: wa.ProfileQRReply.results:type_name -> wa.ProfileQR
+	5,  // 7: wa.SyncContactsResponseReply.results:type_name -> wa.SyncContactsResponse
+	7,  // 8: wa.SyncedContactReply.results:type_name -> wa.SyncedContact
+	0,  // 9: wa.Contact.BlockContact:input_type -> wa.BlockContactRequest
+	1,  // 10: wa.Contact.AddContact:input_type -> wa.AddContactRequest
+	3,  // 11: wa.Contact.SyncContacts:input_type -> wa.SyncContactsRequest
+	6,  // 12: wa.Contact.SyncQR:input_type -> wa.SyncQRRequest
+	17, // 13: wa.Contact.Sync:input_type -> wa.DeviceRequest
+	17, // 14: wa.Contact.GetProfileQR:input_type -> wa.DeviceRequest
+	18, // 15: wa.Contact.BlockContact:output_type -> wa.EmptyReply
+	12, // 16: wa.Contact.AddContact:output_type -> wa.AddedContactReply
+	15, // 17: wa.Contact.SyncContacts:output_type -> wa.SyncContactsResponseReply
+	16, // 18: wa.Contact.SyncQR:output_type -> wa.SyncedContactReply
+	13, // 19: wa.Contact.Sync:output_type -> wa.ContactListReply
+	14, // 20: wa.Contact.GetProfileQR:output_type -> wa.ProfileQRReply
+	15, // [15:21] is the sub-list for method output_type
+	9,  // [9:15] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_contact_proto_init() }
@@ -992,14 +1398,13 @@ func file_contact_proto_init() {
 	}
 	file_common_proto_init()
 	file_contact_proto_msgTypes[0].OneofWrappers = []any{}
-	file_contact_proto_msgTypes[8].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_contact_proto_rawDesc), len(file_contact_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

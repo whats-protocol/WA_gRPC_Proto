@@ -11,28 +11,28 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Call {
   // 向单个联系人发起语音或视频通话，媒体连通后播放指定文件一次。
   // @x-platforms ["ios","android"]
-  rpc StartCall(StartCallRequest) returns (CallResult);
+  rpc StartCall(StartCallRequest) returns (CallResultReply);
   // 按来电类型接听语音或视频通话，媒体连通后播放指定文件一次。
   // @x-platforms ["ios","android"]
-  rpc AnswerCall(CallMediaRequest) returns (CallResult);
+  rpc AnswerCall(CallMediaRequest) returns (CallResultReply);
   // 拒接尚未接听的语音或视频来电。
   // @x-platforms ["ios","android"]
-  rpc RejectCall(CallRequest) returns (Empty);
+  rpc RejectCall(CallRequest) returns (EmptyReply);
   // 取消去电或结束已接听的通话。
   // @x-platforms ["ios","android"]
-  rpc EndCall(CallRequest) returns (Empty);
+  rpc EndCall(CallRequest) returns (EmptyReply);
   // 读取本机通话状态，空闲时返回 idle。
   // @x-platforms ["ios","android"]
-  rpc GetCurrentCall(DeviceRequest) returns (CallInfo);
+  rpc GetCurrentCall(DeviceRequest) returns (CallInfoReply);
   // 按当前通话类型替换文件，从头播放一次，不循环。
   // @x-platforms ["ios","android"]
-  rpc PlayCallMedia(CallMediaRequest) returns (Empty);
+  rpc PlayCallMedia(CallMediaRequest) returns (EmptyReply);
   // 停止播放文件，保持通话。
   // @x-platforms ["ios","android"]
-  rpc StopCallMedia(CallRequest) returns (Empty);
+  rpc StopCallMedia(CallRequest) returns (EmptyReply);
   // 实时拉取对方 32 kHz 单声道 PCM S16LE 音频，挂断后结束。
   // @x-platforms ["ios","android"]
-  rpc SubscribeCallAudio(CallRequest) returns (stream CallAudioFrame);
+  rpc SubscribeCallAudio(CallRequest) returns (stream CallAudioFrameReply);
 }
 
 // 拨打通话，可不传媒体地址。
@@ -97,10 +97,50 @@ message CallInfo {
   int64 playback_position_ms = 8;
   // 文件时长，毫秒。
   int64 playback_duration_ms = 9;
+  // 通话结束的原始原因，未提供时省略。
+  optional string reason = 11;
 }
 
 // 对方单声道音频，不含本机播放内容。
 message CallAudioFrame {
   // 32 kHz 有符号 16 位小端 PCM，无文件头。
   bytes pcm = 1;
+  // true 为唯一的结束帧，false 为音频数据帧。
+  bool done = 2;
+}
+
+// CallAudioFrameReply 统一返回大类码、细分码和强类型业务结果。
+message CallAudioFrameReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  CallAudioFrame results = 4;
+}
+
+// CallInfoReply 统一返回大类码、细分码和强类型业务结果。
+message CallInfoReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  CallInfo results = 4;
+}
+
+// CallResultReply 统一返回大类码、细分码和强类型业务结果。
+message CallResultReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  CallResult results = 4;
 }

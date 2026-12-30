@@ -29,10 +29,10 @@ const (
 type RiskClient interface {
 	// 向 WA 查询主动联系限制和解除时间，并更新本地风控状态。
 	// @x-platforms ["web","ios","android"]
-	GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictions, error)
+	GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictionsReply, error)
 	// 读取 WA 最近确认的主动联系限制和解除时间，不触发重连。
 	// @x-platforms ["web","ios","android"]
-	GetStatus(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*RiskStatus, error)
+	GetStatus(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*RiskStatusReply, error)
 }
 
 type riskClient struct {
@@ -43,8 +43,8 @@ func NewRiskClient(cc grpc.ClientConnInterface) RiskClient {
 	return &riskClient{cc}
 }
 
-func (c *riskClient) GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictions, error) {
-	out := new(AccountRestrictions)
+func (c *riskClient) GetRestrictions(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountRestrictionsReply, error) {
+	out := new(AccountRestrictionsReply)
 	err := c.cc.Invoke(ctx, Risk_GetRestrictions_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -52,8 +52,8 @@ func (c *riskClient) GetRestrictions(ctx context.Context, in *DeviceRequest, opt
 	return out, nil
 }
 
-func (c *riskClient) GetStatus(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*RiskStatus, error) {
-	out := new(RiskStatus)
+func (c *riskClient) GetStatus(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*RiskStatusReply, error) {
+	out := new(RiskStatusReply)
 	err := c.cc.Invoke(ctx, Risk_GetStatus_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -67,10 +67,10 @@ func (c *riskClient) GetStatus(ctx context.Context, in *DeviceRequest, opts ...g
 type RiskServer interface {
 	// 向 WA 查询主动联系限制和解除时间，并更新本地风控状态。
 	// @x-platforms ["web","ios","android"]
-	GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictions, error)
+	GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictionsReply, error)
 	// 读取 WA 最近确认的主动联系限制和解除时间，不触发重连。
 	// @x-platforms ["web","ios","android"]
-	GetStatus(context.Context, *DeviceRequest) (*RiskStatus, error)
+	GetStatus(context.Context, *DeviceRequest) (*RiskStatusReply, error)
 	mustEmbedUnimplementedRiskServer()
 }
 
@@ -78,10 +78,10 @@ type RiskServer interface {
 type UnimplementedRiskServer struct {
 }
 
-func (UnimplementedRiskServer) GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictions, error) {
+func (UnimplementedRiskServer) GetRestrictions(context.Context, *DeviceRequest) (*AccountRestrictionsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetRestrictions not implemented")
 }
-func (UnimplementedRiskServer) GetStatus(context.Context, *DeviceRequest) (*RiskStatus, error) {
+func (UnimplementedRiskServer) GetStatus(context.Context, *DeviceRequest) (*RiskStatusReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetStatus not implemented")
 }
 func (UnimplementedRiskServer) mustEmbedUnimplementedRiskServer() {}

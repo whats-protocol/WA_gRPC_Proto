@@ -1,6 +1,6 @@
 // 跨服务共用的设备标识和基础类型。
-// 代理连接或认证失败、注册请求网络传输失败均返回 Unavailable。
-// details 中的 google.rpc.ErrorInfo.reason 分别为 PROXY_ERROR、NETWORK_ERROR。
+// HTTP 和 gRPC 共用 code/message/wa_code/results；业务失败正常返回 Reply。
+// 只有真正的 RPC 传输失败才由 gRPC status 表达，不能伪造未收到的业务回执。
 syntax = "proto3";
 
 package wa;
@@ -15,14 +15,6 @@ message DeviceRequest {
 
 // 无请求参数或无返回数据。
 message Empty {}
-
-// WA 协议失败时附在 gRPC 状态的 details 中，多条错误只返回第一条。
-message WAError {
-  // WA 原始错误码，未提供时省略。
-  optional string wa_code = 1;
-  // WA 原始失败原因，未提供时省略。
-  optional string wa_reason = 2;
-}
 
 // 查询用户或社群头像。
 message AvatarRequest {
@@ -42,4 +34,28 @@ message Avatar {
   string picture_id = 2;
   // image 原图，preview 预览图，无头像时为空。
   string type = 3;
+}
+
+// AvatarReply 统一返回大类码、细分码和强类型业务结果。
+message AvatarReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  Avatar results = 4;
+}
+
+// EmptyReply 统一返回大类码、细分码和强类型业务结果。
+message EmptyReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  Empty results = 4;
 }

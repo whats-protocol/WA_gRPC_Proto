@@ -816,6 +816,225 @@ func (x *CompanionResponse) GetDeviceJson() string {
 	return ""
 }
 
+// CompanionResponseReply 统一返回大类码、细分码和强类型业务结果。
+type CompanionResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *CompanionResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompanionResponseReply) Reset() {
+	*x = CompanionResponseReply{}
+	mi := &file_login_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompanionResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompanionResponseReply) ProtoMessage() {}
+
+func (x *CompanionResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompanionResponseReply.ProtoReflect.Descriptor instead.
+func (*CompanionResponseReply) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *CompanionResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *CompanionResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CompanionResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *CompanionResponseReply) GetResults() *CompanionResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// LoginCodeResponseReply 统一返回大类码、细分码和强类型业务结果。
+type LoginCodeResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *LoginCodeResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LoginCodeResponseReply) Reset() {
+	*x = LoginCodeResponseReply{}
+	mi := &file_login_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LoginCodeResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LoginCodeResponseReply) ProtoMessage() {}
+
+func (x *LoginCodeResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LoginCodeResponseReply.ProtoReflect.Descriptor instead.
+func (*LoginCodeResponseReply) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *LoginCodeResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *LoginCodeResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *LoginCodeResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *LoginCodeResponseReply) GetResults() *LoginCodeResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// LoginQRResponseReply 统一返回大类码、细分码和强类型业务结果。
+type LoginQRResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *LoginQRResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *LoginQRResponseReply) Reset() {
+	*x = LoginQRResponseReply{}
+	mi := &file_login_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *LoginQRResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LoginQRResponseReply) ProtoMessage() {}
+
+func (x *LoginQRResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_login_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LoginQRResponseReply.ProtoReflect.Descriptor instead.
+func (*LoginQRResponseReply) Descriptor() ([]byte, []int) {
+	return file_login_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *LoginQRResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *LoginQRResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *LoginQRResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *LoginQRResponseReply) GetResults() *LoginQRResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_login_proto protoreflect.FileDescriptor
 
 const file_login_proto_rawDesc = "" +
@@ -900,19 +1119,34 @@ const file_login_proto_rawDesc = "" +
 	"\x11CompanionResponse\x12&\n" +
 	"\x06device\x18\x01 \x01(\v2\x0e.wa.DeviceInfoR\x06device\x12\x1f\n" +
 	"\vdevice_json\x18\x02 \x01(\tR\n" +
-	"deviceJson2\xae\x04\n" +
-	"\aWALogin\x12=\n" +
-	"\x0fMigrateBusiness\x12\x1a.wa.MigrateBusinessRequest\x1a\x0e.wa.DeviceInfo\x122\n" +
-	"\aLoginQR\x12\x12.wa.LoginQRRequest\x1a\x13.wa.LoginQRResponse\x128\n" +
-	"\tLoginCode\x12\x14.wa.LoginCodeRequest\x1a\x15.wa.LoginCodeResponse\x12+\n" +
-	"\x06Login5\x12\x11.wa.Login5Request\x1a\x0e.wa.DeviceInfo\x12+\n" +
-	"\x06Login6\x12\x11.wa.Login6Request\x1a\x0e.wa.DeviceInfo\x121\n" +
-	"\tLoginJSON\x12\x14.wa.LoginJSONRequest\x1a\x0e.wa.DeviceInfo\x12:\n" +
+	"deviceJson\"\x90\x01\n" +
+	"\x16CompanionResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12/\n" +
+	"\aresults\x18\x04 \x01(\v2\x15.wa.CompanionResponseR\aresults\"\x90\x01\n" +
+	"\x16LoginCodeResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12/\n" +
+	"\aresults\x18\x04 \x01(\v2\x15.wa.LoginCodeResponseR\aresults\"\x8c\x01\n" +
+	"\x14LoginQRResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12-\n" +
+	"\aresults\x18\x04 \x01(\v2\x13.wa.LoginQRResponseR\aresults2\xe0\x04\n" +
+	"\aWALogin\x12B\n" +
+	"\x0fMigrateBusiness\x12\x1a.wa.MigrateBusinessRequest\x1a\x13.wa.DeviceInfoReply\x127\n" +
+	"\aLoginQR\x12\x12.wa.LoginQRRequest\x1a\x18.wa.LoginQRResponseReply\x12=\n" +
+	"\tLoginCode\x12\x14.wa.LoginCodeRequest\x1a\x1a.wa.LoginCodeResponseReply\x120\n" +
+	"\x06Login5\x12\x11.wa.Login5Request\x1a\x13.wa.DeviceInfoReply\x120\n" +
+	"\x06Login6\x12\x11.wa.Login6Request\x1a\x13.wa.DeviceInfoReply\x126\n" +
+	"\tLoginJSON\x12\x14.wa.LoginJSONRequest\x1a\x13.wa.DeviceInfoReply\x12?\n" +
 	"\n" +
-	"Companion6\x12\x15.wa.Companion6Request\x1a\x15.wa.CompanionResponse\x12@\n" +
-	"\rCompanionJSON\x12\x18.wa.CompanionJSONRequest\x1a\x15.wa.CompanionResponse\x128\n" +
-	"\tCompanion\x12\x14.wa.CompanionRequest\x1a\x15.wa.CompanionResponse\x121\n" +
-	"\tReconnect\x12\x11.wa.DeviceRequest\x1a\x11.wa.AccountStatusB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"Companion6\x12\x15.wa.Companion6Request\x1a\x1a.wa.CompanionResponseReply\x12E\n" +
+	"\rCompanionJSON\x12\x18.wa.CompanionJSONRequest\x1a\x1a.wa.CompanionResponseReply\x12=\n" +
+	"\tCompanion\x12\x14.wa.CompanionRequest\x1a\x1a.wa.CompanionResponseReply\x126\n" +
+	"\tReconnect\x12\x11.wa.DeviceRequest\x1a\x16.wa.AccountStatusReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_login_proto_rawDescOnce sync.Once
@@ -926,7 +1160,7 @@ func file_login_proto_rawDescGZIP() []byte {
 	return file_login_proto_rawDescData
 }
 
-var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_login_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_login_proto_goTypes = []any{
 	(*MigrateBusinessRequest)(nil), // 0: wa.MigrateBusinessRequest
 	(*LoginQRRequest)(nil),         // 1: wa.LoginQRRequest
@@ -940,37 +1174,44 @@ var file_login_proto_goTypes = []any{
 	(*CompanionJSONRequest)(nil),   // 9: wa.CompanionJSONRequest
 	(*CompanionRequest)(nil),       // 10: wa.CompanionRequest
 	(*CompanionResponse)(nil),      // 11: wa.CompanionResponse
-	(*DeviceInfo)(nil),             // 12: wa.DeviceInfo
-	(*DeviceRequest)(nil),          // 13: wa.DeviceRequest
-	(*AccountStatus)(nil),          // 14: wa.AccountStatus
+	(*CompanionResponseReply)(nil), // 12: wa.CompanionResponseReply
+	(*LoginCodeResponseReply)(nil), // 13: wa.LoginCodeResponseReply
+	(*LoginQRResponseReply)(nil),   // 14: wa.LoginQRResponseReply
+	(*DeviceInfo)(nil),             // 15: wa.DeviceInfo
+	(*DeviceRequest)(nil),          // 16: wa.DeviceRequest
+	(*DeviceInfoReply)(nil),        // 17: wa.DeviceInfoReply
+	(*AccountStatusReply)(nil),     // 18: wa.AccountStatusReply
 }
 var file_login_proto_depIdxs = []int32{
-	12, // 0: wa.CompanionResponse.device:type_name -> wa.DeviceInfo
-	0,  // 1: wa.WALogin.MigrateBusiness:input_type -> wa.MigrateBusinessRequest
-	1,  // 2: wa.WALogin.LoginQR:input_type -> wa.LoginQRRequest
-	3,  // 3: wa.WALogin.LoginCode:input_type -> wa.LoginCodeRequest
-	5,  // 4: wa.WALogin.Login5:input_type -> wa.Login5Request
-	6,  // 5: wa.WALogin.Login6:input_type -> wa.Login6Request
-	7,  // 6: wa.WALogin.LoginJSON:input_type -> wa.LoginJSONRequest
-	8,  // 7: wa.WALogin.Companion6:input_type -> wa.Companion6Request
-	9,  // 8: wa.WALogin.CompanionJSON:input_type -> wa.CompanionJSONRequest
-	10, // 9: wa.WALogin.Companion:input_type -> wa.CompanionRequest
-	13, // 10: wa.WALogin.Reconnect:input_type -> wa.DeviceRequest
-	12, // 11: wa.WALogin.MigrateBusiness:output_type -> wa.DeviceInfo
-	2,  // 12: wa.WALogin.LoginQR:output_type -> wa.LoginQRResponse
-	4,  // 13: wa.WALogin.LoginCode:output_type -> wa.LoginCodeResponse
-	12, // 14: wa.WALogin.Login5:output_type -> wa.DeviceInfo
-	12, // 15: wa.WALogin.Login6:output_type -> wa.DeviceInfo
-	12, // 16: wa.WALogin.LoginJSON:output_type -> wa.DeviceInfo
-	11, // 17: wa.WALogin.Companion6:output_type -> wa.CompanionResponse
-	11, // 18: wa.WALogin.CompanionJSON:output_type -> wa.CompanionResponse
-	11, // 19: wa.WALogin.Companion:output_type -> wa.CompanionResponse
-	14, // 20: wa.WALogin.Reconnect:output_type -> wa.AccountStatus
-	11, // [11:21] is the sub-list for method output_type
-	1,  // [1:11] is the sub-list for method input_type
-	1,  // [1:1] is the sub-list for extension type_name
-	1,  // [1:1] is the sub-list for extension extendee
-	0,  // [0:1] is the sub-list for field type_name
+	15, // 0: wa.CompanionResponse.device:type_name -> wa.DeviceInfo
+	11, // 1: wa.CompanionResponseReply.results:type_name -> wa.CompanionResponse
+	4,  // 2: wa.LoginCodeResponseReply.results:type_name -> wa.LoginCodeResponse
+	2,  // 3: wa.LoginQRResponseReply.results:type_name -> wa.LoginQRResponse
+	0,  // 4: wa.WALogin.MigrateBusiness:input_type -> wa.MigrateBusinessRequest
+	1,  // 5: wa.WALogin.LoginQR:input_type -> wa.LoginQRRequest
+	3,  // 6: wa.WALogin.LoginCode:input_type -> wa.LoginCodeRequest
+	5,  // 7: wa.WALogin.Login5:input_type -> wa.Login5Request
+	6,  // 8: wa.WALogin.Login6:input_type -> wa.Login6Request
+	7,  // 9: wa.WALogin.LoginJSON:input_type -> wa.LoginJSONRequest
+	8,  // 10: wa.WALogin.Companion6:input_type -> wa.Companion6Request
+	9,  // 11: wa.WALogin.CompanionJSON:input_type -> wa.CompanionJSONRequest
+	10, // 12: wa.WALogin.Companion:input_type -> wa.CompanionRequest
+	16, // 13: wa.WALogin.Reconnect:input_type -> wa.DeviceRequest
+	17, // 14: wa.WALogin.MigrateBusiness:output_type -> wa.DeviceInfoReply
+	14, // 15: wa.WALogin.LoginQR:output_type -> wa.LoginQRResponseReply
+	13, // 16: wa.WALogin.LoginCode:output_type -> wa.LoginCodeResponseReply
+	17, // 17: wa.WALogin.Login5:output_type -> wa.DeviceInfoReply
+	17, // 18: wa.WALogin.Login6:output_type -> wa.DeviceInfoReply
+	17, // 19: wa.WALogin.LoginJSON:output_type -> wa.DeviceInfoReply
+	12, // 20: wa.WALogin.Companion6:output_type -> wa.CompanionResponseReply
+	12, // 21: wa.WALogin.CompanionJSON:output_type -> wa.CompanionResponseReply
+	12, // 22: wa.WALogin.Companion:output_type -> wa.CompanionResponseReply
+	18, // 23: wa.WALogin.Reconnect:output_type -> wa.AccountStatusReply
+	14, // [14:24] is the sub-list for method output_type
+	4,  // [4:14] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_login_proto_init() }
@@ -994,7 +1235,7 @@ func file_login_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_login_proto_rawDesc), len(file_login_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   12,
+			NumMessages:   15,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

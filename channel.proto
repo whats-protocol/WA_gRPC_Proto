@@ -11,23 +11,23 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Channel {
   // 查询本账号已关注的频道。
   // @x-platforms ["web","ios","android"]
-  rpc ListChannels(DeviceRequest) returns (ChannelList);
+  rpc ListChannels(DeviceRequest) returns (ChannelListReply);
 
   // 通过频道 JID 或分享链接加入频道。
   // @x-platforms ["web","ios","android"]
-  rpc JoinChannel(JoinChannelRequest) returns (Empty);
+  rpc JoinChannel(JoinChannelRequest) returns (EmptyReply);
 
   // 通过频道 JID 或分享链接退出频道。
   // @x-platforms ["web","ios","android"]
-  rpc LeaveChannel(ChannelRequest) returns (Empty);
+  rpc LeaveChannel(ChannelRequest) returns (EmptyReply);
 
   // 通过频道 JID 或分享链接查询频道资料和当前账号的关注状态。
   // @x-platforms ["web","ios","android"]
-  rpc GetChannelInfo(ChannelLinkRequest) returns (ChannelDetails);
+  rpc GetChannelInfo(ChannelLinkRequest) returns (ChannelDetailsReply);
 
   // 获取频道最新消息或指定编号之前的消息。
   // @x-platforms ["web","ios","android"]
-  rpc GetChannelMessages(ChannelMessagesRequest) returns (ChannelMessages);
+  rpc GetChannelMessages(ChannelMessagesRequest) returns (ChannelMessagesReply);
 }
 
 // 退出频道的参数。
@@ -144,4 +144,40 @@ message ChannelInfo {
   string avatar = 4;
   // 频道分享链接，WA 未提供邀请码时为空。
   string link = 5;
+}
+
+// ChannelDetailsReply 统一返回大类码、细分码和强类型业务结果。
+message ChannelDetailsReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  ChannelDetails results = 4;
+}
+
+// ChannelListReply 统一返回大类码、细分码和强类型业务结果。
+message ChannelListReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  ChannelList results = 4;
+}
+
+// ChannelMessagesReply 统一返回大类码、细分码和强类型业务结果。
+message ChannelMessagesReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  ChannelMessages results = 4;
 }

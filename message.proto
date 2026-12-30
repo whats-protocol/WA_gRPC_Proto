@@ -11,82 +11,82 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Message {
   // 按设备平台生成一个消息 ID，无需在线，不会发送消息。
   // @x-platforms ["web","ios","android"]
-  rpc GenerateMessageID(DeviceRequest) returns (MessageIDResponse);
-  // 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
+  rpc GenerateMessageID(DeviceRequest) returns (MessageIDResponseReply);
+  // 按设备离线生成消息 ID，重复设备逐项返回，设备不存在或参数错误按项返回。
   // @x-platforms ["web","ios","android"]
-  rpc GenerateMessageIDs(GenerateMessageIDsRequest) returns (GenerateMessageIDsResponse);
+  rpc GenerateMessageIDs(GenerateMessageIDsRequest) returns (GenerateMessageIDsResponseReply);
   // 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
   // @x-platforms ["web","ios","android"]
-  rpc CDNLink(CDNLinkRequest) returns (CDNLinkResponse);
+  rpc CDNLink(CDNLinkRequest) returns (CDNLinkResponseReply);
   // 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
   // @x-platforms ["web","ios","android"]
-  rpc DownloadMedia(DownloadMediaRequest) returns (DownloadMediaResponse);
+  rpc DownloadMedia(DownloadMediaRequest) returns (DownloadMediaResponseReply);
   // 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
   // @x-platforms ["web","ios","android"]
-  rpc RequestHistory(HistoryRequest) returns (Empty);
+  rpc RequestHistory(HistoryRequest) returns (EmptyReply);
   // 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
   // @x-platforms ["web","ios","android"]
-  rpc SendText(SendTextRequest) returns (SendMessageResponse);
+  rpc SendText(SendTextRequest) returns (SendMessageResponseReply);
   // 发送带网页标题、描述和预览图的链接，支持说明和提及。
   // @x-platforms ["web","ios","android"]
-  rpc SendLink(SendLinkRequest) returns (SendMessageResponse);
+  rpc SendLink(SendLinkRequest) returns (SendMessageResponseReply);
   // 发送由联系人名称和手机号生成的名片，不修改通讯录。
   // @x-platforms ["web","ios","android"]
-  rpc SendContact(SendContactRequest) returns (SendMessageResponse);
+  rpc SendContact(SendContactRequest) returns (SendMessageResponseReply);
   // 按经纬度发送静态位置，零度是有效坐标。
   // @x-platforms ["web","ios","android"]
-  rpc SendLocation(SendLocationRequest) returns (SendMessageResponse);
+  rpc SendLocation(SendLocationRequest) returns (SendMessageResponseReply);
   // 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
   // @x-platforms ["web","ios","android"]
-  rpc SendImage(SendVisualRequest) returns (SendMessageResponse);
+  rpc SendImage(SendVisualRequest) returns (SendMessageResponseReply);
   // 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
   // @x-platforms ["web","ios","android"]
-  rpc SendVideo(SendVisualRequest) returns (SendMessageResponse);
+  rpc SendVideo(SendVisualRequest) returns (SendMessageResponseReply);
   // 使用 cdn_link 发送普通音频或 Ogg Opus 语音。
   // @x-platforms ["web","ios","android"]
-  rpc SendAudio(SendAudioRequest) returns (SendMessageResponse);
+  rpc SendAudio(SendAudioRequest) returns (SendMessageResponseReply);
   // 使用 cdn_link 发送文件，可指定显示名称和说明。
   // @x-platforms ["web","ios","android"]
-  rpc SendFile(SendFileRequest) returns (SendMessageResponse);
+  rpc SendFile(SendFileRequest) returns (SendMessageResponseReply);
   // 使用 cdn_link 发送静态或动态 WebP 贴纸。
   // @x-platforms ["web","ios","android"]
-  rpc SendSticker(SendMediaRequest) returns (SendMessageResponse);
+  rpc SendSticker(SendMediaRequest) returns (SendMessageResponseReply);
   // 发送单张交互卡片或多张轮播卡片，支持图片、页脚及链接、拨号、复制（仅限商业账号使用）、快捷回复、位置请求、联系人信息请求、语音和视频通话按钮。
   // @x-platforms ["web","ios","android"]
-  rpc SendInteractive(SendInteractiveRequest) returns (SendMessageResponse);
+  rpc SendInteractive(SendInteractiveRequest) returns (SendMessageResponseReply);
   // 按选项顺序创建单选或多选投票。
   // @x-platforms ["web","ios","android"]
-  rpc SendPoll(SendPollRequest) returns (SendMessageResponse);
+  rpc SendPoll(SendPollRequest) returns (SendMessageResponseReply);
   // 更新账号在线状态，不断开连接，不生成消息 ID。
   // @x-platforms ["web","ios","android"]
-  rpc SendPresence(SendPresenceRequest) returns (Empty);
+  rpc SendPresence(SendPresenceRequest) returns (EmptyReply);
   // 向指定会话发送开始或停止输入提示，不生成消息 ID。
   // @x-platforms ["web","ios","android"]
-  rpc SendChatPresence(SendChatPresenceRequest) returns (Empty);
+  rpc SendChatPresence(SendChatPresenceRequest) returns (EmptyReply);
   // 默认从本账号删除并同步关联设备，选择对所有人删除时发送撤回请求。
   // @x-platforms ["web","ios","android"]
-  rpc DeleteMessage(DeleteMessageRequest) returns (Empty);
+  rpc DeleteMessage(DeleteMessageRequest) returns (EmptyReply);
   // 发送表情回应，空表情取消回应，返回本次回应的发送结果。
   // @x-platforms ["web","ios","android"]
-  rpc ReactMessage(ReactMessageRequest) returns (SendMessageResponse);
+  rpc ReactMessage(ReactMessageRequest) returns (SendMessageResponseReply);
   // 在发送后 15 分钟内编辑本账号的文本消息，返回本次编辑的发送结果。
   // @x-platforms ["web","ios","android"]
-  rpc EditMessage(EditMessageRequest) returns (SendMessageResponse);
+  rpc EditMessage(EditMessageRequest) returns (SendMessageResponseReply);
   // 向同一会话的同一发送人确认一条或多条消息已读。
   // @x-platforms ["web","ios","android"]
-  rpc MarkAsRead(MarkAsReadRequest) returns (Empty);
+  rpc MarkAsRead(MarkAsReadRequest) returns (EmptyReply);
   // 为原消息添加星标并同步本账号关联设备。
   // @x-platforms ["web","ios","android"]
-  rpc StarMessage(MessageReference) returns (Empty);
+  rpc StarMessage(MessageReference) returns (EmptyReply);
   // 取消原消息的星标并同步本账号关联设备。
   // @x-platforms ["web","ios","android"]
-  rpc UnstarMessage(MessageReference) returns (Empty);
+  rpc UnstarMessage(MessageReference) returns (EmptyReply);
   // 使用原文或已有媒体凭据转发到目标会话，不读取聊天历史。
   // @x-platforms ["web","ios","android"]
-  rpc ForwardMessage(ForwardMessageRequest) returns (SendMessageResponse);
+  rpc ForwardMessage(ForwardMessageRequest) returns (SendMessageResponseReply);
   // 查询本设备收到的单聊或群聊送达、已读和播放回执，重启或删除设备后清空。
   // @x-platforms ["web","ios","android"]
-  rpc MessageInfo(MessageInfoRequest) returns (MessageInfoResponse);
+  rpc MessageInfo(MessageInfoRequest) returns (MessageInfoResponseReply);
 }
 
 // 供业务端在发送前关联回执。
@@ -185,6 +185,8 @@ message CDNLinkRequest {
   string url = 4;
   // 可选，原始文件名，文件消息默认使用该名称。
   string file_name = 5;
+  // 本地文件声明的 MIME 类型；URL 上传仍使用远端响应的 Content-Type。
+  string content_type = 6;
 }
 
 // 跨账号和服务器复用的媒体信息。
@@ -565,12 +567,104 @@ message GenerateMessageIDsRequest {
 
 // 单台设备的生成结果。
 message MessageIDList {
-  // 按设备平台生成的消息 ID，设备不存在时为空数组。
+  // 按设备平台生成的消息 ID，数量与本项 count 一致。
   repeated string message_ids = 1;
 }
 
 // 按设备返回批量生成的消息 ID。
 message GenerateMessageIDsResponse {
-  // 键为设备 ID，值为该设备的消息 ID 列表。
-  map<string, MessageIDList> results = 1;
+  // 原始输入项数。
+  int32 total = 1;
+  // 已确认成功的项数。
+  int32 success = 2;
+  // 按输入顺序返回，保留重复项和未执行项。
+  repeated MessageIDsResult items = 3;
+}
+
+// CDNLinkResponseReply 统一返回大类码、细分码和强类型业务结果。
+message CDNLinkResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  CDNLinkResponse results = 4;
+}
+
+// DownloadMediaResponseReply 统一返回大类码、细分码和强类型业务结果。
+message DownloadMediaResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  DownloadMediaResponse results = 4;
+}
+
+// GenerateMessageIDsResponseReply 统一返回大类码、细分码和强类型业务结果。
+message GenerateMessageIDsResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GenerateMessageIDsResponse results = 4;
+}
+
+// MessageIDResponseReply 统一返回大类码、细分码和强类型业务结果。
+message MessageIDResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  MessageIDResponse results = 4;
+}
+
+// MessageInfoResponseReply 统一返回大类码、细分码和强类型业务结果。
+message MessageInfoResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  MessageInfoResponse results = 4;
+}
+
+// SendMessageResponseReply 统一返回大类码、细分码和强类型业务结果。
+message SendMessageResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  SendMessageResponse results = 4;
+}
+
+// 单个输入设备的消息 ID 生成结果。
+message MessageIDsResult {
+  // 原始输入标识。
+  string device_id = 1;
+  // 200 成功、400 明确失败、502 未确认、500 内部异常。
+  int32 code = 2;
+  // 实际结果说明，不用于程序分类。
+  string message = 3;
+  // 固定的 16 个细分码之一。
+  string wa_code = 4;
+  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
+  bool attempted = 5;
+  // 本项实际数据或已发生的结果，未提供为空。
+  MessageIDList results = 6;
 }

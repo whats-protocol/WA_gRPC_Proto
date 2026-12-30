@@ -489,6 +489,79 @@ func (x *ClearChatRequest) GetChatId() string {
 	return ""
 }
 
+// ChatListReply 统一返回大类码、细分码和强类型业务结果。
+type ChatListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *ChatList `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChatListReply) Reset() {
+	*x = ChatListReply{}
+	mi := &file_chat_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChatListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChatListReply) ProtoMessage() {}
+
+func (x *ChatListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_chat_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChatListReply.ProtoReflect.Descriptor instead.
+func (*ChatListReply) Descriptor() ([]byte, []int) {
+	return file_chat_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ChatListReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ChatListReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ChatListReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *ChatListReply) GetResults() *ChatList {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_chat_proto protoreflect.FileDescriptor
 
 const file_chat_proto_rawDesc = "" +
@@ -531,13 +604,18 @@ const file_chat_proto_rawDesc = "" +
 	"\t_archived\"H\n" +
 	"\x10ClearChatRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x17\n" +
-	"\achat_id\x18\x02 \x01(\tR\x06chatId2\x82\x02\n" +
-	"\x04Chat\x12/\n" +
-	"\tListChats\x12\x14.wa.ListChatsRequest\x1a\f.wa.ChatList\x12(\n" +
-	"\aPinChat\x12\x12.wa.PinChatRequest\x1a\t.wa.Empty\x12?\n" +
-	"\x14SetDisappearingTimer\x12\x1c.wa.DisappearingTimerRequest\x1a\t.wa.Empty\x120\n" +
-	"\vArchiveChat\x12\x16.wa.ArchiveChatRequest\x1a\t.wa.Empty\x12,\n" +
-	"\tClearChat\x12\x14.wa.ClearChatRequest\x1a\t.wa.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\achat_id\x18\x02 \x01(\tR\x06chatId\"~\n" +
+	"\rChatListReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12&\n" +
+	"\aresults\x18\x04 \x01(\v2\f.wa.ChatListR\aresults2\x9b\x02\n" +
+	"\x04Chat\x124\n" +
+	"\tListChats\x12\x14.wa.ListChatsRequest\x1a\x11.wa.ChatListReply\x12-\n" +
+	"\aPinChat\x12\x12.wa.PinChatRequest\x1a\x0e.wa.EmptyReply\x12D\n" +
+	"\x14SetDisappearingTimer\x12\x1c.wa.DisappearingTimerRequest\x1a\x0e.wa.EmptyReply\x125\n" +
+	"\vArchiveChat\x12\x16.wa.ArchiveChatRequest\x1a\x0e.wa.EmptyReply\x121\n" +
+	"\tClearChat\x12\x14.wa.ClearChatRequest\x1a\x0e.wa.EmptyReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_chat_proto_rawDescOnce sync.Once
@@ -551,7 +629,7 @@ func file_chat_proto_rawDescGZIP() []byte {
 	return file_chat_proto_rawDescData
 }
 
-var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_chat_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_chat_proto_goTypes = []any{
 	(*ListChatsRequest)(nil),         // 0: wa.ListChatsRequest
 	(*ChatList)(nil),                 // 1: wa.ChatList
@@ -560,25 +638,27 @@ var file_chat_proto_goTypes = []any{
 	(*DisappearingTimerRequest)(nil), // 4: wa.DisappearingTimerRequest
 	(*ArchiveChatRequest)(nil),       // 5: wa.ArchiveChatRequest
 	(*ClearChatRequest)(nil),         // 6: wa.ClearChatRequest
-	(*Empty)(nil),                    // 7: wa.Empty
+	(*ChatListReply)(nil),            // 7: wa.ChatListReply
+	(*EmptyReply)(nil),               // 8: wa.EmptyReply
 }
 var file_chat_proto_depIdxs = []int32{
 	2, // 0: wa.ChatList.chats:type_name -> wa.ChatInfo
-	0, // 1: wa.Chat.ListChats:input_type -> wa.ListChatsRequest
-	3, // 2: wa.Chat.PinChat:input_type -> wa.PinChatRequest
-	4, // 3: wa.Chat.SetDisappearingTimer:input_type -> wa.DisappearingTimerRequest
-	5, // 4: wa.Chat.ArchiveChat:input_type -> wa.ArchiveChatRequest
-	6, // 5: wa.Chat.ClearChat:input_type -> wa.ClearChatRequest
-	1, // 6: wa.Chat.ListChats:output_type -> wa.ChatList
-	7, // 7: wa.Chat.PinChat:output_type -> wa.Empty
-	7, // 8: wa.Chat.SetDisappearingTimer:output_type -> wa.Empty
-	7, // 9: wa.Chat.ArchiveChat:output_type -> wa.Empty
-	7, // 10: wa.Chat.ClearChat:output_type -> wa.Empty
-	6, // [6:11] is the sub-list for method output_type
-	1, // [1:6] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1, // 1: wa.ChatListReply.results:type_name -> wa.ChatList
+	0, // 2: wa.Chat.ListChats:input_type -> wa.ListChatsRequest
+	3, // 3: wa.Chat.PinChat:input_type -> wa.PinChatRequest
+	4, // 4: wa.Chat.SetDisappearingTimer:input_type -> wa.DisappearingTimerRequest
+	5, // 5: wa.Chat.ArchiveChat:input_type -> wa.ArchiveChatRequest
+	6, // 6: wa.Chat.ClearChat:input_type -> wa.ClearChatRequest
+	7, // 7: wa.Chat.ListChats:output_type -> wa.ChatListReply
+	8, // 8: wa.Chat.PinChat:output_type -> wa.EmptyReply
+	8, // 9: wa.Chat.SetDisappearingTimer:output_type -> wa.EmptyReply
+	8, // 10: wa.Chat.ArchiveChat:output_type -> wa.EmptyReply
+	8, // 11: wa.Chat.ClearChat:output_type -> wa.EmptyReply
+	7, // [7:12] is the sub-list for method output_type
+	2, // [2:7] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_chat_proto_init() }
@@ -598,7 +678,7 @@ func file_chat_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_chat_proto_rawDesc), len(file_chat_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   8,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

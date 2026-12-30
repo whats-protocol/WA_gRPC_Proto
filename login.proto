@@ -10,45 +10,45 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // WA登录
 service WALogin {
-  // 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 details 返回 DeviceInfo。
+  // 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 results 返回已保存的 DeviceInfo。
   // @x-platforms ["ios","android"]
-  rpc MigrateBusiness(MigrateBusinessRequest) returns (DeviceInfo);
+  rpc MigrateBusiness(MigrateBusinessRequest) returns (DeviceInfoReply);
 
   // 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
   // @x-platforms ["web","ios","android"]
-  rpc LoginQR(LoginQRRequest) returns (LoginQRResponse);
+  rpc LoginQR(LoginQRRequest) returns (LoginQRResponseReply);
 
   // 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
   // @x-platforms ["web"]
-  rpc LoginCode(LoginCodeRequest) returns (LoginCodeResponse);
+  rpc LoginCode(LoginCodeRequest) returns (LoginCodeResponseReply);
 
-  // 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+  // 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
   // @x-platforms ["web"]
-  rpc Login5(Login5Request) returns (DeviceInfo);
+  rpc Login5(Login5Request) returns (DeviceInfoReply);
 
-  // 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+  // 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
   // @x-platforms ["ios","android"]
-  rpc Login6(Login6Request) returns (DeviceInfo);
+  rpc Login6(Login6Request) returns (DeviceInfoReply);
 
-  // 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+  // 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
   // @x-platforms ["ios","android","web"]
-  rpc LoginJSON(LoginJSONRequest) returns (DeviceInfo);
+  rpc LoginJSON(LoginJSONRequest) returns (DeviceInfoReply);
 
   // 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
   // @x-platforms ["ios","android"]
-  rpc Companion6(Companion6Request) returns (CompanionResponse);
+  rpc Companion6(Companion6Request) returns (CompanionResponseReply);
 
   // 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
   // @x-platforms ["ios","android"]
-  rpc CompanionJSON(CompanionJSONRequest) returns (CompanionResponse);
+  rpc CompanionJSON(CompanionJSONRequest) returns (CompanionResponseReply);
 
   // 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
   // @x-platforms ["ios","android"]
-  rpc Companion(CompanionRequest) returns (CompanionResponse);
+  rpc Companion(CompanionRequest) returns (CompanionResponseReply);
 
   // 恢复已配对账号的连接，等待本次登录结果。
   // @x-platforms ["web","ios","android"]
-  rpc Reconnect(DeviceRequest) returns (AccountStatus);
+  rpc Reconnect(DeviceRequest) returns (AccountStatusReply);
 }
 
 // 个人主设备升级商业号，支持同平台和跨平台。
@@ -175,4 +175,40 @@ message CompanionResponse {
   DeviceInfo device = 1;
   // all-params 格式完整参数 JSON 文本，可供 JSON 登录使用。
   string device_json = 2;
+}
+
+// CompanionResponseReply 统一返回大类码、细分码和强类型业务结果。
+message CompanionResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  CompanionResponse results = 4;
+}
+
+// LoginCodeResponseReply 统一返回大类码、细分码和强类型业务结果。
+message LoginCodeResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  LoginCodeResponse results = 4;
+}
+
+// LoginQRResponseReply 统一返回大类码、细分码和强类型业务结果。
+message LoginQRResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  LoginQRResponse results = 4;
 }

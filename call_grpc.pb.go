@@ -37,25 +37,25 @@ const (
 type CallClient interface {
 	// 向单个联系人发起语音或视频通话，媒体连通后播放指定文件一次。
 	// @x-platforms ["ios","android"]
-	StartCall(ctx context.Context, in *StartCallRequest, opts ...grpc.CallOption) (*CallResult, error)
+	StartCall(ctx context.Context, in *StartCallRequest, opts ...grpc.CallOption) (*CallResultReply, error)
 	// 按来电类型接听语音或视频通话，媒体连通后播放指定文件一次。
 	// @x-platforms ["ios","android"]
-	AnswerCall(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*CallResult, error)
+	AnswerCall(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*CallResultReply, error)
 	// 拒接尚未接听的语音或视频来电。
 	// @x-platforms ["ios","android"]
-	RejectCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error)
+	RejectCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 取消去电或结束已接听的通话。
 	// @x-platforms ["ios","android"]
-	EndCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error)
+	EndCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 读取本机通话状态，空闲时返回 idle。
 	// @x-platforms ["ios","android"]
-	GetCurrentCall(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CallInfo, error)
+	GetCurrentCall(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CallInfoReply, error)
 	// 按当前通话类型替换文件，从头播放一次，不循环。
 	// @x-platforms ["ios","android"]
-	PlayCallMedia(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*Empty, error)
+	PlayCallMedia(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 停止播放文件，保持通话。
 	// @x-platforms ["ios","android"]
-	StopCallMedia(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error)
+	StopCallMedia(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 实时拉取对方 32 kHz 单声道 PCM S16LE 音频，挂断后结束。
 	// @x-platforms ["ios","android"]
 	SubscribeCallAudio(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (Call_SubscribeCallAudioClient, error)
@@ -69,8 +69,8 @@ func NewCallClient(cc grpc.ClientConnInterface) CallClient {
 	return &callClient{cc}
 }
 
-func (c *callClient) StartCall(ctx context.Context, in *StartCallRequest, opts ...grpc.CallOption) (*CallResult, error) {
-	out := new(CallResult)
+func (c *callClient) StartCall(ctx context.Context, in *StartCallRequest, opts ...grpc.CallOption) (*CallResultReply, error) {
+	out := new(CallResultReply)
 	err := c.cc.Invoke(ctx, Call_StartCall_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -78,8 +78,8 @@ func (c *callClient) StartCall(ctx context.Context, in *StartCallRequest, opts .
 	return out, nil
 }
 
-func (c *callClient) AnswerCall(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*CallResult, error) {
-	out := new(CallResult)
+func (c *callClient) AnswerCall(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*CallResultReply, error) {
+	out := new(CallResultReply)
 	err := c.cc.Invoke(ctx, Call_AnswerCall_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -87,8 +87,8 @@ func (c *callClient) AnswerCall(ctx context.Context, in *CallMediaRequest, opts 
 	return out, nil
 }
 
-func (c *callClient) RejectCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *callClient) RejectCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Call_RejectCall_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -96,8 +96,8 @@ func (c *callClient) RejectCall(ctx context.Context, in *CallRequest, opts ...gr
 	return out, nil
 }
 
-func (c *callClient) EndCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *callClient) EndCall(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Call_EndCall_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -105,8 +105,8 @@ func (c *callClient) EndCall(ctx context.Context, in *CallRequest, opts ...grpc.
 	return out, nil
 }
 
-func (c *callClient) GetCurrentCall(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CallInfo, error) {
-	out := new(CallInfo)
+func (c *callClient) GetCurrentCall(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CallInfoReply, error) {
+	out := new(CallInfoReply)
 	err := c.cc.Invoke(ctx, Call_GetCurrentCall_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -114,8 +114,8 @@ func (c *callClient) GetCurrentCall(ctx context.Context, in *DeviceRequest, opts
 	return out, nil
 }
 
-func (c *callClient) PlayCallMedia(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *callClient) PlayCallMedia(ctx context.Context, in *CallMediaRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Call_PlayCallMedia_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -123,8 +123,8 @@ func (c *callClient) PlayCallMedia(ctx context.Context, in *CallMediaRequest, op
 	return out, nil
 }
 
-func (c *callClient) StopCallMedia(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *callClient) StopCallMedia(ctx context.Context, in *CallRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Call_StopCallMedia_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -148,7 +148,7 @@ func (c *callClient) SubscribeCallAudio(ctx context.Context, in *CallRequest, op
 }
 
 type Call_SubscribeCallAudioClient interface {
-	Recv() (*CallAudioFrame, error)
+	Recv() (*CallAudioFrameReply, error)
 	grpc.ClientStream
 }
 
@@ -156,8 +156,8 @@ type callSubscribeCallAudioClient struct {
 	grpc.ClientStream
 }
 
-func (x *callSubscribeCallAudioClient) Recv() (*CallAudioFrame, error) {
-	m := new(CallAudioFrame)
+func (x *callSubscribeCallAudioClient) Recv() (*CallAudioFrameReply, error) {
+	m := new(CallAudioFrameReply)
 	if err := x.ClientStream.RecvMsg(m); err != nil {
 		return nil, err
 	}
@@ -170,25 +170,25 @@ func (x *callSubscribeCallAudioClient) Recv() (*CallAudioFrame, error) {
 type CallServer interface {
 	// 向单个联系人发起语音或视频通话，媒体连通后播放指定文件一次。
 	// @x-platforms ["ios","android"]
-	StartCall(context.Context, *StartCallRequest) (*CallResult, error)
+	StartCall(context.Context, *StartCallRequest) (*CallResultReply, error)
 	// 按来电类型接听语音或视频通话，媒体连通后播放指定文件一次。
 	// @x-platforms ["ios","android"]
-	AnswerCall(context.Context, *CallMediaRequest) (*CallResult, error)
+	AnswerCall(context.Context, *CallMediaRequest) (*CallResultReply, error)
 	// 拒接尚未接听的语音或视频来电。
 	// @x-platforms ["ios","android"]
-	RejectCall(context.Context, *CallRequest) (*Empty, error)
+	RejectCall(context.Context, *CallRequest) (*EmptyReply, error)
 	// 取消去电或结束已接听的通话。
 	// @x-platforms ["ios","android"]
-	EndCall(context.Context, *CallRequest) (*Empty, error)
+	EndCall(context.Context, *CallRequest) (*EmptyReply, error)
 	// 读取本机通话状态，空闲时返回 idle。
 	// @x-platforms ["ios","android"]
-	GetCurrentCall(context.Context, *DeviceRequest) (*CallInfo, error)
+	GetCurrentCall(context.Context, *DeviceRequest) (*CallInfoReply, error)
 	// 按当前通话类型替换文件，从头播放一次，不循环。
 	// @x-platforms ["ios","android"]
-	PlayCallMedia(context.Context, *CallMediaRequest) (*Empty, error)
+	PlayCallMedia(context.Context, *CallMediaRequest) (*EmptyReply, error)
 	// 停止播放文件，保持通话。
 	// @x-platforms ["ios","android"]
-	StopCallMedia(context.Context, *CallRequest) (*Empty, error)
+	StopCallMedia(context.Context, *CallRequest) (*EmptyReply, error)
 	// 实时拉取对方 32 kHz 单声道 PCM S16LE 音频，挂断后结束。
 	// @x-platforms ["ios","android"]
 	SubscribeCallAudio(*CallRequest, Call_SubscribeCallAudioServer) error
@@ -199,25 +199,25 @@ type CallServer interface {
 type UnimplementedCallServer struct {
 }
 
-func (UnimplementedCallServer) StartCall(context.Context, *StartCallRequest) (*CallResult, error) {
+func (UnimplementedCallServer) StartCall(context.Context, *StartCallRequest) (*CallResultReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StartCall not implemented")
 }
-func (UnimplementedCallServer) AnswerCall(context.Context, *CallMediaRequest) (*CallResult, error) {
+func (UnimplementedCallServer) AnswerCall(context.Context, *CallMediaRequest) (*CallResultReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AnswerCall not implemented")
 }
-func (UnimplementedCallServer) RejectCall(context.Context, *CallRequest) (*Empty, error) {
+func (UnimplementedCallServer) RejectCall(context.Context, *CallRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RejectCall not implemented")
 }
-func (UnimplementedCallServer) EndCall(context.Context, *CallRequest) (*Empty, error) {
+func (UnimplementedCallServer) EndCall(context.Context, *CallRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method EndCall not implemented")
 }
-func (UnimplementedCallServer) GetCurrentCall(context.Context, *DeviceRequest) (*CallInfo, error) {
+func (UnimplementedCallServer) GetCurrentCall(context.Context, *DeviceRequest) (*CallInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCurrentCall not implemented")
 }
-func (UnimplementedCallServer) PlayCallMedia(context.Context, *CallMediaRequest) (*Empty, error) {
+func (UnimplementedCallServer) PlayCallMedia(context.Context, *CallMediaRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PlayCallMedia not implemented")
 }
-func (UnimplementedCallServer) StopCallMedia(context.Context, *CallRequest) (*Empty, error) {
+func (UnimplementedCallServer) StopCallMedia(context.Context, *CallRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StopCallMedia not implemented")
 }
 func (UnimplementedCallServer) SubscribeCallAudio(*CallRequest, Call_SubscribeCallAudioServer) error {
@@ -371,7 +371,7 @@ func _Call_SubscribeCallAudio_Handler(srv interface{}, stream grpc.ServerStream)
 }
 
 type Call_SubscribeCallAudioServer interface {
-	Send(*CallAudioFrame) error
+	Send(*CallAudioFrameReply) error
 	grpc.ServerStream
 }
 
@@ -379,7 +379,7 @@ type callSubscribeCallAudioServer struct {
 	grpc.ServerStream
 }
 
-func (x *callSubscribeCallAudioServer) Send(m *CallAudioFrame) error {
+func (x *callSubscribeCallAudioServer) Send(m *CallAudioFrameReply) error {
 	return x.ServerStream.SendMsg(m)
 }
 

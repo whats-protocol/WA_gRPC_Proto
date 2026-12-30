@@ -37,28 +37,28 @@ const (
 type DeviceClient interface {
 	// 新建离线设备，返回实际分配的设备 ID。
 	// @x-platforms ["web","ios","android"]
-	Create(ctx context.Context, in *CreateDeviceRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	Create(ctx context.Context, in *CreateDeviceRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 	// 获取指定设备的信息。
 	// @x-platforms ["web","ios","android"]
-	Get(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	Get(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 	// 按请求顺序返回本机存在的设备，未指定设备 ID 时返回全部设备。
 	// @x-platforms ["web","ios","android"]
-	List(ctx context.Context, in *DeviceListRequest, opts ...grpc.CallOption) (*DeviceList, error)
+	List(ctx context.Context, in *DeviceListRequest, opts ...grpc.CallOption) (*DeviceListReply, error)
 	// 获取设备总数和在线数。
 	// @x-platforms ["web","ios","android"]
-	Counts(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceCounts, error)
+	Counts(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceCountsReply, error)
 	// 查询当前协议节点的身份、监听端口、设备统计和资源使用情况。
 	// @x-platforms ["web","ios","android"]
-	AppInfo(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AppInfoResponse, error)
+	AppInfo(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AppInfoResponseReply, error)
 	// 修改设备代理，下次连接生效。
 	// @x-platforms ["web","ios","android"]
-	SetProxy(ctx context.Context, in *SetProxyRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetProxy(ctx context.Context, in *SetProxyRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 手动断开并保留设备数据，调用断线重连后才恢复连接。
 	// @x-platforms ["web","ios","android"]
-	Disconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*Empty, error)
+	Disconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 删除设备及其全部本地数据。
 	// @x-platforms ["web","ios","android"]
-	Delete(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*Empty, error)
+	Delete(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 }
 
 type deviceClient struct {
@@ -69,8 +69,8 @@ func NewDeviceClient(cc grpc.ClientConnInterface) DeviceClient {
 	return &deviceClient{cc}
 }
 
-func (c *deviceClient) Create(ctx context.Context, in *CreateDeviceRequest, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *deviceClient) Create(ctx context.Context, in *CreateDeviceRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, Device_Create_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -78,8 +78,8 @@ func (c *deviceClient) Create(ctx context.Context, in *CreateDeviceRequest, opts
 	return out, nil
 }
 
-func (c *deviceClient) Get(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *deviceClient) Get(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, Device_Get_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -87,8 +87,8 @@ func (c *deviceClient) Get(ctx context.Context, in *DeviceRequest, opts ...grpc.
 	return out, nil
 }
 
-func (c *deviceClient) List(ctx context.Context, in *DeviceListRequest, opts ...grpc.CallOption) (*DeviceList, error) {
-	out := new(DeviceList)
+func (c *deviceClient) List(ctx context.Context, in *DeviceListRequest, opts ...grpc.CallOption) (*DeviceListReply, error) {
+	out := new(DeviceListReply)
 	err := c.cc.Invoke(ctx, Device_List_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -96,8 +96,8 @@ func (c *deviceClient) List(ctx context.Context, in *DeviceListRequest, opts ...
 	return out, nil
 }
 
-func (c *deviceClient) Counts(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceCounts, error) {
-	out := new(DeviceCounts)
+func (c *deviceClient) Counts(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*DeviceCountsReply, error) {
+	out := new(DeviceCountsReply)
 	err := c.cc.Invoke(ctx, Device_Counts_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -105,8 +105,8 @@ func (c *deviceClient) Counts(ctx context.Context, in *Empty, opts ...grpc.CallO
 	return out, nil
 }
 
-func (c *deviceClient) AppInfo(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AppInfoResponse, error) {
-	out := new(AppInfoResponse)
+func (c *deviceClient) AppInfo(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AppInfoResponseReply, error) {
+	out := new(AppInfoResponseReply)
 	err := c.cc.Invoke(ctx, Device_AppInfo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -114,8 +114,8 @@ func (c *deviceClient) AppInfo(ctx context.Context, in *Empty, opts ...grpc.Call
 	return out, nil
 }
 
-func (c *deviceClient) SetProxy(ctx context.Context, in *SetProxyRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *deviceClient) SetProxy(ctx context.Context, in *SetProxyRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Device_SetProxy_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -123,8 +123,8 @@ func (c *deviceClient) SetProxy(ctx context.Context, in *SetProxyRequest, opts .
 	return out, nil
 }
 
-func (c *deviceClient) Disconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *deviceClient) Disconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Device_Disconnect_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -132,8 +132,8 @@ func (c *deviceClient) Disconnect(ctx context.Context, in *DeviceRequest, opts .
 	return out, nil
 }
 
-func (c *deviceClient) Delete(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *deviceClient) Delete(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Device_Delete_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -147,28 +147,28 @@ func (c *deviceClient) Delete(ctx context.Context, in *DeviceRequest, opts ...gr
 type DeviceServer interface {
 	// 新建离线设备，返回实际分配的设备 ID。
 	// @x-platforms ["web","ios","android"]
-	Create(context.Context, *CreateDeviceRequest) (*DeviceInfo, error)
+	Create(context.Context, *CreateDeviceRequest) (*DeviceInfoReply, error)
 	// 获取指定设备的信息。
 	// @x-platforms ["web","ios","android"]
-	Get(context.Context, *DeviceRequest) (*DeviceInfo, error)
+	Get(context.Context, *DeviceRequest) (*DeviceInfoReply, error)
 	// 按请求顺序返回本机存在的设备，未指定设备 ID 时返回全部设备。
 	// @x-platforms ["web","ios","android"]
-	List(context.Context, *DeviceListRequest) (*DeviceList, error)
+	List(context.Context, *DeviceListRequest) (*DeviceListReply, error)
 	// 获取设备总数和在线数。
 	// @x-platforms ["web","ios","android"]
-	Counts(context.Context, *Empty) (*DeviceCounts, error)
+	Counts(context.Context, *Empty) (*DeviceCountsReply, error)
 	// 查询当前协议节点的身份、监听端口、设备统计和资源使用情况。
 	// @x-platforms ["web","ios","android"]
-	AppInfo(context.Context, *Empty) (*AppInfoResponse, error)
+	AppInfo(context.Context, *Empty) (*AppInfoResponseReply, error)
 	// 修改设备代理，下次连接生效。
 	// @x-platforms ["web","ios","android"]
-	SetProxy(context.Context, *SetProxyRequest) (*Empty, error)
+	SetProxy(context.Context, *SetProxyRequest) (*EmptyReply, error)
 	// 手动断开并保留设备数据，调用断线重连后才恢复连接。
 	// @x-platforms ["web","ios","android"]
-	Disconnect(context.Context, *DeviceRequest) (*Empty, error)
+	Disconnect(context.Context, *DeviceRequest) (*EmptyReply, error)
 	// 删除设备及其全部本地数据。
 	// @x-platforms ["web","ios","android"]
-	Delete(context.Context, *DeviceRequest) (*Empty, error)
+	Delete(context.Context, *DeviceRequest) (*EmptyReply, error)
 	mustEmbedUnimplementedDeviceServer()
 }
 
@@ -176,28 +176,28 @@ type DeviceServer interface {
 type UnimplementedDeviceServer struct {
 }
 
-func (UnimplementedDeviceServer) Create(context.Context, *CreateDeviceRequest) (*DeviceInfo, error) {
+func (UnimplementedDeviceServer) Create(context.Context, *CreateDeviceRequest) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Create not implemented")
 }
-func (UnimplementedDeviceServer) Get(context.Context, *DeviceRequest) (*DeviceInfo, error) {
+func (UnimplementedDeviceServer) Get(context.Context, *DeviceRequest) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Get not implemented")
 }
-func (UnimplementedDeviceServer) List(context.Context, *DeviceListRequest) (*DeviceList, error) {
+func (UnimplementedDeviceServer) List(context.Context, *DeviceListRequest) (*DeviceListReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method List not implemented")
 }
-func (UnimplementedDeviceServer) Counts(context.Context, *Empty) (*DeviceCounts, error) {
+func (UnimplementedDeviceServer) Counts(context.Context, *Empty) (*DeviceCountsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Counts not implemented")
 }
-func (UnimplementedDeviceServer) AppInfo(context.Context, *Empty) (*AppInfoResponse, error) {
+func (UnimplementedDeviceServer) AppInfo(context.Context, *Empty) (*AppInfoResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AppInfo not implemented")
 }
-func (UnimplementedDeviceServer) SetProxy(context.Context, *SetProxyRequest) (*Empty, error) {
+func (UnimplementedDeviceServer) SetProxy(context.Context, *SetProxyRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetProxy not implemented")
 }
-func (UnimplementedDeviceServer) Disconnect(context.Context, *DeviceRequest) (*Empty, error) {
+func (UnimplementedDeviceServer) Disconnect(context.Context, *DeviceRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Disconnect not implemented")
 }
-func (UnimplementedDeviceServer) Delete(context.Context, *DeviceRequest) (*Empty, error) {
+func (UnimplementedDeviceServer) Delete(context.Context, *DeviceRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Delete not implemented")
 }
 func (UnimplementedDeviceServer) mustEmbedUnimplementedDeviceServer() {}

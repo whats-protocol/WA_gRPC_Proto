@@ -11,27 +11,27 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Contact {
   // 拉黑或解除拉黑指定联系人，按 WhatsApp 返回的名单更新本机黑名单。
   // @x-platforms ["web","ios","android"]
-  rpc BlockContact(BlockContactRequest) returns (Empty);
+  rpc BlockContact(BlockContactRequest) returns (EmptyReply);
 
   // 添加一个联系人并返回 WA 地址和保存的全名，Web 还会请求主手机保存到系统通讯录。
   // @x-platforms ["web","ios","android"]
-  rpc AddContact(AddContactRequest) returns (AddedContact);
+  rpc AddContact(AddContactRequest) returns (AddedContactReply);
 
   // 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
   // @x-platforms ["web","ios","android"]
-  rpc SyncContacts(SyncContactsRequest) returns (SyncContactsResponse);
+  rpc SyncContacts(SyncContactsRequest) returns (SyncContactsResponseReply);
 
   // 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
   // @x-platforms ["web","ios","android"]
-  rpc SyncQR(SyncQRRequest) returns (SyncedContact);
+  rpc SyncQR(SyncQRRequest) returns (SyncedContactReply);
 
   // 从 WhatsApp 同步联系人后返回本机完整联系人列表。
   // @x-platforms ["web","ios","android"]
-  rpc Sync(DeviceRequest) returns (ContactList);
+  rpc Sync(DeviceRequest) returns (ContactListReply);
 
   // 获取供他人扫码添加本账号的联系人码和分享链接。
   // @x-platforms ["web","ios","android"]
-  rpc GetProfileQR(DeviceRequest) returns (ProfileQR);
+  rpc GetProfileQR(DeviceRequest) returns (ProfileQRReply);
 }
 
 // 设置指定联系人的黑名单状态。
@@ -94,14 +94,12 @@ message ContactInput {
 
 // 通讯录同步结果。
 message SyncContactsResponse {
-  // 提交的联系人总数。
+  // 原始输入项数。
   int32 total = 1;
-  // 同步成功的联系人数量。
+  // 已确认成功的项数。
   int32 success = 2;
-  // 成功联系人的号码及地址。
-  repeated SyncedContact contacts = 3;
-  // 失败的号码及原因。
-  repeated ContactFailure failed = 4;
+  // 按输入顺序返回，保留重复项和未执行项。
+  repeated ContactResult items = 3;
 }
 
 // 同步单个联系人。
@@ -124,16 +122,20 @@ message SyncedContact {
   string lid = 4;
 }
 
-// 单个联系人同步失败的原因。
-message ContactFailure {
-  // 提交的手机号码。
+// 联系人逐项同步结果。
+message ContactResult {
+  // 原始输入标识。
   string phone = 1;
-  // 本条联系人未同步成功的原因。
-  string reason = 2;
-  // WA 原始错误码，未提供时省略。
-  optional string wa_code = 3;
-  // WA 原始失败原因，未提供时省略。
-  optional string wa_reason = 4;
+  // 200 成功、400 明确失败、502 未确认、500 内部异常。
+  int32 code = 2;
+  // 实际结果说明，不用于程序分类。
+  string message = 3;
+  // 固定的 16 个细分码之一。
+  string wa_code = 4;
+  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
+  bool attempted = 5;
+  // 本项实际数据或已发生的结果，未提供为空。
+  SyncedContact results = 6;
 }
 
 // 设备已同步的联系人列表。
@@ -166,4 +168,64 @@ message ProfileQR {
   string code = 1;
   // 可直接生成二维码的分享链接。
   string link = 2;
+}
+
+// AddedContactReply 统一返回大类码、细分码和强类型业务结果。
+message AddedContactReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  AddedContact results = 4;
+}
+
+// ContactListReply 统一返回大类码、细分码和强类型业务结果。
+message ContactListReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  ContactList results = 4;
+}
+
+// ProfileQRReply 统一返回大类码、细分码和强类型业务结果。
+message ProfileQRReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  ProfileQR results = 4;
+}
+
+// SyncContactsResponseReply 统一返回大类码、细分码和强类型业务结果。
+message SyncContactsResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  SyncContactsResponse results = 4;
+}
+
+// SyncedContactReply 统一返回大类码、细分码和强类型业务结果。
+message SyncedContactReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  SyncedContact results = 4;
 }

@@ -55,82 +55,82 @@ const (
 type GroupClient interface {
 	// 查询本账号已加入的群组及本账号的群内角色。
 	// @x-platforms ["web","ios","android"]
-	ListGroups(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*GroupList, error)
+	ListGroups(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*GroupListReply, error)
 	// 从本账号已加入的群组中筛选社群父群。
 	// @x-platforms ["web","ios","android"]
-	ListCommunities(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CommunityList, error)
+	ListCommunities(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CommunityListReply, error)
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
-	GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error)
+	GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*AvatarReply, error)
 	// 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
 	// @x-platforms ["web","ios","android"]
-	CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreated, error)
+	CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreatedReply, error)
 	// 按群 JID 查询群资料、权限和成员。
 	// @x-platforms ["web","ios","android"]
-	GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetails, error)
+	GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetailsReply, error)
 	// 查询当前账号能否访问指定群组。
 	// @x-platforms ["web","ios","android"]
-	GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatus, error)
+	GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatusReply, error)
 	// 当前账号退出指定群组。
 	// @x-platforms ["web","ios","android"]
-	LeaveGroup(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*Empty, error)
+	LeaveGroup(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 查询指定群组成员的地址和角色。
 	// @x-platforms ["web","ios","android"]
-	ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipants, error)
+	ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipantsReply, error)
 	// 添加指定成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 移除指定成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	RemoveGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	RemoveGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 将指定成员提升为管理员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	PromoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	PromoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 通过链接入群，需审批时只提交申请。
 	// @x-platforms ["web","ios","android"]
-	JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResult, error)
+	JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResultReply, error)
 	// 预览邀请链接对应的群资料，不加入群组。
 	// @x-platforms ["web","ios","android"]
-	GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetails, error)
+	GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetailsReply, error)
 	// 查询现有群邀请链接或使旧链接失效并获取新链接。
 	// @x-platforms ["web","ios","android"]
-	GetGroupInviteLink(ctx context.Context, in *GroupInviteRequest, opts ...grpc.CallOption) (*GroupInviteLink, error)
+	GetGroupInviteLink(ctx context.Context, in *GroupInviteRequest, opts ...grpc.CallOption) (*GroupInviteLinkReply, error)
 	// 查询等待管理员审批的入群申请。
 	// @x-platforms ["web","ios","android"]
-	ListGroupJoinRequests(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupJoinRequests, error)
+	ListGroupJoinRequests(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupJoinRequestsReply, error)
 	// 批准指定成员的入群申请并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	ApproveGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	ApproveGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 拒绝指定成员的入群申请并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error)
+	RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
 	// 使用图片 cdn_link 设置群头像，明确传空字符串删除头像。
 	// @x-platforms ["web","ios","android"]
-	SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error)
+	SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest, opts ...grpc.CallOption) (*AvatarResultReply, error)
 	// 修改指定群组的名称。
 	// @x-platforms ["web","ios","android"]
-	SetGroupName(ctx context.Context, in *GroupNameRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupName(ctx context.Context, in *GroupNameRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 更新群描述，明确传空字符串清空描述。
 	// @x-platforms ["web","ios","android"]
-	SetGroupDescription(ctx context.Context, in *GroupDescriptionRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupDescription(ctx context.Context, in *GroupDescriptionRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 指定是否仅管理员能修改群资料。
 	// @x-platforms ["web","ios","android"]
-	SetGroupLocked(ctx context.Context, in *GroupLockedRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupLocked(ctx context.Context, in *GroupLockedRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 指定是否仅管理员能在群内发言。
 	// @x-platforms ["web","ios","android"]
-	SetGroupAnnounce(ctx context.Context, in *GroupAnnounceRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupAnnounce(ctx context.Context, in *GroupAnnounceRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 开启或关闭入群审批。
 	// @x-platforms ["web","ios","android"]
-	SetGroupJoinApproval(ctx context.Context, in *GroupJoinApprovalRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupJoinApproval(ctx context.Context, in *GroupJoinApprovalRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 指定是否允许普通成员直接添加群成员。
 	// @x-platforms ["web","ios","android"]
-	SetGroupMemberAddMode(ctx context.Context, in *GroupMemberAddModeRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupMemberAddMode(ctx context.Context, in *GroupMemberAddModeRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 指定是否允许普通成员通过链接邀请他人入群。
 	// @x-platforms ["web","ios","android"]
-	SetGroupLinkMode(ctx context.Context, in *GroupLinkModeRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetGroupLinkMode(ctx context.Context, in *GroupLinkModeRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 }
 
 type groupClient struct {
@@ -141,8 +141,8 @@ func NewGroupClient(cc grpc.ClientConnInterface) GroupClient {
 	return &groupClient{cc}
 }
 
-func (c *groupClient) ListGroups(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*GroupList, error) {
-	out := new(GroupList)
+func (c *groupClient) ListGroups(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*GroupListReply, error) {
+	out := new(GroupListReply)
 	err := c.cc.Invoke(ctx, Group_ListGroups_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -150,8 +150,8 @@ func (c *groupClient) ListGroups(ctx context.Context, in *DeviceRequest, opts ..
 	return out, nil
 }
 
-func (c *groupClient) ListCommunities(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CommunityList, error) {
-	out := new(CommunityList)
+func (c *groupClient) ListCommunities(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CommunityListReply, error) {
+	out := new(CommunityListReply)
 	err := c.cc.Invoke(ctx, Group_ListCommunities_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -159,8 +159,8 @@ func (c *groupClient) ListCommunities(ctx context.Context, in *DeviceRequest, op
 	return out, nil
 }
 
-func (c *groupClient) GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error) {
-	out := new(Avatar)
+func (c *groupClient) GetCommunityAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*AvatarReply, error) {
+	out := new(AvatarReply)
 	err := c.cc.Invoke(ctx, Group_GetCommunityAvatar_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -168,8 +168,8 @@ func (c *groupClient) GetCommunityAvatar(ctx context.Context, in *AvatarRequest,
 	return out, nil
 }
 
-func (c *groupClient) CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreated, error) {
-	out := new(GroupCreated)
+func (c *groupClient) CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreatedReply, error) {
+	out := new(GroupCreatedReply)
 	err := c.cc.Invoke(ctx, Group_CreateGroup_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -177,8 +177,8 @@ func (c *groupClient) CreateGroup(ctx context.Context, in *CreateGroupRequest, o
 	return out, nil
 }
 
-func (c *groupClient) GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetails, error) {
-	out := new(GroupDetails)
+func (c *groupClient) GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetailsReply, error) {
+	out := new(GroupDetailsReply)
 	err := c.cc.Invoke(ctx, Group_GetGroupInfo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -186,8 +186,8 @@ func (c *groupClient) GetGroupInfo(ctx context.Context, in *GroupRequest, opts .
 	return out, nil
 }
 
-func (c *groupClient) GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatus, error) {
-	out := new(GroupAccessStatus)
+func (c *groupClient) GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatusReply, error) {
+	out := new(GroupAccessStatusReply)
 	err := c.cc.Invoke(ctx, Group_GetGroupAccessStatus_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -195,8 +195,8 @@ func (c *groupClient) GetGroupAccessStatus(ctx context.Context, in *GroupRequest
 	return out, nil
 }
 
-func (c *groupClient) LeaveGroup(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) LeaveGroup(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_LeaveGroup_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -204,8 +204,8 @@ func (c *groupClient) LeaveGroup(ctx context.Context, in *GroupRequest, opts ...
 	return out, nil
 }
 
-func (c *groupClient) ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipants, error) {
-	out := new(GroupParticipants)
+func (c *groupClient) ListGroupParticipants(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupParticipantsReply, error) {
+	out := new(GroupParticipantsReply)
 	err := c.cc.Invoke(ctx, Group_ListGroupParticipants_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -213,8 +213,8 @@ func (c *groupClient) ListGroupParticipants(ctx context.Context, in *GroupReques
 	return out, nil
 }
 
-func (c *groupClient) AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
-	out := new(GroupParticipantResults)
+func (c *groupClient) AddGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error) {
+	out := new(GroupParticipantResultsReply)
 	err := c.cc.Invoke(ctx, Group_AddGroupParticipants_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -222,8 +222,8 @@ func (c *groupClient) AddGroupParticipants(ctx context.Context, in *GroupPartici
 	return out, nil
 }
 
-func (c *groupClient) RemoveGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
-	out := new(GroupParticipantResults)
+func (c *groupClient) RemoveGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error) {
+	out := new(GroupParticipantResultsReply)
 	err := c.cc.Invoke(ctx, Group_RemoveGroupParticipants_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -231,8 +231,8 @@ func (c *groupClient) RemoveGroupParticipants(ctx context.Context, in *GroupPart
 	return out, nil
 }
 
-func (c *groupClient) PromoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
-	out := new(GroupParticipantResults)
+func (c *groupClient) PromoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error) {
+	out := new(GroupParticipantResultsReply)
 	err := c.cc.Invoke(ctx, Group_PromoteGroupParticipants_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -240,8 +240,8 @@ func (c *groupClient) PromoteGroupParticipants(ctx context.Context, in *GroupPar
 	return out, nil
 }
 
-func (c *groupClient) DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
-	out := new(GroupParticipantResults)
+func (c *groupClient) DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error) {
+	out := new(GroupParticipantResultsReply)
 	err := c.cc.Invoke(ctx, Group_DemoteGroupParticipants_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -249,8 +249,8 @@ func (c *groupClient) DemoteGroupParticipants(ctx context.Context, in *GroupPart
 	return out, nil
 }
 
-func (c *groupClient) JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResult, error) {
-	out := new(GroupJoinResult)
+func (c *groupClient) JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResultReply, error) {
+	out := new(GroupJoinResultReply)
 	err := c.cc.Invoke(ctx, Group_JoinGroupWithLink_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -258,8 +258,8 @@ func (c *groupClient) JoinGroupWithLink(ctx context.Context, in *GroupLinkReques
 	return out, nil
 }
 
-func (c *groupClient) GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetails, error) {
-	out := new(GroupDetails)
+func (c *groupClient) GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetailsReply, error) {
+	out := new(GroupDetailsReply)
 	err := c.cc.Invoke(ctx, Group_GetGroupInfoFromLink_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -267,8 +267,8 @@ func (c *groupClient) GetGroupInfoFromLink(ctx context.Context, in *GroupLinkReq
 	return out, nil
 }
 
-func (c *groupClient) GetGroupInviteLink(ctx context.Context, in *GroupInviteRequest, opts ...grpc.CallOption) (*GroupInviteLink, error) {
-	out := new(GroupInviteLink)
+func (c *groupClient) GetGroupInviteLink(ctx context.Context, in *GroupInviteRequest, opts ...grpc.CallOption) (*GroupInviteLinkReply, error) {
+	out := new(GroupInviteLinkReply)
 	err := c.cc.Invoke(ctx, Group_GetGroupInviteLink_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -276,8 +276,8 @@ func (c *groupClient) GetGroupInviteLink(ctx context.Context, in *GroupInviteReq
 	return out, nil
 }
 
-func (c *groupClient) ListGroupJoinRequests(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupJoinRequests, error) {
-	out := new(GroupJoinRequests)
+func (c *groupClient) ListGroupJoinRequests(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupJoinRequestsReply, error) {
+	out := new(GroupJoinRequestsReply)
 	err := c.cc.Invoke(ctx, Group_ListGroupJoinRequests_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -285,8 +285,8 @@ func (c *groupClient) ListGroupJoinRequests(ctx context.Context, in *GroupReques
 	return out, nil
 }
 
-func (c *groupClient) ApproveGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
-	out := new(GroupParticipantResults)
+func (c *groupClient) ApproveGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error) {
+	out := new(GroupParticipantResultsReply)
 	err := c.cc.Invoke(ctx, Group_ApproveGroupJoinRequests_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -294,8 +294,8 @@ func (c *groupClient) ApproveGroupJoinRequests(ctx context.Context, in *GroupPar
 	return out, nil
 }
 
-func (c *groupClient) RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResults, error) {
-	out := new(GroupParticipantResults)
+func (c *groupClient) RejectGroupJoinRequests(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error) {
+	out := new(GroupParticipantResultsReply)
 	err := c.cc.Invoke(ctx, Group_RejectGroupJoinRequests_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -303,8 +303,8 @@ func (c *groupClient) RejectGroupJoinRequests(ctx context.Context, in *GroupPart
 	return out, nil
 }
 
-func (c *groupClient) SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error) {
-	out := new(AvatarResult)
+func (c *groupClient) SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest, opts ...grpc.CallOption) (*AvatarResultReply, error) {
+	out := new(AvatarResultReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupAvatar_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -312,8 +312,8 @@ func (c *groupClient) SetGroupAvatar(ctx context.Context, in *GroupAvatarRequest
 	return out, nil
 }
 
-func (c *groupClient) SetGroupName(ctx context.Context, in *GroupNameRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupName(ctx context.Context, in *GroupNameRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupName_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -321,8 +321,8 @@ func (c *groupClient) SetGroupName(ctx context.Context, in *GroupNameRequest, op
 	return out, nil
 }
 
-func (c *groupClient) SetGroupDescription(ctx context.Context, in *GroupDescriptionRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupDescription(ctx context.Context, in *GroupDescriptionRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupDescription_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -330,8 +330,8 @@ func (c *groupClient) SetGroupDescription(ctx context.Context, in *GroupDescript
 	return out, nil
 }
 
-func (c *groupClient) SetGroupLocked(ctx context.Context, in *GroupLockedRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupLocked(ctx context.Context, in *GroupLockedRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupLocked_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -339,8 +339,8 @@ func (c *groupClient) SetGroupLocked(ctx context.Context, in *GroupLockedRequest
 	return out, nil
 }
 
-func (c *groupClient) SetGroupAnnounce(ctx context.Context, in *GroupAnnounceRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupAnnounce(ctx context.Context, in *GroupAnnounceRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupAnnounce_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -348,8 +348,8 @@ func (c *groupClient) SetGroupAnnounce(ctx context.Context, in *GroupAnnounceReq
 	return out, nil
 }
 
-func (c *groupClient) SetGroupJoinApproval(ctx context.Context, in *GroupJoinApprovalRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupJoinApproval(ctx context.Context, in *GroupJoinApprovalRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupJoinApproval_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -357,8 +357,8 @@ func (c *groupClient) SetGroupJoinApproval(ctx context.Context, in *GroupJoinApp
 	return out, nil
 }
 
-func (c *groupClient) SetGroupMemberAddMode(ctx context.Context, in *GroupMemberAddModeRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupMemberAddMode(ctx context.Context, in *GroupMemberAddModeRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupMemberAddMode_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -366,8 +366,8 @@ func (c *groupClient) SetGroupMemberAddMode(ctx context.Context, in *GroupMember
 	return out, nil
 }
 
-func (c *groupClient) SetGroupLinkMode(ctx context.Context, in *GroupLinkModeRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *groupClient) SetGroupLinkMode(ctx context.Context, in *GroupLinkModeRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Group_SetGroupLinkMode_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -381,82 +381,82 @@ func (c *groupClient) SetGroupLinkMode(ctx context.Context, in *GroupLinkModeReq
 type GroupServer interface {
 	// 查询本账号已加入的群组及本账号的群内角色。
 	// @x-platforms ["web","ios","android"]
-	ListGroups(context.Context, *DeviceRequest) (*GroupList, error)
+	ListGroups(context.Context, *DeviceRequest) (*GroupListReply, error)
 	// 从本账号已加入的群组中筛选社群父群。
 	// @x-platforms ["web","ios","android"]
-	ListCommunities(context.Context, *DeviceRequest) (*CommunityList, error)
+	ListCommunities(context.Context, *DeviceRequest) (*CommunityListReply, error)
 	// 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
-	GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error)
+	GetCommunityAvatar(context.Context, *AvatarRequest) (*AvatarReply, error)
 	// 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
 	// @x-platforms ["web","ios","android"]
-	CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreated, error)
+	CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreatedReply, error)
 	// 按群 JID 查询群资料、权限和成员。
 	// @x-platforms ["web","ios","android"]
-	GetGroupInfo(context.Context, *GroupRequest) (*GroupDetails, error)
+	GetGroupInfo(context.Context, *GroupRequest) (*GroupDetailsReply, error)
 	// 查询当前账号能否访问指定群组。
 	// @x-platforms ["web","ios","android"]
-	GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatus, error)
+	GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatusReply, error)
 	// 当前账号退出指定群组。
 	// @x-platforms ["web","ios","android"]
-	LeaveGroup(context.Context, *GroupRequest) (*Empty, error)
+	LeaveGroup(context.Context, *GroupRequest) (*EmptyReply, error)
 	// 查询指定群组成员的地址和角色。
 	// @x-platforms ["web","ios","android"]
-	ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipants, error)
+	ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipantsReply, error)
 	// 添加指定成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 移除指定成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	RemoveGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	RemoveGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 将指定成员提升为管理员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	PromoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	PromoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 通过链接入群，需审批时只提交申请。
 	// @x-platforms ["web","ios","android"]
-	JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResult, error)
+	JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResultReply, error)
 	// 预览邀请链接对应的群资料，不加入群组。
 	// @x-platforms ["web","ios","android"]
-	GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetails, error)
+	GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetailsReply, error)
 	// 查询现有群邀请链接或使旧链接失效并获取新链接。
 	// @x-platforms ["web","ios","android"]
-	GetGroupInviteLink(context.Context, *GroupInviteRequest) (*GroupInviteLink, error)
+	GetGroupInviteLink(context.Context, *GroupInviteRequest) (*GroupInviteLinkReply, error)
 	// 查询等待管理员审批的入群申请。
 	// @x-platforms ["web","ios","android"]
-	ListGroupJoinRequests(context.Context, *GroupRequest) (*GroupJoinRequests, error)
+	ListGroupJoinRequests(context.Context, *GroupRequest) (*GroupJoinRequestsReply, error)
 	// 批准指定成员的入群申请并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	ApproveGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	ApproveGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 拒绝指定成员的入群申请并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
-	RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error)
+	RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
 	// 使用图片 cdn_link 设置群头像，明确传空字符串删除头像。
 	// @x-platforms ["web","ios","android"]
-	SetGroupAvatar(context.Context, *GroupAvatarRequest) (*AvatarResult, error)
+	SetGroupAvatar(context.Context, *GroupAvatarRequest) (*AvatarResultReply, error)
 	// 修改指定群组的名称。
 	// @x-platforms ["web","ios","android"]
-	SetGroupName(context.Context, *GroupNameRequest) (*Empty, error)
+	SetGroupName(context.Context, *GroupNameRequest) (*EmptyReply, error)
 	// 更新群描述，明确传空字符串清空描述。
 	// @x-platforms ["web","ios","android"]
-	SetGroupDescription(context.Context, *GroupDescriptionRequest) (*Empty, error)
+	SetGroupDescription(context.Context, *GroupDescriptionRequest) (*EmptyReply, error)
 	// 指定是否仅管理员能修改群资料。
 	// @x-platforms ["web","ios","android"]
-	SetGroupLocked(context.Context, *GroupLockedRequest) (*Empty, error)
+	SetGroupLocked(context.Context, *GroupLockedRequest) (*EmptyReply, error)
 	// 指定是否仅管理员能在群内发言。
 	// @x-platforms ["web","ios","android"]
-	SetGroupAnnounce(context.Context, *GroupAnnounceRequest) (*Empty, error)
+	SetGroupAnnounce(context.Context, *GroupAnnounceRequest) (*EmptyReply, error)
 	// 开启或关闭入群审批。
 	// @x-platforms ["web","ios","android"]
-	SetGroupJoinApproval(context.Context, *GroupJoinApprovalRequest) (*Empty, error)
+	SetGroupJoinApproval(context.Context, *GroupJoinApprovalRequest) (*EmptyReply, error)
 	// 指定是否允许普通成员直接添加群成员。
 	// @x-platforms ["web","ios","android"]
-	SetGroupMemberAddMode(context.Context, *GroupMemberAddModeRequest) (*Empty, error)
+	SetGroupMemberAddMode(context.Context, *GroupMemberAddModeRequest) (*EmptyReply, error)
 	// 指定是否允许普通成员通过链接邀请他人入群。
 	// @x-platforms ["web","ios","android"]
-	SetGroupLinkMode(context.Context, *GroupLinkModeRequest) (*Empty, error)
+	SetGroupLinkMode(context.Context, *GroupLinkModeRequest) (*EmptyReply, error)
 	mustEmbedUnimplementedGroupServer()
 }
 
@@ -464,82 +464,82 @@ type GroupServer interface {
 type UnimplementedGroupServer struct {
 }
 
-func (UnimplementedGroupServer) ListGroups(context.Context, *DeviceRequest) (*GroupList, error) {
+func (UnimplementedGroupServer) ListGroups(context.Context, *DeviceRequest) (*GroupListReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListGroups not implemented")
 }
-func (UnimplementedGroupServer) ListCommunities(context.Context, *DeviceRequest) (*CommunityList, error) {
+func (UnimplementedGroupServer) ListCommunities(context.Context, *DeviceRequest) (*CommunityListReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListCommunities not implemented")
 }
-func (UnimplementedGroupServer) GetCommunityAvatar(context.Context, *AvatarRequest) (*Avatar, error) {
+func (UnimplementedGroupServer) GetCommunityAvatar(context.Context, *AvatarRequest) (*AvatarReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCommunityAvatar not implemented")
 }
-func (UnimplementedGroupServer) CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreated, error) {
+func (UnimplementedGroupServer) CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreatedReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateGroup not implemented")
 }
-func (UnimplementedGroupServer) GetGroupInfo(context.Context, *GroupRequest) (*GroupDetails, error) {
+func (UnimplementedGroupServer) GetGroupInfo(context.Context, *GroupRequest) (*GroupDetailsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGroupInfo not implemented")
 }
-func (UnimplementedGroupServer) GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatus, error) {
+func (UnimplementedGroupServer) GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatusReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGroupAccessStatus not implemented")
 }
-func (UnimplementedGroupServer) LeaveGroup(context.Context, *GroupRequest) (*Empty, error) {
+func (UnimplementedGroupServer) LeaveGroup(context.Context, *GroupRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LeaveGroup not implemented")
 }
-func (UnimplementedGroupServer) ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipants, error) {
+func (UnimplementedGroupServer) ListGroupParticipants(context.Context, *GroupRequest) (*GroupParticipantsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListGroupParticipants not implemented")
 }
-func (UnimplementedGroupServer) AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+func (UnimplementedGroupServer) AddGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AddGroupParticipants not implemented")
 }
-func (UnimplementedGroupServer) RemoveGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+func (UnimplementedGroupServer) RemoveGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RemoveGroupParticipants not implemented")
 }
-func (UnimplementedGroupServer) PromoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+func (UnimplementedGroupServer) PromoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PromoteGroupParticipants not implemented")
 }
-func (UnimplementedGroupServer) DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+func (UnimplementedGroupServer) DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DemoteGroupParticipants not implemented")
 }
-func (UnimplementedGroupServer) JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResult, error) {
+func (UnimplementedGroupServer) JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResultReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method JoinGroupWithLink not implemented")
 }
-func (UnimplementedGroupServer) GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetails, error) {
+func (UnimplementedGroupServer) GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetailsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGroupInfoFromLink not implemented")
 }
-func (UnimplementedGroupServer) GetGroupInviteLink(context.Context, *GroupInviteRequest) (*GroupInviteLink, error) {
+func (UnimplementedGroupServer) GetGroupInviteLink(context.Context, *GroupInviteRequest) (*GroupInviteLinkReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetGroupInviteLink not implemented")
 }
-func (UnimplementedGroupServer) ListGroupJoinRequests(context.Context, *GroupRequest) (*GroupJoinRequests, error) {
+func (UnimplementedGroupServer) ListGroupJoinRequests(context.Context, *GroupRequest) (*GroupJoinRequestsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListGroupJoinRequests not implemented")
 }
-func (UnimplementedGroupServer) ApproveGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+func (UnimplementedGroupServer) ApproveGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ApproveGroupJoinRequests not implemented")
 }
-func (UnimplementedGroupServer) RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResults, error) {
+func (UnimplementedGroupServer) RejectGroupJoinRequests(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RejectGroupJoinRequests not implemented")
 }
-func (UnimplementedGroupServer) SetGroupAvatar(context.Context, *GroupAvatarRequest) (*AvatarResult, error) {
+func (UnimplementedGroupServer) SetGroupAvatar(context.Context, *GroupAvatarRequest) (*AvatarResultReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupAvatar not implemented")
 }
-func (UnimplementedGroupServer) SetGroupName(context.Context, *GroupNameRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupName(context.Context, *GroupNameRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupName not implemented")
 }
-func (UnimplementedGroupServer) SetGroupDescription(context.Context, *GroupDescriptionRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupDescription(context.Context, *GroupDescriptionRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupDescription not implemented")
 }
-func (UnimplementedGroupServer) SetGroupLocked(context.Context, *GroupLockedRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupLocked(context.Context, *GroupLockedRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupLocked not implemented")
 }
-func (UnimplementedGroupServer) SetGroupAnnounce(context.Context, *GroupAnnounceRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupAnnounce(context.Context, *GroupAnnounceRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupAnnounce not implemented")
 }
-func (UnimplementedGroupServer) SetGroupJoinApproval(context.Context, *GroupJoinApprovalRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupJoinApproval(context.Context, *GroupJoinApprovalRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupJoinApproval not implemented")
 }
-func (UnimplementedGroupServer) SetGroupMemberAddMode(context.Context, *GroupMemberAddModeRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupMemberAddMode(context.Context, *GroupMemberAddModeRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupMemberAddMode not implemented")
 }
-func (UnimplementedGroupServer) SetGroupLinkMode(context.Context, *GroupLinkModeRequest) (*Empty, error) {
+func (UnimplementedGroupServer) SetGroupLinkMode(context.Context, *GroupLinkModeRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetGroupLinkMode not implemented")
 }
 func (UnimplementedGroupServer) mustEmbedUnimplementedGroupServer() {}

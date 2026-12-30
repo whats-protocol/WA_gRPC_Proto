@@ -12,107 +12,107 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Group {
   // 查询本账号已加入的群组及本账号的群内角色。
   // @x-platforms ["web","ios","android"]
-  rpc ListGroups(DeviceRequest) returns (GroupList);
+  rpc ListGroups(DeviceRequest) returns (GroupListReply);
 
   // 从本账号已加入的群组中筛选社群父群。
   // @x-platforms ["web","ios","android"]
-  rpc ListCommunities(DeviceRequest) returns (CommunityList);
+  rpc ListCommunities(DeviceRequest) returns (CommunityListReply);
 
   // 按社群父群 JID 查询头像，直接返回 WA 原始 CDN 地址。
   // @x-platforms ["web","ios","android"]
-  rpc GetCommunityAvatar(AvatarRequest) returns (Avatar);
+  rpc GetCommunityAvatar(AvatarRequest) returns (AvatarReply);
 
   // 创建群组，返回群 JID 和 WA 明确拒绝的初始成员。
   // @x-platforms ["web","ios","android"]
-  rpc CreateGroup(CreateGroupRequest) returns (GroupCreated);
+  rpc CreateGroup(CreateGroupRequest) returns (GroupCreatedReply);
 
   // 按群 JID 查询群资料、权限和成员。
   // @x-platforms ["web","ios","android"]
-  rpc GetGroupInfo(GroupRequest) returns (GroupDetails);
+  rpc GetGroupInfo(GroupRequest) returns (GroupDetailsReply);
 
   // 查询当前账号能否访问指定群组。
   // @x-platforms ["web","ios","android"]
-  rpc GetGroupAccessStatus(GroupRequest) returns (GroupAccessStatus);
+  rpc GetGroupAccessStatus(GroupRequest) returns (GroupAccessStatusReply);
 
   // 当前账号退出指定群组。
   // @x-platforms ["web","ios","android"]
-  rpc LeaveGroup(GroupRequest) returns (Empty);
+  rpc LeaveGroup(GroupRequest) returns (EmptyReply);
 
   // 查询指定群组成员的地址和角色。
   // @x-platforms ["web","ios","android"]
-  rpc ListGroupParticipants(GroupRequest) returns (GroupParticipants);
+  rpc ListGroupParticipants(GroupRequest) returns (GroupParticipantsReply);
 
   // 添加指定成员并逐个返回结果。
   // @x-platforms ["web","ios","android"]
-  rpc AddGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+  rpc AddGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
   // 移除指定成员并逐个返回结果。
   // @x-platforms ["web","ios","android"]
-  rpc RemoveGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+  rpc RemoveGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
   // 将指定成员提升为管理员并逐个返回结果。
   // @x-platforms ["web","ios","android"]
-  rpc PromoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+  rpc PromoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
   // 将指定管理员恢复为普通成员并逐个返回结果。
   // @x-platforms ["web","ios","android"]
-  rpc DemoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResults);
+  rpc DemoteGroupParticipants(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
   // 通过链接入群，需审批时只提交申请。
   // @x-platforms ["web","ios","android"]
-  rpc JoinGroupWithLink(GroupLinkRequest) returns (GroupJoinResult);
+  rpc JoinGroupWithLink(GroupLinkRequest) returns (GroupJoinResultReply);
 
   // 预览邀请链接对应的群资料，不加入群组。
   // @x-platforms ["web","ios","android"]
-  rpc GetGroupInfoFromLink(GroupLinkRequest) returns (GroupDetails);
+  rpc GetGroupInfoFromLink(GroupLinkRequest) returns (GroupDetailsReply);
 
   // 查询现有群邀请链接或使旧链接失效并获取新链接。
   // @x-platforms ["web","ios","android"]
-  rpc GetGroupInviteLink(GroupInviteRequest) returns (GroupInviteLink);
+  rpc GetGroupInviteLink(GroupInviteRequest) returns (GroupInviteLinkReply);
 
   // 查询等待管理员审批的入群申请。
   // @x-platforms ["web","ios","android"]
-  rpc ListGroupJoinRequests(GroupRequest) returns (GroupJoinRequests);
+  rpc ListGroupJoinRequests(GroupRequest) returns (GroupJoinRequestsReply);
 
   // 批准指定成员的入群申请并逐个返回结果。
   // @x-platforms ["web","ios","android"]
-  rpc ApproveGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResults);
+  rpc ApproveGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
   // 拒绝指定成员的入群申请并逐个返回结果。
   // @x-platforms ["web","ios","android"]
-  rpc RejectGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResults);
+  rpc RejectGroupJoinRequests(GroupParticipantsRequest) returns (GroupParticipantResultsReply);
 
   // 使用图片 cdn_link 设置群头像，明确传空字符串删除头像。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupAvatar(GroupAvatarRequest) returns (AvatarResult);
+  rpc SetGroupAvatar(GroupAvatarRequest) returns (AvatarResultReply);
 
   // 修改指定群组的名称。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupName(GroupNameRequest) returns (Empty);
+  rpc SetGroupName(GroupNameRequest) returns (EmptyReply);
 
   // 更新群描述，明确传空字符串清空描述。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupDescription(GroupDescriptionRequest) returns (Empty);
+  rpc SetGroupDescription(GroupDescriptionRequest) returns (EmptyReply);
 
   // 指定是否仅管理员能修改群资料。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupLocked(GroupLockedRequest) returns (Empty);
+  rpc SetGroupLocked(GroupLockedRequest) returns (EmptyReply);
 
   // 指定是否仅管理员能在群内发言。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupAnnounce(GroupAnnounceRequest) returns (Empty);
+  rpc SetGroupAnnounce(GroupAnnounceRequest) returns (EmptyReply);
 
   // 开启或关闭入群审批。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupJoinApproval(GroupJoinApprovalRequest) returns (Empty);
+  rpc SetGroupJoinApproval(GroupJoinApprovalRequest) returns (EmptyReply);
 
   // 指定是否允许普通成员直接添加群成员。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupMemberAddMode(GroupMemberAddModeRequest) returns (Empty);
+  rpc SetGroupMemberAddMode(GroupMemberAddModeRequest) returns (EmptyReply);
 
   // 指定是否允许普通成员通过链接邀请他人入群。
   // @x-platforms ["web","ios","android"]
-  rpc SetGroupLinkMode(GroupLinkModeRequest) returns (Empty);
+  rpc SetGroupLinkMode(GroupLinkModeRequest) returns (EmptyReply);
 }
 
 // 本账号已加入的群组，包含社群父群和子群。
@@ -181,10 +181,14 @@ message CreateGroupRequest {
 
 // 创建成功的群组。
 message GroupCreated {
-  // 新群 JID。
+  // 已创建的群 JID，成员失败时也保留。
   string jid = 1;
-  // 仅包含 WA 明确拒绝的初始成员，不代表完整群成员列表。
-  repeated GroupParticipantResult participants = 2;
+  // 原始初始成员数。
+  int32 total = 2;
+  // 已确认成功的初始成员数。
+  int32 success = 3;
+  // 初始成员按输入顺序的明细，不是完整群成员列表。
+  repeated GroupParticipantResult items = 4;
 }
 
 // 指定群组的详细资料。
@@ -251,12 +255,16 @@ message GroupParticipantsRequest {
 
 // WA 对本次成员操作的逐项回复。
 message GroupParticipantResults {
-  // 各成员的操作结果，按 WA 回复顺序排列。
-  repeated GroupParticipantResult participants = 1;
+  // 原始输入项数。
+  int32 total = 1;
+  // 已确认成功的项数。
+  int32 success = 2;
+  // 按输入顺序返回，保留重复项和未执行项。
+  repeated GroupParticipantResult items = 3;
 }
 
 // 单名成员的处理结果。
-message GroupParticipantResult {
+message GroupParticipantDetail {
   // 成员 JID。
   string jid = 1;
   // 含国家码的号码，未知时为空。
@@ -264,7 +272,7 @@ message GroupParticipantResult {
   // 成员 LID 地址，未知时为空。
   string lid = 3;
   // WA 原始错误码，0 表示成功。
-  int32 code = 4;
+  int32 protocol_code = 4;
   // 直接添加受限时 WA 签发的个人邀请码。
   string add_request_code = 5;
   // 个人邀请码失效时间，Unix 秒，0 表示未签发。
@@ -407,4 +415,140 @@ message GroupLinkModeRequest {
   string jid = 2;
   // 必填，true 所有成员可邀请，false 仅管理员可邀请。
   optional bool all_members_can_invite = 3;
+}
+
+// CommunityListReply 统一返回大类码、细分码和强类型业务结果。
+message CommunityListReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  CommunityList results = 4;
+}
+
+// GroupAccessStatusReply 统一返回大类码、细分码和强类型业务结果。
+message GroupAccessStatusReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupAccessStatus results = 4;
+}
+
+// GroupCreatedReply 统一返回大类码、细分码和强类型业务结果。
+message GroupCreatedReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupCreated results = 4;
+}
+
+// GroupDetailsReply 统一返回大类码、细分码和强类型业务结果。
+message GroupDetailsReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupDetails results = 4;
+}
+
+// GroupInviteLinkReply 统一返回大类码、细分码和强类型业务结果。
+message GroupInviteLinkReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupInviteLink results = 4;
+}
+
+// GroupJoinRequestsReply 统一返回大类码、细分码和强类型业务结果。
+message GroupJoinRequestsReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupJoinRequests results = 4;
+}
+
+// GroupJoinResultReply 统一返回大类码、细分码和强类型业务结果。
+message GroupJoinResultReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupJoinResult results = 4;
+}
+
+// GroupListReply 统一返回大类码、细分码和强类型业务结果。
+message GroupListReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupList results = 4;
+}
+
+// GroupParticipantResultsReply 统一返回大类码、细分码和强类型业务结果。
+message GroupParticipantResultsReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupParticipantResults results = 4;
+}
+
+// GroupParticipantsReply 统一返回大类码、细分码和强类型业务结果。
+message GroupParticipantsReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  GroupParticipants results = 4;
+}
+
+// 单名成员的统一处理结果。
+message GroupParticipantResult {
+  // 原始输入标识。
+  string jid = 1;
+  // 200 成功、400 明确失败、502 未确认、500 内部异常。
+  int32 code = 2;
+  // 实际结果说明，不用于程序分类。
+  string message = 3;
+  // 固定的 16 个细分码之一。
+  string wa_code = 4;
+  // true 已开始本项处理，不代表 WA 已执行；false 未开始。
+  bool attempted = 5;
+  // 本项实际数据或已发生的结果，未提供为空。
+  GroupParticipantDetail results = 6;
 }

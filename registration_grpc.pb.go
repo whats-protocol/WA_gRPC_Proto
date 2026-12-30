@@ -27,12 +27,12 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type RegistrationClient interface {
-	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 Internal 和 WAError，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
+	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 400/VERIFICATION_REQUIRED，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
 	// @x-platforms ["ios"]
-	RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponse, error)
-	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
+	RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponseReply, error)
+	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；明确拒绝返回 400/WA_ERROR，保留实际错误说明，首次登录失败在 results 返回已保存的 DeviceInfo。
 	// @x-platforms ["ios"]
-	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 }
 
 type registrationClient struct {
@@ -43,8 +43,8 @@ func NewRegistrationClient(cc grpc.ClientConnInterface) RegistrationClient {
 	return &registrationClient{cc}
 }
 
-func (c *registrationClient) RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponse, error) {
-	out := new(RegistrationCodeResponse)
+func (c *registrationClient) RequestRegistrationCode(ctx context.Context, in *RegistrationCodeRequest, opts ...grpc.CallOption) (*RegistrationCodeResponseReply, error) {
+	out := new(RegistrationCodeResponseReply)
 	err := c.cc.Invoke(ctx, Registration_RequestRegistrationCode_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -52,8 +52,8 @@ func (c *registrationClient) RequestRegistrationCode(ctx context.Context, in *Re
 	return out, nil
 }
 
-func (c *registrationClient) Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *registrationClient) Register(ctx context.Context, in *RegisterRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, Registration_Register_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -65,12 +65,12 @@ func (c *registrationClient) Register(ctx context.Context, in *RegisterRequest, 
 // All implementations must embed UnimplementedRegistrationServer
 // for forward compatibility
 type RegistrationServer interface {
-	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 Internal 和 WAError，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
+	// iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 400/VERIFICATION_REQUIRED，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
 	// @x-platforms ["ios"]
-	RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponse, error)
-	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
+	RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponseReply, error)
+	// 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；明确拒绝返回 400/WA_ERROR，保留实际错误说明，首次登录失败在 results 返回已保存的 DeviceInfo。
 	// @x-platforms ["ios"]
-	Register(context.Context, *RegisterRequest) (*DeviceInfo, error)
+	Register(context.Context, *RegisterRequest) (*DeviceInfoReply, error)
 	mustEmbedUnimplementedRegistrationServer()
 }
 
@@ -78,10 +78,10 @@ type RegistrationServer interface {
 type UnimplementedRegistrationServer struct {
 }
 
-func (UnimplementedRegistrationServer) RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponse, error) {
+func (UnimplementedRegistrationServer) RequestRegistrationCode(context.Context, *RegistrationCodeRequest) (*RegistrationCodeResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RequestRegistrationCode not implemented")
 }
-func (UnimplementedRegistrationServer) Register(context.Context, *RegisterRequest) (*DeviceInfo, error) {
+func (UnimplementedRegistrationServer) Register(context.Context, *RegisterRequest) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Register not implemented")
 }
 func (UnimplementedRegistrationServer) mustEmbedUnimplementedRegistrationServer() {}

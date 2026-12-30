@@ -11,19 +11,19 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Chat {
   // 默认读取本机已同步的聊天，协作设备可请求主设备补齐。
   // @x-platforms ["web","ios","android"]
-  rpc ListChats(ListChatsRequest) returns (ChatList);
+  rpc ListChats(ListChatsRequest) returns (ChatListReply);
   // 同步本账号的聊天置顶状态。
   // @x-platforms ["web","ios","android"]
-  rpc PinChat(PinChatRequest) returns (Empty);
+  rpc PinChat(PinChatRequest) returns (EmptyReply);
   // 设置或关闭单聊、群聊的默认消息消失时间。
   // @x-platforms ["web","ios","android"]
-  rpc SetDisappearingTimer(DisappearingTimerRequest) returns (Empty);
+  rpc SetDisappearingTimer(DisappearingTimerRequest) returns (EmptyReply);
   // 同步本账号的归档状态，归档时同时取消置顶。
   // @x-platforms ["web","ios","android"]
-  rpc ArchiveChat(ArchiveChatRequest) returns (Empty);
+  rpc ArchiveChat(ArchiveChatRequest) returns (EmptyReply);
   // 清空本账号各设备截至最新已同步消息的聊天记录，保留会话，不撤回对方消息。
   // @x-platforms ["web","ios","android"]
-  rpc ClearChat(ClearChatRequest) returns (Empty);
+  rpc ClearChat(ClearChatRequest) returns (EmptyReply);
 }
 
 // 查询本设备聊天列表。
@@ -98,4 +98,16 @@ message ClearChatRequest {
   string device_id = 1;
   // 单聊或群聊地址。
   string chat_id = 2;
+}
+
+// ChatListReply 统一返回大类码、细分码和强类型业务结果。
+message ChatListReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  ChatList results = 4;
 }

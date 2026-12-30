@@ -34,19 +34,19 @@ const (
 type ChannelClient interface {
 	// 查询本账号已关注的频道。
 	// @x-platforms ["web","ios","android"]
-	ListChannels(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ChannelList, error)
+	ListChannels(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ChannelListReply, error)
 	// 通过频道 JID 或分享链接加入频道。
 	// @x-platforms ["web","ios","android"]
-	JoinChannel(ctx context.Context, in *JoinChannelRequest, opts ...grpc.CallOption) (*Empty, error)
+	JoinChannel(ctx context.Context, in *JoinChannelRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 通过频道 JID 或分享链接退出频道。
 	// @x-platforms ["web","ios","android"]
-	LeaveChannel(ctx context.Context, in *ChannelRequest, opts ...grpc.CallOption) (*Empty, error)
+	LeaveChannel(ctx context.Context, in *ChannelRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 通过频道 JID 或分享链接查询频道资料和当前账号的关注状态。
 	// @x-platforms ["web","ios","android"]
-	GetChannelInfo(ctx context.Context, in *ChannelLinkRequest, opts ...grpc.CallOption) (*ChannelDetails, error)
+	GetChannelInfo(ctx context.Context, in *ChannelLinkRequest, opts ...grpc.CallOption) (*ChannelDetailsReply, error)
 	// 获取频道最新消息或指定编号之前的消息。
 	// @x-platforms ["web","ios","android"]
-	GetChannelMessages(ctx context.Context, in *ChannelMessagesRequest, opts ...grpc.CallOption) (*ChannelMessages, error)
+	GetChannelMessages(ctx context.Context, in *ChannelMessagesRequest, opts ...grpc.CallOption) (*ChannelMessagesReply, error)
 }
 
 type channelClient struct {
@@ -57,8 +57,8 @@ func NewChannelClient(cc grpc.ClientConnInterface) ChannelClient {
 	return &channelClient{cc}
 }
 
-func (c *channelClient) ListChannels(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ChannelList, error) {
-	out := new(ChannelList)
+func (c *channelClient) ListChannels(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*ChannelListReply, error) {
+	out := new(ChannelListReply)
 	err := c.cc.Invoke(ctx, Channel_ListChannels_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -66,8 +66,8 @@ func (c *channelClient) ListChannels(ctx context.Context, in *DeviceRequest, opt
 	return out, nil
 }
 
-func (c *channelClient) JoinChannel(ctx context.Context, in *JoinChannelRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *channelClient) JoinChannel(ctx context.Context, in *JoinChannelRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Channel_JoinChannel_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -75,8 +75,8 @@ func (c *channelClient) JoinChannel(ctx context.Context, in *JoinChannelRequest,
 	return out, nil
 }
 
-func (c *channelClient) LeaveChannel(ctx context.Context, in *ChannelRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *channelClient) LeaveChannel(ctx context.Context, in *ChannelRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Channel_LeaveChannel_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -84,8 +84,8 @@ func (c *channelClient) LeaveChannel(ctx context.Context, in *ChannelRequest, op
 	return out, nil
 }
 
-func (c *channelClient) GetChannelInfo(ctx context.Context, in *ChannelLinkRequest, opts ...grpc.CallOption) (*ChannelDetails, error) {
-	out := new(ChannelDetails)
+func (c *channelClient) GetChannelInfo(ctx context.Context, in *ChannelLinkRequest, opts ...grpc.CallOption) (*ChannelDetailsReply, error) {
+	out := new(ChannelDetailsReply)
 	err := c.cc.Invoke(ctx, Channel_GetChannelInfo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -93,8 +93,8 @@ func (c *channelClient) GetChannelInfo(ctx context.Context, in *ChannelLinkReque
 	return out, nil
 }
 
-func (c *channelClient) GetChannelMessages(ctx context.Context, in *ChannelMessagesRequest, opts ...grpc.CallOption) (*ChannelMessages, error) {
-	out := new(ChannelMessages)
+func (c *channelClient) GetChannelMessages(ctx context.Context, in *ChannelMessagesRequest, opts ...grpc.CallOption) (*ChannelMessagesReply, error) {
+	out := new(ChannelMessagesReply)
 	err := c.cc.Invoke(ctx, Channel_GetChannelMessages_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -108,19 +108,19 @@ func (c *channelClient) GetChannelMessages(ctx context.Context, in *ChannelMessa
 type ChannelServer interface {
 	// 查询本账号已关注的频道。
 	// @x-platforms ["web","ios","android"]
-	ListChannels(context.Context, *DeviceRequest) (*ChannelList, error)
+	ListChannels(context.Context, *DeviceRequest) (*ChannelListReply, error)
 	// 通过频道 JID 或分享链接加入频道。
 	// @x-platforms ["web","ios","android"]
-	JoinChannel(context.Context, *JoinChannelRequest) (*Empty, error)
+	JoinChannel(context.Context, *JoinChannelRequest) (*EmptyReply, error)
 	// 通过频道 JID 或分享链接退出频道。
 	// @x-platforms ["web","ios","android"]
-	LeaveChannel(context.Context, *ChannelRequest) (*Empty, error)
+	LeaveChannel(context.Context, *ChannelRequest) (*EmptyReply, error)
 	// 通过频道 JID 或分享链接查询频道资料和当前账号的关注状态。
 	// @x-platforms ["web","ios","android"]
-	GetChannelInfo(context.Context, *ChannelLinkRequest) (*ChannelDetails, error)
+	GetChannelInfo(context.Context, *ChannelLinkRequest) (*ChannelDetailsReply, error)
 	// 获取频道最新消息或指定编号之前的消息。
 	// @x-platforms ["web","ios","android"]
-	GetChannelMessages(context.Context, *ChannelMessagesRequest) (*ChannelMessages, error)
+	GetChannelMessages(context.Context, *ChannelMessagesRequest) (*ChannelMessagesReply, error)
 	mustEmbedUnimplementedChannelServer()
 }
 
@@ -128,19 +128,19 @@ type ChannelServer interface {
 type UnimplementedChannelServer struct {
 }
 
-func (UnimplementedChannelServer) ListChannels(context.Context, *DeviceRequest) (*ChannelList, error) {
+func (UnimplementedChannelServer) ListChannels(context.Context, *DeviceRequest) (*ChannelListReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListChannels not implemented")
 }
-func (UnimplementedChannelServer) JoinChannel(context.Context, *JoinChannelRequest) (*Empty, error) {
+func (UnimplementedChannelServer) JoinChannel(context.Context, *JoinChannelRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method JoinChannel not implemented")
 }
-func (UnimplementedChannelServer) LeaveChannel(context.Context, *ChannelRequest) (*Empty, error) {
+func (UnimplementedChannelServer) LeaveChannel(context.Context, *ChannelRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LeaveChannel not implemented")
 }
-func (UnimplementedChannelServer) GetChannelInfo(context.Context, *ChannelLinkRequest) (*ChannelDetails, error) {
+func (UnimplementedChannelServer) GetChannelInfo(context.Context, *ChannelLinkRequest) (*ChannelDetailsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetChannelInfo not implemented")
 }
-func (UnimplementedChannelServer) GetChannelMessages(context.Context, *ChannelMessagesRequest) (*ChannelMessages, error) {
+func (UnimplementedChannelServer) GetChannelMessages(context.Context, *ChannelMessagesRequest) (*ChannelMessagesReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetChannelMessages not implemented")
 }
 func (UnimplementedChannelServer) mustEmbedUnimplementedChannelServer() {}

@@ -11,35 +11,35 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 service Device {
   // 新建离线设备，返回实际分配的设备 ID。
   // @x-platforms ["web","ios","android"]
-  rpc Create(CreateDeviceRequest) returns (DeviceInfo);
+  rpc Create(CreateDeviceRequest) returns (DeviceInfoReply);
 
   // 获取指定设备的信息。
   // @x-platforms ["web","ios","android"]
-  rpc Get(DeviceRequest) returns (DeviceInfo);
+  rpc Get(DeviceRequest) returns (DeviceInfoReply);
 
   // 按请求顺序返回本机存在的设备，未指定设备 ID 时返回全部设备。
   // @x-platforms ["web","ios","android"]
-  rpc List(DeviceListRequest) returns (DeviceList);
+  rpc List(DeviceListRequest) returns (DeviceListReply);
 
   // 获取设备总数和在线数。
   // @x-platforms ["web","ios","android"]
-  rpc Counts(Empty) returns (DeviceCounts);
+  rpc Counts(Empty) returns (DeviceCountsReply);
 
   // 查询当前协议节点的身份、监听端口、设备统计和资源使用情况。
   // @x-platforms ["web","ios","android"]
-  rpc AppInfo(Empty) returns (AppInfoResponse);
+  rpc AppInfo(Empty) returns (AppInfoResponseReply);
 
   // 修改设备代理，下次连接生效。
   // @x-platforms ["web","ios","android"]
-  rpc SetProxy(SetProxyRequest) returns (Empty);
+  rpc SetProxy(SetProxyRequest) returns (EmptyReply);
 
   // 手动断开并保留设备数据，调用断线重连后才恢复连接。
   // @x-platforms ["web","ios","android"]
-  rpc Disconnect(DeviceRequest) returns (Empty);
+  rpc Disconnect(DeviceRequest) returns (EmptyReply);
 
   // 删除设备及其全部本地数据。
   // @x-platforms ["web","ios","android"]
-  rpc Delete(DeviceRequest) returns (Empty);
+  rpc Delete(DeviceRequest) returns (EmptyReply);
 }
 
 // 创建设备的参数。
@@ -146,4 +146,52 @@ message SetProxyRequest {
   string device_id = 1;
   // 必填，支持 socks5（兼容 sock5）、socks5h、http、https，省略协议默认 socks5，传空字符串直连。
   optional string proxy_url = 2;
+}
+
+// AppInfoResponseReply 统一返回大类码、细分码和强类型业务结果。
+message AppInfoResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  AppInfoResponse results = 4;
+}
+
+// DeviceCountsReply 统一返回大类码、细分码和强类型业务结果。
+message DeviceCountsReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  DeviceCounts results = 4;
+}
+
+// DeviceInfoReply 统一返回大类码、细分码和强类型业务结果。
+message DeviceInfoReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  DeviceInfo results = 4;
+}
+
+// DeviceListReply 统一返回大类码、细分码和强类型业务结果。
+message DeviceListReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  DeviceList results = 4;
 }

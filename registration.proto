@@ -8,13 +8,13 @@ option go_package = "github.com/whats-protocol/WA_gRPC_Proto;pb";
 
 // 账号注册
 service Registration {
-  // iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 Internal 和 WAError，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
+  // iOS 个人版、商业版短信注册；按 is_business 选择账号类型，沙盒不发送真实短信。需要人机验证时返回 400/VERIFICATION_REQUIRED，请在 WhatsApp 官方应用中完成验证，当前申请不保留设备。
   // @x-platforms ["ios"]
-  rpc RequestRegistrationCode(RegistrationCodeRequest) returns (RegistrationCodeResponse);
+  rpc RequestRegistrationCode(RegistrationCodeRequest) returns (RegistrationCodeResponseReply);
 
-  // 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；未分类拒绝返回 Internal 并保留上游错误详情，首次登录失败在 details 返回已保存的 DeviceInfo。
+  // 提交验证码完成注册并登录，商业号登录成功即返回，后台补齐缺失的企业资料；明确拒绝返回 400/WA_ERROR，保留实际错误说明，首次登录失败在 results 返回已保存的 DeviceInfo。
   // @x-platforms ["ios"]
-  rpc Register(RegisterRequest) returns (DeviceInfo);
+  rpc Register(RegisterRequest) returns (DeviceInfoReply);
 }
 
 // 短信注册申请。
@@ -49,4 +49,16 @@ message RegisterRequest {
   string device_id = 1;
   // 必填，短信验证码；沙盒可填任意非空值。
   string code = 2;
+}
+
+// RegistrationCodeResponseReply 统一返回大类码、细分码和强类型业务结果。
+message RegistrationCodeResponseReply {
+  // 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+  int32 code = 1;
+  // 实际结果或错误说明，不用于程序分类。
+  string message = 2;
+  // 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+  string wa_code = 3;
+  // 业务结果或失败详情，未提供时为空。
+  RegistrationCodeResponse results = 4;
 }

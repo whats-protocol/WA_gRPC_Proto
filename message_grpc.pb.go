@@ -55,82 +55,82 @@ const (
 type MessageClient interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
-	GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error)
-	// 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
+	GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponseReply, error)
+	// 按设备离线生成消息 ID，重复设备逐项返回，设备不存在或参数错误按项返回。
 	// @x-platforms ["web","ios","android"]
-	GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponse, error)
+	GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponseReply, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
-	CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error)
+	CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponseReply, error)
 	// 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
 	// @x-platforms ["web","ios","android"]
-	DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponse, error)
+	DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponseReply, error)
 	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
 	// @x-platforms ["web","ios","android"]
-	RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error)
+	RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
 	// @x-platforms ["web","ios","android"]
-	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 发送带网页标题、描述和预览图的链接，支持说明和提及。
 	// @x-platforms ["web","ios","android"]
-	SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 发送由联系人名称和手机号生成的名片，不修改通讯录。
 	// @x-platforms ["web","ios","android"]
-	SendContact(ctx context.Context, in *SendContactRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendContact(ctx context.Context, in *SendContactRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 按经纬度发送静态位置，零度是有效坐标。
 	// @x-platforms ["web","ios","android"]
-	SendLocation(ctx context.Context, in *SendLocationRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendLocation(ctx context.Context, in *SendLocationRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
-	SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
-	SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送普通音频或 Ogg Opus 语音。
 	// @x-platforms ["web","ios","android"]
-	SendAudio(ctx context.Context, in *SendAudioRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendAudio(ctx context.Context, in *SendAudioRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送文件，可指定显示名称和说明。
 	// @x-platforms ["web","ios","android"]
-	SendFile(ctx context.Context, in *SendFileRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendFile(ctx context.Context, in *SendFileRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送静态或动态 WebP 贴纸。
 	// @x-platforms ["web","ios","android"]
-	SendSticker(ctx context.Context, in *SendMediaRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendSticker(ctx context.Context, in *SendMediaRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 发送单张交互卡片或多张轮播卡片，支持图片、页脚及链接、拨号、复制（仅限商业账号使用）、快捷回复、位置请求、联系人信息请求、语音和视频通话按钮。
 	// @x-platforms ["web","ios","android"]
-	SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 按选项顺序创建单选或多选投票。
 	// @x-platforms ["web","ios","android"]
-	SendPoll(ctx context.Context, in *SendPollRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	SendPoll(ctx context.Context, in *SendPollRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 更新账号在线状态，不断开连接，不生成消息 ID。
 	// @x-platforms ["web","ios","android"]
-	SendPresence(ctx context.Context, in *SendPresenceRequest, opts ...grpc.CallOption) (*Empty, error)
+	SendPresence(ctx context.Context, in *SendPresenceRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 向指定会话发送开始或停止输入提示，不生成消息 ID。
 	// @x-platforms ["web","ios","android"]
-	SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*Empty, error)
+	SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 默认从本账号删除并同步关联设备，选择对所有人删除时发送撤回请求。
 	// @x-platforms ["web","ios","android"]
-	DeleteMessage(ctx context.Context, in *DeleteMessageRequest, opts ...grpc.CallOption) (*Empty, error)
+	DeleteMessage(ctx context.Context, in *DeleteMessageRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 发送表情回应，空表情取消回应，返回本次回应的发送结果。
 	// @x-platforms ["web","ios","android"]
-	ReactMessage(ctx context.Context, in *ReactMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	ReactMessage(ctx context.Context, in *ReactMessageRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 在发送后 15 分钟内编辑本账号的文本消息，返回本次编辑的发送结果。
 	// @x-platforms ["web","ios","android"]
-	EditMessage(ctx context.Context, in *EditMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	EditMessage(ctx context.Context, in *EditMessageRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 向同一会话的同一发送人确认一条或多条消息已读。
 	// @x-platforms ["web","ios","android"]
-	MarkAsRead(ctx context.Context, in *MarkAsReadRequest, opts ...grpc.CallOption) (*Empty, error)
+	MarkAsRead(ctx context.Context, in *MarkAsReadRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 为原消息添加星标并同步本账号关联设备。
 	// @x-platforms ["web","ios","android"]
-	StarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error)
+	StarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 取消原消息的星标并同步本账号关联设备。
 	// @x-platforms ["web","ios","android"]
-	UnstarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error)
+	UnstarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 使用原文或已有媒体凭据转发到目标会话，不读取聊天历史。
 	// @x-platforms ["web","ios","android"]
-	ForwardMessage(ctx context.Context, in *ForwardMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error)
+	ForwardMessage(ctx context.Context, in *ForwardMessageRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error)
 	// 查询本设备收到的单聊或群聊送达、已读和播放回执，重启或删除设备后清空。
 	// @x-platforms ["web","ios","android"]
-	MessageInfo(ctx context.Context, in *MessageInfoRequest, opts ...grpc.CallOption) (*MessageInfoResponse, error)
+	MessageInfo(ctx context.Context, in *MessageInfoRequest, opts ...grpc.CallOption) (*MessageInfoResponseReply, error)
 }
 
 type messageClient struct {
@@ -141,8 +141,8 @@ func NewMessageClient(cc grpc.ClientConnInterface) MessageClient {
 	return &messageClient{cc}
 }
 
-func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponse, error) {
-	out := new(MessageIDResponse)
+func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*MessageIDResponseReply, error) {
+	out := new(MessageIDResponseReply)
 	err := c.cc.Invoke(ctx, Message_GenerateMessageID_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -150,8 +150,8 @@ func (c *messageClient) GenerateMessageID(ctx context.Context, in *DeviceRequest
 	return out, nil
 }
 
-func (c *messageClient) GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponse, error) {
-	out := new(GenerateMessageIDsResponse)
+func (c *messageClient) GenerateMessageIDs(ctx context.Context, in *GenerateMessageIDsRequest, opts ...grpc.CallOption) (*GenerateMessageIDsResponseReply, error) {
+	out := new(GenerateMessageIDsResponseReply)
 	err := c.cc.Invoke(ctx, Message_GenerateMessageIDs_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -159,8 +159,8 @@ func (c *messageClient) GenerateMessageIDs(ctx context.Context, in *GenerateMess
 	return out, nil
 }
 
-func (c *messageClient) CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponse, error) {
-	out := new(CDNLinkResponse)
+func (c *messageClient) CDNLink(ctx context.Context, in *CDNLinkRequest, opts ...grpc.CallOption) (*CDNLinkResponseReply, error) {
+	out := new(CDNLinkResponseReply)
 	err := c.cc.Invoke(ctx, Message_CDNLink_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -168,8 +168,8 @@ func (c *messageClient) CDNLink(ctx context.Context, in *CDNLinkRequest, opts ..
 	return out, nil
 }
 
-func (c *messageClient) DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponse, error) {
-	out := new(DownloadMediaResponse)
+func (c *messageClient) DownloadMedia(ctx context.Context, in *DownloadMediaRequest, opts ...grpc.CallOption) (*DownloadMediaResponseReply, error) {
+	out := new(DownloadMediaResponseReply)
 	err := c.cc.Invoke(ctx, Message_DownloadMedia_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -177,8 +177,8 @@ func (c *messageClient) DownloadMedia(ctx context.Context, in *DownloadMediaRequ
 	return out, nil
 }
 
-func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_RequestHistory_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -186,8 +186,8 @@ func (c *messageClient) RequestHistory(ctx context.Context, in *HistoryRequest, 
 	return out, nil
 }
 
-func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendText_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -195,8 +195,8 @@ func (c *messageClient) SendText(ctx context.Context, in *SendTextRequest, opts 
 	return out, nil
 }
 
-func (c *messageClient) SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendLink(ctx context.Context, in *SendLinkRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendLink_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -204,8 +204,8 @@ func (c *messageClient) SendLink(ctx context.Context, in *SendLinkRequest, opts 
 	return out, nil
 }
 
-func (c *messageClient) SendContact(ctx context.Context, in *SendContactRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendContact(ctx context.Context, in *SendContactRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendContact_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -213,8 +213,8 @@ func (c *messageClient) SendContact(ctx context.Context, in *SendContactRequest,
 	return out, nil
 }
 
-func (c *messageClient) SendLocation(ctx context.Context, in *SendLocationRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendLocation(ctx context.Context, in *SendLocationRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendLocation_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -222,8 +222,8 @@ func (c *messageClient) SendLocation(ctx context.Context, in *SendLocationReques
 	return out, nil
 }
 
-func (c *messageClient) SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendImage(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendImage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -231,8 +231,8 @@ func (c *messageClient) SendImage(ctx context.Context, in *SendVisualRequest, op
 	return out, nil
 }
 
-func (c *messageClient) SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendVideo(ctx context.Context, in *SendVisualRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendVideo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -240,8 +240,8 @@ func (c *messageClient) SendVideo(ctx context.Context, in *SendVisualRequest, op
 	return out, nil
 }
 
-func (c *messageClient) SendAudio(ctx context.Context, in *SendAudioRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendAudio(ctx context.Context, in *SendAudioRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendAudio_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -249,8 +249,8 @@ func (c *messageClient) SendAudio(ctx context.Context, in *SendAudioRequest, opt
 	return out, nil
 }
 
-func (c *messageClient) SendFile(ctx context.Context, in *SendFileRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendFile(ctx context.Context, in *SendFileRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendFile_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -258,8 +258,8 @@ func (c *messageClient) SendFile(ctx context.Context, in *SendFileRequest, opts 
 	return out, nil
 }
 
-func (c *messageClient) SendSticker(ctx context.Context, in *SendMediaRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendSticker(ctx context.Context, in *SendMediaRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendSticker_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -267,8 +267,8 @@ func (c *messageClient) SendSticker(ctx context.Context, in *SendMediaRequest, o
 	return out, nil
 }
 
-func (c *messageClient) SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendInteractive(ctx context.Context, in *SendInteractiveRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendInteractive_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -276,8 +276,8 @@ func (c *messageClient) SendInteractive(ctx context.Context, in *SendInteractive
 	return out, nil
 }
 
-func (c *messageClient) SendPoll(ctx context.Context, in *SendPollRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) SendPoll(ctx context.Context, in *SendPollRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_SendPoll_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -285,8 +285,8 @@ func (c *messageClient) SendPoll(ctx context.Context, in *SendPollRequest, opts 
 	return out, nil
 }
 
-func (c *messageClient) SendPresence(ctx context.Context, in *SendPresenceRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) SendPresence(ctx context.Context, in *SendPresenceRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_SendPresence_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -294,8 +294,8 @@ func (c *messageClient) SendPresence(ctx context.Context, in *SendPresenceReques
 	return out, nil
 }
 
-func (c *messageClient) SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) SendChatPresence(ctx context.Context, in *SendChatPresenceRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_SendChatPresence_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -303,8 +303,8 @@ func (c *messageClient) SendChatPresence(ctx context.Context, in *SendChatPresen
 	return out, nil
 }
 
-func (c *messageClient) DeleteMessage(ctx context.Context, in *DeleteMessageRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) DeleteMessage(ctx context.Context, in *DeleteMessageRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_DeleteMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -312,8 +312,8 @@ func (c *messageClient) DeleteMessage(ctx context.Context, in *DeleteMessageRequ
 	return out, nil
 }
 
-func (c *messageClient) ReactMessage(ctx context.Context, in *ReactMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) ReactMessage(ctx context.Context, in *ReactMessageRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_ReactMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -321,8 +321,8 @@ func (c *messageClient) ReactMessage(ctx context.Context, in *ReactMessageReques
 	return out, nil
 }
 
-func (c *messageClient) EditMessage(ctx context.Context, in *EditMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) EditMessage(ctx context.Context, in *EditMessageRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_EditMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -330,8 +330,8 @@ func (c *messageClient) EditMessage(ctx context.Context, in *EditMessageRequest,
 	return out, nil
 }
 
-func (c *messageClient) MarkAsRead(ctx context.Context, in *MarkAsReadRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) MarkAsRead(ctx context.Context, in *MarkAsReadRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_MarkAsRead_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -339,8 +339,8 @@ func (c *messageClient) MarkAsRead(ctx context.Context, in *MarkAsReadRequest, o
 	return out, nil
 }
 
-func (c *messageClient) StarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) StarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_StarMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -348,8 +348,8 @@ func (c *messageClient) StarMessage(ctx context.Context, in *MessageReference, o
 	return out, nil
 }
 
-func (c *messageClient) UnstarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *messageClient) UnstarMessage(ctx context.Context, in *MessageReference, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, Message_UnstarMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -357,8 +357,8 @@ func (c *messageClient) UnstarMessage(ctx context.Context, in *MessageReference,
 	return out, nil
 }
 
-func (c *messageClient) ForwardMessage(ctx context.Context, in *ForwardMessageRequest, opts ...grpc.CallOption) (*SendMessageResponse, error) {
-	out := new(SendMessageResponse)
+func (c *messageClient) ForwardMessage(ctx context.Context, in *ForwardMessageRequest, opts ...grpc.CallOption) (*SendMessageResponseReply, error) {
+	out := new(SendMessageResponseReply)
 	err := c.cc.Invoke(ctx, Message_ForwardMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -366,8 +366,8 @@ func (c *messageClient) ForwardMessage(ctx context.Context, in *ForwardMessageRe
 	return out, nil
 }
 
-func (c *messageClient) MessageInfo(ctx context.Context, in *MessageInfoRequest, opts ...grpc.CallOption) (*MessageInfoResponse, error) {
-	out := new(MessageInfoResponse)
+func (c *messageClient) MessageInfo(ctx context.Context, in *MessageInfoRequest, opts ...grpc.CallOption) (*MessageInfoResponseReply, error) {
+	out := new(MessageInfoResponseReply)
 	err := c.cc.Invoke(ctx, Message_MessageInfo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -381,82 +381,82 @@ func (c *messageClient) MessageInfo(ctx context.Context, in *MessageInfoRequest,
 type MessageServer interface {
 	// 按设备平台生成一个消息 ID，无需在线，不会发送消息。
 	// @x-platforms ["web","ios","android"]
-	GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error)
-	// 按设备离线生成消息 ID，重复设备合并数量，设备不存在时该设备返回空数组。
+	GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponseReply, error)
+	// 按设备离线生成消息 ID，重复设备逐项返回，设备不存在或参数错误按项返回。
 	// @x-platforms ["web","ios","android"]
-	GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponse, error)
+	GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponseReply, error)
 	// 上传本地文件或远程 HTTP/HTTPS 文件，返回跨账号、跨服务器使用的媒体链接。
 	// @x-platforms ["web","ios","android"]
-	CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error)
+	CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponseReply, error)
 	// 使用消息或上传结果的 cdn_link 按需下载并校验媒体，服务端不保存文件。
 	// @x-platforms ["web","ios","android"]
-	DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponse, error)
+	DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponseReply, error)
 	// 向主设备请求会话的更早消息，实际记录通过 history.sync 交付。
 	// @x-platforms ["web","ios","android"]
-	RequestHistory(context.Context, *HistoryRequest) (*Empty, error)
+	RequestHistory(context.Context, *HistoryRequest) (*EmptyReply, error)
 	// 发送支持提及、引用、转发和限时设置的文本，成功仅表示服务器已确认。
 	// @x-platforms ["web","ios","android"]
-	SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error)
+	SendText(context.Context, *SendTextRequest) (*SendMessageResponseReply, error)
 	// 发送带网页标题、描述和预览图的链接，支持说明和提及。
 	// @x-platforms ["web","ios","android"]
-	SendLink(context.Context, *SendLinkRequest) (*SendMessageResponse, error)
+	SendLink(context.Context, *SendLinkRequest) (*SendMessageResponseReply, error)
 	// 发送由联系人名称和手机号生成的名片，不修改通讯录。
 	// @x-platforms ["web","ios","android"]
-	SendContact(context.Context, *SendContactRequest) (*SendMessageResponse, error)
+	SendContact(context.Context, *SendContactRequest) (*SendMessageResponseReply, error)
 	// 按经纬度发送静态位置，零度是有效坐标。
 	// @x-platforms ["web","ios","android"]
-	SendLocation(context.Context, *SendLocationRequest) (*SendMessageResponse, error)
+	SendLocation(context.Context, *SendLocationRequest) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送图片和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
-	SendImage(context.Context, *SendVisualRequest) (*SendMessageResponse, error)
+	SendImage(context.Context, *SendVisualRequest) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送视频和可选的说明，支持提及和单次查看。
 	// @x-platforms ["web","ios","android"]
-	SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponse, error)
+	SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送普通音频或 Ogg Opus 语音。
 	// @x-platforms ["web","ios","android"]
-	SendAudio(context.Context, *SendAudioRequest) (*SendMessageResponse, error)
+	SendAudio(context.Context, *SendAudioRequest) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送文件，可指定显示名称和说明。
 	// @x-platforms ["web","ios","android"]
-	SendFile(context.Context, *SendFileRequest) (*SendMessageResponse, error)
+	SendFile(context.Context, *SendFileRequest) (*SendMessageResponseReply, error)
 	// 使用 cdn_link 发送静态或动态 WebP 贴纸。
 	// @x-platforms ["web","ios","android"]
-	SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponse, error)
+	SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponseReply, error)
 	// 发送单张交互卡片或多张轮播卡片，支持图片、页脚及链接、拨号、复制（仅限商业账号使用）、快捷回复、位置请求、联系人信息请求、语音和视频通话按钮。
 	// @x-platforms ["web","ios","android"]
-	SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error)
+	SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponseReply, error)
 	// 按选项顺序创建单选或多选投票。
 	// @x-platforms ["web","ios","android"]
-	SendPoll(context.Context, *SendPollRequest) (*SendMessageResponse, error)
+	SendPoll(context.Context, *SendPollRequest) (*SendMessageResponseReply, error)
 	// 更新账号在线状态，不断开连接，不生成消息 ID。
 	// @x-platforms ["web","ios","android"]
-	SendPresence(context.Context, *SendPresenceRequest) (*Empty, error)
+	SendPresence(context.Context, *SendPresenceRequest) (*EmptyReply, error)
 	// 向指定会话发送开始或停止输入提示，不生成消息 ID。
 	// @x-platforms ["web","ios","android"]
-	SendChatPresence(context.Context, *SendChatPresenceRequest) (*Empty, error)
+	SendChatPresence(context.Context, *SendChatPresenceRequest) (*EmptyReply, error)
 	// 默认从本账号删除并同步关联设备，选择对所有人删除时发送撤回请求。
 	// @x-platforms ["web","ios","android"]
-	DeleteMessage(context.Context, *DeleteMessageRequest) (*Empty, error)
+	DeleteMessage(context.Context, *DeleteMessageRequest) (*EmptyReply, error)
 	// 发送表情回应，空表情取消回应，返回本次回应的发送结果。
 	// @x-platforms ["web","ios","android"]
-	ReactMessage(context.Context, *ReactMessageRequest) (*SendMessageResponse, error)
+	ReactMessage(context.Context, *ReactMessageRequest) (*SendMessageResponseReply, error)
 	// 在发送后 15 分钟内编辑本账号的文本消息，返回本次编辑的发送结果。
 	// @x-platforms ["web","ios","android"]
-	EditMessage(context.Context, *EditMessageRequest) (*SendMessageResponse, error)
+	EditMessage(context.Context, *EditMessageRequest) (*SendMessageResponseReply, error)
 	// 向同一会话的同一发送人确认一条或多条消息已读。
 	// @x-platforms ["web","ios","android"]
-	MarkAsRead(context.Context, *MarkAsReadRequest) (*Empty, error)
+	MarkAsRead(context.Context, *MarkAsReadRequest) (*EmptyReply, error)
 	// 为原消息添加星标并同步本账号关联设备。
 	// @x-platforms ["web","ios","android"]
-	StarMessage(context.Context, *MessageReference) (*Empty, error)
+	StarMessage(context.Context, *MessageReference) (*EmptyReply, error)
 	// 取消原消息的星标并同步本账号关联设备。
 	// @x-platforms ["web","ios","android"]
-	UnstarMessage(context.Context, *MessageReference) (*Empty, error)
+	UnstarMessage(context.Context, *MessageReference) (*EmptyReply, error)
 	// 使用原文或已有媒体凭据转发到目标会话，不读取聊天历史。
 	// @x-platforms ["web","ios","android"]
-	ForwardMessage(context.Context, *ForwardMessageRequest) (*SendMessageResponse, error)
+	ForwardMessage(context.Context, *ForwardMessageRequest) (*SendMessageResponseReply, error)
 	// 查询本设备收到的单聊或群聊送达、已读和播放回执，重启或删除设备后清空。
 	// @x-platforms ["web","ios","android"]
-	MessageInfo(context.Context, *MessageInfoRequest) (*MessageInfoResponse, error)
+	MessageInfo(context.Context, *MessageInfoRequest) (*MessageInfoResponseReply, error)
 	mustEmbedUnimplementedMessageServer()
 }
 
@@ -464,82 +464,82 @@ type MessageServer interface {
 type UnimplementedMessageServer struct {
 }
 
-func (UnimplementedMessageServer) GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponse, error) {
+func (UnimplementedMessageServer) GenerateMessageID(context.Context, *DeviceRequest) (*MessageIDResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GenerateMessageID not implemented")
 }
-func (UnimplementedMessageServer) GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponse, error) {
+func (UnimplementedMessageServer) GenerateMessageIDs(context.Context, *GenerateMessageIDsRequest) (*GenerateMessageIDsResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GenerateMessageIDs not implemented")
 }
-func (UnimplementedMessageServer) CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponse, error) {
+func (UnimplementedMessageServer) CDNLink(context.Context, *CDNLinkRequest) (*CDNLinkResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CDNLink not implemented")
 }
-func (UnimplementedMessageServer) DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponse, error) {
+func (UnimplementedMessageServer) DownloadMedia(context.Context, *DownloadMediaRequest) (*DownloadMediaResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DownloadMedia not implemented")
 }
-func (UnimplementedMessageServer) RequestHistory(context.Context, *HistoryRequest) (*Empty, error) {
+func (UnimplementedMessageServer) RequestHistory(context.Context, *HistoryRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RequestHistory not implemented")
 }
-func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendText(context.Context, *SendTextRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendText not implemented")
 }
-func (UnimplementedMessageServer) SendLink(context.Context, *SendLinkRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendLink(context.Context, *SendLinkRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendLink not implemented")
 }
-func (UnimplementedMessageServer) SendContact(context.Context, *SendContactRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendContact(context.Context, *SendContactRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendContact not implemented")
 }
-func (UnimplementedMessageServer) SendLocation(context.Context, *SendLocationRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendLocation(context.Context, *SendLocationRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendLocation not implemented")
 }
-func (UnimplementedMessageServer) SendImage(context.Context, *SendVisualRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendImage(context.Context, *SendVisualRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendImage not implemented")
 }
-func (UnimplementedMessageServer) SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendVideo(context.Context, *SendVisualRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendVideo not implemented")
 }
-func (UnimplementedMessageServer) SendAudio(context.Context, *SendAudioRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendAudio(context.Context, *SendAudioRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendAudio not implemented")
 }
-func (UnimplementedMessageServer) SendFile(context.Context, *SendFileRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendFile(context.Context, *SendFileRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendFile not implemented")
 }
-func (UnimplementedMessageServer) SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendSticker(context.Context, *SendMediaRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendSticker not implemented")
 }
-func (UnimplementedMessageServer) SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendInteractive(context.Context, *SendInteractiveRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendInteractive not implemented")
 }
-func (UnimplementedMessageServer) SendPoll(context.Context, *SendPollRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) SendPoll(context.Context, *SendPollRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendPoll not implemented")
 }
-func (UnimplementedMessageServer) SendPresence(context.Context, *SendPresenceRequest) (*Empty, error) {
+func (UnimplementedMessageServer) SendPresence(context.Context, *SendPresenceRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendPresence not implemented")
 }
-func (UnimplementedMessageServer) SendChatPresence(context.Context, *SendChatPresenceRequest) (*Empty, error) {
+func (UnimplementedMessageServer) SendChatPresence(context.Context, *SendChatPresenceRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SendChatPresence not implemented")
 }
-func (UnimplementedMessageServer) DeleteMessage(context.Context, *DeleteMessageRequest) (*Empty, error) {
+func (UnimplementedMessageServer) DeleteMessage(context.Context, *DeleteMessageRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteMessage not implemented")
 }
-func (UnimplementedMessageServer) ReactMessage(context.Context, *ReactMessageRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) ReactMessage(context.Context, *ReactMessageRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ReactMessage not implemented")
 }
-func (UnimplementedMessageServer) EditMessage(context.Context, *EditMessageRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) EditMessage(context.Context, *EditMessageRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method EditMessage not implemented")
 }
-func (UnimplementedMessageServer) MarkAsRead(context.Context, *MarkAsReadRequest) (*Empty, error) {
+func (UnimplementedMessageServer) MarkAsRead(context.Context, *MarkAsReadRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method MarkAsRead not implemented")
 }
-func (UnimplementedMessageServer) StarMessage(context.Context, *MessageReference) (*Empty, error) {
+func (UnimplementedMessageServer) StarMessage(context.Context, *MessageReference) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StarMessage not implemented")
 }
-func (UnimplementedMessageServer) UnstarMessage(context.Context, *MessageReference) (*Empty, error) {
+func (UnimplementedMessageServer) UnstarMessage(context.Context, *MessageReference) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UnstarMessage not implemented")
 }
-func (UnimplementedMessageServer) ForwardMessage(context.Context, *ForwardMessageRequest) (*SendMessageResponse, error) {
+func (UnimplementedMessageServer) ForwardMessage(context.Context, *ForwardMessageRequest) (*SendMessageResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ForwardMessage not implemented")
 }
-func (UnimplementedMessageServer) MessageInfo(context.Context, *MessageInfoRequest) (*MessageInfoResponse, error) {
+func (UnimplementedMessageServer) MessageInfo(context.Context, *MessageInfoRequest) (*MessageInfoResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method MessageInfo not implemented")
 }
 func (UnimplementedMessageServer) mustEmbedUnimplementedMessageServer() {}

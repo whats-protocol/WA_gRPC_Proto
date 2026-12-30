@@ -633,6 +633,298 @@ func (x *SetProxyRequest) GetProxyUrl() string {
 	return ""
 }
 
+// AppInfoResponseReply 统一返回大类码、细分码和强类型业务结果。
+type AppInfoResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *AppInfoResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AppInfoResponseReply) Reset() {
+	*x = AppInfoResponseReply{}
+	mi := &file_device_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AppInfoResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AppInfoResponseReply) ProtoMessage() {}
+
+func (x *AppInfoResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_device_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AppInfoResponseReply.ProtoReflect.Descriptor instead.
+func (*AppInfoResponseReply) Descriptor() ([]byte, []int) {
+	return file_device_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AppInfoResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *AppInfoResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *AppInfoResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *AppInfoResponseReply) GetResults() *AppInfoResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// DeviceCountsReply 统一返回大类码、细分码和强类型业务结果。
+type DeviceCountsReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *DeviceCounts `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceCountsReply) Reset() {
+	*x = DeviceCountsReply{}
+	mi := &file_device_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceCountsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceCountsReply) ProtoMessage() {}
+
+func (x *DeviceCountsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_device_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceCountsReply.ProtoReflect.Descriptor instead.
+func (*DeviceCountsReply) Descriptor() ([]byte, []int) {
+	return file_device_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DeviceCountsReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *DeviceCountsReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *DeviceCountsReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *DeviceCountsReply) GetResults() *DeviceCounts {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// DeviceInfoReply 统一返回大类码、细分码和强类型业务结果。
+type DeviceInfoReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *DeviceInfo `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceInfoReply) Reset() {
+	*x = DeviceInfoReply{}
+	mi := &file_device_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceInfoReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceInfoReply) ProtoMessage() {}
+
+func (x *DeviceInfoReply) ProtoReflect() protoreflect.Message {
+	mi := &file_device_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceInfoReply.ProtoReflect.Descriptor instead.
+func (*DeviceInfoReply) Descriptor() ([]byte, []int) {
+	return file_device_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DeviceInfoReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *DeviceInfoReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *DeviceInfoReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *DeviceInfoReply) GetResults() *DeviceInfo {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// DeviceListReply 统一返回大类码、细分码和强类型业务结果。
+type DeviceListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *DeviceList `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceListReply) Reset() {
+	*x = DeviceListReply{}
+	mi := &file_device_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceListReply) ProtoMessage() {}
+
+func (x *DeviceListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_device_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceListReply.ProtoReflect.Descriptor instead.
+func (*DeviceListReply) Descriptor() ([]byte, []int) {
+	return file_device_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *DeviceListReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *DeviceListReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *DeviceListReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *DeviceListReply) GetResults() *DeviceList {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_device_proto protoreflect.FileDescriptor
 
 const file_device_proto_rawDesc = "" +
@@ -702,17 +994,37 @@ const file_device_proto_rawDesc = "" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12 \n" +
 	"\tproxy_url\x18\x02 \x01(\tH\x00R\bproxyUrl\x88\x01\x01B\f\n" +
 	"\n" +
-	"_proxy_url2\xe6\x02\n" +
-	"\x06Device\x121\n" +
-	"\x06Create\x12\x17.wa.CreateDeviceRequest\x1a\x0e.wa.DeviceInfo\x12(\n" +
-	"\x03Get\x12\x11.wa.DeviceRequest\x1a\x0e.wa.DeviceInfo\x12-\n" +
-	"\x04List\x12\x15.wa.DeviceListRequest\x1a\x0e.wa.DeviceList\x12%\n" +
-	"\x06Counts\x12\t.wa.Empty\x1a\x10.wa.DeviceCounts\x12)\n" +
-	"\aAppInfo\x12\t.wa.Empty\x1a\x13.wa.AppInfoResponse\x12*\n" +
-	"\bSetProxy\x12\x13.wa.SetProxyRequest\x1a\t.wa.Empty\x12*\n" +
+	"_proxy_url\"\x8c\x01\n" +
+	"\x14AppInfoResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12-\n" +
+	"\aresults\x18\x04 \x01(\v2\x13.wa.AppInfoResponseR\aresults\"\x86\x01\n" +
+	"\x11DeviceCountsReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12*\n" +
+	"\aresults\x18\x04 \x01(\v2\x10.wa.DeviceCountsR\aresults\"\x82\x01\n" +
+	"\x0fDeviceInfoReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12(\n" +
+	"\aresults\x18\x04 \x01(\v2\x0e.wa.DeviceInfoR\aresults\"\x82\x01\n" +
+	"\x0fDeviceListReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12(\n" +
+	"\aresults\x18\x04 \x01(\v2\x0e.wa.DeviceListR\aresults2\x8e\x03\n" +
+	"\x06Device\x126\n" +
+	"\x06Create\x12\x17.wa.CreateDeviceRequest\x1a\x13.wa.DeviceInfoReply\x12-\n" +
+	"\x03Get\x12\x11.wa.DeviceRequest\x1a\x13.wa.DeviceInfoReply\x122\n" +
+	"\x04List\x12\x15.wa.DeviceListRequest\x1a\x13.wa.DeviceListReply\x12*\n" +
+	"\x06Counts\x12\t.wa.Empty\x1a\x15.wa.DeviceCountsReply\x12.\n" +
+	"\aAppInfo\x12\t.wa.Empty\x1a\x18.wa.AppInfoResponseReply\x12/\n" +
+	"\bSetProxy\x12\x13.wa.SetProxyRequest\x1a\x0e.wa.EmptyReply\x12/\n" +
 	"\n" +
-	"Disconnect\x12\x11.wa.DeviceRequest\x1a\t.wa.Empty\x12&\n" +
-	"\x06Delete\x12\x11.wa.DeviceRequest\x1a\t.wa.EmptyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"Disconnect\x12\x11.wa.DeviceRequest\x1a\x0e.wa.EmptyReply\x12+\n" +
+	"\x06Delete\x12\x11.wa.DeviceRequest\x1a\x0e.wa.EmptyReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_device_proto_rawDescOnce sync.Once
@@ -726,41 +1038,50 @@ func file_device_proto_rawDescGZIP() []byte {
 	return file_device_proto_rawDescData
 }
 
-var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_device_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_device_proto_goTypes = []any{
-	(*CreateDeviceRequest)(nil), // 0: wa.CreateDeviceRequest
-	(*DeviceInfo)(nil),          // 1: wa.DeviceInfo
-	(*DeviceListRequest)(nil),   // 2: wa.DeviceListRequest
-	(*DeviceList)(nil),          // 3: wa.DeviceList
-	(*DeviceCounts)(nil),        // 4: wa.DeviceCounts
-	(*AppInfoResponse)(nil),     // 5: wa.AppInfoResponse
-	(*SetProxyRequest)(nil),     // 6: wa.SetProxyRequest
-	(*DeviceRequest)(nil),       // 7: wa.DeviceRequest
-	(*Empty)(nil),               // 8: wa.Empty
+	(*CreateDeviceRequest)(nil),  // 0: wa.CreateDeviceRequest
+	(*DeviceInfo)(nil),           // 1: wa.DeviceInfo
+	(*DeviceListRequest)(nil),    // 2: wa.DeviceListRequest
+	(*DeviceList)(nil),           // 3: wa.DeviceList
+	(*DeviceCounts)(nil),         // 4: wa.DeviceCounts
+	(*AppInfoResponse)(nil),      // 5: wa.AppInfoResponse
+	(*SetProxyRequest)(nil),      // 6: wa.SetProxyRequest
+	(*AppInfoResponseReply)(nil), // 7: wa.AppInfoResponseReply
+	(*DeviceCountsReply)(nil),    // 8: wa.DeviceCountsReply
+	(*DeviceInfoReply)(nil),      // 9: wa.DeviceInfoReply
+	(*DeviceListReply)(nil),      // 10: wa.DeviceListReply
+	(*DeviceRequest)(nil),        // 11: wa.DeviceRequest
+	(*Empty)(nil),                // 12: wa.Empty
+	(*EmptyReply)(nil),           // 13: wa.EmptyReply
 }
 var file_device_proto_depIdxs = []int32{
-	1, // 0: wa.DeviceList.devices:type_name -> wa.DeviceInfo
-	0, // 1: wa.Device.Create:input_type -> wa.CreateDeviceRequest
-	7, // 2: wa.Device.Get:input_type -> wa.DeviceRequest
-	2, // 3: wa.Device.List:input_type -> wa.DeviceListRequest
-	8, // 4: wa.Device.Counts:input_type -> wa.Empty
-	8, // 5: wa.Device.AppInfo:input_type -> wa.Empty
-	6, // 6: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
-	7, // 7: wa.Device.Disconnect:input_type -> wa.DeviceRequest
-	7, // 8: wa.Device.Delete:input_type -> wa.DeviceRequest
-	1, // 9: wa.Device.Create:output_type -> wa.DeviceInfo
-	1, // 10: wa.Device.Get:output_type -> wa.DeviceInfo
-	3, // 11: wa.Device.List:output_type -> wa.DeviceList
-	4, // 12: wa.Device.Counts:output_type -> wa.DeviceCounts
-	5, // 13: wa.Device.AppInfo:output_type -> wa.AppInfoResponse
-	8, // 14: wa.Device.SetProxy:output_type -> wa.Empty
-	8, // 15: wa.Device.Disconnect:output_type -> wa.Empty
-	8, // 16: wa.Device.Delete:output_type -> wa.Empty
-	9, // [9:17] is the sub-list for method output_type
-	1, // [1:9] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	1,  // 0: wa.DeviceList.devices:type_name -> wa.DeviceInfo
+	5,  // 1: wa.AppInfoResponseReply.results:type_name -> wa.AppInfoResponse
+	4,  // 2: wa.DeviceCountsReply.results:type_name -> wa.DeviceCounts
+	1,  // 3: wa.DeviceInfoReply.results:type_name -> wa.DeviceInfo
+	3,  // 4: wa.DeviceListReply.results:type_name -> wa.DeviceList
+	0,  // 5: wa.Device.Create:input_type -> wa.CreateDeviceRequest
+	11, // 6: wa.Device.Get:input_type -> wa.DeviceRequest
+	2,  // 7: wa.Device.List:input_type -> wa.DeviceListRequest
+	12, // 8: wa.Device.Counts:input_type -> wa.Empty
+	12, // 9: wa.Device.AppInfo:input_type -> wa.Empty
+	6,  // 10: wa.Device.SetProxy:input_type -> wa.SetProxyRequest
+	11, // 11: wa.Device.Disconnect:input_type -> wa.DeviceRequest
+	11, // 12: wa.Device.Delete:input_type -> wa.DeviceRequest
+	9,  // 13: wa.Device.Create:output_type -> wa.DeviceInfoReply
+	9,  // 14: wa.Device.Get:output_type -> wa.DeviceInfoReply
+	10, // 15: wa.Device.List:output_type -> wa.DeviceListReply
+	8,  // 16: wa.Device.Counts:output_type -> wa.DeviceCountsReply
+	7,  // 17: wa.Device.AppInfo:output_type -> wa.AppInfoResponseReply
+	13, // 18: wa.Device.SetProxy:output_type -> wa.EmptyReply
+	13, // 19: wa.Device.Disconnect:output_type -> wa.EmptyReply
+	13, // 20: wa.Device.Delete:output_type -> wa.EmptyReply
+	13, // [13:21] is the sub-list for method output_type
+	5,  // [5:13] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_device_proto_init() }
@@ -777,7 +1098,7 @@ func file_device_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_device_proto_rawDesc), len(file_device_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

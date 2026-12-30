@@ -231,6 +231,79 @@ func (x *RegisterRequest) GetCode() string {
 	return ""
 }
 
+// RegistrationCodeResponseReply 统一返回大类码、细分码和强类型业务结果。
+type RegistrationCodeResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *RegistrationCodeResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RegistrationCodeResponseReply) Reset() {
+	*x = RegistrationCodeResponseReply{}
+	mi := &file_registration_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RegistrationCodeResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RegistrationCodeResponseReply) ProtoMessage() {}
+
+func (x *RegistrationCodeResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_registration_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RegistrationCodeResponseReply.ProtoReflect.Descriptor instead.
+func (*RegistrationCodeResponseReply) Descriptor() ([]byte, []int) {
+	return file_registration_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RegistrationCodeResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *RegistrationCodeResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *RegistrationCodeResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *RegistrationCodeResponseReply) GetResults() *RegistrationCodeResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_registration_proto protoreflect.FileDescriptor
 
 const file_registration_proto_rawDesc = "" +
@@ -254,10 +327,15 @@ const file_registration_proto_rawDesc = "" +
 	"retryAfter\"B\n" +
 	"\x0fRegisterRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
-	"\x04code\x18\x02 \x01(\tR\x04code2\x95\x01\n" +
-	"\fRegistration\x12T\n" +
-	"\x17RequestRegistrationCode\x12\x1b.wa.RegistrationCodeRequest\x1a\x1c.wa.RegistrationCodeResponse\x12/\n" +
-	"\bRegister\x12\x13.wa.RegisterRequest\x1a\x0e.wa.DeviceInfoB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x04code\x18\x02 \x01(\tR\x04code\"\x9e\x01\n" +
+	"\x1dRegistrationCodeResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x126\n" +
+	"\aresults\x18\x04 \x01(\v2\x1c.wa.RegistrationCodeResponseR\aresults2\x9f\x01\n" +
+	"\fRegistration\x12Y\n" +
+	"\x17RequestRegistrationCode\x12\x1b.wa.RegistrationCodeRequest\x1a!.wa.RegistrationCodeResponseReply\x124\n" +
+	"\bRegister\x12\x13.wa.RegisterRequest\x1a\x13.wa.DeviceInfoReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_registration_proto_rawDescOnce sync.Once
@@ -271,23 +349,25 @@ func file_registration_proto_rawDescGZIP() []byte {
 	return file_registration_proto_rawDescData
 }
 
-var file_registration_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_registration_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_registration_proto_goTypes = []any{
-	(*RegistrationCodeRequest)(nil),  // 0: wa.RegistrationCodeRequest
-	(*RegistrationCodeResponse)(nil), // 1: wa.RegistrationCodeResponse
-	(*RegisterRequest)(nil),          // 2: wa.RegisterRequest
-	(*DeviceInfo)(nil),               // 3: wa.DeviceInfo
+	(*RegistrationCodeRequest)(nil),       // 0: wa.RegistrationCodeRequest
+	(*RegistrationCodeResponse)(nil),      // 1: wa.RegistrationCodeResponse
+	(*RegisterRequest)(nil),               // 2: wa.RegisterRequest
+	(*RegistrationCodeResponseReply)(nil), // 3: wa.RegistrationCodeResponseReply
+	(*DeviceInfoReply)(nil),               // 4: wa.DeviceInfoReply
 }
 var file_registration_proto_depIdxs = []int32{
-	0, // 0: wa.Registration.RequestRegistrationCode:input_type -> wa.RegistrationCodeRequest
-	2, // 1: wa.Registration.Register:input_type -> wa.RegisterRequest
-	1, // 2: wa.Registration.RequestRegistrationCode:output_type -> wa.RegistrationCodeResponse
-	3, // 3: wa.Registration.Register:output_type -> wa.DeviceInfo
-	2, // [2:4] is the sub-list for method output_type
-	0, // [0:2] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: wa.RegistrationCodeResponseReply.results:type_name -> wa.RegistrationCodeResponse
+	0, // 1: wa.Registration.RequestRegistrationCode:input_type -> wa.RegistrationCodeRequest
+	2, // 2: wa.Registration.Register:input_type -> wa.RegisterRequest
+	3, // 3: wa.Registration.RequestRegistrationCode:output_type -> wa.RegistrationCodeResponseReply
+	4, // 4: wa.Registration.Register:output_type -> wa.DeviceInfoReply
+	3, // [3:5] is the sub-list for method output_type
+	1, // [1:3] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_registration_proto_init() }
@@ -303,7 +383,7 @@ func file_registration_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_registration_proto_rawDesc), len(file_registration_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -41,46 +41,46 @@ const (
 type WAAccountClient interface {
 	// 离线导出 Web 五段凭证。
 	// @x-platforms ["web"]
-	Export5(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExport, error)
+	Export5(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExportReply, error)
 	// 离线导出 iOS、Android 六段凭证。
 	// @x-platforms ["ios","android"]
-	Export6(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExport, error)
+	Export6(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExportReply, error)
 	// 三端均可按所选格式导出 JSON 凭证，缺失字段省略。
 	// @x-platforms ["web","ios","android"]
-	ExportJSON(ctx context.Context, in *ExportJSONRequest, opts ...grpc.CallOption) (*JSONExport, error)
+	ExportJSON(ctx context.Context, in *ExportJSONRequest, opts ...grpc.CallOption) (*JSONExportReply, error)
 	// 获取账号当前状态。
 	// @x-platforms ["web","ios","android"]
-	Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error)
+	Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatusReply, error)
 	// 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
 	// @x-platforms ["web","ios","android"]
-	StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponse, error)
+	StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponseReply, error)
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
-	GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfile, error)
+	GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfileReply, error)
 	// 按设备列表顺序返回各账号的客服开关或失败原因。
 	// @x-platforms ["web","ios","android"]
-	GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error)
+	GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResultsReply, error)
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
 	// @x-platforms ["web","ios","android"]
-	SetAgent(ctx context.Context, in *SetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error)
+	SetAgent(ctx context.Context, in *SetAgentRequest, opts ...grpc.CallOption) (*AgentResultsReply, error)
 	// 按手机号或用户 JID 查询指定用户的公开资料。
 	// @x-platforms ["web","ios","android"]
-	GetUserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfo, error)
+	GetUserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfoReply, error)
 	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
 	// @x-platforms ["web","ios","android"]
-	GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResult, error)
+	GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResultReply, error)
 	// 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
-	GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error)
+	GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*AvatarReply, error)
 	// 用图片 cdn_link 设置当前账号头像，返回新头像 ID。
 	// @x-platforms ["web","ios","android"]
-	SetAvatar(ctx context.Context, in *SetAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error)
+	SetAvatar(ctx context.Context, in *SetAvatarRequest, opts ...grpc.CallOption) (*AvatarResultReply, error)
 	// 修改当前账号的显示名称。
 	// @x-platforms ["web","ios","android"]
-	SetPushName(ctx context.Context, in *PushNameRequest, opts ...grpc.CallOption) (*Empty, error)
+	SetPushName(ctx context.Context, in *PushNameRequest, opts ...grpc.CallOption) (*EmptyReply, error)
 	// 查询当前账号的隐私设置，不包含例外名单。
 	// @x-platforms ["web","ios","android"]
-	GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettings, error)
+	GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettingsReply, error)
 }
 
 type wAAccountClient struct {
@@ -91,8 +91,8 @@ func NewWAAccountClient(cc grpc.ClientConnInterface) WAAccountClient {
 	return &wAAccountClient{cc}
 }
 
-func (c *wAAccountClient) Export5(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExport, error) {
-	out := new(CredentialExport)
+func (c *wAAccountClient) Export5(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExportReply, error) {
+	out := new(CredentialExportReply)
 	err := c.cc.Invoke(ctx, WAAccount_Export5_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -100,8 +100,8 @@ func (c *wAAccountClient) Export5(ctx context.Context, in *DeviceRequest, opts .
 	return out, nil
 }
 
-func (c *wAAccountClient) Export6(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExport, error) {
-	out := new(CredentialExport)
+func (c *wAAccountClient) Export6(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*CredentialExportReply, error) {
+	out := new(CredentialExportReply)
 	err := c.cc.Invoke(ctx, WAAccount_Export6_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -109,8 +109,8 @@ func (c *wAAccountClient) Export6(ctx context.Context, in *DeviceRequest, opts .
 	return out, nil
 }
 
-func (c *wAAccountClient) ExportJSON(ctx context.Context, in *ExportJSONRequest, opts ...grpc.CallOption) (*JSONExport, error) {
-	out := new(JSONExport)
+func (c *wAAccountClient) ExportJSON(ctx context.Context, in *ExportJSONRequest, opts ...grpc.CallOption) (*JSONExportReply, error) {
+	out := new(JSONExportReply)
 	err := c.cc.Invoke(ctx, WAAccount_ExportJSON_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -118,8 +118,8 @@ func (c *wAAccountClient) ExportJSON(ctx context.Context, in *ExportJSONRequest,
 	return out, nil
 }
 
-func (c *wAAccountClient) Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error) {
-	out := new(AccountStatus)
+func (c *wAAccountClient) Status(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatusReply, error) {
+	out := new(AccountStatusReply)
 	err := c.cc.Invoke(ctx, WAAccount_Status_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -127,8 +127,8 @@ func (c *wAAccountClient) Status(ctx context.Context, in *DeviceRequest, opts ..
 	return out, nil
 }
 
-func (c *wAAccountClient) StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponse, error) {
-	out := new(StatusBatchResponse)
+func (c *wAAccountClient) StatusBatch(ctx context.Context, in *StatusBatchRequest, opts ...grpc.CallOption) (*StatusBatchResponseReply, error) {
+	out := new(StatusBatchResponseReply)
 	err := c.cc.Invoke(ctx, WAAccount_StatusBatch_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -136,8 +136,8 @@ func (c *wAAccountClient) StatusBatch(ctx context.Context, in *StatusBatchReques
 	return out, nil
 }
 
-func (c *wAAccountClient) GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfile, error) {
-	out := new(AccountProfile)
+func (c *wAAccountClient) GetProfile(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountProfileReply, error) {
+	out := new(AccountProfileReply)
 	err := c.cc.Invoke(ctx, WAAccount_GetProfile_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -145,8 +145,8 @@ func (c *wAAccountClient) GetProfile(ctx context.Context, in *DeviceRequest, opt
 	return out, nil
 }
 
-func (c *wAAccountClient) GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error) {
-	out := new(AgentResults)
+func (c *wAAccountClient) GetAgent(ctx context.Context, in *GetAgentRequest, opts ...grpc.CallOption) (*AgentResultsReply, error) {
+	out := new(AgentResultsReply)
 	err := c.cc.Invoke(ctx, WAAccount_GetAgent_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -154,8 +154,8 @@ func (c *wAAccountClient) GetAgent(ctx context.Context, in *GetAgentRequest, opt
 	return out, nil
 }
 
-func (c *wAAccountClient) SetAgent(ctx context.Context, in *SetAgentRequest, opts ...grpc.CallOption) (*AgentResults, error) {
-	out := new(AgentResults)
+func (c *wAAccountClient) SetAgent(ctx context.Context, in *SetAgentRequest, opts ...grpc.CallOption) (*AgentResultsReply, error) {
+	out := new(AgentResultsReply)
 	err := c.cc.Invoke(ctx, WAAccount_SetAgent_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -163,8 +163,8 @@ func (c *wAAccountClient) SetAgent(ctx context.Context, in *SetAgentRequest, opt
 	return out, nil
 }
 
-func (c *wAAccountClient) GetUserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfo, error) {
-	out := new(UserInfo)
+func (c *wAAccountClient) GetUserInfo(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*UserInfoReply, error) {
+	out := new(UserInfoReply)
 	err := c.cc.Invoke(ctx, WAAccount_GetUserInfo_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -172,8 +172,8 @@ func (c *wAAccountClient) GetUserInfo(ctx context.Context, in *UserInfoRequest, 
 	return out, nil
 }
 
-func (c *wAAccountClient) GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResult, error) {
-	out := new(BusinessProfileResult)
+func (c *wAAccountClient) GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResultReply, error) {
+	out := new(BusinessProfileResultReply)
 	err := c.cc.Invoke(ctx, WAAccount_GetBusinessProfile_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -181,8 +181,8 @@ func (c *wAAccountClient) GetBusinessProfile(ctx context.Context, in *UserInfoRe
 	return out, nil
 }
 
-func (c *wAAccountClient) GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*Avatar, error) {
-	out := new(Avatar)
+func (c *wAAccountClient) GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*AvatarReply, error) {
+	out := new(AvatarReply)
 	err := c.cc.Invoke(ctx, WAAccount_GetAvatar_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -190,8 +190,8 @@ func (c *wAAccountClient) GetAvatar(ctx context.Context, in *AvatarRequest, opts
 	return out, nil
 }
 
-func (c *wAAccountClient) SetAvatar(ctx context.Context, in *SetAvatarRequest, opts ...grpc.CallOption) (*AvatarResult, error) {
-	out := new(AvatarResult)
+func (c *wAAccountClient) SetAvatar(ctx context.Context, in *SetAvatarRequest, opts ...grpc.CallOption) (*AvatarResultReply, error) {
+	out := new(AvatarResultReply)
 	err := c.cc.Invoke(ctx, WAAccount_SetAvatar_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -199,8 +199,8 @@ func (c *wAAccountClient) SetAvatar(ctx context.Context, in *SetAvatarRequest, o
 	return out, nil
 }
 
-func (c *wAAccountClient) SetPushName(ctx context.Context, in *PushNameRequest, opts ...grpc.CallOption) (*Empty, error) {
-	out := new(Empty)
+func (c *wAAccountClient) SetPushName(ctx context.Context, in *PushNameRequest, opts ...grpc.CallOption) (*EmptyReply, error) {
+	out := new(EmptyReply)
 	err := c.cc.Invoke(ctx, WAAccount_SetPushName_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -208,8 +208,8 @@ func (c *wAAccountClient) SetPushName(ctx context.Context, in *PushNameRequest, 
 	return out, nil
 }
 
-func (c *wAAccountClient) GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettings, error) {
-	out := new(PrivacySettings)
+func (c *wAAccountClient) GetPrivacy(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*PrivacySettingsReply, error) {
+	out := new(PrivacySettingsReply)
 	err := c.cc.Invoke(ctx, WAAccount_GetPrivacy_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -223,46 +223,46 @@ func (c *wAAccountClient) GetPrivacy(ctx context.Context, in *DeviceRequest, opt
 type WAAccountServer interface {
 	// 离线导出 Web 五段凭证。
 	// @x-platforms ["web"]
-	Export5(context.Context, *DeviceRequest) (*CredentialExport, error)
+	Export5(context.Context, *DeviceRequest) (*CredentialExportReply, error)
 	// 离线导出 iOS、Android 六段凭证。
 	// @x-platforms ["ios","android"]
-	Export6(context.Context, *DeviceRequest) (*CredentialExport, error)
+	Export6(context.Context, *DeviceRequest) (*CredentialExportReply, error)
 	// 三端均可按所选格式导出 JSON 凭证，缺失字段省略。
 	// @x-platforms ["web","ios","android"]
-	ExportJSON(context.Context, *ExportJSONRequest) (*JSONExport, error)
+	ExportJSON(context.Context, *ExportJSONRequest) (*JSONExportReply, error)
 	// 获取账号当前状态。
 	// @x-platforms ["web","ios","android"]
-	Status(context.Context, *DeviceRequest) (*AccountStatus, error)
+	Status(context.Context, *DeviceRequest) (*AccountStatusReply, error)
 	// 按设备列表顺序返回账号状态、最近确认的主动联系限制或失败原因，不触发重连。
 	// @x-platforms ["web","ios","android"]
-	StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponse, error)
+	StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponseReply, error)
 	// 查询本机账号和设备资料，商业账号同时返回类别、公开选项及营业时间。
 	// @x-platforms ["web","ios","android"]
-	GetProfile(context.Context, *DeviceRequest) (*AccountProfile, error)
+	GetProfile(context.Context, *DeviceRequest) (*AccountProfileReply, error)
 	// 按设备列表顺序返回各账号的客服开关或失败原因。
 	// @x-platforms ["web","ios","android"]
-	GetAgent(context.Context, *GetAgentRequest) (*AgentResults, error)
+	GetAgent(context.Context, *GetAgentRequest) (*AgentResultsReply, error)
 	// 对指定账号统一开启或关闭客服坐席，按设备列表顺序返回各自的设置结果。
 	// @x-platforms ["web","ios","android"]
-	SetAgent(context.Context, *SetAgentRequest) (*AgentResults, error)
+	SetAgent(context.Context, *SetAgentRequest) (*AgentResultsReply, error)
 	// 按手机号或用户 JID 查询指定用户的公开资料。
 	// @x-platforms ["web","ios","android"]
-	GetUserInfo(context.Context, *UserInfoRequest) (*UserInfo, error)
+	GetUserInfo(context.Context, *UserInfoRequest) (*UserInfoReply, error)
 	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
 	// @x-platforms ["web","ios","android"]
-	GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResult, error)
+	GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResultReply, error)
 	// 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
 	// @x-platforms ["web","ios","android"]
-	GetAvatar(context.Context, *AvatarRequest) (*Avatar, error)
+	GetAvatar(context.Context, *AvatarRequest) (*AvatarReply, error)
 	// 用图片 cdn_link 设置当前账号头像，返回新头像 ID。
 	// @x-platforms ["web","ios","android"]
-	SetAvatar(context.Context, *SetAvatarRequest) (*AvatarResult, error)
+	SetAvatar(context.Context, *SetAvatarRequest) (*AvatarResultReply, error)
 	// 修改当前账号的显示名称。
 	// @x-platforms ["web","ios","android"]
-	SetPushName(context.Context, *PushNameRequest) (*Empty, error)
+	SetPushName(context.Context, *PushNameRequest) (*EmptyReply, error)
 	// 查询当前账号的隐私设置，不包含例外名单。
 	// @x-platforms ["web","ios","android"]
-	GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettings, error)
+	GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettingsReply, error)
 	mustEmbedUnimplementedWAAccountServer()
 }
 
@@ -270,46 +270,46 @@ type WAAccountServer interface {
 type UnimplementedWAAccountServer struct {
 }
 
-func (UnimplementedWAAccountServer) Export5(context.Context, *DeviceRequest) (*CredentialExport, error) {
+func (UnimplementedWAAccountServer) Export5(context.Context, *DeviceRequest) (*CredentialExportReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Export5 not implemented")
 }
-func (UnimplementedWAAccountServer) Export6(context.Context, *DeviceRequest) (*CredentialExport, error) {
+func (UnimplementedWAAccountServer) Export6(context.Context, *DeviceRequest) (*CredentialExportReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Export6 not implemented")
 }
-func (UnimplementedWAAccountServer) ExportJSON(context.Context, *ExportJSONRequest) (*JSONExport, error) {
+func (UnimplementedWAAccountServer) ExportJSON(context.Context, *ExportJSONRequest) (*JSONExportReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ExportJSON not implemented")
 }
-func (UnimplementedWAAccountServer) Status(context.Context, *DeviceRequest) (*AccountStatus, error) {
+func (UnimplementedWAAccountServer) Status(context.Context, *DeviceRequest) (*AccountStatusReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Status not implemented")
 }
-func (UnimplementedWAAccountServer) StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponse, error) {
+func (UnimplementedWAAccountServer) StatusBatch(context.Context, *StatusBatchRequest) (*StatusBatchResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method StatusBatch not implemented")
 }
-func (UnimplementedWAAccountServer) GetProfile(context.Context, *DeviceRequest) (*AccountProfile, error) {
+func (UnimplementedWAAccountServer) GetProfile(context.Context, *DeviceRequest) (*AccountProfileReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetProfile not implemented")
 }
-func (UnimplementedWAAccountServer) GetAgent(context.Context, *GetAgentRequest) (*AgentResults, error) {
+func (UnimplementedWAAccountServer) GetAgent(context.Context, *GetAgentRequest) (*AgentResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetAgent not implemented")
 }
-func (UnimplementedWAAccountServer) SetAgent(context.Context, *SetAgentRequest) (*AgentResults, error) {
+func (UnimplementedWAAccountServer) SetAgent(context.Context, *SetAgentRequest) (*AgentResultsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetAgent not implemented")
 }
-func (UnimplementedWAAccountServer) GetUserInfo(context.Context, *UserInfoRequest) (*UserInfo, error) {
+func (UnimplementedWAAccountServer) GetUserInfo(context.Context, *UserInfoRequest) (*UserInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserInfo not implemented")
 }
-func (UnimplementedWAAccountServer) GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResult, error) {
+func (UnimplementedWAAccountServer) GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResultReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBusinessProfile not implemented")
 }
-func (UnimplementedWAAccountServer) GetAvatar(context.Context, *AvatarRequest) (*Avatar, error) {
+func (UnimplementedWAAccountServer) GetAvatar(context.Context, *AvatarRequest) (*AvatarReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetAvatar not implemented")
 }
-func (UnimplementedWAAccountServer) SetAvatar(context.Context, *SetAvatarRequest) (*AvatarResult, error) {
+func (UnimplementedWAAccountServer) SetAvatar(context.Context, *SetAvatarRequest) (*AvatarResultReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetAvatar not implemented")
 }
-func (UnimplementedWAAccountServer) SetPushName(context.Context, *PushNameRequest) (*Empty, error) {
+func (UnimplementedWAAccountServer) SetPushName(context.Context, *PushNameRequest) (*EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method SetPushName not implemented")
 }
-func (UnimplementedWAAccountServer) GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettings, error) {
+func (UnimplementedWAAccountServer) GetPrivacy(context.Context, *DeviceRequest) (*PrivacySettingsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPrivacy not implemented")
 }
 func (UnimplementedWAAccountServer) mustEmbedUnimplementedWAAccountServer() {}

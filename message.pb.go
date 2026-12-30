@@ -527,7 +527,9 @@ type CDNLinkRequest struct {
 	// HTTP 或 HTTPS 文件地址，与 file 二选一。
 	Url string `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
 	// 可选，原始文件名，文件消息默认使用该名称。
-	FileName      string `protobuf:"bytes,5,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	FileName string `protobuf:"bytes,5,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	// 本地文件声明的 MIME 类型；URL 上传仍使用远端响应的 Content-Type。
+	ContentType   string `protobuf:"bytes,6,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -593,6 +595,13 @@ func (x *CDNLinkRequest) GetUrl() string {
 func (x *CDNLinkRequest) GetFileName() string {
 	if x != nil {
 		return x.FileName
+	}
+	return ""
+}
+
+func (x *CDNLinkRequest) GetContentType() string {
+	if x != nil {
+		return x.ContentType
 	}
 	return ""
 }
@@ -2786,7 +2795,7 @@ func (x *GenerateMessageIDsRequest) GetItems() []*MessageIDCount {
 // 单台设备的生成结果。
 type MessageIDList struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 按设备平台生成的消息 ID，设备不存在时为空数组。
+	// 按设备平台生成的消息 ID，数量与本项 count 一致。
 	MessageIds    []string `protobuf:"bytes,1,rep,name=message_ids,json=messageIds,proto3" json:"message_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2832,8 +2841,12 @@ func (x *MessageIDList) GetMessageIds() []string {
 // 按设备返回批量生成的消息 ID。
 type GenerateMessageIDsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 键为设备 ID，值为该设备的消息 ID 列表。
-	Results       map[string]*MessageIDList `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	// 原始输入项数。
+	Total int32 `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
+	// 已确认成功的项数。
+	Success int32 `protobuf:"varint,2,opt,name=success,proto3" json:"success,omitempty"`
+	// 按输入顺序返回，保留重复项和未执行项。
+	Items         []*MessageIDsResult `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2868,7 +2881,550 @@ func (*GenerateMessageIDsResponse) Descriptor() ([]byte, []int) {
 	return file_message_proto_rawDescGZIP(), []int{34}
 }
 
-func (x *GenerateMessageIDsResponse) GetResults() map[string]*MessageIDList {
+func (x *GenerateMessageIDsResponse) GetTotal() int32 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *GenerateMessageIDsResponse) GetSuccess() int32 {
+	if x != nil {
+		return x.Success
+	}
+	return 0
+}
+
+func (x *GenerateMessageIDsResponse) GetItems() []*MessageIDsResult {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+// CDNLinkResponseReply 统一返回大类码、细分码和强类型业务结果。
+type CDNLinkResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *CDNLinkResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CDNLinkResponseReply) Reset() {
+	*x = CDNLinkResponseReply{}
+	mi := &file_message_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CDNLinkResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CDNLinkResponseReply) ProtoMessage() {}
+
+func (x *CDNLinkResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CDNLinkResponseReply.ProtoReflect.Descriptor instead.
+func (*CDNLinkResponseReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *CDNLinkResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *CDNLinkResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *CDNLinkResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *CDNLinkResponseReply) GetResults() *CDNLinkResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// DownloadMediaResponseReply 统一返回大类码、细分码和强类型业务结果。
+type DownloadMediaResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *DownloadMediaResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadMediaResponseReply) Reset() {
+	*x = DownloadMediaResponseReply{}
+	mi := &file_message_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadMediaResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadMediaResponseReply) ProtoMessage() {}
+
+func (x *DownloadMediaResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadMediaResponseReply.ProtoReflect.Descriptor instead.
+func (*DownloadMediaResponseReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *DownloadMediaResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *DownloadMediaResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *DownloadMediaResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *DownloadMediaResponseReply) GetResults() *DownloadMediaResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// GenerateMessageIDsResponseReply 统一返回大类码、细分码和强类型业务结果。
+type GenerateMessageIDsResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *GenerateMessageIDsResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GenerateMessageIDsResponseReply) Reset() {
+	*x = GenerateMessageIDsResponseReply{}
+	mi := &file_message_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateMessageIDsResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateMessageIDsResponseReply) ProtoMessage() {}
+
+func (x *GenerateMessageIDsResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateMessageIDsResponseReply.ProtoReflect.Descriptor instead.
+func (*GenerateMessageIDsResponseReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *GenerateMessageIDsResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *GenerateMessageIDsResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *GenerateMessageIDsResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *GenerateMessageIDsResponseReply) GetResults() *GenerateMessageIDsResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// MessageIDResponseReply 统一返回大类码、细分码和强类型业务结果。
+type MessageIDResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *MessageIDResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessageIDResponseReply) Reset() {
+	*x = MessageIDResponseReply{}
+	mi := &file_message_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageIDResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageIDResponseReply) ProtoMessage() {}
+
+func (x *MessageIDResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageIDResponseReply.ProtoReflect.Descriptor instead.
+func (*MessageIDResponseReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *MessageIDResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *MessageIDResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *MessageIDResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *MessageIDResponseReply) GetResults() *MessageIDResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// MessageInfoResponseReply 统一返回大类码、细分码和强类型业务结果。
+type MessageInfoResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *MessageInfoResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessageInfoResponseReply) Reset() {
+	*x = MessageInfoResponseReply{}
+	mi := &file_message_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageInfoResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageInfoResponseReply) ProtoMessage() {}
+
+func (x *MessageInfoResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageInfoResponseReply.ProtoReflect.Descriptor instead.
+func (*MessageInfoResponseReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *MessageInfoResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *MessageInfoResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *MessageInfoResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *MessageInfoResponseReply) GetResults() *MessageInfoResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// SendMessageResponseReply 统一返回大类码、细分码和强类型业务结果。
+type SendMessageResponseReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *SendMessageResponse `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SendMessageResponseReply) Reset() {
+	*x = SendMessageResponseReply{}
+	mi := &file_message_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SendMessageResponseReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SendMessageResponseReply) ProtoMessage() {}
+
+func (x *SendMessageResponseReply) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SendMessageResponseReply.ProtoReflect.Descriptor instead.
+func (*SendMessageResponseReply) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *SendMessageResponseReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *SendMessageResponseReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *SendMessageResponseReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *SendMessageResponseReply) GetResults() *SendMessageResponse {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// 单个输入设备的消息 ID 生成结果。
+type MessageIDsResult struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 原始输入标识。
+	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	// 200 成功、400 明确失败、502 未确认、500 内部异常。
+	Code int32 `protobuf:"varint,2,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果说明，不用于程序分类。
+	Message string `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一。
+	WaCode string `protobuf:"bytes,4,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// true 已开始本项处理，不代表 WA 已执行；false 未开始。
+	Attempted bool `protobuf:"varint,5,opt,name=attempted,proto3" json:"attempted,omitempty"`
+	// 本项实际数据或已发生的结果，未提供为空。
+	Results       *MessageIDList `protobuf:"bytes,6,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MessageIDsResult) Reset() {
+	*x = MessageIDsResult{}
+	mi := &file_message_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MessageIDsResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MessageIDsResult) ProtoMessage() {}
+
+func (x *MessageIDsResult) ProtoReflect() protoreflect.Message {
+	mi := &file_message_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MessageIDsResult.ProtoReflect.Descriptor instead.
+func (*MessageIDsResult) Descriptor() ([]byte, []int) {
+	return file_message_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *MessageIDsResult) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+func (x *MessageIDsResult) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *MessageIDsResult) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *MessageIDsResult) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *MessageIDsResult) GetAttempted() bool {
+	if x != nil {
+		return x.Attempted
+	}
+	return false
+}
+
+func (x *MessageIDsResult) GetResults() *MessageIDList {
 	if x != nil {
 		return x.Results
 	}
@@ -2923,14 +3479,15 @@ const file_message_proto_rawDesc = "" +
 	"\x03url\x18\x03 \x01(\tR\x03url\x12!\n" +
 	"\fphone_number\x18\x04 \x01(\tR\vphoneNumber\x12\x1b\n" +
 	"\tcopy_code\x18\x05 \x01(\tR\bcopyCode\x12\x0e\n" +
-	"\x02id\x18\x06 \x01(\tR\x02id\"\x8f\x01\n" +
+	"\x02id\x18\x06 \x01(\tR\x02id\"\xb2\x01\n" +
 	"\x0eCDNLinkRequest\x12\x1b\n" +
 	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1d\n" +
 	"\n" +
 	"media_type\x18\x02 \x01(\tR\tmediaType\x12\x12\n" +
 	"\x04file\x18\x03 \x01(\fR\x04file\x12\x10\n" +
 	"\x03url\x18\x04 \x01(\tR\x03url\x12\x1b\n" +
-	"\tfile_name\x18\x05 \x01(\tR\bfileName\",\n" +
+	"\tfile_name\x18\x05 \x01(\tR\bfileName\x12!\n" +
+	"\fcontent_type\x18\x06 \x01(\tR\vcontentType\",\n" +
 	"\x0fCDNLinkResponse\x12\x19\n" +
 	"\bcdn_link\x18\x01 \x01(\tR\acdnLink\"N\n" +
 	"\x14DownloadMediaRequest\x12\x1b\n" +
@@ -3148,40 +3705,76 @@ const file_message_proto_rawDesc = "" +
 	"\x05items\x18\x01 \x03(\v2\x12.wa.MessageIDCountR\x05items\"0\n" +
 	"\rMessageIDList\x12\x1f\n" +
 	"\vmessage_ids\x18\x01 \x03(\tR\n" +
-	"messageIds\"\xb2\x01\n" +
-	"\x1aGenerateMessageIDsResponse\x12E\n" +
-	"\aresults\x18\x01 \x03(\v2+.wa.GenerateMessageIDsResponse.ResultsEntryR\aresults\x1aM\n" +
-	"\fResultsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12'\n" +
-	"\x05value\x18\x02 \x01(\v2\x11.wa.MessageIDListR\x05value:\x028\x012\xae\f\n" +
-	"\aMessage\x12=\n" +
-	"\x11GenerateMessageID\x12\x11.wa.DeviceRequest\x1a\x15.wa.MessageIDResponse\x12S\n" +
-	"\x12GenerateMessageIDs\x12\x1d.wa.GenerateMessageIDsRequest\x1a\x1e.wa.GenerateMessageIDsResponse\x122\n" +
-	"\aCDNLink\x12\x12.wa.CDNLinkRequest\x1a\x13.wa.CDNLinkResponse\x12D\n" +
-	"\rDownloadMedia\x12\x18.wa.DownloadMediaRequest\x1a\x19.wa.DownloadMediaResponse\x12/\n" +
-	"\x0eRequestHistory\x12\x12.wa.HistoryRequest\x1a\t.wa.Empty\x128\n" +
-	"\bSendText\x12\x13.wa.SendTextRequest\x1a\x17.wa.SendMessageResponse\x128\n" +
-	"\bSendLink\x12\x13.wa.SendLinkRequest\x1a\x17.wa.SendMessageResponse\x12>\n" +
-	"\vSendContact\x12\x16.wa.SendContactRequest\x1a\x17.wa.SendMessageResponse\x12@\n" +
-	"\fSendLocation\x12\x17.wa.SendLocationRequest\x1a\x17.wa.SendMessageResponse\x12;\n" +
-	"\tSendImage\x12\x15.wa.SendVisualRequest\x1a\x17.wa.SendMessageResponse\x12;\n" +
-	"\tSendVideo\x12\x15.wa.SendVisualRequest\x1a\x17.wa.SendMessageResponse\x12:\n" +
-	"\tSendAudio\x12\x14.wa.SendAudioRequest\x1a\x17.wa.SendMessageResponse\x128\n" +
-	"\bSendFile\x12\x13.wa.SendFileRequest\x1a\x17.wa.SendMessageResponse\x12<\n" +
-	"\vSendSticker\x12\x14.wa.SendMediaRequest\x1a\x17.wa.SendMessageResponse\x12F\n" +
-	"\x0fSendInteractive\x12\x1a.wa.SendInteractiveRequest\x1a\x17.wa.SendMessageResponse\x128\n" +
-	"\bSendPoll\x12\x13.wa.SendPollRequest\x1a\x17.wa.SendMessageResponse\x122\n" +
-	"\fSendPresence\x12\x17.wa.SendPresenceRequest\x1a\t.wa.Empty\x12:\n" +
-	"\x10SendChatPresence\x12\x1b.wa.SendChatPresenceRequest\x1a\t.wa.Empty\x124\n" +
-	"\rDeleteMessage\x12\x18.wa.DeleteMessageRequest\x1a\t.wa.Empty\x12@\n" +
-	"\fReactMessage\x12\x17.wa.ReactMessageRequest\x1a\x17.wa.SendMessageResponse\x12>\n" +
-	"\vEditMessage\x12\x16.wa.EditMessageRequest\x1a\x17.wa.SendMessageResponse\x12.\n" +
+	"messageIds\"x\n" +
+	"\x1aGenerateMessageIDsResponse\x12\x14\n" +
+	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x18\n" +
+	"\asuccess\x18\x02 \x01(\x05R\asuccess\x12*\n" +
+	"\x05items\x18\x03 \x03(\v2\x14.wa.MessageIDsResultR\x05items\"\x8c\x01\n" +
+	"\x14CDNLinkResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12-\n" +
+	"\aresults\x18\x04 \x01(\v2\x13.wa.CDNLinkResponseR\aresults\"\x98\x01\n" +
+	"\x1aDownloadMediaResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x123\n" +
+	"\aresults\x18\x04 \x01(\v2\x19.wa.DownloadMediaResponseR\aresults\"\xa2\x01\n" +
+	"\x1fGenerateMessageIDsResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x128\n" +
+	"\aresults\x18\x04 \x01(\v2\x1e.wa.GenerateMessageIDsResponseR\aresults\"\x90\x01\n" +
+	"\x16MessageIDResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12/\n" +
+	"\aresults\x18\x04 \x01(\v2\x15.wa.MessageIDResponseR\aresults\"\x94\x01\n" +
+	"\x18MessageInfoResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x121\n" +
+	"\aresults\x18\x04 \x01(\v2\x17.wa.MessageInfoResponseR\aresults\"\x94\x01\n" +
+	"\x18SendMessageResponseReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x121\n" +
+	"\aresults\x18\x04 \x01(\v2\x17.wa.SendMessageResponseR\aresults\"\xc1\x01\n" +
+	"\x10MessageIDsResult\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x03 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x04 \x01(\tR\x06waCode\x12\x1c\n" +
+	"\tattempted\x18\x05 \x01(\bR\tattempted\x12+\n" +
+	"\aresults\x18\x06 \x01(\v2\x11.wa.MessageIDListR\aresults2\xb0\r\n" +
+	"\aMessage\x12B\n" +
+	"\x11GenerateMessageID\x12\x11.wa.DeviceRequest\x1a\x1a.wa.MessageIDResponseReply\x12X\n" +
+	"\x12GenerateMessageIDs\x12\x1d.wa.GenerateMessageIDsRequest\x1a#.wa.GenerateMessageIDsResponseReply\x127\n" +
+	"\aCDNLink\x12\x12.wa.CDNLinkRequest\x1a\x18.wa.CDNLinkResponseReply\x12I\n" +
+	"\rDownloadMedia\x12\x18.wa.DownloadMediaRequest\x1a\x1e.wa.DownloadMediaResponseReply\x124\n" +
+	"\x0eRequestHistory\x12\x12.wa.HistoryRequest\x1a\x0e.wa.EmptyReply\x12=\n" +
+	"\bSendText\x12\x13.wa.SendTextRequest\x1a\x1c.wa.SendMessageResponseReply\x12=\n" +
+	"\bSendLink\x12\x13.wa.SendLinkRequest\x1a\x1c.wa.SendMessageResponseReply\x12C\n" +
+	"\vSendContact\x12\x16.wa.SendContactRequest\x1a\x1c.wa.SendMessageResponseReply\x12E\n" +
+	"\fSendLocation\x12\x17.wa.SendLocationRequest\x1a\x1c.wa.SendMessageResponseReply\x12@\n" +
+	"\tSendImage\x12\x15.wa.SendVisualRequest\x1a\x1c.wa.SendMessageResponseReply\x12@\n" +
+	"\tSendVideo\x12\x15.wa.SendVisualRequest\x1a\x1c.wa.SendMessageResponseReply\x12?\n" +
+	"\tSendAudio\x12\x14.wa.SendAudioRequest\x1a\x1c.wa.SendMessageResponseReply\x12=\n" +
+	"\bSendFile\x12\x13.wa.SendFileRequest\x1a\x1c.wa.SendMessageResponseReply\x12A\n" +
+	"\vSendSticker\x12\x14.wa.SendMediaRequest\x1a\x1c.wa.SendMessageResponseReply\x12K\n" +
+	"\x0fSendInteractive\x12\x1a.wa.SendInteractiveRequest\x1a\x1c.wa.SendMessageResponseReply\x12=\n" +
+	"\bSendPoll\x12\x13.wa.SendPollRequest\x1a\x1c.wa.SendMessageResponseReply\x127\n" +
+	"\fSendPresence\x12\x17.wa.SendPresenceRequest\x1a\x0e.wa.EmptyReply\x12?\n" +
+	"\x10SendChatPresence\x12\x1b.wa.SendChatPresenceRequest\x1a\x0e.wa.EmptyReply\x129\n" +
+	"\rDeleteMessage\x12\x18.wa.DeleteMessageRequest\x1a\x0e.wa.EmptyReply\x12E\n" +
+	"\fReactMessage\x12\x17.wa.ReactMessageRequest\x1a\x1c.wa.SendMessageResponseReply\x12C\n" +
+	"\vEditMessage\x12\x16.wa.EditMessageRequest\x1a\x1c.wa.SendMessageResponseReply\x123\n" +
 	"\n" +
-	"MarkAsRead\x12\x15.wa.MarkAsReadRequest\x1a\t.wa.Empty\x12.\n" +
-	"\vStarMessage\x12\x14.wa.MessageReference\x1a\t.wa.Empty\x120\n" +
-	"\rUnstarMessage\x12\x14.wa.MessageReference\x1a\t.wa.Empty\x12D\n" +
-	"\x0eForwardMessage\x12\x19.wa.ForwardMessageRequest\x1a\x17.wa.SendMessageResponse\x12>\n" +
-	"\vMessageInfo\x12\x16.wa.MessageInfoRequest\x1a\x17.wa.MessageInfoResponseB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"MarkAsRead\x12\x15.wa.MarkAsReadRequest\x1a\x0e.wa.EmptyReply\x123\n" +
+	"\vStarMessage\x12\x14.wa.MessageReference\x1a\x0e.wa.EmptyReply\x125\n" +
+	"\rUnstarMessage\x12\x14.wa.MessageReference\x1a\x0e.wa.EmptyReply\x12I\n" +
+	"\x0eForwardMessage\x12\x19.wa.ForwardMessageRequest\x1a\x1c.wa.SendMessageResponseReply\x12C\n" +
+	"\vMessageInfo\x12\x16.wa.MessageInfoRequest\x1a\x1c.wa.MessageInfoResponseReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_message_proto_rawDescOnce sync.Once
@@ -3195,46 +3788,52 @@ func file_message_proto_rawDescGZIP() []byte {
 	return file_message_proto_rawDescData
 }
 
-var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 36)
+var file_message_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_message_proto_goTypes = []any{
-	(*MessageIDResponse)(nil),          // 0: wa.MessageIDResponse
-	(*TextReply)(nil),                  // 1: wa.TextReply
-	(*SendTextRequest)(nil),            // 2: wa.SendTextRequest
-	(*SendInteractiveRequest)(nil),     // 3: wa.SendInteractiveRequest
-	(*InteractiveCard)(nil),            // 4: wa.InteractiveCard
-	(*InteractiveButton)(nil),          // 5: wa.InteractiveButton
-	(*CDNLinkRequest)(nil),             // 6: wa.CDNLinkRequest
-	(*CDNLinkResponse)(nil),            // 7: wa.CDNLinkResponse
-	(*DownloadMediaRequest)(nil),       // 8: wa.DownloadMediaRequest
-	(*DownloadMediaResponse)(nil),      // 9: wa.DownloadMediaResponse
-	(*SendVisualRequest)(nil),          // 10: wa.SendVisualRequest
-	(*SendAudioRequest)(nil),           // 11: wa.SendAudioRequest
-	(*SendFileRequest)(nil),            // 12: wa.SendFileRequest
-	(*SendMediaRequest)(nil),           // 13: wa.SendMediaRequest
-	(*SendMessageResponse)(nil),        // 14: wa.SendMessageResponse
-	(*HistoryRequest)(nil),             // 15: wa.HistoryRequest
-	(*SendLinkRequest)(nil),            // 16: wa.SendLinkRequest
-	(*SendContactRequest)(nil),         // 17: wa.SendContactRequest
-	(*SendLocationRequest)(nil),        // 18: wa.SendLocationRequest
-	(*SendPollRequest)(nil),            // 19: wa.SendPollRequest
-	(*SendPresenceRequest)(nil),        // 20: wa.SendPresenceRequest
-	(*SendChatPresenceRequest)(nil),    // 21: wa.SendChatPresenceRequest
-	(*DeleteMessageRequest)(nil),       // 22: wa.DeleteMessageRequest
-	(*ReactMessageRequest)(nil),        // 23: wa.ReactMessageRequest
-	(*EditMessageRequest)(nil),         // 24: wa.EditMessageRequest
-	(*MarkAsReadRequest)(nil),          // 25: wa.MarkAsReadRequest
-	(*MessageReference)(nil),           // 26: wa.MessageReference
-	(*ForwardMessageRequest)(nil),      // 27: wa.ForwardMessageRequest
-	(*MessageInfoRequest)(nil),         // 28: wa.MessageInfoRequest
-	(*MessageInfoResponse)(nil),        // 29: wa.MessageInfoResponse
-	(*MessageReceipt)(nil),             // 30: wa.MessageReceipt
-	(*MessageIDCount)(nil),             // 31: wa.MessageIDCount
-	(*GenerateMessageIDsRequest)(nil),  // 32: wa.GenerateMessageIDsRequest
-	(*MessageIDList)(nil),              // 33: wa.MessageIDList
-	(*GenerateMessageIDsResponse)(nil), // 34: wa.GenerateMessageIDsResponse
-	nil,                                // 35: wa.GenerateMessageIDsResponse.ResultsEntry
-	(*DeviceRequest)(nil),              // 36: wa.DeviceRequest
-	(*Empty)(nil),                      // 37: wa.Empty
+	(*MessageIDResponse)(nil),               // 0: wa.MessageIDResponse
+	(*TextReply)(nil),                       // 1: wa.TextReply
+	(*SendTextRequest)(nil),                 // 2: wa.SendTextRequest
+	(*SendInteractiveRequest)(nil),          // 3: wa.SendInteractiveRequest
+	(*InteractiveCard)(nil),                 // 4: wa.InteractiveCard
+	(*InteractiveButton)(nil),               // 5: wa.InteractiveButton
+	(*CDNLinkRequest)(nil),                  // 6: wa.CDNLinkRequest
+	(*CDNLinkResponse)(nil),                 // 7: wa.CDNLinkResponse
+	(*DownloadMediaRequest)(nil),            // 8: wa.DownloadMediaRequest
+	(*DownloadMediaResponse)(nil),           // 9: wa.DownloadMediaResponse
+	(*SendVisualRequest)(nil),               // 10: wa.SendVisualRequest
+	(*SendAudioRequest)(nil),                // 11: wa.SendAudioRequest
+	(*SendFileRequest)(nil),                 // 12: wa.SendFileRequest
+	(*SendMediaRequest)(nil),                // 13: wa.SendMediaRequest
+	(*SendMessageResponse)(nil),             // 14: wa.SendMessageResponse
+	(*HistoryRequest)(nil),                  // 15: wa.HistoryRequest
+	(*SendLinkRequest)(nil),                 // 16: wa.SendLinkRequest
+	(*SendContactRequest)(nil),              // 17: wa.SendContactRequest
+	(*SendLocationRequest)(nil),             // 18: wa.SendLocationRequest
+	(*SendPollRequest)(nil),                 // 19: wa.SendPollRequest
+	(*SendPresenceRequest)(nil),             // 20: wa.SendPresenceRequest
+	(*SendChatPresenceRequest)(nil),         // 21: wa.SendChatPresenceRequest
+	(*DeleteMessageRequest)(nil),            // 22: wa.DeleteMessageRequest
+	(*ReactMessageRequest)(nil),             // 23: wa.ReactMessageRequest
+	(*EditMessageRequest)(nil),              // 24: wa.EditMessageRequest
+	(*MarkAsReadRequest)(nil),               // 25: wa.MarkAsReadRequest
+	(*MessageReference)(nil),                // 26: wa.MessageReference
+	(*ForwardMessageRequest)(nil),           // 27: wa.ForwardMessageRequest
+	(*MessageInfoRequest)(nil),              // 28: wa.MessageInfoRequest
+	(*MessageInfoResponse)(nil),             // 29: wa.MessageInfoResponse
+	(*MessageReceipt)(nil),                  // 30: wa.MessageReceipt
+	(*MessageIDCount)(nil),                  // 31: wa.MessageIDCount
+	(*GenerateMessageIDsRequest)(nil),       // 32: wa.GenerateMessageIDsRequest
+	(*MessageIDList)(nil),                   // 33: wa.MessageIDList
+	(*GenerateMessageIDsResponse)(nil),      // 34: wa.GenerateMessageIDsResponse
+	(*CDNLinkResponseReply)(nil),            // 35: wa.CDNLinkResponseReply
+	(*DownloadMediaResponseReply)(nil),      // 36: wa.DownloadMediaResponseReply
+	(*GenerateMessageIDsResponseReply)(nil), // 37: wa.GenerateMessageIDsResponseReply
+	(*MessageIDResponseReply)(nil),          // 38: wa.MessageIDResponseReply
+	(*MessageInfoResponseReply)(nil),        // 39: wa.MessageInfoResponseReply
+	(*SendMessageResponseReply)(nil),        // 40: wa.SendMessageResponseReply
+	(*MessageIDsResult)(nil),                // 41: wa.MessageIDsResult
+	(*DeviceRequest)(nil),                   // 42: wa.DeviceRequest
+	(*EmptyReply)(nil),                      // 43: wa.EmptyReply
 }
 var file_message_proto_depIdxs = []int32{
 	1,  // 0: wa.SendTextRequest.reply:type_name -> wa.TextReply
@@ -3251,65 +3850,71 @@ var file_message_proto_depIdxs = []int32{
 	1,  // 11: wa.SendPollRequest.reply:type_name -> wa.TextReply
 	30, // 12: wa.MessageInfoResponse.receipts:type_name -> wa.MessageReceipt
 	31, // 13: wa.GenerateMessageIDsRequest.items:type_name -> wa.MessageIDCount
-	35, // 14: wa.GenerateMessageIDsResponse.results:type_name -> wa.GenerateMessageIDsResponse.ResultsEntry
-	33, // 15: wa.GenerateMessageIDsResponse.ResultsEntry.value:type_name -> wa.MessageIDList
-	36, // 16: wa.Message.GenerateMessageID:input_type -> wa.DeviceRequest
-	32, // 17: wa.Message.GenerateMessageIDs:input_type -> wa.GenerateMessageIDsRequest
-	6,  // 18: wa.Message.CDNLink:input_type -> wa.CDNLinkRequest
-	8,  // 19: wa.Message.DownloadMedia:input_type -> wa.DownloadMediaRequest
-	15, // 20: wa.Message.RequestHistory:input_type -> wa.HistoryRequest
-	2,  // 21: wa.Message.SendText:input_type -> wa.SendTextRequest
-	16, // 22: wa.Message.SendLink:input_type -> wa.SendLinkRequest
-	17, // 23: wa.Message.SendContact:input_type -> wa.SendContactRequest
-	18, // 24: wa.Message.SendLocation:input_type -> wa.SendLocationRequest
-	10, // 25: wa.Message.SendImage:input_type -> wa.SendVisualRequest
-	10, // 26: wa.Message.SendVideo:input_type -> wa.SendVisualRequest
-	11, // 27: wa.Message.SendAudio:input_type -> wa.SendAudioRequest
-	12, // 28: wa.Message.SendFile:input_type -> wa.SendFileRequest
-	13, // 29: wa.Message.SendSticker:input_type -> wa.SendMediaRequest
-	3,  // 30: wa.Message.SendInteractive:input_type -> wa.SendInteractiveRequest
-	19, // 31: wa.Message.SendPoll:input_type -> wa.SendPollRequest
-	20, // 32: wa.Message.SendPresence:input_type -> wa.SendPresenceRequest
-	21, // 33: wa.Message.SendChatPresence:input_type -> wa.SendChatPresenceRequest
-	22, // 34: wa.Message.DeleteMessage:input_type -> wa.DeleteMessageRequest
-	23, // 35: wa.Message.ReactMessage:input_type -> wa.ReactMessageRequest
-	24, // 36: wa.Message.EditMessage:input_type -> wa.EditMessageRequest
-	25, // 37: wa.Message.MarkAsRead:input_type -> wa.MarkAsReadRequest
-	26, // 38: wa.Message.StarMessage:input_type -> wa.MessageReference
-	26, // 39: wa.Message.UnstarMessage:input_type -> wa.MessageReference
-	27, // 40: wa.Message.ForwardMessage:input_type -> wa.ForwardMessageRequest
-	28, // 41: wa.Message.MessageInfo:input_type -> wa.MessageInfoRequest
-	0,  // 42: wa.Message.GenerateMessageID:output_type -> wa.MessageIDResponse
-	34, // 43: wa.Message.GenerateMessageIDs:output_type -> wa.GenerateMessageIDsResponse
-	7,  // 44: wa.Message.CDNLink:output_type -> wa.CDNLinkResponse
-	9,  // 45: wa.Message.DownloadMedia:output_type -> wa.DownloadMediaResponse
-	37, // 46: wa.Message.RequestHistory:output_type -> wa.Empty
-	14, // 47: wa.Message.SendText:output_type -> wa.SendMessageResponse
-	14, // 48: wa.Message.SendLink:output_type -> wa.SendMessageResponse
-	14, // 49: wa.Message.SendContact:output_type -> wa.SendMessageResponse
-	14, // 50: wa.Message.SendLocation:output_type -> wa.SendMessageResponse
-	14, // 51: wa.Message.SendImage:output_type -> wa.SendMessageResponse
-	14, // 52: wa.Message.SendVideo:output_type -> wa.SendMessageResponse
-	14, // 53: wa.Message.SendAudio:output_type -> wa.SendMessageResponse
-	14, // 54: wa.Message.SendFile:output_type -> wa.SendMessageResponse
-	14, // 55: wa.Message.SendSticker:output_type -> wa.SendMessageResponse
-	14, // 56: wa.Message.SendInteractive:output_type -> wa.SendMessageResponse
-	14, // 57: wa.Message.SendPoll:output_type -> wa.SendMessageResponse
-	37, // 58: wa.Message.SendPresence:output_type -> wa.Empty
-	37, // 59: wa.Message.SendChatPresence:output_type -> wa.Empty
-	37, // 60: wa.Message.DeleteMessage:output_type -> wa.Empty
-	14, // 61: wa.Message.ReactMessage:output_type -> wa.SendMessageResponse
-	14, // 62: wa.Message.EditMessage:output_type -> wa.SendMessageResponse
-	37, // 63: wa.Message.MarkAsRead:output_type -> wa.Empty
-	37, // 64: wa.Message.StarMessage:output_type -> wa.Empty
-	37, // 65: wa.Message.UnstarMessage:output_type -> wa.Empty
-	14, // 66: wa.Message.ForwardMessage:output_type -> wa.SendMessageResponse
-	29, // 67: wa.Message.MessageInfo:output_type -> wa.MessageInfoResponse
-	42, // [42:68] is the sub-list for method output_type
-	16, // [16:42] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	41, // 14: wa.GenerateMessageIDsResponse.items:type_name -> wa.MessageIDsResult
+	7,  // 15: wa.CDNLinkResponseReply.results:type_name -> wa.CDNLinkResponse
+	9,  // 16: wa.DownloadMediaResponseReply.results:type_name -> wa.DownloadMediaResponse
+	34, // 17: wa.GenerateMessageIDsResponseReply.results:type_name -> wa.GenerateMessageIDsResponse
+	0,  // 18: wa.MessageIDResponseReply.results:type_name -> wa.MessageIDResponse
+	29, // 19: wa.MessageInfoResponseReply.results:type_name -> wa.MessageInfoResponse
+	14, // 20: wa.SendMessageResponseReply.results:type_name -> wa.SendMessageResponse
+	33, // 21: wa.MessageIDsResult.results:type_name -> wa.MessageIDList
+	42, // 22: wa.Message.GenerateMessageID:input_type -> wa.DeviceRequest
+	32, // 23: wa.Message.GenerateMessageIDs:input_type -> wa.GenerateMessageIDsRequest
+	6,  // 24: wa.Message.CDNLink:input_type -> wa.CDNLinkRequest
+	8,  // 25: wa.Message.DownloadMedia:input_type -> wa.DownloadMediaRequest
+	15, // 26: wa.Message.RequestHistory:input_type -> wa.HistoryRequest
+	2,  // 27: wa.Message.SendText:input_type -> wa.SendTextRequest
+	16, // 28: wa.Message.SendLink:input_type -> wa.SendLinkRequest
+	17, // 29: wa.Message.SendContact:input_type -> wa.SendContactRequest
+	18, // 30: wa.Message.SendLocation:input_type -> wa.SendLocationRequest
+	10, // 31: wa.Message.SendImage:input_type -> wa.SendVisualRequest
+	10, // 32: wa.Message.SendVideo:input_type -> wa.SendVisualRequest
+	11, // 33: wa.Message.SendAudio:input_type -> wa.SendAudioRequest
+	12, // 34: wa.Message.SendFile:input_type -> wa.SendFileRequest
+	13, // 35: wa.Message.SendSticker:input_type -> wa.SendMediaRequest
+	3,  // 36: wa.Message.SendInteractive:input_type -> wa.SendInteractiveRequest
+	19, // 37: wa.Message.SendPoll:input_type -> wa.SendPollRequest
+	20, // 38: wa.Message.SendPresence:input_type -> wa.SendPresenceRequest
+	21, // 39: wa.Message.SendChatPresence:input_type -> wa.SendChatPresenceRequest
+	22, // 40: wa.Message.DeleteMessage:input_type -> wa.DeleteMessageRequest
+	23, // 41: wa.Message.ReactMessage:input_type -> wa.ReactMessageRequest
+	24, // 42: wa.Message.EditMessage:input_type -> wa.EditMessageRequest
+	25, // 43: wa.Message.MarkAsRead:input_type -> wa.MarkAsReadRequest
+	26, // 44: wa.Message.StarMessage:input_type -> wa.MessageReference
+	26, // 45: wa.Message.UnstarMessage:input_type -> wa.MessageReference
+	27, // 46: wa.Message.ForwardMessage:input_type -> wa.ForwardMessageRequest
+	28, // 47: wa.Message.MessageInfo:input_type -> wa.MessageInfoRequest
+	38, // 48: wa.Message.GenerateMessageID:output_type -> wa.MessageIDResponseReply
+	37, // 49: wa.Message.GenerateMessageIDs:output_type -> wa.GenerateMessageIDsResponseReply
+	35, // 50: wa.Message.CDNLink:output_type -> wa.CDNLinkResponseReply
+	36, // 51: wa.Message.DownloadMedia:output_type -> wa.DownloadMediaResponseReply
+	43, // 52: wa.Message.RequestHistory:output_type -> wa.EmptyReply
+	40, // 53: wa.Message.SendText:output_type -> wa.SendMessageResponseReply
+	40, // 54: wa.Message.SendLink:output_type -> wa.SendMessageResponseReply
+	40, // 55: wa.Message.SendContact:output_type -> wa.SendMessageResponseReply
+	40, // 56: wa.Message.SendLocation:output_type -> wa.SendMessageResponseReply
+	40, // 57: wa.Message.SendImage:output_type -> wa.SendMessageResponseReply
+	40, // 58: wa.Message.SendVideo:output_type -> wa.SendMessageResponseReply
+	40, // 59: wa.Message.SendAudio:output_type -> wa.SendMessageResponseReply
+	40, // 60: wa.Message.SendFile:output_type -> wa.SendMessageResponseReply
+	40, // 61: wa.Message.SendSticker:output_type -> wa.SendMessageResponseReply
+	40, // 62: wa.Message.SendInteractive:output_type -> wa.SendMessageResponseReply
+	40, // 63: wa.Message.SendPoll:output_type -> wa.SendMessageResponseReply
+	43, // 64: wa.Message.SendPresence:output_type -> wa.EmptyReply
+	43, // 65: wa.Message.SendChatPresence:output_type -> wa.EmptyReply
+	43, // 66: wa.Message.DeleteMessage:output_type -> wa.EmptyReply
+	40, // 67: wa.Message.ReactMessage:output_type -> wa.SendMessageResponseReply
+	40, // 68: wa.Message.EditMessage:output_type -> wa.SendMessageResponseReply
+	43, // 69: wa.Message.MarkAsRead:output_type -> wa.EmptyReply
+	43, // 70: wa.Message.StarMessage:output_type -> wa.EmptyReply
+	43, // 71: wa.Message.UnstarMessage:output_type -> wa.EmptyReply
+	40, // 72: wa.Message.ForwardMessage:output_type -> wa.SendMessageResponseReply
+	39, // 73: wa.Message.MessageInfo:output_type -> wa.MessageInfoResponseReply
+	48, // [48:74] is the sub-list for method output_type
+	22, // [22:48] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_message_proto_init() }
@@ -3339,7 +3944,7 @@ func file_message_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_message_proto_rawDesc), len(file_message_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   36,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

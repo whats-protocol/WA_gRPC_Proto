@@ -716,6 +716,225 @@ func (x *ChannelInfo) GetLink() string {
 	return ""
 }
 
+// ChannelDetailsReply 统一返回大类码、细分码和强类型业务结果。
+type ChannelDetailsReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *ChannelDetails `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChannelDetailsReply) Reset() {
+	*x = ChannelDetailsReply{}
+	mi := &file_channel_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChannelDetailsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChannelDetailsReply) ProtoMessage() {}
+
+func (x *ChannelDetailsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChannelDetailsReply.ProtoReflect.Descriptor instead.
+func (*ChannelDetailsReply) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ChannelDetailsReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ChannelDetailsReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ChannelDetailsReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *ChannelDetailsReply) GetResults() *ChannelDetails {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// ChannelListReply 统一返回大类码、细分码和强类型业务结果。
+type ChannelListReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *ChannelList `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChannelListReply) Reset() {
+	*x = ChannelListReply{}
+	mi := &file_channel_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChannelListReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChannelListReply) ProtoMessage() {}
+
+func (x *ChannelListReply) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChannelListReply.ProtoReflect.Descriptor instead.
+func (*ChannelListReply) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ChannelListReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ChannelListReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ChannelListReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *ChannelListReply) GetResults() *ChannelList {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// ChannelMessagesReply 统一返回大类码、细分码和强类型业务结果。
+type ChannelMessagesReply struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 200 确认成功，400 明确失败，502 通信失败或结果未确认，500 内部异常。
+	Code int32 `protobuf:"varint,1,opt,name=code,proto3" json:"code,omitempty"`
+	// 实际结果或错误说明，不用于程序分类。
+	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
+	// 固定的 16 个细分码之一，成功为 SUCCESS，不是 WA 原始数字码。
+	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
+	// 业务结果或失败详情，未提供时为空。
+	Results       *ChannelMessages `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ChannelMessagesReply) Reset() {
+	*x = ChannelMessagesReply{}
+	mi := &file_channel_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ChannelMessagesReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ChannelMessagesReply) ProtoMessage() {}
+
+func (x *ChannelMessagesReply) ProtoReflect() protoreflect.Message {
+	mi := &file_channel_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ChannelMessagesReply.ProtoReflect.Descriptor instead.
+func (*ChannelMessagesReply) Descriptor() ([]byte, []int) {
+	return file_channel_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ChannelMessagesReply) GetCode() int32 {
+	if x != nil {
+		return x.Code
+	}
+	return 0
+}
+
+func (x *ChannelMessagesReply) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ChannelMessagesReply) GetWaCode() string {
+	if x != nil {
+		return x.WaCode
+	}
+	return ""
+}
+
+func (x *ChannelMessagesReply) GetResults() *ChannelMessages {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
 var File_channel_proto protoreflect.FileDescriptor
 
 const file_channel_proto_rawDesc = "" +
@@ -779,13 +998,28 @@ const file_channel_proto_rawDesc = "" +
 	"\x10subscriber_count\x18\x03 \x01(\x03H\x00R\x0fsubscriberCount\x88\x01\x01\x12\x16\n" +
 	"\x06avatar\x18\x04 \x01(\tR\x06avatar\x12\x12\n" +
 	"\x04link\x18\x05 \x01(\tR\x04linkB\x13\n" +
-	"\x11_subscriber_count2\xa3\x02\n" +
-	"\aChannel\x122\n" +
-	"\fListChannels\x12\x11.wa.DeviceRequest\x1a\x0f.wa.ChannelList\x120\n" +
-	"\vJoinChannel\x12\x16.wa.JoinChannelRequest\x1a\t.wa.Empty\x12-\n" +
-	"\fLeaveChannel\x12\x12.wa.ChannelRequest\x1a\t.wa.Empty\x12<\n" +
-	"\x0eGetChannelInfo\x12\x16.wa.ChannelLinkRequest\x1a\x12.wa.ChannelDetails\x12E\n" +
-	"\x12GetChannelMessages\x12\x1a.wa.ChannelMessagesRequest\x1a\x13.wa.ChannelMessagesB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
+	"\x11_subscriber_count\"\x8a\x01\n" +
+	"\x13ChannelDetailsReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12,\n" +
+	"\aresults\x18\x04 \x01(\v2\x12.wa.ChannelDetailsR\aresults\"\x84\x01\n" +
+	"\x10ChannelListReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12)\n" +
+	"\aresults\x18\x04 \x01(\v2\x0f.wa.ChannelListR\aresults\"\x8c\x01\n" +
+	"\x14ChannelMessagesReply\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\x05R\x04code\x12\x18\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\x12\x17\n" +
+	"\awa_code\x18\x03 \x01(\tR\x06waCode\x12-\n" +
+	"\aresults\x18\x04 \x01(\v2\x13.wa.ChannelMessagesR\aresults2\xbc\x02\n" +
+	"\aChannel\x127\n" +
+	"\fListChannels\x12\x11.wa.DeviceRequest\x1a\x14.wa.ChannelListReply\x125\n" +
+	"\vJoinChannel\x12\x16.wa.JoinChannelRequest\x1a\x0e.wa.EmptyReply\x122\n" +
+	"\fLeaveChannel\x12\x12.wa.ChannelRequest\x1a\x0e.wa.EmptyReply\x12A\n" +
+	"\x0eGetChannelInfo\x12\x16.wa.ChannelLinkRequest\x1a\x17.wa.ChannelDetailsReply\x12J\n" +
+	"\x12GetChannelMessages\x12\x1a.wa.ChannelMessagesRequest\x1a\x18.wa.ChannelMessagesReplyB,Z*github.com/whats-protocol/WA_gRPC_Proto;pbb\x06proto3"
 
 var (
 	file_channel_proto_rawDescOnce sync.Once
@@ -799,7 +1033,7 @@ func file_channel_proto_rawDescGZIP() []byte {
 	return file_channel_proto_rawDescData
 }
 
-var file_channel_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_channel_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_channel_proto_goTypes = []any{
 	(*ChannelRequest)(nil),         // 0: wa.ChannelRequest
 	(*JoinChannelRequest)(nil),     // 1: wa.JoinChannelRequest
@@ -810,29 +1044,35 @@ var file_channel_proto_goTypes = []any{
 	(*ChannelMessage)(nil),         // 6: wa.ChannelMessage
 	(*ChannelList)(nil),            // 7: wa.ChannelList
 	(*ChannelInfo)(nil),            // 8: wa.ChannelInfo
-	nil,                            // 9: wa.ChannelMessage.ReactionCountsEntry
-	(*DeviceRequest)(nil),          // 10: wa.DeviceRequest
-	(*Empty)(nil),                  // 11: wa.Empty
+	(*ChannelDetailsReply)(nil),    // 9: wa.ChannelDetailsReply
+	(*ChannelListReply)(nil),       // 10: wa.ChannelListReply
+	(*ChannelMessagesReply)(nil),   // 11: wa.ChannelMessagesReply
+	nil,                            // 12: wa.ChannelMessage.ReactionCountsEntry
+	(*DeviceRequest)(nil),          // 13: wa.DeviceRequest
+	(*EmptyReply)(nil),             // 14: wa.EmptyReply
 }
 var file_channel_proto_depIdxs = []int32{
 	6,  // 0: wa.ChannelMessages.messages:type_name -> wa.ChannelMessage
-	9,  // 1: wa.ChannelMessage.reaction_counts:type_name -> wa.ChannelMessage.ReactionCountsEntry
+	12, // 1: wa.ChannelMessage.reaction_counts:type_name -> wa.ChannelMessage.ReactionCountsEntry
 	8,  // 2: wa.ChannelList.channels:type_name -> wa.ChannelInfo
-	10, // 3: wa.Channel.ListChannels:input_type -> wa.DeviceRequest
-	1,  // 4: wa.Channel.JoinChannel:input_type -> wa.JoinChannelRequest
-	0,  // 5: wa.Channel.LeaveChannel:input_type -> wa.ChannelRequest
-	2,  // 6: wa.Channel.GetChannelInfo:input_type -> wa.ChannelLinkRequest
-	4,  // 7: wa.Channel.GetChannelMessages:input_type -> wa.ChannelMessagesRequest
-	7,  // 8: wa.Channel.ListChannels:output_type -> wa.ChannelList
-	11, // 9: wa.Channel.JoinChannel:output_type -> wa.Empty
-	11, // 10: wa.Channel.LeaveChannel:output_type -> wa.Empty
-	3,  // 11: wa.Channel.GetChannelInfo:output_type -> wa.ChannelDetails
-	5,  // 12: wa.Channel.GetChannelMessages:output_type -> wa.ChannelMessages
-	8,  // [8:13] is the sub-list for method output_type
-	3,  // [3:8] is the sub-list for method input_type
-	3,  // [3:3] is the sub-list for extension type_name
-	3,  // [3:3] is the sub-list for extension extendee
-	0,  // [0:3] is the sub-list for field type_name
+	3,  // 3: wa.ChannelDetailsReply.results:type_name -> wa.ChannelDetails
+	7,  // 4: wa.ChannelListReply.results:type_name -> wa.ChannelList
+	5,  // 5: wa.ChannelMessagesReply.results:type_name -> wa.ChannelMessages
+	13, // 6: wa.Channel.ListChannels:input_type -> wa.DeviceRequest
+	1,  // 7: wa.Channel.JoinChannel:input_type -> wa.JoinChannelRequest
+	0,  // 8: wa.Channel.LeaveChannel:input_type -> wa.ChannelRequest
+	2,  // 9: wa.Channel.GetChannelInfo:input_type -> wa.ChannelLinkRequest
+	4,  // 10: wa.Channel.GetChannelMessages:input_type -> wa.ChannelMessagesRequest
+	10, // 11: wa.Channel.ListChannels:output_type -> wa.ChannelListReply
+	14, // 12: wa.Channel.JoinChannel:output_type -> wa.EmptyReply
+	14, // 13: wa.Channel.LeaveChannel:output_type -> wa.EmptyReply
+	9,  // 14: wa.Channel.GetChannelInfo:output_type -> wa.ChannelDetailsReply
+	11, // 15: wa.Channel.GetChannelMessages:output_type -> wa.ChannelMessagesReply
+	11, // [11:16] is the sub-list for method output_type
+	6,  // [6:11] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_channel_proto_init() }
@@ -850,7 +1090,7 @@ func file_channel_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_channel_proto_rawDesc), len(file_channel_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

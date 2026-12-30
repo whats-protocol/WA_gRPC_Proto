@@ -35,36 +35,36 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type WALoginClient interface {
-	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 details 返回 DeviceInfo。
+	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 results 返回已保存的 DeviceInfo。
 	// @x-platforms ["ios","android"]
-	MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
 	// @x-platforms ["web","ios","android"]
-	LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponse, error)
+	LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponseReply, error)
 	// 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
 	// @x-platforms ["web"]
-	LoginCode(ctx context.Context, in *LoginCodeRequest, opts ...grpc.CallOption) (*LoginCodeResponse, error)
-	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	LoginCode(ctx context.Context, in *LoginCodeRequest, opts ...grpc.CallOption) (*LoginCodeResponseReply, error)
+	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["web"]
-	Login5(ctx context.Context, in *Login5Request, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	Login5(ctx context.Context, in *Login5Request, opts ...grpc.CallOption) (*DeviceInfoReply, error)
+	// 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["ios","android"]
-	Login6(ctx context.Context, in *Login6Request, opts ...grpc.CallOption) (*DeviceInfo, error)
-	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	Login6(ctx context.Context, in *Login6Request, opts ...grpc.CallOption) (*DeviceInfoReply, error)
+	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["ios","android","web"]
-	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfo, error)
+	LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error)
 	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
 	// @x-platforms ["ios","android"]
-	Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponse, error)
+	Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponseReply, error)
 	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
 	// @x-platforms ["ios","android"]
-	CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponse, error)
+	CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponseReply, error)
 	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
 	// @x-platforms ["ios","android"]
-	Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponse, error)
+	Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponseReply, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
 	// @x-platforms ["web","ios","android"]
-	Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error)
+	Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatusReply, error)
 }
 
 type wALoginClient struct {
@@ -75,8 +75,8 @@ func NewWALoginClient(cc grpc.ClientConnInterface) WALoginClient {
 	return &wALoginClient{cc}
 }
 
-func (c *wALoginClient) MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *wALoginClient) MigrateBusiness(ctx context.Context, in *MigrateBusinessRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, WALogin_MigrateBusiness_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -84,8 +84,8 @@ func (c *wALoginClient) MigrateBusiness(ctx context.Context, in *MigrateBusiness
 	return out, nil
 }
 
-func (c *wALoginClient) LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponse, error) {
-	out := new(LoginQRResponse)
+func (c *wALoginClient) LoginQR(ctx context.Context, in *LoginQRRequest, opts ...grpc.CallOption) (*LoginQRResponseReply, error) {
+	out := new(LoginQRResponseReply)
 	err := c.cc.Invoke(ctx, WALogin_LoginQR_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -93,8 +93,8 @@ func (c *wALoginClient) LoginQR(ctx context.Context, in *LoginQRRequest, opts ..
 	return out, nil
 }
 
-func (c *wALoginClient) LoginCode(ctx context.Context, in *LoginCodeRequest, opts ...grpc.CallOption) (*LoginCodeResponse, error) {
-	out := new(LoginCodeResponse)
+func (c *wALoginClient) LoginCode(ctx context.Context, in *LoginCodeRequest, opts ...grpc.CallOption) (*LoginCodeResponseReply, error) {
+	out := new(LoginCodeResponseReply)
 	err := c.cc.Invoke(ctx, WALogin_LoginCode_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -102,8 +102,8 @@ func (c *wALoginClient) LoginCode(ctx context.Context, in *LoginCodeRequest, opt
 	return out, nil
 }
 
-func (c *wALoginClient) Login5(ctx context.Context, in *Login5Request, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *wALoginClient) Login5(ctx context.Context, in *Login5Request, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, WALogin_Login5_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -111,8 +111,8 @@ func (c *wALoginClient) Login5(ctx context.Context, in *Login5Request, opts ...g
 	return out, nil
 }
 
-func (c *wALoginClient) Login6(ctx context.Context, in *Login6Request, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *wALoginClient) Login6(ctx context.Context, in *Login6Request, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, WALogin_Login6_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -120,8 +120,8 @@ func (c *wALoginClient) Login6(ctx context.Context, in *Login6Request, opts ...g
 	return out, nil
 }
 
-func (c *wALoginClient) LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfo, error) {
-	out := new(DeviceInfo)
+func (c *wALoginClient) LoginJSON(ctx context.Context, in *LoginJSONRequest, opts ...grpc.CallOption) (*DeviceInfoReply, error) {
+	out := new(DeviceInfoReply)
 	err := c.cc.Invoke(ctx, WALogin_LoginJSON_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -129,8 +129,8 @@ func (c *wALoginClient) LoginJSON(ctx context.Context, in *LoginJSONRequest, opt
 	return out, nil
 }
 
-func (c *wALoginClient) Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponse, error) {
-	out := new(CompanionResponse)
+func (c *wALoginClient) Companion6(ctx context.Context, in *Companion6Request, opts ...grpc.CallOption) (*CompanionResponseReply, error) {
+	out := new(CompanionResponseReply)
 	err := c.cc.Invoke(ctx, WALogin_Companion6_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -138,8 +138,8 @@ func (c *wALoginClient) Companion6(ctx context.Context, in *Companion6Request, o
 	return out, nil
 }
 
-func (c *wALoginClient) CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponse, error) {
-	out := new(CompanionResponse)
+func (c *wALoginClient) CompanionJSON(ctx context.Context, in *CompanionJSONRequest, opts ...grpc.CallOption) (*CompanionResponseReply, error) {
+	out := new(CompanionResponseReply)
 	err := c.cc.Invoke(ctx, WALogin_CompanionJSON_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -147,8 +147,8 @@ func (c *wALoginClient) CompanionJSON(ctx context.Context, in *CompanionJSONRequ
 	return out, nil
 }
 
-func (c *wALoginClient) Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponse, error) {
-	out := new(CompanionResponse)
+func (c *wALoginClient) Companion(ctx context.Context, in *CompanionRequest, opts ...grpc.CallOption) (*CompanionResponseReply, error) {
+	out := new(CompanionResponseReply)
 	err := c.cc.Invoke(ctx, WALogin_Companion_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -156,8 +156,8 @@ func (c *wALoginClient) Companion(ctx context.Context, in *CompanionRequest, opt
 	return out, nil
 }
 
-func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatus, error) {
-	out := new(AccountStatus)
+func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts ...grpc.CallOption) (*AccountStatusReply, error) {
+	out := new(AccountStatusReply)
 	err := c.cc.Invoke(ctx, WALogin_Reconnect_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -169,36 +169,36 @@ func (c *wALoginClient) Reconnect(ctx context.Context, in *DeviceRequest, opts .
 // All implementations must embed UnimplementedWALoginServer
 // for forward compatibility
 type WALoginServer interface {
-	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 details 返回 DeviceInfo。
+	// 将未开启两步验证的移动主账号转换为商业号，保持设备 ID 不变，需要验证码时停止；转换成功后自动登录，登录成功即返回，后台补齐缺失的企业资料，已保存商业设备后发生错误时在 results 返回已保存的 DeviceInfo。
 	// @x-platforms ["ios","android"]
-	MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfo, error)
+	MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfoReply, error)
 	// 获取当前登录二维码，待注册验证的设备不能扫码，扫码后通过账号状态确认登录结果。
 	// @x-platforms ["web","ios","android"]
-	LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponse, error)
+	LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponseReply, error)
 	// 创建 Web 设备并返回配对码，主手机确认后通过账号状态查询登录结果。
 	// @x-platforms ["web"]
-	LoginCode(context.Context, *LoginCodeRequest) (*LoginCodeResponse, error)
-	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	LoginCode(context.Context, *LoginCodeRequest) (*LoginCodeResponseReply, error)
+	// 使用五段凭证登录 Web，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["web"]
-	Login5(context.Context, *Login5Request) (*DeviceInfo, error)
-	// 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	Login5(context.Context, *Login5Request) (*DeviceInfoReply, error)
+	// 使用六段凭证登录指定移动平台，商业主设备登录成功即返回，后台补齐缺失的企业资料，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["ios","android"]
-	Login6(context.Context, *Login6Request) (*DeviceInfo, error)
-	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 details 保留清理前的 AccountStatus。
+	Login6(context.Context, *Login6Request) (*DeviceInfoReply, error)
+	// 使用 JSON 资料直接登录，成功返回设备信息和当前状态，失败返回错误原因，已创建设备时在 results.status 保留清理前的账号状态。
 	// @x-platforms ["ios","android","web"]
-	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error)
+	LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfoReply, error)
 	// 用六段移动主设备凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
 	// @x-platforms ["ios","android"]
-	Companion6(context.Context, *Companion6Request) (*CompanionResponse, error)
+	Companion6(context.Context, *Companion6Request) (*CompanionResponseReply, error)
 	// 用移动主设备 JSON 凭证关联新协作设备，达到 4 台时先移除最早关联的一台，成功后保持在线并返回完整参数。
 	// @x-platforms ["ios","android"]
-	CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponse, error)
+	CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponseReply, error)
 	// 复用已有移动主设备关联新协作设备，达到 4 台时先移除最早关联的一台，不关闭原主设备连接。
 	// @x-platforms ["ios","android"]
-	Companion(context.Context, *CompanionRequest) (*CompanionResponse, error)
+	Companion(context.Context, *CompanionRequest) (*CompanionResponseReply, error)
 	// 恢复已配对账号的连接，等待本次登录结果。
 	// @x-platforms ["web","ios","android"]
-	Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error)
+	Reconnect(context.Context, *DeviceRequest) (*AccountStatusReply, error)
 	mustEmbedUnimplementedWALoginServer()
 }
 
@@ -206,34 +206,34 @@ type WALoginServer interface {
 type UnimplementedWALoginServer struct {
 }
 
-func (UnimplementedWALoginServer) MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfo, error) {
+func (UnimplementedWALoginServer) MigrateBusiness(context.Context, *MigrateBusinessRequest) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method MigrateBusiness not implemented")
 }
-func (UnimplementedWALoginServer) LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponse, error) {
+func (UnimplementedWALoginServer) LoginQR(context.Context, *LoginQRRequest) (*LoginQRResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LoginQR not implemented")
 }
-func (UnimplementedWALoginServer) LoginCode(context.Context, *LoginCodeRequest) (*LoginCodeResponse, error) {
+func (UnimplementedWALoginServer) LoginCode(context.Context, *LoginCodeRequest) (*LoginCodeResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LoginCode not implemented")
 }
-func (UnimplementedWALoginServer) Login5(context.Context, *Login5Request) (*DeviceInfo, error) {
+func (UnimplementedWALoginServer) Login5(context.Context, *Login5Request) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Login5 not implemented")
 }
-func (UnimplementedWALoginServer) Login6(context.Context, *Login6Request) (*DeviceInfo, error) {
+func (UnimplementedWALoginServer) Login6(context.Context, *Login6Request) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Login6 not implemented")
 }
-func (UnimplementedWALoginServer) LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfo, error) {
+func (UnimplementedWALoginServer) LoginJSON(context.Context, *LoginJSONRequest) (*DeviceInfoReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method LoginJSON not implemented")
 }
-func (UnimplementedWALoginServer) Companion6(context.Context, *Companion6Request) (*CompanionResponse, error) {
+func (UnimplementedWALoginServer) Companion6(context.Context, *Companion6Request) (*CompanionResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Companion6 not implemented")
 }
-func (UnimplementedWALoginServer) CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponse, error) {
+func (UnimplementedWALoginServer) CompanionJSON(context.Context, *CompanionJSONRequest) (*CompanionResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CompanionJSON not implemented")
 }
-func (UnimplementedWALoginServer) Companion(context.Context, *CompanionRequest) (*CompanionResponse, error) {
+func (UnimplementedWALoginServer) Companion(context.Context, *CompanionRequest) (*CompanionResponseReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Companion not implemented")
 }
-func (UnimplementedWALoginServer) Reconnect(context.Context, *DeviceRequest) (*AccountStatus, error) {
+func (UnimplementedWALoginServer) Reconnect(context.Context, *DeviceRequest) (*AccountStatusReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method Reconnect not implemented")
 }
 func (UnimplementedWALoginServer) mustEmbedUnimplementedWALoginServer() {}
