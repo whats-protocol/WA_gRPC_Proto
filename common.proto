@@ -24,17 +24,17 @@ message WAError {
   optional string wa_reason = 2;
 }
 
-// 查询用户或社群头像。
+// 查询用户、普通群或社群头像。
 message AvatarRequest {
   // 设备 UUID v4。
   string device_id = 1;
-  // 用户头像传手机号、号码 JID 或 LID JID，社群头像传父群 JID。
+  // 用户传含国家码的手机号、号码 JID 或 LID JID，普通群传群 JID（群号@g.us），社群传父群 JID。
   string jid = 2;
   // true 预览图，false 或留空原图。
   optional bool preview = 3;
 }
 
-// 用户和社群共用的头像地址。
+// 用户、普通群和社群父群共用的头像地址。
 message Avatar {
   // WA 原始 CDN 图片地址，未设置时为空。
   string url = 1;

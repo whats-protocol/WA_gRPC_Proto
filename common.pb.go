@@ -163,12 +163,12 @@ func (x *WAError) GetWaReason() string {
 	return ""
 }
 
-// 查询用户或社群头像。
+// 查询用户、普通群或社群头像。
 type AvatarRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 设备 UUID v4。
 	DeviceId string `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	// 用户头像传手机号、号码 JID 或 LID JID，社群头像传父群 JID。
+	// 用户传含国家码的手机号、号码 JID 或 LID JID，普通群传群 JID（群号@g.us），社群传父群 JID。
 	Jid string `protobuf:"bytes,2,opt,name=jid,proto3" json:"jid,omitempty"`
 	// true 预览图，false 或留空原图。
 	Preview       *bool `protobuf:"varint,3,opt,name=preview,proto3,oneof" json:"preview,omitempty"`
@@ -227,7 +227,7 @@ func (x *AvatarRequest) GetPreview() bool {
 	return false
 }
 
-// 用户和社群共用的头像地址。
+// 用户、普通群和社群父群共用的头像地址。
 type Avatar struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// WA 原始 CDN 图片地址，未设置时为空。

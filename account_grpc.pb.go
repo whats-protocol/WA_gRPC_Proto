@@ -69,7 +69,7 @@ type WAAccountClient interface {
 	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
 	// @x-platforms ["web","ios","android"]
 	GetBusinessProfile(ctx context.Context, in *UserInfoRequest, opts ...grpc.CallOption) (*BusinessProfileResultReply, error)
-	// 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
+	// 查询用户或普通群的头像，直接返回 WA 原始 CDN 地址，社群父群请用 Group.GetCommunityAvatar。
 	// @x-platforms ["web","ios","android"]
 	GetAvatar(ctx context.Context, in *AvatarRequest, opts ...grpc.CallOption) (*AvatarReply, error)
 	// 用图片 cdn_link 设置当前账号头像，返回新头像 ID。
@@ -251,7 +251,7 @@ type WAAccountServer interface {
 	// 按手机号或用户 JID 查询指定账号的企业资料，个人账号返回 is_business=false。
 	// @x-platforms ["web","ios","android"]
 	GetBusinessProfile(context.Context, *UserInfoRequest) (*BusinessProfileResultReply, error)
-	// 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
+	// 查询用户或普通群的头像，直接返回 WA 原始 CDN 地址，社群父群请用 Group.GetCommunityAvatar。
 	// @x-platforms ["web","ios","android"]
 	GetAvatar(context.Context, *AvatarRequest) (*AvatarReply, error)
 	// 用图片 cdn_link 设置当前账号头像，返回新头像 ID。

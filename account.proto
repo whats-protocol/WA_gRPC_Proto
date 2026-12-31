@@ -48,7 +48,7 @@ service WAAccount {
   // @x-platforms ["web","ios","android"]
   rpc GetBusinessProfile(UserInfoRequest) returns (BusinessProfileResultReply);
 
-  // 查询指定用户的头像，直接返回 WA 原始 CDN 地址。
+  // 查询用户或普通群的头像，直接返回 WA 原始 CDN 地址，社群父群请用 Group.GetCommunityAvatar。
   // @x-platforms ["web","ios","android"]
   rpc GetAvatar(AvatarRequest) returns (AvatarReply);
 
