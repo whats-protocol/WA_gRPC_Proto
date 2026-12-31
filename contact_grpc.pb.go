@@ -42,7 +42,7 @@ type ContactClient interface {
 	// 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
 	// @x-platforms ["web","ios","android"]
 	SyncContacts(ctx context.Context, in *SyncContactsRequest, opts ...grpc.CallOption) (*SyncContactsResponseReply, error)
-	// 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
+	// 按扫码开聊方式同步一个手机号并写入通讯录，保留已有姓名，不发送消息。
 	// @x-platforms ["web","ios","android"]
 	SyncQR(ctx context.Context, in *SyncQRRequest, opts ...grpc.CallOption) (*SyncedContactReply, error)
 	// 从 WhatsApp 同步联系人后返回本机完整联系人列表。
@@ -128,7 +128,7 @@ type ContactServer interface {
 	// 同步通讯录并返回号码与 WA 地址的对应关系，Web 还会请求主手机保存到系统通讯录。
 	// @x-platforms ["web","ios","android"]
 	SyncContacts(context.Context, *SyncContactsRequest) (*SyncContactsResponseReply, error)
-	// 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
+	// 按扫码开聊方式同步一个手机号并写入通讯录，保留已有姓名，不发送消息。
 	// @x-platforms ["web","ios","android"]
 	SyncQR(context.Context, *SyncQRRequest) (*SyncedContactReply, error)
 	// 从 WhatsApp 同步联系人后返回本机完整联系人列表。

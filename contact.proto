@@ -21,7 +21,7 @@ service Contact {
   // @x-platforms ["web","ios","android"]
   rpc SyncContacts(SyncContactsRequest) returns (SyncContactsResponseReply);
 
-  // 按扫码开聊方式同步一个手机号的 WA 地址，不写入通讯录，不发送消息。
+  // 按扫码开聊方式同步一个手机号并写入通讯录，保留已有姓名，不发送消息。
   // @x-platforms ["web","ios","android"]
   rpc SyncQR(SyncQRRequest) returns (SyncedContactReply);
 
