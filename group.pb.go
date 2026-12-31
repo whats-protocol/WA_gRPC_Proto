@@ -115,7 +115,7 @@ func (x *CommunityList) GetCommunities() []*GroupInfo {
 	return nil
 }
 
-// 群组资料和本账号在群中的角色。
+// 群与社群列表项，逐群保留封禁状态。
 type GroupInfo struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 群 JID。
@@ -134,7 +134,7 @@ type GroupInfo struct {
 	IsJoinApprovalRequired bool `protobuf:"varint,7,opt,name=is_join_approval_required,json=isJoinApprovalRequired,proto3" json:"is_join_approval_required,omitempty"`
 	// admin_add 仅管理员可添加成员，all_member_add 全员可添加，空表示未提供。
 	MemberAddMode string `protobuf:"bytes,8,opt,name=member_add_mode,json=memberAddMode,proto3" json:"member_add_mode,omitempty"`
-	// true 群已暂停，false 未暂停。
+	// true 群已封禁，false 未封禁。
 	Suspended bool `protobuf:"varint,9,opt,name=suspended,proto3" json:"suspended,omitempty"`
 	// true 社群父群，false 非父群。
 	IsParent bool `protobuf:"varint,10,opt,name=is_parent,json=isParent,proto3" json:"is_parent,omitempty"`
@@ -479,11 +479,165 @@ func (x *GroupCreated) GetItems() []*GroupParticipantResult {
 	return nil
 }
 
+// 单群查询与链接预览的群资料，沿用原群资料字段编号。
+type GroupSummary struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 群 JID。
+	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
+	// 群名称。
+	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// 建群时间，Unix 秒，0 表示未提供。
+	Creation int64 `protobuf:"varint,3,opt,name=creation,proto3" json:"creation,omitempty"`
+	// 群成员人数。
+	ParticipantCount int32 `protobuf:"varint,4,opt,name=participant_count,json=participantCount,proto3" json:"participant_count,omitempty"`
+	// true 仅管理员能修改群资料，false 所有成员可修改。
+	IsLocked bool `protobuf:"varint,5,opt,name=is_locked,json=isLocked,proto3" json:"is_locked,omitempty"`
+	// true 仅管理员可发言，false 所有成员可发言。
+	IsAnnounce bool `protobuf:"varint,6,opt,name=is_announce,json=isAnnounce,proto3" json:"is_announce,omitempty"`
+	// true 入群须审核，false 无需审核。
+	IsJoinApprovalRequired bool `protobuf:"varint,7,opt,name=is_join_approval_required,json=isJoinApprovalRequired,proto3" json:"is_join_approval_required,omitempty"`
+	// admin_add 仅管理员可添加成员，all_member_add 全员可添加，空表示未提供。
+	MemberAddMode string `protobuf:"bytes,8,opt,name=member_add_mode,json=memberAddMode,proto3" json:"member_add_mode,omitempty"`
+	// true 社群父群，false 非父群。
+	IsParent bool `protobuf:"varint,10,opt,name=is_parent,json=isParent,proto3" json:"is_parent,omitempty"`
+	// true 社群默认公告群，false 非默认公告群。
+	IsDefaultSubGroup bool `protobuf:"varint,11,opt,name=is_default_sub_group,json=isDefaultSubGroup,proto3" json:"is_default_sub_group,omitempty"`
+	// 所属社群父群 JID，无关联时为空。
+	LinkedParentJid string `protobuf:"bytes,12,opt,name=linked_parent_jid,json=linkedParentJid,proto3" json:"linked_parent_jid,omitempty"`
+	// true 本账号是管理员或群主，false 不是。
+	SelfIsAdmin bool `protobuf:"varint,13,opt,name=self_is_admin,json=selfIsAdmin,proto3" json:"self_is_admin,omitempty"`
+	// true 本账号是群主，false 不是。
+	SelfIsSuperAdmin bool `protobuf:"varint,14,opt,name=self_is_super_admin,json=selfIsSuperAdmin,proto3" json:"self_is_super_admin,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GroupSummary) Reset() {
+	*x = GroupSummary{}
+	mi := &file_group_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GroupSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GroupSummary) ProtoMessage() {}
+
+func (x *GroupSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_group_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GroupSummary.ProtoReflect.Descriptor instead.
+func (*GroupSummary) Descriptor() ([]byte, []int) {
+	return file_group_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GroupSummary) GetJid() string {
+	if x != nil {
+		return x.Jid
+	}
+	return ""
+}
+
+func (x *GroupSummary) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *GroupSummary) GetCreation() int64 {
+	if x != nil {
+		return x.Creation
+	}
+	return 0
+}
+
+func (x *GroupSummary) GetParticipantCount() int32 {
+	if x != nil {
+		return x.ParticipantCount
+	}
+	return 0
+}
+
+func (x *GroupSummary) GetIsLocked() bool {
+	if x != nil {
+		return x.IsLocked
+	}
+	return false
+}
+
+func (x *GroupSummary) GetIsAnnounce() bool {
+	if x != nil {
+		return x.IsAnnounce
+	}
+	return false
+}
+
+func (x *GroupSummary) GetIsJoinApprovalRequired() bool {
+	if x != nil {
+		return x.IsJoinApprovalRequired
+	}
+	return false
+}
+
+func (x *GroupSummary) GetMemberAddMode() string {
+	if x != nil {
+		return x.MemberAddMode
+	}
+	return ""
+}
+
+func (x *GroupSummary) GetIsParent() bool {
+	if x != nil {
+		return x.IsParent
+	}
+	return false
+}
+
+func (x *GroupSummary) GetIsDefaultSubGroup() bool {
+	if x != nil {
+		return x.IsDefaultSubGroup
+	}
+	return false
+}
+
+func (x *GroupSummary) GetLinkedParentJid() string {
+	if x != nil {
+		return x.LinkedParentJid
+	}
+	return ""
+}
+
+func (x *GroupSummary) GetSelfIsAdmin() bool {
+	if x != nil {
+		return x.SelfIsAdmin
+	}
+	return false
+}
+
+func (x *GroupSummary) GetSelfIsSuperAdmin() bool {
+	if x != nil {
+		return x.SelfIsSuperAdmin
+	}
+	return false
+}
+
 // 指定群组的详细资料。
 type GroupDetails struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// 群资料和本账号角色。
-	Group *GroupInfo `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
+	Group *GroupSummary `protobuf:"bytes,1,opt,name=group,proto3" json:"group,omitempty"`
 	// 群描述。
 	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
 	// 群创建者 JID，未提供时为空。
@@ -502,7 +656,7 @@ type GroupDetails struct {
 
 func (x *GroupDetails) Reset() {
 	*x = GroupDetails{}
-	mi := &file_group_proto_msgTypes[6]
+	mi := &file_group_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -514,7 +668,7 @@ func (x *GroupDetails) String() string {
 func (*GroupDetails) ProtoMessage() {}
 
 func (x *GroupDetails) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[6]
+	mi := &file_group_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -527,10 +681,10 @@ func (x *GroupDetails) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupDetails.ProtoReflect.Descriptor instead.
 func (*GroupDetails) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{6}
+	return file_group_proto_rawDescGZIP(), []int{7}
 }
 
-func (x *GroupDetails) GetGroup() *GroupInfo {
+func (x *GroupDetails) GetGroup() *GroupSummary {
 	if x != nil {
 		return x.Group
 	}
@@ -579,16 +733,12 @@ func (x *GroupDetails) GetParticipants() []*GroupParticipant {
 	return nil
 }
 
-// 当前账号对指定群组的访问状态。
+// 仅在当前账号能访问群时返回，失败原因由 wa_code 区分。
 type GroupAccessStatus struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// normal 正常，suspended 群已暂停，not_member 不在群内，invalid 群不存在。
-	Status string `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
-	// true 可以访问，false 无法访问。
-	IsAccessible bool `protobuf:"varint,2,opt,name=is_accessible,json=isAccessible,proto3" json:"is_accessible,omitempty"`
-	// 群名称，不可查询时为空。
+	// 群名称。
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	// 成员人数，不可查询时为 0。
+	// 群成员人数。
 	ParticipantCount int32 `protobuf:"varint,4,opt,name=participant_count,json=participantCount,proto3" json:"participant_count,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
@@ -596,7 +746,7 @@ type GroupAccessStatus struct {
 
 func (x *GroupAccessStatus) Reset() {
 	*x = GroupAccessStatus{}
-	mi := &file_group_proto_msgTypes[7]
+	mi := &file_group_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -608,7 +758,7 @@ func (x *GroupAccessStatus) String() string {
 func (*GroupAccessStatus) ProtoMessage() {}
 
 func (x *GroupAccessStatus) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[7]
+	mi := &file_group_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -621,21 +771,7 @@ func (x *GroupAccessStatus) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupAccessStatus.ProtoReflect.Descriptor instead.
 func (*GroupAccessStatus) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *GroupAccessStatus) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *GroupAccessStatus) GetIsAccessible() bool {
-	if x != nil {
-		return x.IsAccessible
-	}
-	return false
+	return file_group_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GroupAccessStatus) GetName() string {
@@ -673,7 +809,7 @@ type GroupParticipant struct {
 
 func (x *GroupParticipant) Reset() {
 	*x = GroupParticipant{}
-	mi := &file_group_proto_msgTypes[8]
+	mi := &file_group_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -685,7 +821,7 @@ func (x *GroupParticipant) String() string {
 func (*GroupParticipant) ProtoMessage() {}
 
 func (x *GroupParticipant) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[8]
+	mi := &file_group_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -698,7 +834,7 @@ func (x *GroupParticipant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipant.ProtoReflect.Descriptor instead.
 func (*GroupParticipant) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{8}
+	return file_group_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GroupParticipant) GetJid() string {
@@ -754,7 +890,7 @@ type GroupParticipants struct {
 
 func (x *GroupParticipants) Reset() {
 	*x = GroupParticipants{}
-	mi := &file_group_proto_msgTypes[9]
+	mi := &file_group_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -766,7 +902,7 @@ func (x *GroupParticipants) String() string {
 func (*GroupParticipants) ProtoMessage() {}
 
 func (x *GroupParticipants) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[9]
+	mi := &file_group_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -779,7 +915,7 @@ func (x *GroupParticipants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipants.ProtoReflect.Descriptor instead.
 func (*GroupParticipants) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{9}
+	return file_group_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GroupParticipants) GetParticipants() []*GroupParticipant {
@@ -804,7 +940,7 @@ type GroupParticipantsRequest struct {
 
 func (x *GroupParticipantsRequest) Reset() {
 	*x = GroupParticipantsRequest{}
-	mi := &file_group_proto_msgTypes[10]
+	mi := &file_group_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -816,7 +952,7 @@ func (x *GroupParticipantsRequest) String() string {
 func (*GroupParticipantsRequest) ProtoMessage() {}
 
 func (x *GroupParticipantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[10]
+	mi := &file_group_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -829,7 +965,7 @@ func (x *GroupParticipantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipantsRequest.ProtoReflect.Descriptor instead.
 func (*GroupParticipantsRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{10}
+	return file_group_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GroupParticipantsRequest) GetDeviceId() string {
@@ -868,7 +1004,7 @@ type GroupParticipantResults struct {
 
 func (x *GroupParticipantResults) Reset() {
 	*x = GroupParticipantResults{}
-	mi := &file_group_proto_msgTypes[11]
+	mi := &file_group_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -880,7 +1016,7 @@ func (x *GroupParticipantResults) String() string {
 func (*GroupParticipantResults) ProtoMessage() {}
 
 func (x *GroupParticipantResults) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[11]
+	mi := &file_group_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -893,7 +1029,7 @@ func (x *GroupParticipantResults) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipantResults.ProtoReflect.Descriptor instead.
 func (*GroupParticipantResults) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{11}
+	return file_group_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GroupParticipantResults) GetTotal() int32 {
@@ -944,7 +1080,7 @@ type GroupParticipantDetail struct {
 
 func (x *GroupParticipantDetail) Reset() {
 	*x = GroupParticipantDetail{}
-	mi := &file_group_proto_msgTypes[12]
+	mi := &file_group_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -956,7 +1092,7 @@ func (x *GroupParticipantDetail) String() string {
 func (*GroupParticipantDetail) ProtoMessage() {}
 
 func (x *GroupParticipantDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[12]
+	mi := &file_group_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -969,7 +1105,7 @@ func (x *GroupParticipantDetail) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipantDetail.ProtoReflect.Descriptor instead.
 func (*GroupParticipantDetail) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{12}
+	return file_group_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GroupParticipantDetail) GetJid() string {
@@ -1048,7 +1184,7 @@ type GroupLinkRequest struct {
 
 func (x *GroupLinkRequest) Reset() {
 	*x = GroupLinkRequest{}
-	mi := &file_group_proto_msgTypes[13]
+	mi := &file_group_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1060,7 +1196,7 @@ func (x *GroupLinkRequest) String() string {
 func (*GroupLinkRequest) ProtoMessage() {}
 
 func (x *GroupLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[13]
+	mi := &file_group_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1073,7 +1209,7 @@ func (x *GroupLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupLinkRequest.ProtoReflect.Descriptor instead.
 func (*GroupLinkRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{13}
+	return file_group_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GroupLinkRequest) GetDeviceId() string {
@@ -1105,7 +1241,7 @@ type GroupInviteRequest struct {
 
 func (x *GroupInviteRequest) Reset() {
 	*x = GroupInviteRequest{}
-	mi := &file_group_proto_msgTypes[14]
+	mi := &file_group_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1117,7 +1253,7 @@ func (x *GroupInviteRequest) String() string {
 func (*GroupInviteRequest) ProtoMessage() {}
 
 func (x *GroupInviteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[14]
+	mi := &file_group_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1130,7 +1266,7 @@ func (x *GroupInviteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupInviteRequest.ProtoReflect.Descriptor instead.
 func (*GroupInviteRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{14}
+	return file_group_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GroupInviteRequest) GetDeviceId() string {
@@ -1165,7 +1301,7 @@ type GroupInviteLink struct {
 
 func (x *GroupInviteLink) Reset() {
 	*x = GroupInviteLink{}
-	mi := &file_group_proto_msgTypes[15]
+	mi := &file_group_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1177,7 +1313,7 @@ func (x *GroupInviteLink) String() string {
 func (*GroupInviteLink) ProtoMessage() {}
 
 func (x *GroupInviteLink) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[15]
+	mi := &file_group_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1190,7 +1326,7 @@ func (x *GroupInviteLink) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupInviteLink.ProtoReflect.Descriptor instead.
 func (*GroupInviteLink) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{15}
+	return file_group_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GroupInviteLink) GetLink() string {
@@ -1203,11 +1339,9 @@ func (x *GroupInviteLink) GetLink() string {
 // 通过链接入群的处理结果。
 type GroupJoinResult struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 目标群 JID，已在群内且 WA 未返回地址时为空。
+	// 目标群 JID，待审核时有值表示申请已提交，已在群内且 WA 未返回地址时为空。
 	Jid string `protobuf:"bytes,1,opt,name=jid,proto3" json:"jid,omitempty"`
-	// true 仅提交申请，尚未入群，false 已成功入群。
-	MembershipApprovalRequest bool `protobuf:"varint,2,opt,name=membership_approval_request,json=membershipApprovalRequest,proto3" json:"membership_approval_request,omitempty"`
-	// true 原本已在群内，false 新入群或待审批。
+	// 入群成功时，true 原本已在群内，false 本次新入群。
 	AlreadyMember bool `protobuf:"varint,3,opt,name=already_member,json=alreadyMember,proto3" json:"already_member,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -1215,7 +1349,7 @@ type GroupJoinResult struct {
 
 func (x *GroupJoinResult) Reset() {
 	*x = GroupJoinResult{}
-	mi := &file_group_proto_msgTypes[16]
+	mi := &file_group_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1227,7 +1361,7 @@ func (x *GroupJoinResult) String() string {
 func (*GroupJoinResult) ProtoMessage() {}
 
 func (x *GroupJoinResult) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[16]
+	mi := &file_group_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1240,7 +1374,7 @@ func (x *GroupJoinResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupJoinResult.ProtoReflect.Descriptor instead.
 func (*GroupJoinResult) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{16}
+	return file_group_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *GroupJoinResult) GetJid() string {
@@ -1248,13 +1382,6 @@ func (x *GroupJoinResult) GetJid() string {
 		return x.Jid
 	}
 	return ""
-}
-
-func (x *GroupJoinResult) GetMembershipApprovalRequest() bool {
-	if x != nil {
-		return x.MembershipApprovalRequest
-	}
-	return false
 }
 
 func (x *GroupJoinResult) GetAlreadyMember() bool {
@@ -1275,7 +1402,7 @@ type GroupJoinRequests struct {
 
 func (x *GroupJoinRequests) Reset() {
 	*x = GroupJoinRequests{}
-	mi := &file_group_proto_msgTypes[17]
+	mi := &file_group_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1287,7 +1414,7 @@ func (x *GroupJoinRequests) String() string {
 func (*GroupJoinRequests) ProtoMessage() {}
 
 func (x *GroupJoinRequests) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[17]
+	mi := &file_group_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1300,7 +1427,7 @@ func (x *GroupJoinRequests) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupJoinRequests.ProtoReflect.Descriptor instead.
 func (*GroupJoinRequests) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{17}
+	return file_group_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *GroupJoinRequests) GetRequests() []*GroupJoinRequest {
@@ -1331,7 +1458,7 @@ type GroupJoinRequest struct {
 
 func (x *GroupJoinRequest) Reset() {
 	*x = GroupJoinRequest{}
-	mi := &file_group_proto_msgTypes[18]
+	mi := &file_group_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1343,7 +1470,7 @@ func (x *GroupJoinRequest) String() string {
 func (*GroupJoinRequest) ProtoMessage() {}
 
 func (x *GroupJoinRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[18]
+	mi := &file_group_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1356,7 +1483,7 @@ func (x *GroupJoinRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupJoinRequest.ProtoReflect.Descriptor instead.
 func (*GroupJoinRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{18}
+	return file_group_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *GroupJoinRequest) GetJid() string {
@@ -1416,7 +1543,7 @@ type GroupAvatarRequest struct {
 
 func (x *GroupAvatarRequest) Reset() {
 	*x = GroupAvatarRequest{}
-	mi := &file_group_proto_msgTypes[19]
+	mi := &file_group_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1428,7 +1555,7 @@ func (x *GroupAvatarRequest) String() string {
 func (*GroupAvatarRequest) ProtoMessage() {}
 
 func (x *GroupAvatarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[19]
+	mi := &file_group_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1441,7 +1568,7 @@ func (x *GroupAvatarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupAvatarRequest.ProtoReflect.Descriptor instead.
 func (*GroupAvatarRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{19}
+	return file_group_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *GroupAvatarRequest) GetDeviceId() string {
@@ -1480,7 +1607,7 @@ type GroupNameRequest struct {
 
 func (x *GroupNameRequest) Reset() {
 	*x = GroupNameRequest{}
-	mi := &file_group_proto_msgTypes[20]
+	mi := &file_group_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1492,7 +1619,7 @@ func (x *GroupNameRequest) String() string {
 func (*GroupNameRequest) ProtoMessage() {}
 
 func (x *GroupNameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[20]
+	mi := &file_group_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1505,7 +1632,7 @@ func (x *GroupNameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupNameRequest.ProtoReflect.Descriptor instead.
 func (*GroupNameRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{20}
+	return file_group_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *GroupNameRequest) GetDeviceId() string {
@@ -1544,7 +1671,7 @@ type GroupDescriptionRequest struct {
 
 func (x *GroupDescriptionRequest) Reset() {
 	*x = GroupDescriptionRequest{}
-	mi := &file_group_proto_msgTypes[21]
+	mi := &file_group_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1556,7 +1683,7 @@ func (x *GroupDescriptionRequest) String() string {
 func (*GroupDescriptionRequest) ProtoMessage() {}
 
 func (x *GroupDescriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[21]
+	mi := &file_group_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1569,7 +1696,7 @@ func (x *GroupDescriptionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupDescriptionRequest.ProtoReflect.Descriptor instead.
 func (*GroupDescriptionRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{21}
+	return file_group_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *GroupDescriptionRequest) GetDeviceId() string {
@@ -1608,7 +1735,7 @@ type GroupLockedRequest struct {
 
 func (x *GroupLockedRequest) Reset() {
 	*x = GroupLockedRequest{}
-	mi := &file_group_proto_msgTypes[22]
+	mi := &file_group_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1620,7 +1747,7 @@ func (x *GroupLockedRequest) String() string {
 func (*GroupLockedRequest) ProtoMessage() {}
 
 func (x *GroupLockedRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[22]
+	mi := &file_group_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1633,7 +1760,7 @@ func (x *GroupLockedRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupLockedRequest.ProtoReflect.Descriptor instead.
 func (*GroupLockedRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{22}
+	return file_group_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *GroupLockedRequest) GetDeviceId() string {
@@ -1672,7 +1799,7 @@ type GroupAnnounceRequest struct {
 
 func (x *GroupAnnounceRequest) Reset() {
 	*x = GroupAnnounceRequest{}
-	mi := &file_group_proto_msgTypes[23]
+	mi := &file_group_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1684,7 +1811,7 @@ func (x *GroupAnnounceRequest) String() string {
 func (*GroupAnnounceRequest) ProtoMessage() {}
 
 func (x *GroupAnnounceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[23]
+	mi := &file_group_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1697,7 +1824,7 @@ func (x *GroupAnnounceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupAnnounceRequest.ProtoReflect.Descriptor instead.
 func (*GroupAnnounceRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{23}
+	return file_group_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *GroupAnnounceRequest) GetDeviceId() string {
@@ -1736,7 +1863,7 @@ type GroupJoinApprovalRequest struct {
 
 func (x *GroupJoinApprovalRequest) Reset() {
 	*x = GroupJoinApprovalRequest{}
-	mi := &file_group_proto_msgTypes[24]
+	mi := &file_group_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1748,7 +1875,7 @@ func (x *GroupJoinApprovalRequest) String() string {
 func (*GroupJoinApprovalRequest) ProtoMessage() {}
 
 func (x *GroupJoinApprovalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[24]
+	mi := &file_group_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1761,7 +1888,7 @@ func (x *GroupJoinApprovalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupJoinApprovalRequest.ProtoReflect.Descriptor instead.
 func (*GroupJoinApprovalRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{24}
+	return file_group_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GroupJoinApprovalRequest) GetDeviceId() string {
@@ -1800,7 +1927,7 @@ type GroupMemberAddModeRequest struct {
 
 func (x *GroupMemberAddModeRequest) Reset() {
 	*x = GroupMemberAddModeRequest{}
-	mi := &file_group_proto_msgTypes[25]
+	mi := &file_group_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1812,7 +1939,7 @@ func (x *GroupMemberAddModeRequest) String() string {
 func (*GroupMemberAddModeRequest) ProtoMessage() {}
 
 func (x *GroupMemberAddModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[25]
+	mi := &file_group_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1825,7 +1952,7 @@ func (x *GroupMemberAddModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupMemberAddModeRequest.ProtoReflect.Descriptor instead.
 func (*GroupMemberAddModeRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{25}
+	return file_group_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GroupMemberAddModeRequest) GetDeviceId() string {
@@ -1864,7 +1991,7 @@ type GroupLinkModeRequest struct {
 
 func (x *GroupLinkModeRequest) Reset() {
 	*x = GroupLinkModeRequest{}
-	mi := &file_group_proto_msgTypes[26]
+	mi := &file_group_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1876,7 +2003,7 @@ func (x *GroupLinkModeRequest) String() string {
 func (*GroupLinkModeRequest) ProtoMessage() {}
 
 func (x *GroupLinkModeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[26]
+	mi := &file_group_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1889,7 +2016,7 @@ func (x *GroupLinkModeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupLinkModeRequest.ProtoReflect.Descriptor instead.
 func (*GroupLinkModeRequest) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{26}
+	return file_group_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *GroupLinkModeRequest) GetDeviceId() string {
@@ -1930,7 +2057,7 @@ type CommunityListReply struct {
 
 func (x *CommunityListReply) Reset() {
 	*x = CommunityListReply{}
-	mi := &file_group_proto_msgTypes[27]
+	mi := &file_group_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1942,7 +2069,7 @@ func (x *CommunityListReply) String() string {
 func (*CommunityListReply) ProtoMessage() {}
 
 func (x *CommunityListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[27]
+	mi := &file_group_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1955,7 +2082,7 @@ func (x *CommunityListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommunityListReply.ProtoReflect.Descriptor instead.
 func (*CommunityListReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{27}
+	return file_group_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CommunityListReply) GetCode() int32 {
@@ -2003,7 +2130,7 @@ type GroupAccessStatusReply struct {
 
 func (x *GroupAccessStatusReply) Reset() {
 	*x = GroupAccessStatusReply{}
-	mi := &file_group_proto_msgTypes[28]
+	mi := &file_group_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2015,7 +2142,7 @@ func (x *GroupAccessStatusReply) String() string {
 func (*GroupAccessStatusReply) ProtoMessage() {}
 
 func (x *GroupAccessStatusReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[28]
+	mi := &file_group_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2028,7 +2155,7 @@ func (x *GroupAccessStatusReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupAccessStatusReply.ProtoReflect.Descriptor instead.
 func (*GroupAccessStatusReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{28}
+	return file_group_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GroupAccessStatusReply) GetCode() int32 {
@@ -2076,7 +2203,7 @@ type GroupCreatedReply struct {
 
 func (x *GroupCreatedReply) Reset() {
 	*x = GroupCreatedReply{}
-	mi := &file_group_proto_msgTypes[29]
+	mi := &file_group_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2088,7 +2215,7 @@ func (x *GroupCreatedReply) String() string {
 func (*GroupCreatedReply) ProtoMessage() {}
 
 func (x *GroupCreatedReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[29]
+	mi := &file_group_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2101,7 +2228,7 @@ func (x *GroupCreatedReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupCreatedReply.ProtoReflect.Descriptor instead.
 func (*GroupCreatedReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{29}
+	return file_group_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GroupCreatedReply) GetCode() int32 {
@@ -2149,7 +2276,7 @@ type GroupDetailsReply struct {
 
 func (x *GroupDetailsReply) Reset() {
 	*x = GroupDetailsReply{}
-	mi := &file_group_proto_msgTypes[30]
+	mi := &file_group_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2161,7 +2288,7 @@ func (x *GroupDetailsReply) String() string {
 func (*GroupDetailsReply) ProtoMessage() {}
 
 func (x *GroupDetailsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[30]
+	mi := &file_group_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2174,7 +2301,7 @@ func (x *GroupDetailsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupDetailsReply.ProtoReflect.Descriptor instead.
 func (*GroupDetailsReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{30}
+	return file_group_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *GroupDetailsReply) GetCode() int32 {
@@ -2222,7 +2349,7 @@ type GroupInviteLinkReply struct {
 
 func (x *GroupInviteLinkReply) Reset() {
 	*x = GroupInviteLinkReply{}
-	mi := &file_group_proto_msgTypes[31]
+	mi := &file_group_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2234,7 +2361,7 @@ func (x *GroupInviteLinkReply) String() string {
 func (*GroupInviteLinkReply) ProtoMessage() {}
 
 func (x *GroupInviteLinkReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[31]
+	mi := &file_group_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2247,7 +2374,7 @@ func (x *GroupInviteLinkReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupInviteLinkReply.ProtoReflect.Descriptor instead.
 func (*GroupInviteLinkReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{31}
+	return file_group_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GroupInviteLinkReply) GetCode() int32 {
@@ -2295,7 +2422,7 @@ type GroupJoinRequestsReply struct {
 
 func (x *GroupJoinRequestsReply) Reset() {
 	*x = GroupJoinRequestsReply{}
-	mi := &file_group_proto_msgTypes[32]
+	mi := &file_group_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2307,7 +2434,7 @@ func (x *GroupJoinRequestsReply) String() string {
 func (*GroupJoinRequestsReply) ProtoMessage() {}
 
 func (x *GroupJoinRequestsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[32]
+	mi := &file_group_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2320,7 +2447,7 @@ func (x *GroupJoinRequestsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupJoinRequestsReply.ProtoReflect.Descriptor instead.
 func (*GroupJoinRequestsReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{32}
+	return file_group_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GroupJoinRequestsReply) GetCode() int32 {
@@ -2360,7 +2487,7 @@ type GroupJoinResultReply struct {
 	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
 	// 固定细分码，成功为 SUCCESS，不是 WA 原始数字码。
 	WaCode string `protobuf:"bytes,3,opt,name=wa_code,json=waCode,proto3" json:"wa_code,omitempty"`
-	// 业务结果或失败详情，未提供时为空。
+	// GROUP_APPROVAL_REQUIRED 时仅在确认已提交申请后返回群 JID，未确认提交时为空。
 	Results       *GroupJoinResult `protobuf:"bytes,4,opt,name=results,proto3" json:"results,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -2368,7 +2495,7 @@ type GroupJoinResultReply struct {
 
 func (x *GroupJoinResultReply) Reset() {
 	*x = GroupJoinResultReply{}
-	mi := &file_group_proto_msgTypes[33]
+	mi := &file_group_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2380,7 +2507,7 @@ func (x *GroupJoinResultReply) String() string {
 func (*GroupJoinResultReply) ProtoMessage() {}
 
 func (x *GroupJoinResultReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[33]
+	mi := &file_group_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2393,7 +2520,7 @@ func (x *GroupJoinResultReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupJoinResultReply.ProtoReflect.Descriptor instead.
 func (*GroupJoinResultReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{33}
+	return file_group_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GroupJoinResultReply) GetCode() int32 {
@@ -2441,7 +2568,7 @@ type GroupListReply struct {
 
 func (x *GroupListReply) Reset() {
 	*x = GroupListReply{}
-	mi := &file_group_proto_msgTypes[34]
+	mi := &file_group_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2453,7 +2580,7 @@ func (x *GroupListReply) String() string {
 func (*GroupListReply) ProtoMessage() {}
 
 func (x *GroupListReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[34]
+	mi := &file_group_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2466,7 +2593,7 @@ func (x *GroupListReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupListReply.ProtoReflect.Descriptor instead.
 func (*GroupListReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{34}
+	return file_group_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *GroupListReply) GetCode() int32 {
@@ -2514,7 +2641,7 @@ type GroupParticipantResultsReply struct {
 
 func (x *GroupParticipantResultsReply) Reset() {
 	*x = GroupParticipantResultsReply{}
-	mi := &file_group_proto_msgTypes[35]
+	mi := &file_group_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2526,7 +2653,7 @@ func (x *GroupParticipantResultsReply) String() string {
 func (*GroupParticipantResultsReply) ProtoMessage() {}
 
 func (x *GroupParticipantResultsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[35]
+	mi := &file_group_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2539,7 +2666,7 @@ func (x *GroupParticipantResultsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipantResultsReply.ProtoReflect.Descriptor instead.
 func (*GroupParticipantResultsReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{35}
+	return file_group_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *GroupParticipantResultsReply) GetCode() int32 {
@@ -2587,7 +2714,7 @@ type GroupParticipantsReply struct {
 
 func (x *GroupParticipantsReply) Reset() {
 	*x = GroupParticipantsReply{}
-	mi := &file_group_proto_msgTypes[36]
+	mi := &file_group_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2599,7 +2726,7 @@ func (x *GroupParticipantsReply) String() string {
 func (*GroupParticipantsReply) ProtoMessage() {}
 
 func (x *GroupParticipantsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[36]
+	mi := &file_group_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2612,7 +2739,7 @@ func (x *GroupParticipantsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipantsReply.ProtoReflect.Descriptor instead.
 func (*GroupParticipantsReply) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{36}
+	return file_group_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GroupParticipantsReply) GetCode() int32 {
@@ -2664,7 +2791,7 @@ type GroupParticipantResult struct {
 
 func (x *GroupParticipantResult) Reset() {
 	*x = GroupParticipantResult{}
-	mi := &file_group_proto_msgTypes[37]
+	mi := &file_group_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2676,7 +2803,7 @@ func (x *GroupParticipantResult) String() string {
 func (*GroupParticipantResult) ProtoMessage() {}
 
 func (x *GroupParticipantResult) ProtoReflect() protoreflect.Message {
-	mi := &file_group_proto_msgTypes[37]
+	mi := &file_group_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2689,7 +2816,7 @@ func (x *GroupParticipantResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GroupParticipantResult.ProtoReflect.Descriptor instead.
 func (*GroupParticipantResult) Descriptor() ([]byte, []int) {
-	return file_group_proto_rawDescGZIP(), []int{37}
+	return file_group_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GroupParticipantResult) GetJid() string {
@@ -2772,20 +2899,35 @@ const file_group_proto_rawDesc = "" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x05R\x05total\x12\x18\n" +
 	"\asuccess\x18\x03 \x01(\x05R\asuccess\x120\n" +
-	"\x05items\x18\x04 \x03(\v2\x1a.wa.GroupParticipantResultR\x05items\"\x9b\x02\n" +
-	"\fGroupDetails\x12#\n" +
-	"\x05group\x18\x01 \x01(\v2\r.wa.GroupInfoR\x05group\x12 \n" +
+	"\x05items\x18\x04 \x03(\v2\x1a.wa.GroupParticipantResultR\x05items\"\xfc\x03\n" +
+	"\fGroupSummary\x12\x10\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
+	"\bcreation\x18\x03 \x01(\x03R\bcreation\x12+\n" +
+	"\x11participant_count\x18\x04 \x01(\x05R\x10participantCount\x12\x1b\n" +
+	"\tis_locked\x18\x05 \x01(\bR\bisLocked\x12\x1f\n" +
+	"\vis_announce\x18\x06 \x01(\bR\n" +
+	"isAnnounce\x129\n" +
+	"\x19is_join_approval_required\x18\a \x01(\bR\x16isJoinApprovalRequired\x12&\n" +
+	"\x0fmember_add_mode\x18\b \x01(\tR\rmemberAddMode\x12\x1b\n" +
+	"\tis_parent\x18\n" +
+	" \x01(\bR\bisParent\x12/\n" +
+	"\x14is_default_sub_group\x18\v \x01(\bR\x11isDefaultSubGroup\x12*\n" +
+	"\x11linked_parent_jid\x18\f \x01(\tR\x0flinkedParentJid\x12\"\n" +
+	"\rself_is_admin\x18\r \x01(\bR\vselfIsAdmin\x12-\n" +
+	"\x13self_is_super_admin\x18\x0e \x01(\bR\x10selfIsSuperAdminJ\x04\b\t\x10\n" +
+	"R\tsuspended\"\x9e\x02\n" +
+	"\fGroupDetails\x12&\n" +
+	"\x05group\x18\x01 \x01(\v2\x10.wa.GroupSummaryR\x05group\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1b\n" +
 	"\towner_jid\x18\x03 \x01(\tR\bownerJid\x12\x1a\n" +
 	"\bduration\x18\x04 \x01(\rR\bduration\x12'\n" +
 	"\x0faddressing_mode\x18\x05 \x01(\tR\x0eaddressingMode\x12(\n" +
 	"\x10member_link_mode\x18\x06 \x01(\tR\x0ememberLinkMode\x128\n" +
-	"\fparticipants\x18\a \x03(\v2\x14.wa.GroupParticipantR\fparticipants\"\x91\x01\n" +
-	"\x11GroupAccessStatus\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12#\n" +
-	"\ris_accessible\x18\x02 \x01(\bR\fisAccessible\x12\x12\n" +
+	"\fparticipants\x18\a \x03(\v2\x14.wa.GroupParticipantR\fparticipants\"w\n" +
+	"\x11GroupAccessStatus\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12+\n" +
-	"\x11participant_count\x18\x04 \x01(\x05R\x10participantCount\"\xb0\x01\n" +
+	"\x11participant_count\x18\x04 \x01(\x05R\x10participantCountJ\x04\b\x01\x10\x02J\x04\b\x02\x10\x03R\x06statusR\ris_accessible\"\xb0\x01\n" +
 	"\x10GroupParticipant\x12\x10\n" +
 	"\x03jid\x18\x01 \x01(\tR\x03jid\x12\x14\n" +
 	"\x05phone\x18\x02 \x01(\tR\x05phone\x12\x10\n" +
@@ -2824,11 +2966,10 @@ const file_group_proto_rawDesc = "" +
 	"\x05reset\x18\x03 \x01(\bH\x00R\x05reset\x88\x01\x01B\b\n" +
 	"\x06_reset\"%\n" +
 	"\x0fGroupInviteLink\x12\x12\n" +
-	"\x04link\x18\x01 \x01(\tR\x04link\"\x8a\x01\n" +
+	"\x04link\x18\x01 \x01(\tR\x04link\"m\n" +
 	"\x0fGroupJoinResult\x12\x10\n" +
-	"\x03jid\x18\x01 \x01(\tR\x03jid\x12>\n" +
-	"\x1bmembership_approval_request\x18\x02 \x01(\bR\x19membershipApprovalRequest\x12%\n" +
-	"\x0ealready_member\x18\x03 \x01(\bR\ralreadyMember\"E\n" +
+	"\x03jid\x18\x01 \x01(\tR\x03jid\x12%\n" +
+	"\x0ealready_member\x18\x03 \x01(\bR\ralreadyMemberJ\x04\b\x02\x10\x03R\x1bmembership_approval_request\"E\n" +
 	"\x11GroupJoinRequests\x120\n" +
 	"\brequests\x18\x01 \x03(\v2\x14.wa.GroupJoinRequestR\brequests\"\xbe\x01\n" +
 	"\x10GroupJoinRequest\x12\x10\n" +
@@ -2977,7 +3118,7 @@ func file_group_proto_rawDescGZIP() []byte {
 	return file_group_proto_rawDescData
 }
 
-var file_group_proto_msgTypes = make([]protoimpl.MessageInfo, 38)
+var file_group_proto_msgTypes = make([]protoimpl.MessageInfo, 39)
 var file_group_proto_goTypes = []any{
 	(*GroupList)(nil),                    // 0: wa.GroupList
 	(*CommunityList)(nil),                // 1: wa.CommunityList
@@ -2985,116 +3126,117 @@ var file_group_proto_goTypes = []any{
 	(*GroupRequest)(nil),                 // 3: wa.GroupRequest
 	(*CreateGroupRequest)(nil),           // 4: wa.CreateGroupRequest
 	(*GroupCreated)(nil),                 // 5: wa.GroupCreated
-	(*GroupDetails)(nil),                 // 6: wa.GroupDetails
-	(*GroupAccessStatus)(nil),            // 7: wa.GroupAccessStatus
-	(*GroupParticipant)(nil),             // 8: wa.GroupParticipant
-	(*GroupParticipants)(nil),            // 9: wa.GroupParticipants
-	(*GroupParticipantsRequest)(nil),     // 10: wa.GroupParticipantsRequest
-	(*GroupParticipantResults)(nil),      // 11: wa.GroupParticipantResults
-	(*GroupParticipantDetail)(nil),       // 12: wa.GroupParticipantDetail
-	(*GroupLinkRequest)(nil),             // 13: wa.GroupLinkRequest
-	(*GroupInviteRequest)(nil),           // 14: wa.GroupInviteRequest
-	(*GroupInviteLink)(nil),              // 15: wa.GroupInviteLink
-	(*GroupJoinResult)(nil),              // 16: wa.GroupJoinResult
-	(*GroupJoinRequests)(nil),            // 17: wa.GroupJoinRequests
-	(*GroupJoinRequest)(nil),             // 18: wa.GroupJoinRequest
-	(*GroupAvatarRequest)(nil),           // 19: wa.GroupAvatarRequest
-	(*GroupNameRequest)(nil),             // 20: wa.GroupNameRequest
-	(*GroupDescriptionRequest)(nil),      // 21: wa.GroupDescriptionRequest
-	(*GroupLockedRequest)(nil),           // 22: wa.GroupLockedRequest
-	(*GroupAnnounceRequest)(nil),         // 23: wa.GroupAnnounceRequest
-	(*GroupJoinApprovalRequest)(nil),     // 24: wa.GroupJoinApprovalRequest
-	(*GroupMemberAddModeRequest)(nil),    // 25: wa.GroupMemberAddModeRequest
-	(*GroupLinkModeRequest)(nil),         // 26: wa.GroupLinkModeRequest
-	(*CommunityListReply)(nil),           // 27: wa.CommunityListReply
-	(*GroupAccessStatusReply)(nil),       // 28: wa.GroupAccessStatusReply
-	(*GroupCreatedReply)(nil),            // 29: wa.GroupCreatedReply
-	(*GroupDetailsReply)(nil),            // 30: wa.GroupDetailsReply
-	(*GroupInviteLinkReply)(nil),         // 31: wa.GroupInviteLinkReply
-	(*GroupJoinRequestsReply)(nil),       // 32: wa.GroupJoinRequestsReply
-	(*GroupJoinResultReply)(nil),         // 33: wa.GroupJoinResultReply
-	(*GroupListReply)(nil),               // 34: wa.GroupListReply
-	(*GroupParticipantResultsReply)(nil), // 35: wa.GroupParticipantResultsReply
-	(*GroupParticipantsReply)(nil),       // 36: wa.GroupParticipantsReply
-	(*GroupParticipantResult)(nil),       // 37: wa.GroupParticipantResult
-	(*DeviceRequest)(nil),                // 38: wa.DeviceRequest
-	(*AvatarRequest)(nil),                // 39: wa.AvatarRequest
-	(*AvatarReply)(nil),                  // 40: wa.AvatarReply
-	(*EmptyReply)(nil),                   // 41: wa.EmptyReply
-	(*AvatarResultReply)(nil),            // 42: wa.AvatarResultReply
+	(*GroupSummary)(nil),                 // 6: wa.GroupSummary
+	(*GroupDetails)(nil),                 // 7: wa.GroupDetails
+	(*GroupAccessStatus)(nil),            // 8: wa.GroupAccessStatus
+	(*GroupParticipant)(nil),             // 9: wa.GroupParticipant
+	(*GroupParticipants)(nil),            // 10: wa.GroupParticipants
+	(*GroupParticipantsRequest)(nil),     // 11: wa.GroupParticipantsRequest
+	(*GroupParticipantResults)(nil),      // 12: wa.GroupParticipantResults
+	(*GroupParticipantDetail)(nil),       // 13: wa.GroupParticipantDetail
+	(*GroupLinkRequest)(nil),             // 14: wa.GroupLinkRequest
+	(*GroupInviteRequest)(nil),           // 15: wa.GroupInviteRequest
+	(*GroupInviteLink)(nil),              // 16: wa.GroupInviteLink
+	(*GroupJoinResult)(nil),              // 17: wa.GroupJoinResult
+	(*GroupJoinRequests)(nil),            // 18: wa.GroupJoinRequests
+	(*GroupJoinRequest)(nil),             // 19: wa.GroupJoinRequest
+	(*GroupAvatarRequest)(nil),           // 20: wa.GroupAvatarRequest
+	(*GroupNameRequest)(nil),             // 21: wa.GroupNameRequest
+	(*GroupDescriptionRequest)(nil),      // 22: wa.GroupDescriptionRequest
+	(*GroupLockedRequest)(nil),           // 23: wa.GroupLockedRequest
+	(*GroupAnnounceRequest)(nil),         // 24: wa.GroupAnnounceRequest
+	(*GroupJoinApprovalRequest)(nil),     // 25: wa.GroupJoinApprovalRequest
+	(*GroupMemberAddModeRequest)(nil),    // 26: wa.GroupMemberAddModeRequest
+	(*GroupLinkModeRequest)(nil),         // 27: wa.GroupLinkModeRequest
+	(*CommunityListReply)(nil),           // 28: wa.CommunityListReply
+	(*GroupAccessStatusReply)(nil),       // 29: wa.GroupAccessStatusReply
+	(*GroupCreatedReply)(nil),            // 30: wa.GroupCreatedReply
+	(*GroupDetailsReply)(nil),            // 31: wa.GroupDetailsReply
+	(*GroupInviteLinkReply)(nil),         // 32: wa.GroupInviteLinkReply
+	(*GroupJoinRequestsReply)(nil),       // 33: wa.GroupJoinRequestsReply
+	(*GroupJoinResultReply)(nil),         // 34: wa.GroupJoinResultReply
+	(*GroupListReply)(nil),               // 35: wa.GroupListReply
+	(*GroupParticipantResultsReply)(nil), // 36: wa.GroupParticipantResultsReply
+	(*GroupParticipantsReply)(nil),       // 37: wa.GroupParticipantsReply
+	(*GroupParticipantResult)(nil),       // 38: wa.GroupParticipantResult
+	(*DeviceRequest)(nil),                // 39: wa.DeviceRequest
+	(*AvatarRequest)(nil),                // 40: wa.AvatarRequest
+	(*AvatarReply)(nil),                  // 41: wa.AvatarReply
+	(*EmptyReply)(nil),                   // 42: wa.EmptyReply
+	(*AvatarResultReply)(nil),            // 43: wa.AvatarResultReply
 }
 var file_group_proto_depIdxs = []int32{
 	2,  // 0: wa.GroupList.groups:type_name -> wa.GroupInfo
 	2,  // 1: wa.CommunityList.communities:type_name -> wa.GroupInfo
-	37, // 2: wa.GroupCreated.items:type_name -> wa.GroupParticipantResult
-	2,  // 3: wa.GroupDetails.group:type_name -> wa.GroupInfo
-	8,  // 4: wa.GroupDetails.participants:type_name -> wa.GroupParticipant
-	8,  // 5: wa.GroupParticipants.participants:type_name -> wa.GroupParticipant
-	37, // 6: wa.GroupParticipantResults.items:type_name -> wa.GroupParticipantResult
-	18, // 7: wa.GroupJoinRequests.requests:type_name -> wa.GroupJoinRequest
+	38, // 2: wa.GroupCreated.items:type_name -> wa.GroupParticipantResult
+	6,  // 3: wa.GroupDetails.group:type_name -> wa.GroupSummary
+	9,  // 4: wa.GroupDetails.participants:type_name -> wa.GroupParticipant
+	9,  // 5: wa.GroupParticipants.participants:type_name -> wa.GroupParticipant
+	38, // 6: wa.GroupParticipantResults.items:type_name -> wa.GroupParticipantResult
+	19, // 7: wa.GroupJoinRequests.requests:type_name -> wa.GroupJoinRequest
 	1,  // 8: wa.CommunityListReply.results:type_name -> wa.CommunityList
-	7,  // 9: wa.GroupAccessStatusReply.results:type_name -> wa.GroupAccessStatus
+	8,  // 9: wa.GroupAccessStatusReply.results:type_name -> wa.GroupAccessStatus
 	5,  // 10: wa.GroupCreatedReply.results:type_name -> wa.GroupCreated
-	6,  // 11: wa.GroupDetailsReply.results:type_name -> wa.GroupDetails
-	15, // 12: wa.GroupInviteLinkReply.results:type_name -> wa.GroupInviteLink
-	17, // 13: wa.GroupJoinRequestsReply.results:type_name -> wa.GroupJoinRequests
-	16, // 14: wa.GroupJoinResultReply.results:type_name -> wa.GroupJoinResult
+	7,  // 11: wa.GroupDetailsReply.results:type_name -> wa.GroupDetails
+	16, // 12: wa.GroupInviteLinkReply.results:type_name -> wa.GroupInviteLink
+	18, // 13: wa.GroupJoinRequestsReply.results:type_name -> wa.GroupJoinRequests
+	17, // 14: wa.GroupJoinResultReply.results:type_name -> wa.GroupJoinResult
 	0,  // 15: wa.GroupListReply.results:type_name -> wa.GroupList
-	11, // 16: wa.GroupParticipantResultsReply.results:type_name -> wa.GroupParticipantResults
-	9,  // 17: wa.GroupParticipantsReply.results:type_name -> wa.GroupParticipants
-	12, // 18: wa.GroupParticipantResult.results:type_name -> wa.GroupParticipantDetail
-	38, // 19: wa.Group.ListGroups:input_type -> wa.DeviceRequest
-	38, // 20: wa.Group.ListCommunities:input_type -> wa.DeviceRequest
-	39, // 21: wa.Group.GetCommunityAvatar:input_type -> wa.AvatarRequest
+	12, // 16: wa.GroupParticipantResultsReply.results:type_name -> wa.GroupParticipantResults
+	10, // 17: wa.GroupParticipantsReply.results:type_name -> wa.GroupParticipants
+	13, // 18: wa.GroupParticipantResult.results:type_name -> wa.GroupParticipantDetail
+	39, // 19: wa.Group.ListGroups:input_type -> wa.DeviceRequest
+	39, // 20: wa.Group.ListCommunities:input_type -> wa.DeviceRequest
+	40, // 21: wa.Group.GetCommunityAvatar:input_type -> wa.AvatarRequest
 	4,  // 22: wa.Group.CreateGroup:input_type -> wa.CreateGroupRequest
 	3,  // 23: wa.Group.GetGroupInfo:input_type -> wa.GroupRequest
 	3,  // 24: wa.Group.GetGroupAccessStatus:input_type -> wa.GroupRequest
 	3,  // 25: wa.Group.LeaveGroup:input_type -> wa.GroupRequest
 	3,  // 26: wa.Group.ListGroupParticipants:input_type -> wa.GroupRequest
-	10, // 27: wa.Group.AddGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	10, // 28: wa.Group.RemoveGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	10, // 29: wa.Group.PromoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	10, // 30: wa.Group.DemoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
-	13, // 31: wa.Group.JoinGroupWithLink:input_type -> wa.GroupLinkRequest
-	13, // 32: wa.Group.GetGroupInfoFromLink:input_type -> wa.GroupLinkRequest
-	14, // 33: wa.Group.GetGroupInviteLink:input_type -> wa.GroupInviteRequest
+	11, // 27: wa.Group.AddGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	11, // 28: wa.Group.RemoveGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	11, // 29: wa.Group.PromoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	11, // 30: wa.Group.DemoteGroupParticipants:input_type -> wa.GroupParticipantsRequest
+	14, // 31: wa.Group.JoinGroupWithLink:input_type -> wa.GroupLinkRequest
+	14, // 32: wa.Group.GetGroupInfoFromLink:input_type -> wa.GroupLinkRequest
+	15, // 33: wa.Group.GetGroupInviteLink:input_type -> wa.GroupInviteRequest
 	3,  // 34: wa.Group.ListGroupJoinRequests:input_type -> wa.GroupRequest
-	10, // 35: wa.Group.ApproveGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
-	10, // 36: wa.Group.RejectGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
-	19, // 37: wa.Group.SetGroupAvatar:input_type -> wa.GroupAvatarRequest
-	20, // 38: wa.Group.SetGroupName:input_type -> wa.GroupNameRequest
-	21, // 39: wa.Group.SetGroupDescription:input_type -> wa.GroupDescriptionRequest
-	22, // 40: wa.Group.SetGroupLocked:input_type -> wa.GroupLockedRequest
-	23, // 41: wa.Group.SetGroupAnnounce:input_type -> wa.GroupAnnounceRequest
-	24, // 42: wa.Group.SetGroupJoinApproval:input_type -> wa.GroupJoinApprovalRequest
-	25, // 43: wa.Group.SetGroupMemberAddMode:input_type -> wa.GroupMemberAddModeRequest
-	26, // 44: wa.Group.SetGroupLinkMode:input_type -> wa.GroupLinkModeRequest
-	34, // 45: wa.Group.ListGroups:output_type -> wa.GroupListReply
-	27, // 46: wa.Group.ListCommunities:output_type -> wa.CommunityListReply
-	40, // 47: wa.Group.GetCommunityAvatar:output_type -> wa.AvatarReply
-	29, // 48: wa.Group.CreateGroup:output_type -> wa.GroupCreatedReply
-	30, // 49: wa.Group.GetGroupInfo:output_type -> wa.GroupDetailsReply
-	28, // 50: wa.Group.GetGroupAccessStatus:output_type -> wa.GroupAccessStatusReply
-	41, // 51: wa.Group.LeaveGroup:output_type -> wa.EmptyReply
-	36, // 52: wa.Group.ListGroupParticipants:output_type -> wa.GroupParticipantsReply
-	35, // 53: wa.Group.AddGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	35, // 54: wa.Group.RemoveGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	35, // 55: wa.Group.PromoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	35, // 56: wa.Group.DemoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
-	33, // 57: wa.Group.JoinGroupWithLink:output_type -> wa.GroupJoinResultReply
-	30, // 58: wa.Group.GetGroupInfoFromLink:output_type -> wa.GroupDetailsReply
-	31, // 59: wa.Group.GetGroupInviteLink:output_type -> wa.GroupInviteLinkReply
-	32, // 60: wa.Group.ListGroupJoinRequests:output_type -> wa.GroupJoinRequestsReply
-	35, // 61: wa.Group.ApproveGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
-	35, // 62: wa.Group.RejectGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
-	42, // 63: wa.Group.SetGroupAvatar:output_type -> wa.AvatarResultReply
-	41, // 64: wa.Group.SetGroupName:output_type -> wa.EmptyReply
-	41, // 65: wa.Group.SetGroupDescription:output_type -> wa.EmptyReply
-	41, // 66: wa.Group.SetGroupLocked:output_type -> wa.EmptyReply
-	41, // 67: wa.Group.SetGroupAnnounce:output_type -> wa.EmptyReply
-	41, // 68: wa.Group.SetGroupJoinApproval:output_type -> wa.EmptyReply
-	41, // 69: wa.Group.SetGroupMemberAddMode:output_type -> wa.EmptyReply
-	41, // 70: wa.Group.SetGroupLinkMode:output_type -> wa.EmptyReply
+	11, // 35: wa.Group.ApproveGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
+	11, // 36: wa.Group.RejectGroupJoinRequests:input_type -> wa.GroupParticipantsRequest
+	20, // 37: wa.Group.SetGroupAvatar:input_type -> wa.GroupAvatarRequest
+	21, // 38: wa.Group.SetGroupName:input_type -> wa.GroupNameRequest
+	22, // 39: wa.Group.SetGroupDescription:input_type -> wa.GroupDescriptionRequest
+	23, // 40: wa.Group.SetGroupLocked:input_type -> wa.GroupLockedRequest
+	24, // 41: wa.Group.SetGroupAnnounce:input_type -> wa.GroupAnnounceRequest
+	25, // 42: wa.Group.SetGroupJoinApproval:input_type -> wa.GroupJoinApprovalRequest
+	26, // 43: wa.Group.SetGroupMemberAddMode:input_type -> wa.GroupMemberAddModeRequest
+	27, // 44: wa.Group.SetGroupLinkMode:input_type -> wa.GroupLinkModeRequest
+	35, // 45: wa.Group.ListGroups:output_type -> wa.GroupListReply
+	28, // 46: wa.Group.ListCommunities:output_type -> wa.CommunityListReply
+	41, // 47: wa.Group.GetCommunityAvatar:output_type -> wa.AvatarReply
+	30, // 48: wa.Group.CreateGroup:output_type -> wa.GroupCreatedReply
+	31, // 49: wa.Group.GetGroupInfo:output_type -> wa.GroupDetailsReply
+	29, // 50: wa.Group.GetGroupAccessStatus:output_type -> wa.GroupAccessStatusReply
+	42, // 51: wa.Group.LeaveGroup:output_type -> wa.EmptyReply
+	37, // 52: wa.Group.ListGroupParticipants:output_type -> wa.GroupParticipantsReply
+	36, // 53: wa.Group.AddGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	36, // 54: wa.Group.RemoveGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	36, // 55: wa.Group.PromoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	36, // 56: wa.Group.DemoteGroupParticipants:output_type -> wa.GroupParticipantResultsReply
+	34, // 57: wa.Group.JoinGroupWithLink:output_type -> wa.GroupJoinResultReply
+	31, // 58: wa.Group.GetGroupInfoFromLink:output_type -> wa.GroupDetailsReply
+	32, // 59: wa.Group.GetGroupInviteLink:output_type -> wa.GroupInviteLinkReply
+	33, // 60: wa.Group.ListGroupJoinRequests:output_type -> wa.GroupJoinRequestsReply
+	36, // 61: wa.Group.ApproveGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
+	36, // 62: wa.Group.RejectGroupJoinRequests:output_type -> wa.GroupParticipantResultsReply
+	43, // 63: wa.Group.SetGroupAvatar:output_type -> wa.AvatarResultReply
+	42, // 64: wa.Group.SetGroupName:output_type -> wa.EmptyReply
+	42, // 65: wa.Group.SetGroupDescription:output_type -> wa.EmptyReply
+	42, // 66: wa.Group.SetGroupLocked:output_type -> wa.EmptyReply
+	42, // 67: wa.Group.SetGroupAnnounce:output_type -> wa.EmptyReply
+	42, // 68: wa.Group.SetGroupJoinApproval:output_type -> wa.EmptyReply
+	42, // 69: wa.Group.SetGroupMemberAddMode:output_type -> wa.EmptyReply
+	42, // 70: wa.Group.SetGroupLinkMode:output_type -> wa.EmptyReply
 	45, // [45:71] is the sub-list for method output_type
 	19, // [19:45] is the sub-list for method input_type
 	19, // [19:19] is the sub-list for extension type_name
@@ -3109,22 +3251,22 @@ func file_group_proto_init() {
 	}
 	file_common_proto_init()
 	file_account_proto_init()
-	file_group_proto_msgTypes[12].OneofWrappers = []any{}
-	file_group_proto_msgTypes[14].OneofWrappers = []any{}
-	file_group_proto_msgTypes[19].OneofWrappers = []any{}
-	file_group_proto_msgTypes[21].OneofWrappers = []any{}
+	file_group_proto_msgTypes[13].OneofWrappers = []any{}
+	file_group_proto_msgTypes[15].OneofWrappers = []any{}
+	file_group_proto_msgTypes[20].OneofWrappers = []any{}
 	file_group_proto_msgTypes[22].OneofWrappers = []any{}
 	file_group_proto_msgTypes[23].OneofWrappers = []any{}
 	file_group_proto_msgTypes[24].OneofWrappers = []any{}
 	file_group_proto_msgTypes[25].OneofWrappers = []any{}
 	file_group_proto_msgTypes[26].OneofWrappers = []any{}
+	file_group_proto_msgTypes[27].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_group_proto_rawDesc), len(file_group_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   38,
+			NumMessages:   39,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

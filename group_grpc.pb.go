@@ -65,10 +65,10 @@ type GroupClient interface {
 	// 取得群 JID 即建群成功，items 按输入顺序列出全部初始成员结果，不代表完整群名单。
 	// @x-platforms ["web","ios","android"]
 	CreateGroup(ctx context.Context, in *CreateGroupRequest, opts ...grpc.CallOption) (*GroupCreatedReply, error)
-	// 按群 JID 查询群资料、权限和成员。
+	// 按群 JID 查询资料、权限和成员，群封禁返回 GROUP_SUSPENDED。
 	// @x-platforms ["web","ios","android"]
 	GetGroupInfo(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupDetailsReply, error)
-	// 查询当前账号能否访问指定群组。
+	// 群可访问时返回群名和人数，否则按 GROUP_SUSPENDED、NOT_IN_GROUP、GROUP_NOT_FOUND 等细分码判断。
 	// @x-platforms ["web","ios","android"]
 	GetGroupAccessStatus(ctx context.Context, in *GroupRequest, opts ...grpc.CallOption) (*GroupAccessStatusReply, error)
 	// 当前账号退出指定群组。
@@ -89,10 +89,10 @@ type GroupClient interface {
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	DemoteGroupParticipants(ctx context.Context, in *GroupParticipantsRequest, opts ...grpc.CallOption) (*GroupParticipantResultsReply, error)
-	// 通过链接入群，原本已在群内时返回成功并标记 already_member，待审批不算入群。
+	// 链接失效返回 INVALID_GROUP_LINK，待审核返回 GROUP_APPROVAL_REQUIRED，原本已在群内仍返回成功。
 	// @x-platforms ["web","ios","android"]
 	JoinGroupWithLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupJoinResultReply, error)
-	// 预览邀请链接对应的群资料，不加入群组。
+	// 预览群资料但不入群，链接失效返回 INVALID_GROUP_LINK，群封禁返回 GROUP_SUSPENDED。
 	// @x-platforms ["web","ios","android"]
 	GetGroupInfoFromLink(ctx context.Context, in *GroupLinkRequest, opts ...grpc.CallOption) (*GroupDetailsReply, error)
 	// 查询现有群邀请链接或使旧链接失效并获取新链接。
@@ -391,10 +391,10 @@ type GroupServer interface {
 	// 取得群 JID 即建群成功，items 按输入顺序列出全部初始成员结果，不代表完整群名单。
 	// @x-platforms ["web","ios","android"]
 	CreateGroup(context.Context, *CreateGroupRequest) (*GroupCreatedReply, error)
-	// 按群 JID 查询群资料、权限和成员。
+	// 按群 JID 查询资料、权限和成员，群封禁返回 GROUP_SUSPENDED。
 	// @x-platforms ["web","ios","android"]
 	GetGroupInfo(context.Context, *GroupRequest) (*GroupDetailsReply, error)
-	// 查询当前账号能否访问指定群组。
+	// 群可访问时返回群名和人数，否则按 GROUP_SUSPENDED、NOT_IN_GROUP、GROUP_NOT_FOUND 等细分码判断。
 	// @x-platforms ["web","ios","android"]
 	GetGroupAccessStatus(context.Context, *GroupRequest) (*GroupAccessStatusReply, error)
 	// 当前账号退出指定群组。
@@ -415,10 +415,10 @@ type GroupServer interface {
 	// 将指定管理员恢复为普通成员并逐个返回结果。
 	// @x-platforms ["web","ios","android"]
 	DemoteGroupParticipants(context.Context, *GroupParticipantsRequest) (*GroupParticipantResultsReply, error)
-	// 通过链接入群，原本已在群内时返回成功并标记 already_member，待审批不算入群。
+	// 链接失效返回 INVALID_GROUP_LINK，待审核返回 GROUP_APPROVAL_REQUIRED，原本已在群内仍返回成功。
 	// @x-platforms ["web","ios","android"]
 	JoinGroupWithLink(context.Context, *GroupLinkRequest) (*GroupJoinResultReply, error)
-	// 预览邀请链接对应的群资料，不加入群组。
+	// 预览群资料但不入群，链接失效返回 INVALID_GROUP_LINK，群封禁返回 GROUP_SUSPENDED。
 	// @x-platforms ["web","ios","android"]
 	GetGroupInfoFromLink(context.Context, *GroupLinkRequest) (*GroupDetailsReply, error)
 	// 查询现有群邀请链接或使旧链接失效并获取新链接。
